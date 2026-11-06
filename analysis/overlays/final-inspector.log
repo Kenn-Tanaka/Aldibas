@@ -1,0 +1,26 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start  2: display_overlay_workflow_8_0
+1/8 Test  #2: display_overlay_workflow_8_0 .....   Passed    1.26 sec
+    Start  3: display_overlay_workflow_8_1
+2/8 Test  #3: display_overlay_workflow_8_1 .....   Passed    1.23 sec
+    Start  4: display_overlay_workflow_16_0
+3/8 Test  #4: display_overlay_workflow_16_0 ....   Passed    1.24 sec
+    Start  5: display_overlay_workflow_16_1
+4/8 Test  #5: display_overlay_workflow_16_1 ....   Passed    1.24 sec
+    Start 19: analysis_workflow_8_0
+5/8 Test #19: analysis_workflow_8_0 ............   Passed    1.50 sec
+    Start 20: analysis_workflow_8_1
+6/8 Test #20: analysis_workflow_8_1 ............   Passed    1.48 sec
+    Start 21: analysis_workflow_16_0
+7/8 Test #21: analysis_workflow_16_0 ...........   Passed    1.57 sec
+    Start 22: analysis_workflow_16_1
+8/8 Test #22: analysis_workflow_16_1 ...........   Passed    1.69 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =  11.23 sec

@@ -1,0 +1,61 @@
+# CMake build trees (including local verification builds)
+/.build*/
+/build/
+/build-*/
+/src/build/
+/src/build-*/
+/out/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+install_manifest.txt
+
+# Visual Studio / MSVC local state and compiled output
+.vs/
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+*.obj
+*.o
+*.pch
+*.pdb
+*.idb
+*.ilk
+*.tlog/
+*.lastbuildstate
+*.exe
+*.dll
+*.lib
+*.exp
+*.res
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local application settings and temporary/editor files
+/settings.ini
+/Aldibas.ini
+*.tmp
+*.bak
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Downloaded evaluation photos and regenerated full-size output.
+# Keep provenance, scripts, metrics, reports and comparison images tracked.
+/analysis/natural-save/input/
+/analysis/natural-save/output/
+
+# Keep src/vendor source archives and licenses tracked: they are build inputs.
+# Do not ignore analysis/ as a whole: it contains verification evidence.

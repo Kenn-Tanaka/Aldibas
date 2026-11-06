@@ -1,0 +1,169 @@
+{
+  "conditions": {
+    "size": [
+      96,
+      96
+    ],
+    "numpy": "2.2.6",
+    "ssim": "uniform 7x7, population covariance, C1=.01^2 C2=.03^2, data_range=1, RGB mean, exclude 3px border"
+  },
+  "kernels": {
+    "2": {
+      "white_noise_variance_ratio": 0.0748299319727891,
+      "step_raw_min": -0.09523809523809523,
+      "step_raw_max": 1.0952380952380951
+    },
+    "4": {
+      "white_noise_variance_ratio": 0.17790146361574935,
+      "step_raw_min": -0.10822510822510825,
+      "step_raw_max": 1.108225108225108
+    },
+    "0": {
+      "white_noise_variance_ratio": 0.050889015197753906,
+      "step_raw_min": 0.0,
+      "step_raw_max": 1.0
+    }
+  },
+  "results": [
+    {
+      "fixture": "quadratic",
+      "depth": 8,
+      "noise_sigma": 0.0392156862745098,
+      "input": {
+        "psnr_db": 28.13601078590647,
+        "ssim": 0.3927633292263469
+      },
+      "filters": {
+        "0": {
+          "psnr_db": 40.5227756161442,
+          "ssim": 0.9387672833575404,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.14806027879901962,
+          "raw_max": 0.8003035003063725
+        },
+        "2": {
+          "psnr_db": 38.94550311974942,
+          "ssim": 0.9091140412023131,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.1427237561691343,
+          "raw_max": 0.7999466453247964
+        },
+        "4": {
+          "psnr_db": 35.42469078541149,
+          "ssim": 0.7957513301287992,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.13041661108887995,
+          "raw_max": 0.8138600894903415
+        }
+      }
+    },
+    {
+      "fixture": "quadratic",
+      "depth": 16,
+      "noise_sigma": 0.0392156862745098,
+      "input": {
+        "psnr_db": 28.14374400384181,
+        "ssim": 0.39331962567739853
+      },
+      "filters": {
+        "0": {
+          "psnr_db": 40.64588563955901,
+          "ssim": 0.941050719685643,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.14770360661287862,
+          "raw_max": 0.8007425510938811
+        },
+        "2": {
+          "psnr_db": 39.03053008336515,
+          "ssim": 0.9112841809741801,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.1421096583899448,
+          "raw_max": 0.799778796083933
+        },
+        "4": {
+          "psnr_db": 35.46498980942947,
+          "ssim": 0.7974652361738623,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.12925880960409944,
+          "raw_max": 0.8140756408683033
+        }
+      }
+    },
+    {
+      "fixture": "edges_texture",
+      "depth": 8,
+      "noise_sigma": 0.0392156862745098,
+      "input": {
+        "psnr_db": 28.13664147775083,
+        "ssim": 0.7770324957996916
+      },
+      "filters": {
+        "0": {
+          "psnr_db": 21.026852093695403,
+          "ssim": 0.7284344833505028,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.15521599264705882,
+          "raw_max": 0.7815477558210784
+        },
+        "2": {
+          "psnr_db": 18.547440179562876,
+          "ssim": 0.5179253240225812,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.12514339068960917,
+          "raw_max": 0.8227290916366548
+        },
+        "4": {
+          "psnr_db": 23.076641646567836,
+          "ssim": 0.7873438845782478,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.093659281894576,
+          "raw_max": 0.8407233600510912
+        }
+      }
+    },
+    {
+      "fixture": "edges_texture",
+      "depth": 16,
+      "noise_sigma": 0.0392156862745098,
+      "input": {
+        "psnr_db": 28.143763197748317,
+        "ssim": 0.7772190531157149
+      },
+      "filters": {
+        "0": {
+          "psnr_db": 21.00111391322319,
+          "ssim": 0.72857498464687,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.15396869799415389,
+          "raw_max": 0.781750571170224
+        },
+        "2": {
+          "psnr_db": 18.527529744591405,
+          "ssim": 0.5185937833954254,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.12474904358630617,
+          "raw_max": 0.8225713112741855
+        },
+        "4": {
+          "psnr_db": 23.045388320611867,
+          "ssim": 0.7871517324078211,
+          "max_reference_lsb_difference": 0.0,
+          "rounding_tie_pixels": 0,
+          "raw_min": 0.09382610254336372,
+          "raw_max": 0.8411078741916136
+        }
+      }
+    }
+  ]
+}

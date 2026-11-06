@@ -1,0 +1,7 @@
+sample at 113/156: BGR 211/109/37
+owner visible=0 mode=0 captured BGR=211/109/37
+owner visible=0 mode=1 captured BGR=211/109/37
+owner visible=0 mode=2 captured BGR=211/109/37
+visible owner transition query HRESULT: 0x80070057
+owner visible=1 mode=0 captured BGR=202/175/154
+desktop tools: owner/selection overlay leaked into frozen capture

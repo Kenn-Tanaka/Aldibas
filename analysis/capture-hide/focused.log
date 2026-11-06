@@ -1,0 +1,89 @@
+Start testing: Nov 06 16:45 東京 (標準時)
+----------------------------------------------------------
+109/215 Testing: desktop_tools
+109/215 Test: desktop_tools
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_tools_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_tools" start time: Nov 06 16:45 東京 (標準時)
+Output:
+----------------------------------------------------------
+sample at 113/156: BGR 211/109/37
+owner visible=0 mode=0 captured BGR=211/109/37
+owner visible=0 mode=1 captured BGR=211/109/37
+owner visible=0 mode=2 captured BGR=211/109/37
+visible owner transition query HRESULT: 0x80070057
+owner visible=1 mode=0 captured BGR=211/109/37
+visible owner transition query HRESULT: 0x80070057
+owner visible=1 mode=1 captured BGR=211/109/37
+visible owner transition query HRESULT: 0x80070057
+owner visible=1 mode=2 captured BGR=211/109/37
+Capture modes/cancel/GDI pixels and wallpaper conversion/cache/failure passed; no system wallpaper changes.
+<end of output>
+Test time =   1.48 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_tools" end time: Nov 06 16:45 東京 (標準時)
+"desktop_tools" time elapsed: 00:00:01
+----------------------------------------------------------
+
+110/215 Testing: desktop_workflow_8_0
+110/215 Test: desktop_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_workflow_8_0" start time: Nov 06 16:45 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.13 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_workflow_8_0" end time: Nov 06 16:45 東京 (標準時)
+"desktop_workflow_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+111/215 Testing: desktop_workflow_8_1
+111/215 Test: desktop_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_workflow_8_1" start time: Nov 06 16:45 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.10 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_workflow_8_1" end time: Nov 06 16:45 東京 (標準時)
+"desktop_workflow_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+112/215 Testing: desktop_workflow_16_0
+112/215 Test: desktop_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_workflow_16_0" start time: Nov 06 16:45 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.10 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_workflow_16_0" end time: Nov 06 16:45 東京 (標準時)
+"desktop_workflow_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+113/215 Testing: desktop_workflow_16_1
+113/215 Test: desktop_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_workflow_16_1" start time: Nov 06 16:45 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.02 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_workflow_16_1" end time: Nov 06 16:45 東京 (標準時)
+"desktop_workflow_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Nov 06 16:45 東京 (標準時)

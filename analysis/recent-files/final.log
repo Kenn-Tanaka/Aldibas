@@ -1,0 +1,67 @@
+Start testing: Nov 05 17:13 東京 (標準時)
+----------------------------------------------------------
+1/104 Testing: recent_files_core
+1/104 Test: recent_files_core
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/recent_files_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"recent_files_core" start time: Nov 05 17:13 東京 (標準時)
+Output:
+----------------------------------------------------------
+MRU normalization, Unicode, limits, menu escaping, v1 migration and malformed v2 checks passed.
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"recent_files_core" end time: Nov 05 17:13 東京 (標準時)
+"recent_files_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/104 Testing: app_settings_core
+2/104 Test: app_settings_core
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/app_settings_test.exe" "--core"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"app_settings_core" start time: Nov 05 17:13 東京 (標準時)
+Output:
+----------------------------------------------------------
+Settings validation, Unicode path, defaults, roundtrip and atomic failure passed.
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"app_settings_core" end time: Nov 05 17:13 東京 (標準時)
+"app_settings_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+89/104 Testing: recent_files_workflow
+89/104 Test: recent_files_workflow
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/recent_files.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/recent_files_workflow_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"recent_files_workflow" start time: Nov 05 17:13 東京 (標準時)
+Output:
+----------------------------------------------------------
+Recent file menu, success/failure events, controls and restart persistence verified
+<end of output>
+Test time =   1.92 sec
+----------------------------------------------------------
+Test Passed.
+"recent_files_workflow" end time: Nov 05 17:13 東京 (標準時)
+"recent_files_workflow" time elapsed: 00:00:01
+----------------------------------------------------------
+
+90/104 Testing: app_settings_workflow
+90/104 Test: app_settings_workflow
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/app_settings.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/app_settings_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"app_settings_workflow" start time: Nov 05 17:13 東京 (標準時)
+Output:
+----------------------------------------------------------
+Settings persisted across processes; document defaults and session values verified
+<end of output>
+Test time =   1.33 sec
+----------------------------------------------------------
+Test Passed.
+"app_settings_workflow" end time: Nov 05 17:13 東京 (標準時)
+"app_settings_workflow" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Nov 05 17:13 東京 (標準時)

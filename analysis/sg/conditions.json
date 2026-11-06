@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-06",
+  "os": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "build": "MSVC Release x64 / C++20 / static CRT",
+  "pixel_storage": "straight BGRA 8/16",
+  "kernels": "7x7 total degree 2/4, correlation",
+  "performance_input": "RGBA byte pattern i*37+11 modulo 256",
+  "performance_labels": "SG 16 only; unrelated existing performance tests not rerun",
+  "limits": {
+    "ui_ms": 250,
+    "extra_commit": "output patch + 64MiB"
+  },
+  "version": "0.1"
+}

@@ -1,0 +1,294 @@
+Start testing: Nov 06 10:04 東京 (標準時)
+----------------------------------------------------------
+1/183 Testing: high_precision_display
+1/183 Test: high_precision_display
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"high_precision_display" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+65536-level precision/gamma, dither mean/identity, GPU alpha, pan/zoom, tile seams, stability and reset/resize passed.
+<end of output>
+Test time =   3.43 sec
+----------------------------------------------------------
+Test Passed.
+"high_precision_display" end time: Nov 06 10:04 東京 (標準時)
+"high_precision_display" time elapsed: 00:00:03
+----------------------------------------------------------
+
+2/183 Testing: display_4k_8_0_1920
+2/183 Test: display_4k_8_0_1920
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "3840" "2160" "8" "0" "1920" "1080"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_4k_8_0_1920" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[3840,2160],"depth":8,"alpha":0,"viewport":[1920,1080],"cold_ms":210.882,"p95_ms":17.193,"max_ms":17.193,"tiles":12,"private_bytes":194723840,"intermediate_bytes":16588800}
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"display_4k_8_0_1920" end time: Nov 06 10:04 東京 (標準時)
+"display_4k_8_0_1920" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/183 Testing: display_4k_8_0_3840
+3/183 Test: display_4k_8_0_3840
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "3840" "2160" "8" "0" "3840" "2160"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_4k_8_0_3840" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[3840,2160],"depth":8,"alpha":0,"viewport":[3840,2160],"cold_ms":225.845,"p95_ms":16.333,"max_ms":16.333,"tiles":12,"private_bytes":270741504,"intermediate_bytes":66355200}
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"display_4k_8_0_3840" end time: Nov 06 10:04 東京 (標準時)
+"display_4k_8_0_3840" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/183 Testing: display_4k_8_1_1920
+4/183 Test: display_4k_8_1_1920
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "3840" "2160" "8" "1" "1920" "1080"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_4k_8_1_1920" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[3840,2160],"depth":8,"alpha":1,"viewport":[1920,1080],"cold_ms":221.151,"p95_ms":24.131,"max_ms":24.131,"tiles":12,"private_bytes":195149824,"intermediate_bytes":16588800}
+<end of output>
+Test time =   0.53 sec
+----------------------------------------------------------
+Test Passed.
+"display_4k_8_1_1920" end time: Nov 06 10:04 東京 (標準時)
+"display_4k_8_1_1920" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/183 Testing: display_4k_8_1_3840
+5/183 Test: display_4k_8_1_3840
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "3840" "2160" "8" "1" "3840" "2160"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_4k_8_1_3840" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[3840,2160],"depth":8,"alpha":1,"viewport":[3840,2160],"cold_ms":230.533,"p95_ms":15.576,"max_ms":15.576,"tiles":12,"private_bytes":268492800,"intermediate_bytes":66355200}
+<end of output>
+Test time =   0.53 sec
+----------------------------------------------------------
+Test Passed.
+"display_4k_8_1_3840" end time: Nov 06 10:04 東京 (標準時)
+"display_4k_8_1_3840" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/183 Testing: display_4k_16_0_1920
+6/183 Test: display_4k_16_0_1920
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "3840" "2160" "16" "0" "1920" "1080"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_4k_16_0_1920" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[3840,2160],"depth":16,"alpha":0,"viewport":[1920,1080],"cold_ms":221.662,"p95_ms":28.003,"max_ms":28.003,"tiles":12,"private_bytes":229568512,"intermediate_bytes":16588800}
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"display_4k_16_0_1920" end time: Nov 06 10:04 東京 (標準時)
+"display_4k_16_0_1920" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/183 Testing: display_4k_16_0_3840
+7/183 Test: display_4k_16_0_3840
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "3840" "2160" "16" "0" "3840" "2160"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_4k_16_0_3840" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[3840,2160],"depth":16,"alpha":0,"viewport":[3840,2160],"cold_ms":233.006,"p95_ms":18.466,"max_ms":18.466,"tiles":12,"private_bytes":302133248,"intermediate_bytes":66355200}
+<end of output>
+Test time =   0.51 sec
+----------------------------------------------------------
+Test Passed.
+"display_4k_16_0_3840" end time: Nov 06 10:04 東京 (標準時)
+"display_4k_16_0_3840" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/183 Testing: display_4k_16_1_1920
+8/183 Test: display_4k_16_1_1920
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "3840" "2160" "16" "1" "1920" "1080"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_4k_16_1_1920" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[3840,2160],"depth":16,"alpha":1,"viewport":[1920,1080],"cold_ms":238.986,"p95_ms":20.374,"max_ms":20.374,"tiles":12,"private_bytes":228286464,"intermediate_bytes":16588800}
+<end of output>
+Test time =   0.55 sec
+----------------------------------------------------------
+Test Passed.
+"display_4k_16_1_1920" end time: Nov 06 10:04 東京 (標準時)
+"display_4k_16_1_1920" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/183 Testing: display_4k_16_1_3840
+9/183 Test: display_4k_16_1_3840
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "3840" "2160" "16" "1" "3840" "2160"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_4k_16_1_3840" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[3840,2160],"depth":16,"alpha":1,"viewport":[3840,2160],"cold_ms":246.757,"p95_ms":16.608,"max_ms":16.608,"tiles":12,"private_bytes":334815232,"intermediate_bytes":66355200}
+<end of output>
+Test time =   0.57 sec
+----------------------------------------------------------
+Test Passed.
+"display_4k_16_1_3840" end time: Nov 06 10:04 東京 (標準時)
+"display_4k_16_1_3840" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/183 Testing: display_8k_8_0_1920
+10/183 Test: display_8k_8_0_1920
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "7680" "4320" "8" "0" "1920" "1080"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_8k_8_0_1920" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[7680,4320],"depth":8,"alpha":0,"viewport":[1920,1080],"cold_ms":341.896,"p95_ms":17.080,"max_ms":17.080,"tiles":40,"private_bytes":494989312,"intermediate_bytes":16588800}
+<end of output>
+Test time =   0.73 sec
+----------------------------------------------------------
+Test Passed.
+"display_8k_8_0_1920" end time: Nov 06 10:04 東京 (標準時)
+"display_8k_8_0_1920" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/183 Testing: display_8k_8_0_3840
+11/183 Test: display_8k_8_0_3840
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "7680" "4320" "8" "0" "3840" "2160"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_8k_8_0_3840" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[7680,4320],"depth":8,"alpha":0,"viewport":[3840,2160],"cold_ms":364.108,"p95_ms":16.227,"max_ms":16.227,"tiles":40,"private_bytes":572760064,"intermediate_bytes":66355200}
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"display_8k_8_0_3840" end time: Nov 06 10:04 東京 (標準時)
+"display_8k_8_0_3840" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/183 Testing: display_8k_8_1_1920
+12/183 Test: display_8k_8_1_1920
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "7680" "4320" "8" "1" "1920" "1080"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_8k_8_1_1920" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[7680,4320],"depth":8,"alpha":1,"viewport":[1920,1080],"cold_ms":385.116,"p95_ms":18.217,"max_ms":18.217,"tiles":40,"private_bytes":497278976,"intermediate_bytes":16588800}
+<end of output>
+Test time =   0.92 sec
+----------------------------------------------------------
+Test Passed.
+"display_8k_8_1_1920" end time: Nov 06 10:04 東京 (標準時)
+"display_8k_8_1_1920" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/183 Testing: display_8k_8_1_3840
+13/183 Test: display_8k_8_1_3840
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "7680" "4320" "8" "1" "3840" "2160"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_8k_8_1_3840" start time: Nov 06 10:04 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[7680,4320],"depth":8,"alpha":1,"viewport":[3840,2160],"cold_ms":387.008,"p95_ms":18.191,"max_ms":18.191,"tiles":40,"private_bytes":570769408,"intermediate_bytes":66355200}
+<end of output>
+Test time =   0.94 sec
+----------------------------------------------------------
+Test Passed.
+"display_8k_8_1_3840" end time: Nov 06 10:05 東京 (標準時)
+"display_8k_8_1_3840" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/183 Testing: display_8k_16_0_1920
+14/183 Test: display_8k_16_0_1920
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "7680" "4320" "16" "0" "1920" "1080"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_8k_16_0_1920" start time: Nov 06 10:05 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[7680,4320],"depth":16,"alpha":0,"viewport":[1920,1080],"cold_ms":390.051,"p95_ms":17.613,"max_ms":17.613,"tiles":40,"private_bytes":631586816,"intermediate_bytes":16588800}
+<end of output>
+Test time =   0.78 sec
+----------------------------------------------------------
+Test Passed.
+"display_8k_16_0_1920" end time: Nov 06 10:05 東京 (標準時)
+"display_8k_16_0_1920" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/183 Testing: display_8k_16_0_3840
+15/183 Test: display_8k_16_0_3840
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "7680" "4320" "16" "0" "3840" "2160"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_8k_16_0_3840" start time: Nov 06 10:05 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[7680,4320],"depth":16,"alpha":0,"viewport":[3840,2160],"cold_ms":403.058,"p95_ms":17.836,"max_ms":17.836,"tiles":40,"private_bytes":705585152,"intermediate_bytes":66355200}
+<end of output>
+Test time =   0.82 sec
+----------------------------------------------------------
+Test Passed.
+"display_8k_16_0_3840" end time: Nov 06 10:05 東京 (標準時)
+"display_8k_16_0_3840" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/183 Testing: display_8k_16_1_1920
+16/183 Test: display_8k_16_1_1920
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "7680" "4320" "16" "1" "1920" "1080"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_8k_16_1_1920" start time: Nov 06 10:05 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[7680,4320],"depth":16,"alpha":1,"viewport":[1920,1080],"cold_ms":426.697,"p95_ms":24.137,"max_ms":24.137,"tiles":40,"private_bytes":629571584,"intermediate_bytes":16588800}
+<end of output>
+Test time =   1.01 sec
+----------------------------------------------------------
+Test Passed.
+"display_8k_16_1_1920" end time: Nov 06 10:05 東京 (標準時)
+"display_8k_16_1_1920" time elapsed: 00:00:01
+----------------------------------------------------------
+
+17/183 Testing: display_8k_16_1_3840
+17/183 Test: display_8k_16_1_3840
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe" "--perf" "7680" "4320" "16" "1" "3840" "2160"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_8k_16_1_3840" start time: Nov 06 10:05 東京 (標準時)
+Output:
+----------------------------------------------------------
+{"source":[7680,4320],"depth":16,"alpha":1,"viewport":[3840,2160],"cold_ms":440.648,"p95_ms":17.556,"max_ms":17.556,"tiles":40,"private_bytes":704688128,"intermediate_bytes":66355200}
+<end of output>
+Test time =   1.04 sec
+----------------------------------------------------------
+Test Passed.
+"display_8k_16_1_3840" end time: Nov 06 10:05 東京 (標準時)
+"display_8k_16_1_3840" time elapsed: 00:00:01
+----------------------------------------------------------
+
+170/183 Testing: high_precision_color
+170/183 Test: high_precision_color
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/high_precision_color.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"high_precision_color" start time: Nov 06 10:05 東京 (標準時)
+Output:
+----------------------------------------------------------
+Native 16-bit ICC and analytic gamma checks passed: 32 conditions; identity codes=65536, nonlinear ICC codes=50911
+<end of output>
+Test time =   2.08 sec
+----------------------------------------------------------
+Test Passed.
+"high_precision_color" end time: Nov 06 10:05 東京 (標準時)
+"high_precision_color" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Nov 06 10:05 東京 (標準時)
+
+performance =  11.18 sec*proc
+

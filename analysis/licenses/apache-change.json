@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-06",
+  "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+  "license": "Apache-2.0",
+  "license_bytes": 11358,
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "former_mit_sha256": "de68e17a4789194142613bd8d4d44b54477d39465840b278eea286e4227c2e48",
+  "notice_sha256": "fd3ead98585e1f9a9e0e99066c31683585a363cea6f113b900613c8ab121787d",
+  "program_changed": false,
+  "viewer_and_clipboard": "planned L04a-L04d, not implemented"
+}

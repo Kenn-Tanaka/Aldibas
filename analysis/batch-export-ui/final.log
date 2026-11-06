@@ -1,0 +1,63 @@
+Start testing: Nov 05 20:20 東京 (標準時)
+----------------------------------------------------------
+1/117 Testing: batch_export_dialog_8_0
+1/117 Test: batch_export_dialog_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_dialog_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_dialog_8_0" start time: Nov 05 20:20 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.04 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_dialog_8_0" end time: Nov 05 20:20 東京 (標準時)
+"batch_export_dialog_8_0" time elapsed: 00:00:02
+----------------------------------------------------------
+
+2/117 Testing: batch_export_dialog_8_1
+2/117 Test: batch_export_dialog_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_dialog_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_dialog_8_1" start time: Nov 05 20:20 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.84 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_dialog_8_1" end time: Nov 05 20:20 東京 (標準時)
+"batch_export_dialog_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/117 Testing: batch_export_dialog_16_0
+3/117 Test: batch_export_dialog_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_dialog_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_dialog_16_0" start time: Nov 05 20:20 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.92 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_dialog_16_0" end time: Nov 05 20:20 東京 (標準時)
+"batch_export_dialog_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/117 Testing: batch_export_dialog_16_1
+4/117 Test: batch_export_dialog_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_dialog_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_dialog_16_1" start time: Nov 05 20:20 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.94 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_dialog_16_1" end time: Nov 05 20:20 東京 (標準時)
+"batch_export_dialog_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Nov 05 20:20 東京 (標準時)

@@ -1,0 +1,26 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start   1: hampel
+ 1/10 Test   #1: hampel ...........................   Passed    0.07 sec
+      Start  18: hampel_workflow_8_0
+ 2/10 Test  #18: hampel_workflow_8_0 ..............   Passed    0.36 sec
+      Start  19: hampel_workflow_8_1
+ 3/10 Test  #19: hampel_workflow_8_1 ..............   Passed    0.31 sec
+      Start  36: hampel_workflow_16_0
+ 4/10 Test  #36: hampel_workflow_16_0 .............   Passed    0.31 sec
+      Start  37: hampel_workflow_16_1
+ 5/10 Test  #37: hampel_workflow_16_1 .............   Passed    0.32 sec
+      Start 210: image_filters
+ 6/10 Test #210: image_filters ....................   Passed    0.10 sec
+      Start 211: filter_workflow_8_0
+ 7/10 Test #211: filter_workflow_8_0 ..............   Passed    5.37 sec
+      Start 212: filter_workflow_8_1
+ 8/10 Test #212: filter_workflow_8_1 ..............   Passed    5.27 sec
+      Start 213: filter_workflow_16_0
+ 9/10 Test #213: filter_workflow_16_0 .............   Passed    5.31 sec
+      Start 214: filter_workflow_16_1
+10/10 Test #214: filter_workflow_16_1 .............   Passed    5.32 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =  22.78 sec

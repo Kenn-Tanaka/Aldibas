@@ -1,0 +1,19 @@
+Start testing: Nov 05 22:03 東京 (標準時)
+----------------------------------------------------------
+8/123 Testing: document_tabs_8_0
+8/123 Test: document_tabs_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_8_0" start time: Nov 05 22:03 東京 (標準時)
+Output:
+----------------------------------------------------------
+tabs stage 7: empty canvas has no presented GPU frame
+<end of output>
+Test time =   1.05 sec
+----------------------------------------------------------
+Test Failed.
+"document_tabs_8_0" end time: Nov 05 22:03 東京 (標準時)
+"document_tabs_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Nov 05 22:03 東京 (標準時)

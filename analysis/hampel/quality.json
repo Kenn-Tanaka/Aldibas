@@ -1,0 +1,3704 @@
+{
+  "conditions": {
+    "size": [
+      96,
+      96
+    ],
+    "seed": 20261106,
+    "amount": 100,
+    "color": "encoded RGB, opaque",
+    "median": "full NumPy median; native legacy median uses upper for even counts",
+    "ssim": "uniform 7x7, population covariance, C1=.01^2 C2=.03^2, normalized RGB mean, exclude 3px border"
+  },
+  "native_comparisons": 200,
+  "results": [
+    {
+      "fixture": "impulses",
+      "depth": 8,
+      "known_noise_pixels": 283,
+      "input": {
+        "psnr_db": 20.75823394971597,
+        "ssim": 0.329681317062736
+      },
+      "filters": [
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 79.3252478693279,
+            "ssim": 0.9999903940190769
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 18,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 8.169934640522882e-05
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 79.3252478693279,
+            "ssim": 0.9999903940190769
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 18,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 8.169934640522882e-05
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 79.3252478693279,
+            "ssim": 0.9999903940190769
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 18,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 8.169934640522882e-05
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 79.3252478693279,
+            "ssim": 0.9999903940190769
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 18,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 8.169934640522882e-05
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 79.3252478693279,
+            "ssim": 0.9999903940190769
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 18,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 8.169934640522882e-05
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 71.21205173296492,
+            "ssim": 0.9999198873135583
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 130,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00022947030972702496
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 71.21205173296492,
+            "ssim": 0.9999198873135583
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 130,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00022947030972702496
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 71.21205173296492,
+            "ssim": 0.9999198873135583
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 130,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00022947030972702496
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 71.21205173296492,
+            "ssim": 0.9999198873135583
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 130,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00022947030972702496
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 71.21205173296492,
+            "ssim": 0.9999198873135583
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 130,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00022947030972702496
+        },
+        {
+          "side": 3,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 60.74618206502656,
+            "ssim": 0.9997824886504346
+          },
+          "detected_pixels": null,
+          "changed_pixels": 328,
+          "changed_rate": 0.035590277777777776,
+          "non_noise_change_rate": 0.005037501399305944,
+          "noise_remaining": 18,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 0.0007380626488490005
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 82.54744081666708,
+            "ssim": 0.999996492201051
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 9,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 5.7770161861646154e-05
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 49.62266487998925,
+            "ssim": 0.9989586405781306
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 10,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 0.0026965597818582976
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 49.62266487998925,
+            "ssim": 0.9989586405781306
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 10,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 0.0026965597818582976
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 68.69137808068399,
+            "ssim": 0.9998551407000238
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 208,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0003032551395876917
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 68.69137808068399,
+            "ssim": 0.9998551407000238
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 208,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0003032551395876917
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 68.69137808068399,
+            "ssim": 0.9998551407000238
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 208,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0003032551395876917
+        },
+        {
+          "side": 5,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 76.11291405180522,
+            "ssim": 0.9999829870456935
+          },
+          "detected_pixels": null,
+          "changed_pixels": 314,
+          "changed_rate": 0.03407118055555555,
+          "non_noise_change_rate": 0.0034702787417440948,
+          "noise_remaining": 9,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00012179019485292971
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 84.7659283128306,
+            "ssim": 0.9999988668911595
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 5,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 4.305933633126906e-05
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 49.623550833647776,
+            "ssim": 0.9989610152682391
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 6,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 0.002696284734960208
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 49.623550833647776,
+            "ssim": 0.9989610152682391
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 6,
+          "structure_changed": 0,
+          "novel_color_pixels": 1,
+          "encoded_chroma_rmse": 0.002696284734960208
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 66.6367947464021,
+            "ssim": 0.9997705697889423
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 229,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00038174961244216184
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 66.6367947464021,
+            "ssim": 0.9997705697889423
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 229,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00038174961244216184
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 66.6367947464021,
+            "ssim": 0.9997705697889423
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 229,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00038174961244216184
+        },
+        {
+          "side": 7,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 77.63382387832435,
+            "ssim": 0.9999941438058332
+          },
+          "detected_pixels": null,
+          "changed_pixels": 307,
+          "changed_rate": 0.03331163194444445,
+          "non_noise_change_rate": 0.0026866674129631704,
+          "noise_remaining": 5,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00010370061418660023
+        }
+      ]
+    },
+    {
+      "fixture": "impulses",
+      "depth": 16,
+      "known_noise_pixels": 283,
+      "input": {
+        "psnr_db": 20.75781905553992,
+        "ssim": 0.32949752194965726
+      },
+      "filters": [
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 82.64329408692929,
+            "ssim": 0.9999952926136009
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 31,
+          "structure_changed": 0,
+          "novel_color_pixels": 252,
+          "encoded_chroma_rmse": 5.0827630407856254e-05
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 82.64329408692929,
+            "ssim": 0.9999952926136009
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 31,
+          "structure_changed": 0,
+          "novel_color_pixels": 252,
+          "encoded_chroma_rmse": 5.0827630407856254e-05
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 82.64329408692929,
+            "ssim": 0.9999952926136009
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 31,
+          "structure_changed": 0,
+          "novel_color_pixels": 252,
+          "encoded_chroma_rmse": 5.0827630407856254e-05
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 82.64329408692929,
+            "ssim": 0.9999952926136009
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 31,
+          "structure_changed": 0,
+          "novel_color_pixels": 252,
+          "encoded_chroma_rmse": 5.0827630407856254e-05
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 82.64329408692929,
+            "ssim": 0.9999952926136009
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 31,
+          "structure_changed": 0,
+          "novel_color_pixels": 252,
+          "encoded_chroma_rmse": 5.0827630407856254e-05
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 73.34512086226923,
+            "ssim": 0.9999507367845873
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00017950734601388454
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 73.34512086226923,
+            "ssim": 0.9999507367845873
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00017950734601388454
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 73.34512086226923,
+            "ssim": 0.9999507367845873
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00017950734601388454
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 73.34512086226923,
+            "ssim": 0.9999507367845873
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00017950734601388454
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 73.34512086226923,
+            "ssim": 0.9999507367845873
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00017950734601388454
+        },
+        {
+          "side": 3,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 60.806841418183744,
+            "ssim": 0.9998007574063251
+          },
+          "detected_pixels": null,
+          "changed_pixels": 359,
+          "changed_rate": 0.03895399305555555,
+          "non_noise_change_rate": 0.00850778014105004,
+          "noise_remaining": 31,
+          "structure_changed": 0,
+          "novel_color_pixels": 252,
+          "encoded_chroma_rmse": 0.0007375570152928053
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 86.26480874798402,
+            "ssim": 0.9999987110950638
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 16,
+          "structure_changed": 0,
+          "novel_color_pixels": 267,
+          "encoded_chroma_rmse": 3.5422818354378126e-05
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 49.60850566712128,
+            "ssim": 0.9989644888917965
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 17,
+          "structure_changed": 0,
+          "novel_color_pixels": 267,
+          "encoded_chroma_rmse": 0.002700968627407907
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 49.60850566712128,
+            "ssim": 0.9989644888917965
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 17,
+          "structure_changed": 0,
+          "novel_color_pixels": 267,
+          "encoded_chroma_rmse": 0.002700968627407907
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 71.19768568341128,
+            "ssim": 0.9999215267581053
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0002305784256688311
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 71.19768568341128,
+            "ssim": 0.9999215267581053
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0002305784256688311
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 71.19768568341128,
+            "ssim": 0.9999215267581053
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0002305784256688311
+        },
+        {
+          "side": 5,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 79.8991110705627,
+            "ssim": 0.9999932388658384
+          },
+          "detected_pixels": null,
+          "changed_pixels": 340,
+          "changed_rate": 0.03689236111111111,
+          "non_noise_change_rate": 0.006380835105787529,
+          "noise_remaining": 16,
+          "structure_changed": 0,
+          "novel_color_pixels": 268,
+          "encoded_chroma_rmse": 7.7092162476644e-05
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 88.23546681059314,
+            "ssim": 0.999999568913943
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 10,
+          "structure_changed": 0,
+          "novel_color_pixels": 273,
+          "encoded_chroma_rmse": 2.8990600106563324e-05
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 49.6088477920038,
+            "ssim": 0.9989653467106757
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 11,
+          "structure_changed": 0,
+          "novel_color_pixels": 273,
+          "encoded_chroma_rmse": 0.0027008919276927993
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 49.6088477920038,
+            "ssim": 0.9989653467106757
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 11,
+          "structure_changed": 0,
+          "novel_color_pixels": 273,
+          "encoded_chroma_rmse": 0.0027008919276927993
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 69.60561321687024,
+            "ssim": 0.9998893994753801
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00027533684017846987
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 69.60561321687024,
+            "ssim": 0.9998893994753801
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00027533684017846987
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 69.60561321687024,
+            "ssim": 0.9998893994753801
+          },
+          "detected_pixels": 283,
+          "changed_pixels": 283,
+          "changed_rate": 0.030707465277777776,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 283,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00027533684017846987
+        },
+        {
+          "side": 7,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 81.0773678074,
+            "ssim": 0.9999971135641607
+          },
+          "detected_pixels": null,
+          "changed_pixels": 329,
+          "changed_rate": 0.035698784722222224,
+          "non_noise_change_rate": 0.0051494458748460765,
+          "noise_remaining": 10,
+          "structure_changed": 0,
+          "novel_color_pixels": 274,
+          "encoded_chroma_rmse": 6.754724745796986e-05
+        }
+      ]
+    },
+    {
+      "fixture": "fine_structures",
+      "depth": 8,
+      "known_noise_pixels": 174,
+      "input": {
+        "psnr_db": 22.961754207539492,
+        "ssim": 0.5348172104771713
+      },
+      "filters": [
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.138354099764104,
+            "ssim": 0.8607233780720528
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.138354099764104,
+            "ssim": 0.8607233780720528
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 24.138354099764104,
+            "ssim": 0.8607233780720528
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 24.138354099764104,
+            "ssim": 0.8607233780720528
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.732124972834868,
+            "ssim": 0.8280937738142895
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 44,
+          "structure_changed": 134,
+          "novel_color_pixels": 44,
+          "encoded_chroma_rmse": 0.016689867639021035
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.138354099764104,
+            "ssim": 0.8607233780720528
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.138354099764104,
+            "ssim": 0.8607233780720528
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 24.138354099764104,
+            "ssim": 0.8607233780720528
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 24.138354099764104,
+            "ssim": 0.8607233780720528
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.69677014784992,
+            "ssim": 0.7867929490267247
+          },
+          "detected_pixels": 368,
+          "changed_pixels": 368,
+          "changed_rate": 0.03993055555555555,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 35,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.003983861339413887
+        },
+        {
+          "side": 3,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.11760611544492,
+            "ssim": 0.8554516280047813
+          },
+          "detected_pixels": null,
+          "changed_pixels": 474,
+          "changed_rate": 0.051432291666666664,
+          "non_noise_change_rate": 0.033178500331785,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.005308711516780481
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.051404235842625,
+            "ssim": 0.850625832649457
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00532266347649566
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.051404235842625,
+            "ssim": 0.850625832649457
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00532266347649566
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.729558498588332,
+            "ssim": 0.8238641573307361
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 39,
+          "structure_changed": 138,
+          "novel_color_pixels": 37,
+          "encoded_chroma_rmse": 0.015576235068152203
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.051404235842625,
+            "ssim": 0.850625832649457
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00532266347649566
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.051404235842625,
+            "ssim": 0.850625832649457
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00532266347649566
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.750175850271326,
+            "ssim": 0.7988302668451845
+          },
+          "detected_pixels": 470,
+          "changed_pixels": 470,
+          "changed_rate": 0.05099826388888889,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 26,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00532266347649566
+        },
+        {
+          "side": 5,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.00668915073041,
+            "ssim": 0.8397760985923801
+          },
+          "detected_pixels": null,
+          "changed_pixels": 669,
+          "changed_rate": 0.07259114583333333,
+          "non_noise_change_rate": 0.05474452554744526,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.007448145060554108
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.032044501678882,
+            "ssim": 0.844975543306446
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.006328404160469636
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.032044501678882,
+            "ssim": 0.844975543306446
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.006328404160469636
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.76521110019606,
+            "ssim": 0.8222755895349978
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 37,
+          "structure_changed": 138,
+          "novel_color_pixels": 32,
+          "encoded_chroma_rmse": 0.0148164166761824
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.032044501678882,
+            "ssim": 0.844975543306446
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.006328404160469636
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.032044501678882,
+            "ssim": 0.844975543306446
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.006328404160469636
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.75155096144217,
+            "ssim": 0.8008863636486011
+          },
+          "detected_pixels": 550,
+          "changed_pixels": 550,
+          "changed_rate": 0.05967881944444445,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 26,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.006328404160469636
+        },
+        {
+          "side": 7,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.969413542092212,
+            "ssim": 0.8300047796946216
+          },
+          "detected_pixels": null,
+          "changed_pixels": 823,
+          "changed_rate": 0.08930121527777778,
+          "non_noise_change_rate": 0.07177615571776155,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.008849715037729805
+        }
+      ]
+    },
+    {
+      "fixture": "fine_structures",
+      "depth": 16,
+      "known_noise_pixels": 174,
+      "input": {
+        "psnr_db": 22.961672022367814,
+        "ssim": 0.535197503723103
+      },
+      "filters": [
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.17047321578233,
+            "ssim": 0.8606461309360025
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.17047321578233,
+            "ssim": 0.8606461309360025
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 24.17047321578233,
+            "ssim": 0.8606461309360025
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 24.17047321578233,
+            "ssim": 0.8606461309360025
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.761315516793424,
+            "ssim": 0.8283582364628402
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 44,
+          "structure_changed": 134,
+          "novel_color_pixels": 44,
+          "encoded_chroma_rmse": 0.016706285013645395
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.17047321578233,
+            "ssim": 0.8606461309360025
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.17047321578233,
+            "ssim": 0.8606461309360025
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 24.17047321578233,
+            "ssim": 0.8606461309360025
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 24.17047321578233,
+            "ssim": 0.8606461309360025
+          },
+          "detected_pixels": 391,
+          "changed_pixels": 391,
+          "changed_rate": 0.042426215277777776,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.725180031985623,
+            "ssim": 0.7869315579954076
+          },
+          "detected_pixels": 368,
+          "changed_pixels": 368,
+          "changed_rate": 0.03993055555555555,
+          "non_noise_change_rate": 0.023999115239991153,
+          "noise_remaining": 35,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.004063693580262064
+        },
+        {
+          "side": 3,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.148727616604077,
+            "ssim": 0.8553157622942028
+          },
+          "detected_pixels": null,
+          "changed_pixels": 474,
+          "changed_rate": 0.051432291666666664,
+          "non_noise_change_rate": 0.033178500331785,
+          "noise_remaining": 25,
+          "structure_changed": 134,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.005415092311766549
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.082470934092818,
+            "ssim": 0.8504206222630402
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.005429323853553842
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.082470934092818,
+            "ssim": 0.8504206222630402
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.005429323853553842
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.75840454473348,
+            "ssim": 0.8239671277457942
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 39,
+          "structure_changed": 138,
+          "novel_color_pixels": 37,
+          "encoded_chroma_rmse": 0.015609814992700519
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.082470934092818,
+            "ssim": 0.8504206222630402
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.005429323853553842
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.082470934092818,
+            "ssim": 0.8504206222630402
+          },
+          "detected_pixels": 486,
+          "changed_pixels": 486,
+          "changed_rate": 0.052734375,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.005429323853553842
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.77883024686212,
+            "ssim": 0.798785145298452
+          },
+          "detected_pixels": 470,
+          "changed_pixels": 470,
+          "changed_rate": 0.05099826388888889,
+          "non_noise_change_rate": 0.034505640345056404,
+          "noise_remaining": 26,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.005429323853553842
+        },
+        {
+          "side": 5,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.03562332883411,
+            "ssim": 0.839458717827817
+          },
+          "detected_pixels": null,
+          "changed_pixels": 669,
+          "changed_rate": 0.07259114583333333,
+          "non_noise_change_rate": 0.05474452554744526,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00759739777285704
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.06218508474823,
+            "ssim": 0.8446815381188928
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00645521848508605
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.06218508474823,
+            "ssim": 0.8446815381188928
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00645521848508605
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.793576388382757,
+            "ssim": 0.8222590525842308
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 37,
+          "structure_changed": 138,
+          "novel_color_pixels": 32,
+          "encoded_chroma_rmse": 0.014867225304041559
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.06218508474823,
+            "ssim": 0.8446815381188928
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00645521848508605
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 24.06218508474823,
+            "ssim": 0.8446815381188928
+          },
+          "detected_pixels": 565,
+          "changed_pixels": 565,
+          "changed_rate": 0.06130642361111111,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00645521848508605
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.779522880406798,
+            "ssim": 0.8007266806159652
+          },
+          "detected_pixels": 550,
+          "changed_pixels": 550,
+          "changed_rate": 0.05967881944444445,
+          "non_noise_change_rate": 0.04324264543242645,
+          "noise_remaining": 26,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.00645521848508605
+        },
+        {
+          "side": 7,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 23.996587491614726,
+            "ssim": 0.8295518889424501
+          },
+          "detected_pixels": null,
+          "changed_pixels": 823,
+          "changed_rate": 0.08930121527777778,
+          "non_noise_change_rate": 0.07177615571776155,
+          "noise_remaining": 17,
+          "structure_changed": 138,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.009027053685373028
+        }
+      ]
+    },
+    {
+      "fixture": "clean_color_texture",
+      "depth": 8,
+      "known_noise_pixels": 0,
+      "input": {
+        "psnr_db": "infinity",
+        "ssim": 1.0
+      },
+      "filters": [
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 14.08923963838728,
+            "ssim": 0.8236044363393701
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.16124727668845315
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 14.08923963838728,
+            "ssim": 0.8236044363393701
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.16124727668845315
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 14.08923963838728,
+            "ssim": 0.8236044363393701
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.16124727668845315
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 14.08923963838728,
+            "ssim": 0.8236044363393701
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.16124727668845315
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 14.08923963838728,
+            "ssim": 0.8236044363393701
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.16124727668845315
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 15.854673775233861,
+            "ssim": 0.8893355531983846
+          },
+          "detected_pixels": 640,
+          "changed_pixels": 640,
+          "changed_rate": 0.06944444444444445,
+          "non_noise_change_rate": 0.06944444444444445,
+          "noise_remaining": 0,
+          "structure_changed": 640,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.16116335928662673
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 14.08923963838728,
+            "ssim": 0.8236044363393701
+          },
+          "detected_pixels": null,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.16124727668845315
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 8.688120378467433,
+            "ssim": 0.2708720950241575
+          },
+          "detected_pixels": 6666,
+          "changed_pixels": 6666,
+          "changed_rate": 0.7233072916666666,
+          "non_noise_change_rate": 0.7233072916666666,
+          "noise_remaining": 0,
+          "structure_changed": 6666,
+          "novel_color_pixels": 6666,
+          "encoded_chroma_rmse": 0.3002951731544076
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 8.688120378467433,
+            "ssim": 0.2708720950241575
+          },
+          "detected_pixels": 6666,
+          "changed_pixels": 6666,
+          "changed_rate": 0.7233072916666666,
+          "non_noise_change_rate": 0.7233072916666666,
+          "noise_remaining": 0,
+          "structure_changed": 6666,
+          "novel_color_pixels": 6666,
+          "encoded_chroma_rmse": 0.3002951731544076
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 8.688120378467433,
+            "ssim": 0.2708720950241575
+          },
+          "detected_pixels": 6666,
+          "changed_pixels": 6666,
+          "changed_rate": 0.7233072916666666,
+          "non_noise_change_rate": 0.7233072916666666,
+          "noise_remaining": 0,
+          "structure_changed": 6666,
+          "novel_color_pixels": 6666,
+          "encoded_chroma_rmse": 0.3002951731544076
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 10.452943770566348,
+            "ssim": 0.6038086532345995
+          },
+          "detected_pixels": 2220,
+          "changed_pixels": 2220,
+          "changed_rate": 0.24088541666666666,
+          "non_noise_change_rate": 0.24088541666666666,
+          "noise_remaining": 0,
+          "structure_changed": 2220,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.3001599963871917
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 8.688120378467433,
+            "ssim": 0.2708720950241575
+          },
+          "detected_pixels": null,
+          "changed_pixels": 6666,
+          "changed_rate": 0.7233072916666666,
+          "non_noise_change_rate": 0.7233072916666666,
+          "noise_remaining": 0,
+          "structure_changed": 6666,
+          "novel_color_pixels": 6666,
+          "encoded_chroma_rmse": 0.3002951731544076
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 7.293618357851432,
+            "ssim": 0.00412419996006084
+          },
+          "detected_pixels": 9190,
+          "changed_pixels": 9190,
+          "changed_rate": 0.9971788194444444,
+          "non_noise_change_rate": 0.9971788194444444,
+          "noise_remaining": 0,
+          "structure_changed": 9190,
+          "novel_color_pixels": 9190,
+          "encoded_chroma_rmse": 0.35259281046249713
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 7.293618357851432,
+            "ssim": 0.00412419996006084
+          },
+          "detected_pixels": 9190,
+          "changed_pixels": 9190,
+          "changed_rate": 0.9971788194444444,
+          "non_noise_change_rate": 0.9971788194444444,
+          "noise_remaining": 0,
+          "structure_changed": 9190,
+          "novel_color_pixels": 9190,
+          "encoded_chroma_rmse": 0.35259281046249713
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 7.293618357851432,
+            "ssim": 0.00412419996006084
+          },
+          "detected_pixels": 9190,
+          "changed_pixels": 9190,
+          "changed_rate": 0.9971788194444444,
+          "non_noise_change_rate": 0.9971788194444444,
+          "noise_remaining": 0,
+          "structure_changed": 9190,
+          "novel_color_pixels": 9190,
+          "encoded_chroma_rmse": 0.35259281046249713
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 9.059259250256934,
+            "ssim": 0.4805249488214447
+          },
+          "detected_pixels": 3060,
+          "changed_pixels": 3060,
+          "changed_rate": 0.33203125,
+          "non_noise_change_rate": 0.33203125,
+          "noise_remaining": 0,
+          "structure_changed": 3060,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.35240092320449623
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 7.293618357851432,
+            "ssim": 0.00412419996006084
+          },
+          "detected_pixels": null,
+          "changed_pixels": 9190,
+          "changed_rate": 0.9971788194444444,
+          "non_noise_change_rate": 0.9971788194444444,
+          "noise_remaining": 0,
+          "structure_changed": 9190,
+          "novel_color_pixels": 9190,
+          "encoded_chroma_rmse": 0.35259281046249713
+        }
+      ]
+    },
+    {
+      "fixture": "clean_color_texture",
+      "depth": 16,
+      "known_noise_pixels": 0,
+      "input": {
+        "psnr_db": "infinity",
+        "ssim": 1.0
+      },
+      "filters": [
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 14.077922286334477,
+            "ssim": 0.8234428372791106
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.1614575121012521
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 14.077922286334477,
+            "ssim": 0.8234428372791106
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.1614575121012521
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": 14.077922286334477,
+            "ssim": 0.8234428372791106
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.1614575121012521
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 14.077922286334477,
+            "ssim": 0.8234428372791106
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.1614575121012521
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 14.077922286334477,
+            "ssim": 0.8234428372791106
+          },
+          "detected_pixels": 1922,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.1614575121012521
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 15.843356423181058,
+            "ssim": 0.8892472994541825
+          },
+          "detected_pixels": 640,
+          "changed_pixels": 640,
+          "changed_rate": 0.06944444444444445,
+          "non_noise_change_rate": 0.06944444444444445,
+          "noise_remaining": 0,
+          "structure_changed": 640,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.16137348528728562
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 14.077922286334477,
+            "ssim": 0.8234428372791106
+          },
+          "detected_pixels": null,
+          "changed_pixels": 1922,
+          "changed_rate": 0.2085503472222222,
+          "non_noise_change_rate": 0.2085503472222222,
+          "noise_remaining": 0,
+          "structure_changed": 1922,
+          "novel_color_pixels": 1922,
+          "encoded_chroma_rmse": 0.1614575121012521
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 8.676803026414628,
+            "ssim": 0.26965314870251106
+          },
+          "detected_pixels": 6666,
+          "changed_pixels": 6666,
+          "changed_rate": 0.7233072916666666,
+          "non_noise_change_rate": 0.7233072916666666,
+          "noise_remaining": 0,
+          "structure_changed": 6666,
+          "novel_color_pixels": 6666,
+          "encoded_chroma_rmse": 0.30068670026101185
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 8.676803026414628,
+            "ssim": 0.26965314870251106
+          },
+          "detected_pixels": 6666,
+          "changed_pixels": 6666,
+          "changed_rate": 0.7233072916666666,
+          "non_noise_change_rate": 0.7233072916666666,
+          "noise_remaining": 0,
+          "structure_changed": 6666,
+          "novel_color_pixels": 6666,
+          "encoded_chroma_rmse": 0.30068670026101185
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 8.676803026414628,
+            "ssim": 0.26965314870251106
+          },
+          "detected_pixels": 6666,
+          "changed_pixels": 6666,
+          "changed_rate": 0.7233072916666666,
+          "non_noise_change_rate": 0.7233072916666666,
+          "noise_remaining": 0,
+          "structure_changed": 6666,
+          "novel_color_pixels": 6666,
+          "encoded_chroma_rmse": 0.30068670026101185
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 10.441626418513543,
+            "ssim": 0.6032467645916134
+          },
+          "detected_pixels": 2220,
+          "changed_pixels": 2220,
+          "changed_rate": 0.24088541666666666,
+          "non_noise_change_rate": 0.24088541666666666,
+          "noise_remaining": 0,
+          "structure_changed": 2220,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.3005513472493096
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 8.676803026414628,
+            "ssim": 0.26965314870251106
+          },
+          "detected_pixels": null,
+          "changed_pixels": 6666,
+          "changed_rate": 0.7233072916666666,
+          "non_noise_change_rate": 0.7233072916666666,
+          "noise_remaining": 0,
+          "structure_changed": 6666,
+          "novel_color_pixels": 6666,
+          "encoded_chroma_rmse": 0.30068670026101185
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 7.282301005798628,
+            "ssim": 0.004065719401039664
+          },
+          "detected_pixels": 9190,
+          "changed_pixels": 9190,
+          "changed_rate": 0.9971788194444444,
+          "non_noise_change_rate": 0.9971788194444444,
+          "noise_remaining": 0,
+          "structure_changed": 9190,
+          "novel_color_pixels": 9190,
+          "encoded_chroma_rmse": 0.3530525236221851
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 7.282301005798628,
+            "ssim": 0.004065719401039664
+          },
+          "detected_pixels": 9190,
+          "changed_pixels": 9190,
+          "changed_rate": 0.9971788194444444,
+          "non_noise_change_rate": 0.9971788194444444,
+          "noise_remaining": 0,
+          "structure_changed": 9190,
+          "novel_color_pixels": 9190,
+          "encoded_chroma_rmse": 0.3530525236221851
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 7.282301005798628,
+            "ssim": 0.004065719401039664
+          },
+          "detected_pixels": 9190,
+          "changed_pixels": 9190,
+          "changed_rate": 0.9971788194444444,
+          "non_noise_change_rate": 0.9971788194444444,
+          "noise_remaining": 0,
+          "structure_changed": 9190,
+          "novel_color_pixels": 9190,
+          "encoded_chroma_rmse": 0.3530525236221851
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 9.04794189820413,
+            "ssim": 0.48032700800107847
+          },
+          "detected_pixels": 3060,
+          "changed_pixels": 3060,
+          "changed_rate": 0.33203125,
+          "non_noise_change_rate": 0.33203125,
+          "noise_remaining": 0,
+          "structure_changed": 3060,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.3528603861801331
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 7.282301005798628,
+            "ssim": 0.004065719401039664
+          },
+          "detected_pixels": null,
+          "changed_pixels": 9190,
+          "changed_rate": 0.9971788194444444,
+          "non_noise_change_rate": 0.9971788194444444,
+          "noise_remaining": 0,
+          "structure_changed": 9190,
+          "novel_color_pixels": 9190,
+          "encoded_chroma_rmse": 0.3530525236221851
+        }
+      ]
+    },
+    {
+      "fixture": "equal_lightness",
+      "depth": 8,
+      "known_noise_pixels": 291,
+      "input": {
+        "psnr_db": 32.94890697799097,
+        "ssim": 0.7924759554639356
+      },
+      "filters": [
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 3,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": null,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 5,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": null,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 7,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": null,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        }
+      ]
+    },
+    {
+      "fixture": "equal_lightness",
+      "depth": 16,
+      "known_noise_pixels": 291,
+      "input": {
+        "psnr_db": 32.94890697799097,
+        "ssim": 0.7924759554639356
+      },
+      "filters": [
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 0,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 4,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 3,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 3,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": null,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 5,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 5,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": null,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 0,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": 291,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 1.5,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 7,
+          "mode": 1,
+          "k": 5.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": 32.94890697799097,
+            "ssim": 0.7924759554639356
+          },
+          "detected_pixels": 0,
+          "changed_pixels": 0,
+          "changed_rate": 0.0,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 291,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.021000572921671266
+        },
+        {
+          "side": 7,
+          "mode": 2,
+          "k": 3.0,
+          "minimum": 1,
+          "quality": {
+            "psnr_db": "infinity",
+            "ssim": 1.0
+          },
+          "detected_pixels": null,
+          "changed_pixels": 291,
+          "changed_rate": 0.031575520833333336,
+          "non_noise_change_rate": 0.0,
+          "noise_remaining": 0,
+          "structure_changed": 0,
+          "novel_color_pixels": 0,
+          "encoded_chroma_rmse": 0.0
+        }
+      ]
+    }
+  ]
+}

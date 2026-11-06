@@ -1,0 +1,79 @@
+Start testing: Nov 06 01:23 東京 (標準時)
+----------------------------------------------------------
+17/162 Testing: geometry_workflow_8_0
+17/162 Test: geometry_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_workflow_8_0" start time: Nov 06 01:23 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.20 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_workflow_8_0" end time: Nov 06 01:23 東京 (標準時)
+"geometry_workflow_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+18/162 Testing: geometry_workflow_8_1
+18/162 Test: geometry_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_workflow_8_1" start time: Nov 06 01:23 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.21 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_workflow_8_1" end time: Nov 06 01:23 東京 (標準時)
+"geometry_workflow_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+19/162 Testing: geometry_workflow_16_0
+19/162 Test: geometry_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_workflow_16_0" start time: Nov 06 01:23 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.21 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_workflow_16_0" end time: Nov 06 01:23 東京 (標準時)
+"geometry_workflow_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+20/162 Testing: geometry_workflow_16_1
+20/162 Test: geometry_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_workflow_16_1" start time: Nov 06 01:23 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.25 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_workflow_16_1" end time: Nov 06 01:23 東京 (標準時)
+"geometry_workflow_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+21/162 Testing: image_geometry
+21/162 Test: image_geometry
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_geometry_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_geometry" start time: Nov 06 01:23 東京 (標準時)
+Output:
+----------------------------------------------------------
+Geometry independent 2D kernels, anti-alias, alpha, cardinal/expanded rotation, metadata and history passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"image_geometry" end time: Nov 06 01:23 東京 (標準時)
+"image_geometry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 06 01:23 東京 (標準時)

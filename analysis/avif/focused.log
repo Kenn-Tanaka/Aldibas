@@ -1,0 +1,72 @@
+Start testing: Nov 06 11:37 東京 (標準時)
+----------------------------------------------------------
+115/186 Testing: avif_native
+115/186 Test: avif_native
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/avif_test.exe" "--corpus" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/vendor/libavif-1.4.2/tests/data" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/avif-test-work"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"avif_native" start time: Nov 06 11:37 東京 (標準時)
+Output:
+----------------------------------------------------------
+PASS white_1x1.avif native=8 ICC=0 sequence=0
+PASS colors_sdr_srgb.avif native=8 ICC=0 sequence=0
+PASS abc_color_irot_alpha_irot.avif native=8 ICC=0 sequence=0
+PASS abc_color_irot_alpha_NOirot.avif native=8 ICC=0 sequence=0
+PASS clop_irot_imor.avif native=16 ICC=0 sequence=0
+PASS colors-animated-12bpc-keyframes-0-2-3.avif native=16 ICC=0 sequence=1
+PASS weld_sato_12B_8B_q0.avif native=16 ICC=0 sequence=0
+PASS colors-animated-8bpc-alpha-exif-xmp.avif native=8 ICC=0 sequence=1
+PASS colors-animated-8bpc-depth-exif-xmp.avif native=8 ICC=0 sequence=1
+PASS paris_icc_exif_xmp.avif native=8 ICC=596 sequence=0
+PASS color_grid_alpha_nogrid.avif native=8 ICC=0 sequence=0
+PASS sofa_grid1x5_420.avif native=8 ICC=0 sequence=0
+PASS seine_sdr_gainmap_srgb_icc.avif native=8 ICC=3144 sequence=0
+PASS extended_pixi.avif native=8 ICC=0 sequence=0
+PASS transforms=8 unsupported=5 truncated=4 oversize=1
+<end of output>
+Test time =   0.42 sec
+----------------------------------------------------------
+Test Passed.
+"avif_native" end time: Nov 06 11:37 東京 (標準時)
+"avif_native" time elapsed: 00:00:00
+----------------------------------------------------------
+
+116/186 Testing: avif_workflow
+116/186 Test: avif_workflow
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/avif_workflow_test.exe" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/vendor/libavif-1.4.2/tests/data"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"avif_workflow" start time: Nov 06 11:37 東京 (標準時)
+Output:
+----------------------------------------------------------
+AVIF initial open, drop, tabs, failed load, Save As cancellation and duplicate passed.
+<end of output>
+Test time =   0.92 sec
+----------------------------------------------------------
+Test Passed.
+"avif_workflow" end time: Nov 06 11:37 東京 (標準時)
+"avif_workflow" time elapsed: 00:00:00
+----------------------------------------------------------
+
+172/186 Testing: avif_reference
+172/186 Test: avif_reference
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/avif_reference.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/avif_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"avif_reference" start time: Nov 06 11:37 東京 (標準時)
+Output:
+----------------------------------------------------------
+PASS independent orientation=1 dpi=300/150
+PASS independent orientation=2 dpi=300/150
+PASS independent orientation=3 dpi=300/150
+PASS independent orientation=4 dpi=300/150
+PASS independent orientation=5 dpi=150/300
+PASS independent orientation=6 dpi=150/300
+PASS independent orientation=7 dpi=150/300
+PASS independent orientation=8 dpi=150/300
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"avif_reference" end time: Nov 06 11:37 東京 (標準時)
+"avif_reference" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 06 11:37 東京 (標準時)

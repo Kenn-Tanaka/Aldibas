@@ -1,0 +1,18 @@
+[
+  {"id":309,"title":"Aldibas — Apache-2.0","path":"LICENSE"},
+  {"id":310,"title":"NOTICE・帰属表示","path":"NOTICE"},
+  {"id":311,"title":"Dibasへの謝辞","path":"ACKNOWLEDGEMENTS.md"},
+  {"id":312,"title":"適用範囲・引き継ぎ","path":"LICENSING.md"},
+  {"id":313,"title":"第三者ライセンス一覧","path":"THIRD_PARTY_NOTICES.md"},
+  {"id":314,"title":"IJG JPEG 9f — README","path":"src/vendor/IJG-README.txt"},
+  {"id":301,"title":"libwebp / SharpYUV — COPYING","path":"src/vendor/LIBWEBP-COPYING.txt"},
+  {"id":302,"title":"libwebp — PATENTS","path":"src/vendor/LIBWEBP-PATENTS.txt"},
+  {"id":303,"title":"libavif — LICENSE","path":"src/vendor/LIBAVIF-LICENSE.txt"},
+  {"id":304,"title":"dav1d — COPYING","path":"src/vendor/DAV1D-COPYING.txt"},
+  {"id":305,"title":"x86inc — 個別許諾","path":"src/vendor/DAV1D-X86INC-LICENSE.txt"},
+  {"id":315,"title":"AV1 — AOM Patent License","path":"src/vendor/DAV1D-PATENTS.txt"},
+  {"id":306,"title":"libyuv — LICENSE","path":"src/vendor/LIBYUV-LICENSE.txt"},
+  {"id":307,"title":"libyuv — PATENTS","path":"src/vendor/LIBYUV-PATENTS.txt"},
+  {"id":308,"title":"libyuv — AUTHORS","path":"src/vendor/LIBYUV-AUTHORS.txt"},
+  {"id":316,"title":"追加の個別著作権・許諾","path":"src/vendor/SOURCE-COPYRIGHTS.txt"}
+]

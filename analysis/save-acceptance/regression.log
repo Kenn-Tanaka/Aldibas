@@ -1,0 +1,20 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 146: batch_export_mixed_ui
+1/7 Test #146: batch_export_mixed_ui ............   Passed    2.57 sec
+    Start 162: app_settings_core
+2/7 Test #162: app_settings_core ................   Passed    0.08 sec
+    Start 204: webp_save_failure
+3/7 Test #204: webp_save_failure ................   Passed    1.61 sec
+    Start 248: jpeg_preview
+4/7 Test #248: jpeg_preview .....................   Passed    0.47 sec
+    Start 259: save_acceptance
+5/7 Test #259: save_acceptance ..................   Passed   10.29 sec
+    Start 266: resolution_metadata
+6/7 Test #266: resolution_metadata ..............   Passed    1.25 sec
+    Start 268: bmp_jpeg
+7/7 Test #268: bmp_jpeg .........................   Passed    0.61 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =  16.90 sec

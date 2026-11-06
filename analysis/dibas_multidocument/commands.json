@@ -1,0 +1,74 @@
+[
+  {
+    "command": 102,
+    "index": 37,
+    "handler": "0x443444",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n00443444 <CODE+0x42444>:\n  443444:\t52                   \tpush   edx\n  443445:\te8 9e ee ff ff       \tcall   0x4422e8\n  44344a:\t59                   \tpop    ecx\n  44344b:\tb8 01 00 00 00       \tmov    eax,0x1\n  443450:\t5b                   \tpop    ebx\n  443451:\t5d                   \tpop    ebp\n  443452:\tc3                   \tret\n  443453:\t52                   \tpush   edx\n  443454:\te8 ff ef ff ff       \tcall   0x442458\n  443459:\t59                   \tpop    ecx\n  44345a:\tb8 01 00 00 00       \tmov    eax,0x1\n  44345f:\t5b                   \tpop    ebx\n  443460:\t5d                   \tpop    ebp\n  443461:\tc3                   \tret\n  443462:\t52                   \tpush   edx\n  443463:\te8                   \t.byte 0xe8\n"
+  },
+  {
+    "command": 103,
+    "index": 36,
+    "handler": "0x443453",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n00443453 <CODE+0x42453>:\n  443453:\t52                   \tpush   edx\n  443454:\te8 ff ef ff ff       \tcall   0x442458\n  443459:\t59                   \tpop    ecx\n  44345a:\tb8 01 00 00 00       \tmov    eax,0x1\n  44345f:\t5b                   \tpop    ebx\n  443460:\t5d                   \tpop    ebp\n  443461:\tc3                   \tret\n  443462:\t52                   \tpush   edx\n  443463:\te8 80 f0 ff ff       \tcall   0x4424e8\n  443468:\t59                   \tpop    ecx\n  443469:\tb8 01 00 00 00       \tmov    eax,0x1\n  44346e:\t5b                   \tpop    ebx\n  44346f:\t5d                   \tpop    ebp\n  443470:\tc3                   \tret\n  443471:\t52                   \tpush   edx\n  443472:\te8                   \t.byte 0xe8\n"
+  },
+  {
+    "command": 104,
+    "index": 35,
+    "handler": "0x443471",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n00443471 <CODE+0x42471>:\n  443471:\t52                   \tpush   edx\n  443472:\te8 95 f0 ff ff       \tcall   0x44250c\n  443477:\t59                   \tpop    ecx\n  443478:\tb8 01 00 00 00       \tmov    eax,0x1\n  44347d:\t5b                   \tpop    ebx\n  44347e:\t5d                   \tpop    ebp\n  44347f:\tc3                   \tret\n  443480:\t52                   \tpush   edx\n  443481:\te8 a2 f0 ff ff       \tcall   0x442528\n  443486:\t59                   \tpop    ecx\n  443487:\tb8 01 00 00 00       \tmov    eax,0x1\n  44348c:\t5b                   \tpop    ebx\n  44348d:\t5d                   \tpop    ebp\n  44348e:\tc3                   \tret\n  44348f:\t52                   \tpush   edx\n  443490:\te8                   \t.byte 0xe8\n"
+  },
+  {
+    "command": 110,
+    "index": 32,
+    "handler": "0x44348f",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n0044348f <CODE+0x4248f>:\n  44348f:\t52                   \tpush   edx\n  443490:\te8 8b f2 ff ff       \tcall   0x442720\n  443495:\t59                   \tpop    ecx\n  443496:\tb8 01 00 00 00       \tmov    eax,0x1\n  44349b:\t5b                   \tpop    ebx\n  44349c:\t5d                   \tpop    ebp\n  44349d:\tc3                   \tret\n  44349e:\t52                   \tpush   edx\n  44349f:\te8 20 f4 ff ff       \tcall   0x4428c4\n  4434a4:\t59                   \tpop    ecx\n  4434a5:\tb8 01 00 00 00       \tmov    eax,0x1\n  4434aa:\t5b                   \tpop    ebx\n  4434ab:\t5d                   \tpop    ebp\n  4434ac:\tc3                   \tret\n  4434ad:\t52                   \tpush   edx\n  4434ae:\te8                   \t.byte 0xe8\n"
+  },
+  {
+    "command": 111,
+    "index": 0,
+    "handler": "0x44369e",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n0044369e <CODE+0x4269e>:\n  44369e:\t3d 2c 01 00 00       \tcmp    eax,0x12c\n  4436a3:\t7c 29                \tjl     0x4436ce\n  4436a5:\t3d 8f 01 00 00       \tcmp    eax,0x18f\n  4436aa:\t7d 22                \tjge    0x4436ce\n  4436ac:\t8d 88 d4 fe ff ff    \tlea    ecx,[eax-0x12c]\n  4436b2:\ta1 b4 42 47 00       \tmov    eax,ds:0x4742b4\n  4436b7:\t6a 00                \tpush   0x0\n  4436b9:\t8b 0c 88             \tmov    ecx,DWORD PTR [eax+ecx*4]\n  4436bc:\t51                   \tpush   ecx\n  4436bd:\t52                   \tpush   edx\n"
+  },
+  {
+    "command": 118,
+    "index": 0,
+    "handler": "0x44369e",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n0044369e <CODE+0x4269e>:\n  44369e:\t3d 2c 01 00 00       \tcmp    eax,0x12c\n  4436a3:\t7c 29                \tjl     0x4436ce\n  4436a5:\t3d 8f 01 00 00       \tcmp    eax,0x18f\n  4436aa:\t7d 22                \tjge    0x4436ce\n  4436ac:\t8d 88 d4 fe ff ff    \tlea    ecx,[eax-0x12c]\n  4436b2:\ta1 b4 42 47 00       \tmov    eax,ds:0x4742b4\n  4436b7:\t6a 00                \tpush   0x0\n  4436b9:\t8b 0c 88             \tmov    ecx,DWORD PTR [eax+ecx*4]\n  4436bc:\t51                   \tpush   ecx\n  4436bd:\t52                   \tpush   edx\n"
+  },
+  {
+    "command": 119,
+    "index": 0,
+    "handler": "0x44369e",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n0044369e <CODE+0x4269e>:\n  44369e:\t3d 2c 01 00 00       \tcmp    eax,0x12c\n  4436a3:\t7c 29                \tjl     0x4436ce\n  4436a5:\t3d 8f 01 00 00       \tcmp    eax,0x18f\n  4436aa:\t7d 22                \tjge    0x4436ce\n  4436ac:\t8d 88 d4 fe ff ff    \tlea    ecx,[eax-0x12c]\n  4436b2:\ta1 b4 42 47 00       \tmov    eax,ds:0x4742b4\n  4436b7:\t6a 00                \tpush   0x0\n  4436b9:\t8b 0c 88             \tmov    ecx,DWORD PTR [eax+ecx*4]\n  4436bc:\t51                   \tpush   ecx\n  4436bd:\t52                   \tpush   edx\n"
+  },
+  {
+    "command": 120,
+    "index": 0,
+    "handler": "0x44369e",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n0044369e <CODE+0x4269e>:\n  44369e:\t3d 2c 01 00 00       \tcmp    eax,0x12c\n  4436a3:\t7c 29                \tjl     0x4436ce\n  4436a5:\t3d 8f 01 00 00       \tcmp    eax,0x18f\n  4436aa:\t7d 22                \tjge    0x4436ce\n  4436ac:\t8d 88 d4 fe ff ff    \tlea    ecx,[eax-0x12c]\n  4436b2:\ta1 b4 42 47 00       \tmov    eax,ds:0x4742b4\n  4436b7:\t6a 00                \tpush   0x0\n  4436b9:\t8b 0c 88             \tmov    ecx,DWORD PTR [eax+ecx*4]\n  4436bc:\t51                   \tpush   ecx\n  4436bd:\t52                   \tpush   edx\n"
+  },
+  {
+    "command": 197,
+    "index": 6,
+    "handler": "0x443644",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n00443644 <CODE+0x42644>:\n  443644:\t52                   \tpush   edx\n  443645:\te8 22 fc ff ff       \tcall   0x44326c\n  44364a:\t59                   \tpop    ecx\n  44364b:\tb8 01 00 00 00       \tmov    eax,0x1\n  443650:\t5b                   \tpop    ebx\n  443651:\t5d                   \tpop    ebp\n  443652:\tc3                   \tret\n  443653:\t52                   \tpush   edx\n  443654:\te8 23 fc ff ff       \tcall   0x44327c\n  443659:\t59                   \tpop    ecx\n  44365a:\tb8 01 00 00 00       \tmov    eax,0x1\n  44365f:\t5b                   \tpop    ebx\n  443660:\t5d                   \tpop    ebp\n  443661:\tc3                   \tret\n  443662:\t52                   \tpush   edx\n  443663:\te8                   \t.byte 0xe8\n"
+  },
+  {
+    "command": 198,
+    "index": 5,
+    "handler": "0x443653",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n00443653 <CODE+0x42653>:\n  443653:\t52                   \tpush   edx\n  443654:\te8 23 fc ff ff       \tcall   0x44327c\n  443659:\t59                   \tpop    ecx\n  44365a:\tb8 01 00 00 00       \tmov    eax,0x1\n  44365f:\t5b                   \tpop    ebx\n  443660:\t5d                   \tpop    ebp\n  443661:\tc3                   \tret\n  443662:\t52                   \tpush   edx\n  443663:\te8 20 fc ff ff       \tcall   0x443288\n  443668:\t59                   \tpop    ecx\n  443669:\tb8 01 00 00 00       \tmov    eax,0x1\n  44366e:\t5b                   \tpop    ebx\n  44366f:\t5d                   \tpop    ebp\n  443670:\tc3                   \tret\n  443671:\t52                   \tpush   edx\n  443672:\te8                   \t.byte 0xe8\n"
+  },
+  {
+    "command": 199,
+    "index": 0,
+    "handler": "0x44369e",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n0044369e <CODE+0x4269e>:\n  44369e:\t3d 2c 01 00 00       \tcmp    eax,0x12c\n  4436a3:\t7c 29                \tjl     0x4436ce\n  4436a5:\t3d 8f 01 00 00       \tcmp    eax,0x18f\n  4436aa:\t7d 22                \tjge    0x4436ce\n  4436ac:\t8d 88 d4 fe ff ff    \tlea    ecx,[eax-0x12c]\n  4436b2:\ta1 b4 42 47 00       \tmov    eax,ds:0x4742b4\n  4436b7:\t6a 00                \tpush   0x0\n  4436b9:\t8b 0c 88             \tmov    ecx,DWORD PTR [eax+ecx*4]\n  4436bc:\t51                   \tpush   ecx\n  4436bd:\t52                   \tpush   edx\n"
+  },
+  {
+    "command": 201,
+    "index": 4,
+    "handler": "0x443662",
+    "disassembly": "\nC:\\Users\\kenta\\Dropbox\\2026\ufffdN\\\ufffd\\\ufffdt\ufffdg\ufffdE\ufffdF\ufffdA\ufffdJ\ufffd\ufffd\\Aldibas\\dibas\\DIBAS32.EXE:     file format pei-i386\n\n\nDisassembly of section CODE:\n\n00443662 <CODE+0x42662>:\n  443662:\t52                   \tpush   edx\n  443663:\te8 20 fc ff ff       \tcall   0x443288\n  443668:\t59                   \tpop    ecx\n  443669:\tb8 01 00 00 00       \tmov    eax,0x1\n  44366e:\t5b                   \tpop    ebx\n  44366f:\t5d                   \tpop    ebp\n  443670:\tc3                   \tret\n  443671:\t52                   \tpush   edx\n  443672:\te8 7d fc ff ff       \tcall   0x4432f4\n  443677:\t59                   \tpop    ecx\n  443678:\tb8 01 00 00 00       \tmov    eax,0x1\n  44367d:\t5b                   \tpop    ebx\n  44367e:\t5d                   \tpop    ebp\n  44367f:\tc3                   \tret\n  443680:\t52                   \tpush   edx\n  443681:\te8                   \t.byte 0xe8\n"
+  }
+]

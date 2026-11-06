@@ -1,0 +1,162 @@
+[
+  {
+    "file": "generated-4k.avif",
+    "bytes": 127773,
+    "sha256": "2b9235ef635ba460f2c40295da5958aedcca9b8dce7a398c8815a44f9f9bcc3d",
+    "runs": [
+      {
+        "width": 3840,
+        "height": 2160,
+        "depth": 8,
+        "alpha": 1,
+        "decode_ms": 24.521,
+        "before_working_set": 7225344,
+        "after_working_set": 41771008,
+        "peak_working_set": 87519232,
+        "private_bytes": 35205120
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "depth": 8,
+        "alpha": 1,
+        "decode_ms": 18.638,
+        "before_working_set": 7213056,
+        "after_working_set": 41771008,
+        "peak_working_set": 87478272,
+        "private_bytes": 35217408
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "depth": 8,
+        "alpha": 1,
+        "decode_ms": 20.459,
+        "before_working_set": 7213056,
+        "after_working_set": 41787392,
+        "peak_working_set": 87416832,
+        "private_bytes": 35225600
+      }
+    ]
+  },
+  {
+    "file": "colors_sdr_srgb.avif",
+    "bytes": 18845,
+    "sha256": "24463b9b79e4624d06e247079efddf624f9062c516d43ddf6fe5e150343629d6",
+    "runs": [
+      {
+        "width": 200,
+        "height": 200,
+        "depth": 8,
+        "alpha": 0,
+        "decode_ms": 3.202,
+        "before_working_set": 7217152,
+        "after_working_set": 8515584,
+        "peak_working_set": 11186176,
+        "private_bytes": 1822720
+      },
+      {
+        "width": 200,
+        "height": 200,
+        "depth": 8,
+        "alpha": 0,
+        "decode_ms": 3.25,
+        "before_working_set": 7221248,
+        "after_working_set": 8503296,
+        "peak_working_set": 11194368,
+        "private_bytes": 1810432
+      },
+      {
+        "width": 200,
+        "height": 200,
+        "depth": 8,
+        "alpha": 0,
+        "decode_ms": 3.101,
+        "before_working_set": 7221248,
+        "after_working_set": 8540160,
+        "peak_working_set": 11223040,
+        "private_bytes": 1859584
+      }
+    ]
+  },
+  {
+    "file": "clop_irot_imor.avif",
+    "bytes": 653,
+    "sha256": "28e96ad4c913d75a32d66bce116f2963e29d93c01952698c7b33dd893f8bd541",
+    "runs": [
+      {
+        "width": 34,
+        "height": 12,
+        "depth": 16,
+        "alpha": 1,
+        "decode_ms": 2.692,
+        "before_working_set": 7221248,
+        "after_working_set": 8372224,
+        "peak_working_set": 13283328,
+        "private_bytes": 1703936
+      },
+      {
+        "width": 34,
+        "height": 12,
+        "depth": 16,
+        "alpha": 1,
+        "decode_ms": 2.682,
+        "before_working_set": 7213056,
+        "after_working_set": 8392704,
+        "peak_working_set": 13283328,
+        "private_bytes": 1597440
+      },
+      {
+        "width": 34,
+        "height": 12,
+        "depth": 16,
+        "alpha": 1,
+        "decode_ms": 2.823,
+        "before_working_set": 7221248,
+        "after_working_set": 8359936,
+        "peak_working_set": 13275136,
+        "private_bytes": 1568768
+      }
+    ]
+  },
+  {
+    "file": "weld_sato_12B_8B_q0.avif",
+    "bytes": 38100,
+    "sha256": "fa41d615d244d50fc99d71c1fea14561e0814382a748d1b8b672c3fd5a595dbe",
+    "runs": [
+      {
+        "width": 1024,
+        "height": 684,
+        "depth": 16,
+        "alpha": 0,
+        "decode_ms": 5.15,
+        "before_working_set": 7221248,
+        "after_working_set": 14065664,
+        "peak_working_set": 21585920,
+        "private_bytes": 7299072
+      },
+      {
+        "width": 1024,
+        "height": 684,
+        "depth": 16,
+        "alpha": 0,
+        "decode_ms": 5.251,
+        "before_working_set": 7221248,
+        "after_working_set": 14295040,
+        "peak_working_set": 21622784,
+        "private_bytes": 7819264
+      },
+      {
+        "width": 1024,
+        "height": 684,
+        "depth": 16,
+        "alpha": 0,
+        "decode_ms": 5.558,
+        "before_working_set": 7221248,
+        "after_working_set": 14299136,
+        "peak_working_set": 21704704,
+        "private_bytes": 7831552
+      }
+    ]
+  }
+]

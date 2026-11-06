@@ -1,0 +1,262 @@
+Start testing: Nov 06 17:26 東京 (標準時)
+----------------------------------------------------------
+8/236 Testing: sg_detail_performance_3840_8_5_0
+8/236 Test: sg_detail_performance_3840_8_5_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "3840" "2160" "8" "4" "0" "5"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_3840_8_5_0" start time: Nov 06 17:26 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":5,"cancel":false,"wall_ms":8031.586,"cpu_ms":7984.375,"ui_max_ms":46.391,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":33992704,"output_bytes":33177600}
+<end of output>
+Test time =   8.17 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_3840_8_5_0" end time: Nov 06 17:26 東京 (標準時)
+"sg_detail_performance_3840_8_5_0" time elapsed: 00:00:08
+----------------------------------------------------------
+
+9/236 Testing: sg_detail_performance_3840_8_5_1
+9/236 Test: sg_detail_performance_3840_8_5_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "3840" "2160" "8" "4" "1" "5"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_3840_8_5_1" start time: Nov 06 17:26 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":5,"cancel":true,"wall_ms":73.747,"cpu_ms":93.750,"ui_max_ms":41.372,"cancel_ack_ms":1.224,"cancel_wait_ms":9.260,"extra_peak":33992704,"output_bytes":33177600}
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_3840_8_5_1" end time: Nov 06 17:26 東京 (標準時)
+"sg_detail_performance_3840_8_5_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/236 Testing: sg_detail_performance_3840_8_7_0
+10/236 Test: sg_detail_performance_3840_8_7_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "3840" "2160" "8" "4" "0" "7"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_3840_8_7_0" start time: Nov 06 17:26 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":7,"cancel":false,"wall_ms":7704.702,"cpu_ms":7656.250,"ui_max_ms":46.345,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":33992704,"output_bytes":33177600}
+<end of output>
+Test time =   7.81 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_3840_8_7_0" end time: Nov 06 17:26 東京 (標準時)
+"sg_detail_performance_3840_8_7_0" time elapsed: 00:00:07
+----------------------------------------------------------
+
+11/236 Testing: sg_detail_performance_3840_8_7_1
+11/236 Test: sg_detail_performance_3840_8_7_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "3840" "2160" "8" "4" "1" "7"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_3840_8_7_1" start time: Nov 06 17:26 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":7,"cancel":true,"wall_ms":99.547,"cpu_ms":125.000,"ui_max_ms":43.121,"cancel_ack_ms":1.180,"cancel_wait_ms":5.417,"extra_peak":33992704,"output_bytes":33177600}
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_3840_8_7_1" end time: Nov 06 17:26 東京 (標準時)
+"sg_detail_performance_3840_8_7_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/236 Testing: sg_detail_performance_7680_8_5_0
+16/236 Test: sg_detail_performance_7680_8_5_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "7680" "4320" "8" "4" "0" "5"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_7680_8_5_0" start time: Nov 06 17:26 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":5,"cancel":false,"wall_ms":31338.677,"cpu_ms":30765.625,"ui_max_ms":47.882,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":133718016,"output_bytes":132710400}
+<end of output>
+Test time =  31.68 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_7680_8_5_0" end time: Nov 06 17:26 東京 (標準時)
+"sg_detail_performance_7680_8_5_0" time elapsed: 00:00:31
+----------------------------------------------------------
+
+17/236 Testing: sg_detail_performance_7680_8_5_1
+17/236 Test: sg_detail_performance_7680_8_5_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "7680" "4320" "8" "4" "1" "5"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_7680_8_5_1" start time: Nov 06 17:26 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":5,"cancel":true,"wall_ms":91.322,"cpu_ms":187.500,"ui_max_ms":29.845,"cancel_ack_ms":1.198,"cancel_wait_ms":7.782,"extra_peak":133718016,"output_bytes":132710400}
+<end of output>
+Test time =   0.40 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_7680_8_5_1" end time: Nov 06 17:26 東京 (標準時)
+"sg_detail_performance_7680_8_5_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/236 Testing: sg_detail_performance_7680_8_7_0
+18/236 Test: sg_detail_performance_7680_8_7_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "7680" "4320" "8" "4" "0" "7"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_7680_8_7_0" start time: Nov 06 17:26 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":7,"cancel":false,"wall_ms":28947.161,"cpu_ms":28843.750,"ui_max_ms":47.269,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":133713920,"output_bytes":132710400}
+<end of output>
+Test time =  29.28 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_7680_8_7_0" end time: Nov 06 17:27 東京 (標準時)
+"sg_detail_performance_7680_8_7_0" time elapsed: 00:00:29
+----------------------------------------------------------
+
+19/236 Testing: sg_detail_performance_7680_8_7_1
+19/236 Test: sg_detail_performance_7680_8_7_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "7680" "4320" "8" "4" "1" "7"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_7680_8_7_1" start time: Nov 06 17:27 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":7,"cancel":true,"wall_ms":96.989,"cpu_ms":203.125,"ui_max_ms":32.040,"cancel_ack_ms":1.494,"cancel_wait_ms":7.777,"extra_peak":133718016,"output_bytes":132710400}
+<end of output>
+Test time =   0.40 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_7680_8_7_1" end time: Nov 06 17:27 東京 (標準時)
+"sg_detail_performance_7680_8_7_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/236 Testing: sg_detail_performance_3840_16_5_0
+28/236 Test: sg_detail_performance_3840_16_5_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "3840" "2160" "16" "4" "0" "5"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_3840_16_5_0" start time: Nov 06 17:27 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":5,"cancel":false,"wall_ms":7894.670,"cpu_ms":7781.250,"ui_max_ms":41.496,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":67239936,"output_bytes":66355200}
+<end of output>
+Test time =   8.07 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_3840_16_5_0" end time: Nov 06 17:27 東京 (標準時)
+"sg_detail_performance_3840_16_5_0" time elapsed: 00:00:08
+----------------------------------------------------------
+
+29/236 Testing: sg_detail_performance_3840_16_5_1
+29/236 Test: sg_detail_performance_3840_16_5_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "3840" "2160" "16" "4" "1" "5"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_3840_16_5_1" start time: Nov 06 17:27 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":5,"cancel":true,"wall_ms":71.234,"cpu_ms":125.000,"ui_max_ms":39.502,"cancel_ack_ms":1.440,"cancel_wait_ms":7.121,"extra_peak":67235840,"output_bytes":66355200}
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_3840_16_5_1" end time: Nov 06 17:27 東京 (標準時)
+"sg_detail_performance_3840_16_5_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/236 Testing: sg_detail_performance_3840_16_7_0
+30/236 Test: sg_detail_performance_3840_16_7_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "3840" "2160" "16" "4" "0" "7"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_3840_16_7_0" start time: Nov 06 17:27 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":7,"cancel":false,"wall_ms":7257.601,"cpu_ms":7328.125,"ui_max_ms":46.044,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":67235840,"output_bytes":66355200}
+<end of output>
+Test time =   7.44 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_3840_16_7_0" end time: Nov 06 17:27 東京 (標準時)
+"sg_detail_performance_3840_16_7_0" time elapsed: 00:00:07
+----------------------------------------------------------
+
+31/236 Testing: sg_detail_performance_3840_16_7_1
+31/236 Test: sg_detail_performance_3840_16_7_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "3840" "2160" "16" "4" "1" "7"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_3840_16_7_1" start time: Nov 06 17:27 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":7,"cancel":true,"wall_ms":94.286,"cpu_ms":140.625,"ui_max_ms":32.852,"cancel_ack_ms":1.413,"cancel_wait_ms":10.195,"extra_peak":67235840,"output_bytes":66355200}
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_3840_16_7_1" end time: Nov 06 17:27 東京 (標準時)
+"sg_detail_performance_3840_16_7_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/236 Testing: sg_detail_performance_7680_16_5_0
+36/236 Test: sg_detail_performance_7680_16_5_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "7680" "4320" "16" "4" "0" "5"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_7680_16_5_0" start time: Nov 06 17:27 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":5,"cancel":false,"wall_ms":31297.826,"cpu_ms":31328.125,"ui_max_ms":47.392,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":266686464,"output_bytes":265420800}
+<end of output>
+Test time =  31.95 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_7680_16_5_0" end time: Nov 06 17:28 東京 (標準時)
+"sg_detail_performance_7680_16_5_0" time elapsed: 00:00:31
+----------------------------------------------------------
+
+37/236 Testing: sg_detail_performance_7680_16_5_1
+37/236 Test: sg_detail_performance_7680_16_5_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "7680" "4320" "16" "4" "1" "5"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_7680_16_5_1" start time: Nov 06 17:28 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":5,"cancel":true,"wall_ms":89.683,"cpu_ms":359.375,"ui_max_ms":45.562,"cancel_ack_ms":1.356,"cancel_wait_ms":26.565,"extra_peak":266682368,"output_bytes":265420800}
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_7680_16_5_1" end time: Nov 06 17:28 東京 (標準時)
+"sg_detail_performance_7680_16_5_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/236 Testing: sg_detail_performance_7680_16_7_0
+38/236 Test: sg_detail_performance_7680_16_7_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "7680" "4320" "16" "4" "0" "7"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_7680_16_7_0" start time: Nov 06 17:28 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":7,"cancel":false,"wall_ms":28700.445,"cpu_ms":28765.625,"ui_max_ms":47.509,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":266694656,"output_bytes":265420800}
+<end of output>
+Test time =  29.37 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_7680_16_7_0" end time: Nov 06 17:28 東京 (標準時)
+"sg_detail_performance_7680_16_7_0" time elapsed: 00:00:29
+----------------------------------------------------------
+
+39/236 Testing: sg_detail_performance_7680_16_7_1
+39/236 Test: sg_detail_performance_7680_16_7_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_performance_test.exe" "7680" "4320" "16" "4" "1" "7"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_detail_performance_7680_16_7_1" start time: Nov 06 17:28 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":7,"cancel":true,"wall_ms":109.917,"cpu_ms":375.000,"ui_max_ms":33.193,"cancel_ack_ms":1.833,"cancel_wait_ms":27.479,"extra_peak":266698752,"output_bytes":265420800}
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"sg_detail_performance_7680_16_7_1" end time: Nov 06 17:28 東京 (標準時)
+"sg_detail_performance_7680_16_7_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 06 17:28 東京 (標準時)
+
+performance = 156.93 sec*proc
+

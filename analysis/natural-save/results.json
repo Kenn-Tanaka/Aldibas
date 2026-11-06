@@ -1,0 +1,115 @@
+{
+  "source": "F2UvQ-iIqqA.jpg",
+  "source_sha256": "d20c34fc2b210ff64b886c76b02bbd43370daefdba4855152f46eadece560b4a",
+  "original_size": [
+    12653,
+    6617
+  ],
+  "evaluation_size": [
+    7680,
+    4016
+  ],
+  "icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+  "reference_png_bytes": 42928010,
+  "crops": [
+    [
+      400,
+      220
+    ],
+    [
+      2800,
+      1600
+    ],
+    [
+      6400,
+      2700
+    ]
+  ],
+  "results": [
+    {
+      "width": 7680,
+      "height": 4016,
+      "encode_ms": 1246.286,
+      "bytes": 6707427,
+      "format": "jpeg",
+      "quality": 90,
+      "method": null,
+      "lossless": false,
+      "psnr_db": 38.96004244363046,
+      "ssim": 0.963365483029877,
+      "mean_rgb_bias": [
+        6.766502718699721e-05,
+        -3.0985128114990895e-05,
+        0.00021572513052365468
+      ]
+    },
+    {
+      "width": 7680,
+      "height": 4016,
+      "encode_ms": 2915.349,
+      "bytes": 1819998,
+      "format": "webp",
+      "quality": 60,
+      "method": 4,
+      "lossless": false,
+      "psnr_db": 34.24415108950507,
+      "ssim": 0.9116639802855718,
+      "mean_rgb_bias": [
+        -0.0002325810880253581,
+        0.0009363703020838867,
+        -0.00043923659426830494
+      ]
+    },
+    {
+      "width": 7680,
+      "height": 4016,
+      "encode_ms": 3303.011,
+      "bytes": 3022404,
+      "format": "webp",
+      "quality": 80,
+      "method": 4,
+      "lossless": false,
+      "psnr_db": 36.53990519870438,
+      "ssim": 0.9377090830225454,
+      "mean_rgb_bias": [
+        -0.0001682232721483452,
+        0.0008849012141789333,
+        -0.000439388280212448
+      ]
+    },
+    {
+      "width": 7680,
+      "height": 4016,
+      "encode_ms": 13012.451,
+      "bytes": 5780646,
+      "format": "webp",
+      "quality": 90,
+      "method": 4,
+      "lossless": false,
+      "psnr_db": 39.644677747641325,
+      "ssim": 0.9619904296089373,
+      "mean_rgb_bias": [
+        -3.466348047353937e-05,
+        0.0006223496282433847,
+        -0.00030828254587855677
+      ]
+    },
+    {
+      "width": 7680,
+      "height": 4016,
+      "encode_ms": 13358.586,
+      "bytes": 31019294,
+      "format": "webp",
+      "quality": 80,
+      "method": 4,
+      "lossless": true,
+      "psnr_db": null,
+      "ssim": 0.9999999999999213,
+      "mean_rgb_bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

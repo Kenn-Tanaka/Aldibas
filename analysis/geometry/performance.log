@@ -1,0 +1,262 @@
+Start testing: Nov 06 01:11 東京 (標準時)
+----------------------------------------------------------
+1/162 Testing: geometry_4k_8_0_0
+1/162 Test: geometry_4k_8_0_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "3840" "2160" "8" "0" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_4k_8_0_0" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"rotation":false,"cancel":false,"method":4,"wall_ms":853.583,"cpu_ms":812.500,"ui_max_ms":34.546,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.001,"peak_private":51302400,"extra_peak":15925248,"output_bytes":8294400}
+<end of output>
+Test time =   1.00 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_4k_8_0_0" end time: Nov 06 01:11 東京 (標準時)
+"geometry_4k_8_0_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/162 Testing: geometry_8k_8_0_0
+2/162 Test: geometry_8k_8_0_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "7680" "4320" "8" "0" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_8k_8_0_0" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"rotation":false,"cancel":false,"method":4,"wall_ms":3340.890,"cpu_ms":3234.375,"ui_max_ms":34.468,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.002,"peak_private":183771136,"extra_peak":48676864,"output_bytes":33177600}
+<end of output>
+Test time =   3.67 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_8k_8_0_0" end time: Nov 06 01:11 東京 (標準時)
+"geometry_8k_8_0_0" time elapsed: 00:00:03
+----------------------------------------------------------
+
+3/162 Testing: geometry_4k_8_0_1
+3/162 Test: geometry_4k_8_0_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "3840" "2160" "8" "0" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_4k_8_0_1" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"rotation":false,"cancel":true,"method":4,"wall_ms":63.449,"cpu_ms":15.625,"ui_max_ms":33.327,"cancel_ack_ms":1.685,"cancel_wait_ms":33.327,"commit_ms":0.000,"peak_private":49537024,"extra_peak":14159872,"output_bytes":8294400}
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_4k_8_0_1" end time: Nov 06 01:11 東京 (標準時)
+"geometry_4k_8_0_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/162 Testing: geometry_8k_8_0_1
+4/162 Test: geometry_8k_8_0_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "7680" "4320" "8" "0" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_8k_8_0_1" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"rotation":false,"cancel":true,"method":4,"wall_ms":63.228,"cpu_ms":15.625,"ui_max_ms":34.278,"cancel_ack_ms":1.565,"cancel_wait_ms":34.278,"commit_ms":0.000,"peak_private":175304704,"extra_peak":40206336,"output_bytes":33177600}
+<end of output>
+Test time =   0.39 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_8k_8_0_1" end time: Nov 06 01:11 東京 (標準時)
+"geometry_8k_8_0_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/162 Testing: geometry_4k_8_1_0
+5/162 Test: geometry_4k_8_1_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "3840" "2160" "8" "1" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_4k_8_1_0" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"rotation":true,"cancel":false,"method":2,"wall_ms":901.426,"cpu_ms":843.750,"ui_max_ms":36.542,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.066,"peak_private":86179840,"extra_peak":50810880,"output_bytes":50817132}
+<end of output>
+Test time =   1.04 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_4k_8_1_0" end time: Nov 06 01:11 東京 (標準時)
+"geometry_4k_8_1_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+6/162 Testing: geometry_8k_8_1_0
+6/162 Test: geometry_8k_8_1_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "7680" "4320" "8" "1" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_8k_8_1_0" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"rotation":true,"cancel":false,"method":2,"wall_ms":3556.109,"cpu_ms":3343.750,"ui_max_ms":47.397,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.006,"peak_private":338587648,"extra_peak":203505664,"output_bytes":203244552}
+<end of output>
+Test time =   3.89 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_8k_8_1_0" end time: Nov 06 01:11 東京 (標準時)
+"geometry_8k_8_1_0" time elapsed: 00:00:03
+----------------------------------------------------------
+
+7/162 Testing: geometry_4k_8_1_1
+7/162 Test: geometry_4k_8_1_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "3840" "2160" "8" "1" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_4k_8_1_1" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"rotation":true,"cancel":true,"method":3,"wall_ms":63.539,"cpu_ms":15.625,"ui_max_ms":35.220,"cancel_ack_ms":5.443,"cancel_wait_ms":35.220,"commit_ms":0.000,"peak_private":86179840,"extra_peak":50814976,"output_bytes":50817132}
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_4k_8_1_1" end time: Nov 06 01:11 東京 (標準時)
+"geometry_4k_8_1_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/162 Testing: geometry_8k_8_1_1
+8/162 Test: geometry_8k_8_1_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "7680" "4320" "8" "1" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_8k_8_1_1" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"rotation":true,"cancel":true,"method":3,"wall_ms":64.529,"cpu_ms":46.875,"ui_max_ms":34.699,"cancel_ack_ms":1.897,"cancel_wait_ms":34.699,"commit_ms":0.000,"peak_private":338616320,"extra_peak":203522048,"output_bytes":203244552}
+<end of output>
+Test time =   0.39 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_8k_8_1_1" end time: Nov 06 01:11 東京 (標準時)
+"geometry_8k_8_1_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/162 Testing: geometry_4k_16_0_0
+9/162 Test: geometry_4k_16_0_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "3840" "2160" "16" "0" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_4k_16_0_0" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"rotation":false,"cancel":false,"method":4,"wall_ms":628.857,"cpu_ms":609.375,"ui_max_ms":35.704,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.001,"peak_private":92839936,"extra_peak":24236032,"output_bytes":16588800}
+<end of output>
+Test time =   0.82 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_4k_16_0_0" end time: Nov 06 01:11 東京 (標準時)
+"geometry_4k_16_0_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/162 Testing: geometry_8k_16_0_0
+10/162 Test: geometry_8k_16_0_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "7680" "4320" "16" "0" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_8k_16_0_0" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"rotation":false,"cancel":false,"method":4,"wall_ms":2473.115,"cpu_ms":2375.000,"ui_max_ms":36.054,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.001,"peak_private":349978624,"extra_peak":81924096,"output_bytes":66355200}
+<end of output>
+Test time =   3.09 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_8k_16_0_0" end time: Nov 06 01:11 東京 (標準時)
+"geometry_8k_16_0_0" time elapsed: 00:00:03
+----------------------------------------------------------
+
+11/162 Testing: geometry_4k_16_0_1
+11/162 Test: geometry_4k_16_0_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "3840" "2160" "16" "0" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_4k_16_0_1" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"rotation":false,"cancel":true,"method":4,"wall_ms":45.192,"cpu_ms":15.625,"ui_max_ms":27.346,"cancel_ack_ms":5.917,"cancel_wait_ms":17.846,"commit_ms":0.000,"peak_private":92860416,"extra_peak":24248320,"output_bytes":16588800}
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_4k_16_0_1" end time: Nov 06 01:11 東京 (標準時)
+"geometry_4k_16_0_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/162 Testing: geometry_8k_16_0_1
+12/162 Test: geometry_8k_16_0_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "7680" "4320" "16" "0" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_8k_16_0_1" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"rotation":false,"cancel":true,"method":4,"wall_ms":48.527,"cpu_ms":31.250,"ui_max_ms":30.171,"cancel_ack_ms":5.290,"cancel_wait_ms":18.356,"commit_ms":0.000,"peak_private":340619264,"extra_peak":72548352,"output_bytes":66355200}
+<end of output>
+Test time =   0.68 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_8k_16_0_1" end time: Nov 06 01:11 東京 (標準時)
+"geometry_8k_16_0_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/162 Testing: geometry_4k_16_1_0
+13/162 Test: geometry_4k_16_1_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "3840" "2160" "16" "1" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_4k_16_1_0" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"rotation":true,"cancel":false,"method":2,"wall_ms":796.026,"cpu_ms":750.000,"ui_max_ms":48.801,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.006,"peak_private":170332160,"extra_peak":101720064,"output_bytes":101634264}
+<end of output>
+Test time =   0.98 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_4k_16_1_0" end time: Nov 06 01:11 東京 (標準時)
+"geometry_4k_16_1_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/162 Testing: geometry_8k_16_1_0
+14/162 Test: geometry_8k_16_1_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "7680" "4320" "16" "1" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_8k_16_1_0" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"rotation":true,"cancel":false,"method":2,"wall_ms":3049.111,"cpu_ms":2953.125,"ui_max_ms":46.488,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.004,"peak_private":675188736,"extra_peak":407121920,"output_bytes":406489104}
+<end of output>
+Test time =   3.66 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_8k_16_1_0" end time: Nov 06 01:11 東京 (標準時)
+"geometry_8k_16_1_0" time elapsed: 00:00:03
+----------------------------------------------------------
+
+15/162 Testing: geometry_4k_16_1_1
+15/162 Test: geometry_4k_16_1_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "3840" "2160" "16" "1" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_4k_16_1_1" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"rotation":true,"cancel":true,"method":3,"wall_ms":60.544,"cpu_ms":31.250,"ui_max_ms":30.840,"cancel_ack_ms":1.599,"cancel_wait_ms":30.840,"commit_ms":0.000,"peak_private":170291200,"extra_peak":101675008,"output_bytes":101634264}
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_4k_16_1_1" end time: Nov 06 01:11 東京 (標準時)
+"geometry_4k_16_1_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/162 Testing: geometry_8k_16_1_1
+16/162 Test: geometry_8k_16_1_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/geometry_performance_test.exe" "7680" "4320" "16" "1" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"geometry_8k_16_1_1" start time: Nov 06 01:11 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"rotation":true,"cancel":true,"method":3,"wall_ms":96.363,"cpu_ms":78.125,"ui_max_ms":35.788,"cancel_ack_ms":1.527,"cancel_wait_ms":60.575,"commit_ms":0.000,"peak_private":675229696,"extra_peak":407158784,"output_bytes":406489104}
+<end of output>
+Test time =   0.69 sec
+----------------------------------------------------------
+Test Passed.
+"geometry_8k_16_1_1" end time: Nov 06 01:11 東京 (標準時)
+"geometry_8k_16_1_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 06 01:11 東京 (標準時)
+
+performance =  21.20 sec*proc
+

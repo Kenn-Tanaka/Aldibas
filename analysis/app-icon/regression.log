@@ -1,0 +1,222 @@
+Start testing: Nov 06 17:06 東京 (標準時)
+----------------------------------------------------------
+26/215 Testing: license_bundle
+26/215 Test: license_bundle
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/license_bundle.py" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/Aldibas.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"license_bundle" start time: Nov 06 17:06 東京 (標準時)
+Output:
+----------------------------------------------------------
+[
+  {
+    "id": 309,
+    "title": "Aldibas \u2014 Apache-2.0",
+    "path": "LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "id": 310,
+    "title": "NOTICE\u30fb\u5e30\u5c5e\u8868\u793a",
+    "path": "NOTICE",
+    "bytes": 809,
+    "sha256": "fd3ead98585e1f9a9e0e99066c31683585a363cea6f113b900613c8ab121787d"
+  },
+  {
+    "id": 311,
+    "title": "Dibas\u3078\u306e\u8b1d\u8f9e",
+    "path": "ACKNOWLEDGEMENTS.md",
+    "bytes": 1742,
+    "sha256": "c00971ba76485d4c01e99c5219a38de858e73997c958dc28661f136d1e9fcd08"
+  },
+  {
+    "id": 312,
+    "title": "\u9069\u7528\u7bc4\u56f2\u30fb\u5f15\u304d\u7d99\u304e",
+    "path": "LICENSING.md",
+    "bytes": 5999,
+    "sha256": "ca2233f8e15542ebde2567334c003a2166ce562a993e1a7dce740cbdf9487b61"
+  },
+  {
+    "id": 313,
+    "title": "\u7b2c\u4e09\u8005\u30e9\u30a4\u30bb\u30f3\u30b9\u4e00\u89a7",
+    "path": "THIRD_PARTY_NOTICES.md",
+    "bytes": 6981,
+    "sha256": "edec1a686a4e7469c2a88ba95053c725638c9a090b5d34ec7ae116fe7268b24e"
+  },
+  {
+    "id": 314,
+    "title": "IJG JPEG 9f \u2014 README",
+    "path": "src/vendor/IJG-README.txt",
+    "bytes": 18719,
+    "sha256": "7c25493a9f64fed34d01445467341bda77bc1cdbeccbe33558659ef173fb9ff2"
+  },
+  {
+    "id": 301,
+    "title": "libwebp / SharpYUV \u2014 COPYING",
+    "path": "src/vendor/LIBWEBP-COPYING.txt",
+    "bytes": 1496,
+    "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+  },
+  {
+    "id": 302,
+    "title": "libwebp \u2014 PATENTS",
+    "path": "src/vendor/LIBWEBP-PATENTS.txt",
+    "bytes": 1436,
+    "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+  },
+  {
+    "id": 303,
+    "title": "libavif \u2014 LICENSE",
+    "path": "src/vendor/LIBAVIF-LICENSE.txt",
+    "bytes": 20415,
+    "sha256": "165abf92cc04b39e80d29cadea7a6a7e8fddf59407d4ad2616507a7ebe8216f9"
+  },
+  {
+    "id": 304,
+    "title": "dav1d \u2014 COPYING",
+    "path": "src/vendor/DAV1D-COPYING.txt",
+    "bytes": 1317,
+    "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5"
+  },
+  {
+    "id": 305,
+    "title": "x86inc \u2014 \u500b\u5225\u8a31\u8afe",
+    "path": "src/vendor/DAV1D-X86INC-LICENSE.txt",
+    "bytes": 1205,
+    "sha256": "55bd0a44002d9389272d6e1435a75f37c26a06b1a5de8b7019d90ab99fa5c9ae"
+  },
+  {
+    "id": 315,
+    "title": "AV1 \u2014 AOM Patent License",
+    "path": "src/vendor/DAV1D-PATENTS.txt",
+    "bytes": 5730,
+    "sha256": "335eca574598bf4ca181b12f708d6669e5a5e78c8e1513e5b35fa1f03901484b"
+  },
+  {
+    "id": 306,
+    "title": "libyuv \u2014 LICENSE",
+    "path": "src/vendor/LIBYUV-LICENSE.txt",
+    "bytes": 1506,
+    "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f"
+  },
+  {
+    "id": 307,
+    "title": "libyuv \u2014 PATENTS",
+    "path": "src/vendor/LIBYUV-PATENTS.txt",
+    "bytes": 1387,
+    "sha256": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495"
+  },
+  {
+    "id": 308,
+    "title": "libyuv \u2014 AUTHORS",
+    "path": "src/vendor/LIBYUV-AUTHORS.txt",
+    "bytes": 179,
+    "sha256": "0c4a51c72a06b3431bb2b750e3b04dbe3694b22e2fcae6e370216424eec56d52"
+  },
+  {
+    "id": 316,
+    "title": "\u8ffd\u52a0\u306e\u500b\u5225\u8457\u4f5c\u6a29\u30fb\u8a31\u8afe",
+    "path": "src/vendor/SOURCE-COPYRIGHTS.txt",
+    "bytes": 208456,
+    "sha256": "d71010b342b83a128e8082ffe1f0766e5cd303457dbc924926b2fc96cddeed6f"
+  }
+]
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"license_bundle" end time: Nov 06 17:06 東京 (標準時)
+"license_bundle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+119/215 Testing: window_display_8_0
+119/215 Test: window_display_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_display_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_display_8_0" start time: Nov 06 17:06 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.71 sec
+----------------------------------------------------------
+Test Passed.
+"window_display_8_0" end time: Nov 06 17:06 東京 (標準時)
+"window_display_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+120/215 Testing: window_display_8_1
+120/215 Test: window_display_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_display_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_display_8_1" start time: Nov 06 17:06 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.71 sec
+----------------------------------------------------------
+Test Passed.
+"window_display_8_1" end time: Nov 06 17:06 東京 (標準時)
+"window_display_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+121/215 Testing: window_display_16_0
+121/215 Test: window_display_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_display_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_display_16_0" start time: Nov 06 17:06 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.72 sec
+----------------------------------------------------------
+Test Passed.
+"window_display_16_0" end time: Nov 06 17:06 東京 (標準時)
+"window_display_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+122/215 Testing: window_display_16_1
+122/215 Test: window_display_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_display_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_display_16_1" start time: Nov 06 17:06 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.71 sec
+----------------------------------------------------------
+Test Passed.
+"window_display_16_1" end time: Nov 06 17:06 東京 (標準時)
+"window_display_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+193/215 Testing: ui_font
+193/215 Test: ui_font
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/ui_font.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/ui_font_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"ui_font" start time: Nov 06 17:06 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.43 sec
+----------------------------------------------------------
+Test Passed.
+"ui_font" end time: Nov 06 17:06 東京 (標準時)
+"ui_font" time elapsed: 00:00:02
+----------------------------------------------------------
+
+215/215 Testing: window_workflow
+215/215 Test: window_workflow
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/png_roundtrip.py" "--window" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_workflow" start time: Nov 06 17:06 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.67 sec
+----------------------------------------------------------
+Test Passed.
+"window_workflow" end time: Nov 06 17:06 東京 (標準時)
+"window_workflow" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Nov 06 17:06 東京 (標準時)

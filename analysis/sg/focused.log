@@ -1,0 +1,176 @@
+Start testing: Nov 06 15:58 東京 (標準時)
+----------------------------------------------------------
+1/215 Testing: sg_filter
+1/215 Test: sg_filter
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_filter_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_filter" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+SG maximum double moment error: 3.9968028886505635e-15
+SG coefficients, precision, alpha, tiles, history and safety passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"sg_filter" end time: Nov 06 15:58 東京 (標準時)
+"sg_filter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/215 Testing: sg_coefficients
+2/215 Test: sg_coefficients
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/cmake/generate_sg_kernels.py" "--check"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_coefficients" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+12 rational SG kernels verified against 80-digit QR; all polynomial moments and parity passed.
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"sg_coefficients" end time: Nov 06 15:58 東京 (標準時)
+"sg_coefficients" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/215 Testing: sg_workflow_8_0
+3/215 Test: sg_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_workflow_test.exe" "8" "0" "9"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_workflow_8_0" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+SG UI degree/reset/read-only precision/Custom transition/preview/apply/cancel passed
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"sg_workflow_8_0" end time: Nov 06 15:58 東京 (標準時)
+"sg_workflow_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/215 Testing: sg_workflow_8_1
+4/215 Test: sg_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_workflow_test.exe" "8" "1" "9"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_workflow_8_1" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+SG UI degree/reset/read-only precision/Custom transition/preview/apply/cancel passed
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"sg_workflow_8_1" end time: Nov 06 15:58 東京 (標準時)
+"sg_workflow_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/215 Testing: sg_workflow_16_0
+13/215 Test: sg_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_workflow_test.exe" "16" "0" "9"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_workflow_16_0" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+SG UI degree/reset/read-only precision/Custom transition/preview/apply/cancel passed
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"sg_workflow_16_0" end time: Nov 06 15:58 東京 (標準時)
+"sg_workflow_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/215 Testing: sg_workflow_16_1
+14/215 Test: sg_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/sg_workflow_test.exe" "16" "1" "9"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"sg_workflow_16_1" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+SG UI degree/reset/read-only precision/Custom transition/preview/apply/cancel passed
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"sg_workflow_16_1" end time: Nov 06 15:58 東京 (標準時)
+"sg_workflow_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+152/215 Testing: image_filters
+152/215 Test: image_filters
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_filters" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+filters: precision, alpha, kernels, tile halos, history and safety passed
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"image_filters" end time: Nov 06 15:58 東京 (標準時)
+"image_filters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+153/215 Testing: filter_workflow_8_0
+153/215 Test: filter_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"filter_workflow_8_0" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   3.99 sec
+----------------------------------------------------------
+Test Passed.
+"filter_workflow_8_0" end time: Nov 06 15:58 東京 (標準時)
+"filter_workflow_8_0" time elapsed: 00:00:03
+----------------------------------------------------------
+
+154/215 Testing: filter_workflow_8_1
+154/215 Test: filter_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"filter_workflow_8_1" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   4.00 sec
+----------------------------------------------------------
+Test Passed.
+"filter_workflow_8_1" end time: Nov 06 15:58 東京 (標準時)
+"filter_workflow_8_1" time elapsed: 00:00:03
+----------------------------------------------------------
+
+155/215 Testing: filter_workflow_16_0
+155/215 Test: filter_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"filter_workflow_16_0" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   4.00 sec
+----------------------------------------------------------
+Test Passed.
+"filter_workflow_16_0" end time: Nov 06 15:58 東京 (標準時)
+"filter_workflow_16_0" time elapsed: 00:00:03
+----------------------------------------------------------
+
+156/215 Testing: filter_workflow_16_1
+156/215 Test: filter_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"filter_workflow_16_1" start time: Nov 06 15:58 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   4.00 sec
+----------------------------------------------------------
+Test Passed.
+"filter_workflow_16_1" end time: Nov 06 15:59 東京 (標準時)
+"filter_workflow_16_1" time elapsed: 00:00:03
+----------------------------------------------------------
+
+End testing: Nov 06 15:59 東京 (標準時)

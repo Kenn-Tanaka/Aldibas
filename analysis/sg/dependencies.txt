@@ -1,0 +1,37 @@
+Microsoft (R) COFF/PE Dumper Version 14.44.35215.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\Aldibas.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    ole32.dll
+    ADVAPI32.dll
+    SHELL32.dll
+    GDI32.dll
+    USER32.dll
+    COMCTL32.dll
+    dwmapi.dll
+    KERNEL32.dll
+
+  Image has the following delay load dependencies:
+
+    WindowsCodecs.dll
+    mscms.dll
+    d3d11.dll
+    d2d1.dll
+    DWrite.dll
+    COMDLG32.dll
+
+  Summary
+
+       33000 .data
+        1000 .fptable
+       12000 .pdata
+       A3000 .rdata
+        2000 .reloc
+       4D000 .rsrc
+      2DF000 .text

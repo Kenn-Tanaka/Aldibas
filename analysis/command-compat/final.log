@@ -1,0 +1,63 @@
+Start testing: Nov 06 00:39 東京 (標準時)
+----------------------------------------------------------
+1/141 Testing: command_compatibility_8_0
+1/141 Test: command_compatibility_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/command_compatibility_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"command_compatibility_8_0" start time: Nov 06 00:39 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.45 sec
+----------------------------------------------------------
+Test Passed.
+"command_compatibility_8_0" end time: Nov 06 00:39 東京 (標準時)
+"command_compatibility_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/141 Testing: command_compatibility_8_1
+2/141 Test: command_compatibility_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/command_compatibility_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"command_compatibility_8_1" start time: Nov 06 00:39 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.42 sec
+----------------------------------------------------------
+Test Passed.
+"command_compatibility_8_1" end time: Nov 06 00:39 東京 (標準時)
+"command_compatibility_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/141 Testing: command_compatibility_16_0
+3/141 Test: command_compatibility_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/command_compatibility_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"command_compatibility_16_0" start time: Nov 06 00:39 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.44 sec
+----------------------------------------------------------
+Test Passed.
+"command_compatibility_16_0" end time: Nov 06 00:39 東京 (標準時)
+"command_compatibility_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/141 Testing: command_compatibility_16_1
+4/141 Test: command_compatibility_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/command_compatibility_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"command_compatibility_16_1" start time: Nov 06 00:39 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.42 sec
+----------------------------------------------------------
+Test Passed.
+"command_compatibility_16_1" end time: Nov 06 00:39 東京 (標準時)
+"command_compatibility_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 06 00:39 東京 (標準時)

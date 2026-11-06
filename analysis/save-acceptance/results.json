@@ -1,0 +1,269 @@
+{
+  "conditions": "128x96 synthetic encoded RGB, alpha 0/128/255, ICC sRGB, dpi 300x150; PSNR visible pixels only",
+  "cases": [
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 0,
+      "quality": 91,
+      "method": null,
+      "lossless": false,
+      "bytes": 4728,
+      "psnr_db": 50.92306636722411,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 1,
+      "quality": 37,
+      "method": null,
+      "lossless": false,
+      "bytes": 3983,
+      "psnr_db": 43.81353719272588,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 2,
+      "quality": 91,
+      "method": null,
+      "lossless": false,
+      "bytes": 4594,
+      "psnr_db": 46.409656650731684,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 3,
+      "quality": 37,
+      "method": null,
+      "lossless": false,
+      "bytes": 3931,
+      "psnr_db": 42.59398513276562,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 4,
+      "quality": 91,
+      "method": null,
+      "lossless": false,
+      "bytes": 4460,
+      "psnr_db": 46.574685874540656,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 5,
+      "quality": 37,
+      "method": null,
+      "lossless": false,
+      "bytes": 3873,
+      "psnr_db": 42.25042816850301,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "webp",
+      "item": 0,
+      "quality": 15,
+      "method": 0,
+      "lossless": false,
+      "bytes": 3458,
+      "psnr_db": 39.69159127850106,
+      "minimum_psnr_db": 22
+    },
+    {
+      "depth": 8,
+      "format": "webp",
+      "item": 1,
+      "quality": 90,
+      "method": 6,
+      "lossless": false,
+      "bytes": 3550,
+      "psnr_db": 48.64520771512703,
+      "minimum_psnr_db": 30
+    },
+    {
+      "depth": 8,
+      "format": "webp",
+      "item": 2,
+      "quality": 35,
+      "method": 0,
+      "lossless": true,
+      "bytes": 3590,
+      "psnr_db": null,
+      "minimum_psnr_db": 30
+    },
+    {
+      "depth": 8,
+      "format": "webp",
+      "item": 3,
+      "quality": 90,
+      "method": 6,
+      "lossless": true,
+      "bytes": 3462,
+      "psnr_db": null,
+      "minimum_psnr_db": 30
+    },
+    {
+      "depth": 8,
+      "format": "webp",
+      "item": 4,
+      "quality": 0,
+      "method": 4,
+      "lossless": false,
+      "bytes": 3396,
+      "psnr_db": 35.71510442443055,
+      "minimum_psnr_db": 18
+    },
+    {
+      "depth": 8,
+      "format": "webp",
+      "item": 5,
+      "quality": 100,
+      "method": 4,
+      "lossless": false,
+      "bytes": 3866,
+      "psnr_db": 49.195326997945855,
+      "minimum_psnr_db": 30
+    },
+    {
+      "depth": 16,
+      "format": "jpeg",
+      "item": 0,
+      "quality": 91,
+      "method": null,
+      "lossless": false,
+      "bytes": 4790,
+      "psnr_db": 50.59785959460122,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 16,
+      "format": "jpeg",
+      "item": 1,
+      "quality": 37,
+      "method": null,
+      "lossless": false,
+      "bytes": 3997,
+      "psnr_db": 43.67753078056885,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 16,
+      "format": "jpeg",
+      "item": 2,
+      "quality": 91,
+      "method": null,
+      "lossless": false,
+      "bytes": 4632,
+      "psnr_db": 46.21338754873033,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 16,
+      "format": "jpeg",
+      "item": 3,
+      "quality": 37,
+      "method": null,
+      "lossless": false,
+      "bytes": 3944,
+      "psnr_db": 42.44101786557036,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 16,
+      "format": "jpeg",
+      "item": 4,
+      "quality": 91,
+      "method": null,
+      "lossless": false,
+      "bytes": 4490,
+      "psnr_db": 46.37822424209746,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 16,
+      "format": "jpeg",
+      "item": 5,
+      "quality": 37,
+      "method": null,
+      "lossless": false,
+      "bytes": 3888,
+      "psnr_db": 42.12400937584725,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 16,
+      "format": "webp",
+      "item": 0,
+      "quality": 15,
+      "method": 0,
+      "lossless": false,
+      "bytes": 3458,
+      "psnr_db": 39.69159127850106,
+      "minimum_psnr_db": 22
+    },
+    {
+      "depth": 16,
+      "format": "webp",
+      "item": 1,
+      "quality": 90,
+      "method": 6,
+      "lossless": false,
+      "bytes": 3550,
+      "psnr_db": 48.64520771512703,
+      "minimum_psnr_db": 30
+    },
+    {
+      "depth": 16,
+      "format": "webp",
+      "item": 2,
+      "quality": 35,
+      "method": 0,
+      "lossless": true,
+      "bytes": 3590,
+      "psnr_db": null,
+      "minimum_psnr_db": 30
+    },
+    {
+      "depth": 16,
+      "format": "webp",
+      "item": 3,
+      "quality": 90,
+      "method": 6,
+      "lossless": true,
+      "bytes": 3462,
+      "psnr_db": null,
+      "minimum_psnr_db": 30
+    },
+    {
+      "depth": 16,
+      "format": "webp",
+      "item": 4,
+      "quality": 0,
+      "method": 4,
+      "lossless": false,
+      "bytes": 3396,
+      "psnr_db": 35.71510442443055,
+      "minimum_psnr_db": 18
+    },
+    {
+      "depth": 16,
+      "format": "webp",
+      "item": 5,
+      "quality": 100,
+      "method": 4,
+      "lossless": false,
+      "bytes": 3866,
+      "psnr_db": 49.195326997945855,
+      "minimum_psnr_db": 30
+    }
+  ]
+}

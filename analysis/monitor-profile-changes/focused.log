@@ -1,0 +1,62 @@
+Start testing: Nov 06 09:34 東京 (標準時)
+----------------------------------------------------------
+1/165 Testing: monitor_profile_changes
+1/165 Test: monitor_profile_changes
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/monitor_profile_changes_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"monitor_profile_changes" start time: Nov 06 09:34 東京 (標準時)
+Output:
+----------------------------------------------------------
+Read-only production watches: user active=1 ancestor=1 error=0; system active=1 ancestor=0 error=0
+Both scopes, repeated/quiet changes, missing/deleted/recreated keys, partial failure, cache rollback and handle cleanup passed.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"monitor_profile_changes" end time: Nov 06 09:34 東京 (標準時)
+"monitor_profile_changes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+153/165 Testing: monitor_profile_background
+153/165 Test: monitor_profile_background
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/monitor_profile_background.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/monitor_profile_workflow_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"monitor_profile_background" start time: Nov 06 09:34 東京 (標準時)
+Output:
+----------------------------------------------------------
+Background registry/UI timer and modal preview passed, maximum observed latency=281 ms.
+Background registry/UI timer and modal preview passed, maximum observed latency=328 ms.
+Background registry/UI timer and modal preview passed, maximum observed latency=297 ms.
+Background registry/UI timer and modal preview passed, maximum observed latency=297 ms.
+Background ICC changes and modal previews passed: 4 native-depth/alpha conditions
+<end of output>
+Test time =   7.01 sec
+----------------------------------------------------------
+Test Passed.
+"monitor_profile_background" end time: Nov 06 09:34 東京 (標準時)
+"monitor_profile_background" time elapsed: 00:00:07
+----------------------------------------------------------
+
+154/165 Testing: monitor_profiles
+154/165 Test: monitor_profiles
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/monitor_profiles.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/monitor_profile_test.exe" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/monitor_profile_workflow_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"monitor_profiles" start time: Nov 06 09:34 東京 (標準時)
+Output:
+----------------------------------------------------------
+Read-only monitor query: status=1, ICC=0 bytes, path=
+Monitor profiles, fallback, cache, alpha, gamma, split tiles and native export protection passed.
+GPU profile replacement, OS notifications, crop cache and document protection passed.
+GPU profile replacement, OS notifications, crop cache and document protection passed.
+GPU profile replacement, OS notifications, crop cache and document protection passed.
+GPU profile replacement, OS notifications, crop cache and document protection passed.
+Independent ICC monitor destination checks passed: 24
+<end of output>
+Test time =   2.36 sec
+----------------------------------------------------------
+Test Passed.
+"monitor_profiles" end time: Nov 06 09:34 東京 (標準時)
+"monitor_profiles" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Nov 06 09:34 東京 (標準時)

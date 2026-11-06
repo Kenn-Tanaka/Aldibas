@@ -1,0 +1,123 @@
+Start testing: Nov 05 21:47 東京 (標準時)
+----------------------------------------------------------
+8/123 Testing: document_tabs_8_0
+8/123 Test: document_tabs_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_8_0" start time: Nov 05 21:47 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.80 sec
+----------------------------------------------------------
+Test Passed.
+"document_tabs_8_0" end time: Nov 05 21:47 東京 (標準時)
+"document_tabs_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/123 Testing: document_tabs_initial_8_0
+9/123 Test: document_tabs_initial_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "8" "0" "--initial"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_initial_8_0" start time: Nov 05 21:47 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.76 sec
+----------------------------------------------------------
+Test Passed.
+"document_tabs_initial_8_0" end time: Nov 05 21:47 東京 (標準時)
+"document_tabs_initial_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/123 Testing: document_tabs_8_1
+10/123 Test: document_tabs_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_8_1" start time: Nov 05 21:47 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"document_tabs_8_1" end time: Nov 05 21:47 東京 (標準時)
+"document_tabs_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/123 Testing: document_tabs_initial_8_1
+11/123 Test: document_tabs_initial_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "8" "1" "--initial"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_initial_8_1" start time: Nov 05 21:47 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.76 sec
+----------------------------------------------------------
+Test Passed.
+"document_tabs_initial_8_1" end time: Nov 05 21:47 東京 (標準時)
+"document_tabs_initial_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/123 Testing: document_tabs_16_0
+12/123 Test: document_tabs_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_16_0" start time: Nov 05 21:47 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.76 sec
+----------------------------------------------------------
+Test Passed.
+"document_tabs_16_0" end time: Nov 05 21:47 東京 (標準時)
+"document_tabs_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/123 Testing: document_tabs_initial_16_0
+13/123 Test: document_tabs_initial_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "16" "0" "--initial"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_initial_16_0" start time: Nov 05 21:47 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"document_tabs_initial_16_0" end time: Nov 05 21:47 東京 (標準時)
+"document_tabs_initial_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/123 Testing: document_tabs_16_1
+14/123 Test: document_tabs_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_16_1" start time: Nov 05 21:47 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"document_tabs_16_1" end time: Nov 05 21:47 東京 (標準時)
+"document_tabs_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/123 Testing: document_tabs_initial_16_1
+15/123 Test: document_tabs_initial_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_tabs_test.exe" "16" "1" "--initial"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_tabs_initial_16_1" start time: Nov 05 21:47 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"document_tabs_initial_16_1" end time: Nov 05 21:47 東京 (標準時)
+"document_tabs_initial_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 05 21:47 東京 (標準時)

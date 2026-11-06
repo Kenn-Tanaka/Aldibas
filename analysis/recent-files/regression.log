@@ -1,0 +1,1527 @@
+Start testing: Nov 05 17:10 “Œ‹ (•W€)
+----------------------------------------------------------
+1/103 Testing: recent_files_core
+1/103 Test: recent_files_core
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/recent_files_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"recent_files_core" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+MRU normalization, Unicode, limits, menu escaping, v1 migration and malformed v2 checks passed.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"recent_files_core" end time: Nov 05 17:10 “Œ‹ (•W€)
+"recent_files_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/103 Testing: app_settings_core
+2/103 Test: app_settings_core
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/app_settings_test.exe" "--core"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"app_settings_core" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Settings validation, Unicode path, defaults, roundtrip and atomic failure passed.
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"app_settings_core" end time: Nov 05 17:10 “Œ‹ (•W€)
+"app_settings_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/103 Testing: bulk_documents_8_0
+3/103 Test: bulk_documents_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/bulk_documents_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"bulk_documents_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.73 sec
+----------------------------------------------------------
+Test Passed.
+"bulk_documents_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"bulk_documents_8_0" time elapsed: 00:00:02
+----------------------------------------------------------
+
+4/103 Testing: bulk_documents_8_1
+4/103 Test: bulk_documents_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/bulk_documents_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"bulk_documents_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.60 sec
+----------------------------------------------------------
+Test Passed.
+"bulk_documents_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"bulk_documents_8_1" time elapsed: 00:00:02
+----------------------------------------------------------
+
+5/103 Testing: bulk_documents_16_0
+5/103 Test: bulk_documents_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/bulk_documents_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"bulk_documents_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.69 sec
+----------------------------------------------------------
+Test Passed.
+"bulk_documents_16_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"bulk_documents_16_0" time elapsed: 00:00:02
+----------------------------------------------------------
+
+6/103 Testing: bulk_documents_16_1
+6/103 Test: bulk_documents_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/bulk_documents_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"bulk_documents_16_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.71 sec
+----------------------------------------------------------
+Test Passed.
+"bulk_documents_16_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"bulk_documents_16_1" time elapsed: 00:00:02
+----------------------------------------------------------
+
+7/103 Testing: desktop_tools
+7/103 Test: desktop_tools
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_tools_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_tools" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+sample at 113/156: BGR 211/109/37
+Capture modes/cancel/GDI pixels and wallpaper conversion/cache/failure passed; no system wallpaper changes.
+<end of output>
+Test time =   1.22 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_tools" end time: Nov 05 17:10 “Œ‹ (•W€)
+"desktop_tools" time elapsed: 00:00:01
+----------------------------------------------------------
+
+8/103 Testing: desktop_workflow_8_0
+8/103 Test: desktop_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_workflow_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.95 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_workflow_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"desktop_workflow_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/103 Testing: desktop_workflow_8_1
+9/103 Test: desktop_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_workflow_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.91 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_workflow_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"desktop_workflow_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/103 Testing: desktop_workflow_16_0
+10/103 Test: desktop_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_workflow_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.92 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_workflow_16_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"desktop_workflow_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/103 Testing: desktop_workflow_16_1
+11/103 Test: desktop_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"desktop_workflow_16_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.91 sec
+----------------------------------------------------------
+Test Passed.
+"desktop_workflow_16_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"desktop_workflow_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/103 Testing: image_resolution
+12/103 Test: image_resolution
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/resolution_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_resolution" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Checking .png 8/0
+Checking .tif 8/0
+Checking .jpg 8/0
+Checking .bmp 8/0
+Checking .webp 8/0
+Checking .png 8/1
+Checking .tif 8/1
+Checking .jpg 8/1
+Checking .bmp 8/1
+Checking .webp 8/1
+Checking .png 16/0
+Checking .tif 16/0
+Checking .jpg 16/0
+Checking .bmp 16/0
+Checking .webp 16/0
+Checking .png 16/1
+Checking .tif 16/1
+Checking .jpg 16/1
+Checking .bmp 16/1
+Checking .webp 16/1
+Resolution IO, document history, crop, information and memory clipboard passed.
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"image_resolution" end time: Nov 05 17:10 “Œ‹ (•W€)
+"image_resolution" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/103 Testing: image_info_8_0
+13/103 Test: image_info_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_info_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_info_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.40 sec
+----------------------------------------------------------
+Test Passed.
+"image_info_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"image_info_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/103 Testing: image_info_8_1
+14/103 Test: image_info_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_info_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_info_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.37 sec
+----------------------------------------------------------
+Test Passed.
+"image_info_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"image_info_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/103 Testing: image_info_16_0
+15/103 Test: image_info_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_info_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_info_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.38 sec
+----------------------------------------------------------
+Test Passed.
+"image_info_16_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"image_info_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/103 Testing: image_info_16_1
+16/103 Test: image_info_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_info_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_info_16_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.37 sec
+----------------------------------------------------------
+Test Passed.
+"image_info_16_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"image_info_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/103 Testing: window_display_8_0
+17/103 Test: window_display_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_display_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_display_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.76 sec
+----------------------------------------------------------
+Test Passed.
+"window_display_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"window_display_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/103 Testing: window_display_8_1
+18/103 Test: window_display_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_display_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_display_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.72 sec
+----------------------------------------------------------
+Test Passed.
+"window_display_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"window_display_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/103 Testing: window_display_16_0
+19/103 Test: window_display_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_display_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_display_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.73 sec
+----------------------------------------------------------
+Test Passed.
+"window_display_16_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"window_display_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/103 Testing: window_display_16_1
+20/103 Test: window_display_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_display_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_display_16_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.73 sec
+----------------------------------------------------------
+Test Passed.
+"window_display_16_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"window_display_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/103 Testing: zoom_native_8_0
+21/103 Test: zoom_native_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/zoom_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"zoom_native_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"zoom_native_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"zoom_native_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/103 Testing: zoom_native_8_1
+22/103 Test: zoom_native_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/zoom_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"zoom_native_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"zoom_native_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"zoom_native_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/103 Testing: zoom_native_16_0
+23/103 Test: zoom_native_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/zoom_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"zoom_native_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"zoom_native_16_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"zoom_native_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/103 Testing: zoom_native_16_1
+24/103 Test: zoom_native_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/zoom_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"zoom_native_16_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"zoom_native_16_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"zoom_native_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/103 Testing: zoom_workflow
+25/103 Test: zoom_workflow
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/zoom_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"zoom_workflow" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"zoom_workflow" end time: Nov 05 17:10 “Œ‹ (•W€)
+"zoom_workflow" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/103 Testing: display_overlays
+26/103 Test: display_overlays
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/display_overlay_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_overlays" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+display overlays: editing-mask equivalence and bounded display passed
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"display_overlays" end time: Nov 05 17:10 “Œ‹ (•W€)
+"display_overlays" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/103 Testing: display_overlay_workflow_8_0
+27/103 Test: display_overlay_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/display_overlay_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_overlay_workflow_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.28 sec
+----------------------------------------------------------
+Test Passed.
+"display_overlay_workflow_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"display_overlay_workflow_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+28/103 Testing: display_overlay_workflow_8_1
+28/103 Test: display_overlay_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/display_overlay_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_overlay_workflow_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.25 sec
+----------------------------------------------------------
+Test Passed.
+"display_overlay_workflow_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"display_overlay_workflow_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+29/103 Testing: display_overlay_workflow_16_0
+29/103 Test: display_overlay_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/display_overlay_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_overlay_workflow_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.22 sec
+----------------------------------------------------------
+Test Passed.
+"display_overlay_workflow_16_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"display_overlay_workflow_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+30/103 Testing: display_overlay_workflow_16_1
+30/103 Test: display_overlay_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/display_overlay_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"display_overlay_workflow_16_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.24 sec
+----------------------------------------------------------
+Test Passed.
+"display_overlay_workflow_16_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"display_overlay_workflow_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+31/103 Testing: grid_rendering
+31/103 Test: grid_rendering
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/grid_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"grid_rendering" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+grid geometry and raster passed
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"grid_rendering" end time: Nov 05 17:10 “Œ‹ (•W€)
+"grid_rendering" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/103 Testing: grid_workflow_8_0
+32/103 Test: grid_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/grid_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"grid_workflow_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.50 sec
+----------------------------------------------------------
+Test Passed.
+"grid_workflow_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"grid_workflow_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+33/103 Testing: grid_workflow_8_1
+33/103 Test: grid_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/grid_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"grid_workflow_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.48 sec
+----------------------------------------------------------
+Test Passed.
+"grid_workflow_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"grid_workflow_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+34/103 Testing: grid_workflow_16_0
+34/103 Test: grid_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/grid_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"grid_workflow_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.46 sec
+----------------------------------------------------------
+Test Passed.
+"grid_workflow_16_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"grid_workflow_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+35/103 Testing: grid_workflow_16_1
+35/103 Test: grid_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/grid_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"grid_workflow_16_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.44 sec
+----------------------------------------------------------
+Test Passed.
+"grid_workflow_16_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"grid_workflow_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+36/103 Testing: background_processing
+36/103 Test: background_processing
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/background_processing_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"background_processing" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Background processing passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"background_processing" end time: Nov 05 17:10 “Œ‹ (•W€)
+"background_processing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/103 Testing: webp_save_failure
+42/103 Test: webp_save_failure
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/webp_save_failure_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"webp_save_failure" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+WebP write/flush/close/replacement failure and retry passed
+<end of output>
+Test time =   1.65 sec
+----------------------------------------------------------
+Test Passed.
+"webp_save_failure" end time: Nov 05 17:10 “Œ‹ (•W€)
+"webp_save_failure" time elapsed: 00:00:01
+----------------------------------------------------------
+
+43/103 Testing: pixel_analysis
+43/103 Test: pixel_analysis
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/pixel_analysis_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"pixel_analysis" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+pixel analysis: HLS/YCbCr, native values, channel tiles, histograms and statistics passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"pixel_analysis" end time: Nov 05 17:10 “Œ‹ (•W€)
+"pixel_analysis" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/103 Testing: analysis_workflow_8_0
+44/103 Test: analysis_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/analysis_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"analysis_workflow_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.61 sec
+----------------------------------------------------------
+Test Passed.
+"analysis_workflow_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"analysis_workflow_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+45/103 Testing: analysis_workflow_8_1
+45/103 Test: analysis_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/analysis_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"analysis_workflow_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.57 sec
+----------------------------------------------------------
+Test Passed.
+"analysis_workflow_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"analysis_workflow_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+46/103 Testing: analysis_workflow_16_0
+46/103 Test: analysis_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/analysis_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"analysis_workflow_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.58 sec
+----------------------------------------------------------
+Test Passed.
+"analysis_workflow_16_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"analysis_workflow_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+47/103 Testing: analysis_workflow_16_1
+47/103 Test: analysis_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/analysis_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"analysis_workflow_16_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.59 sec
+----------------------------------------------------------
+Test Passed.
+"analysis_workflow_16_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"analysis_workflow_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+48/103 Testing: image_filters
+48/103 Test: image_filters
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_filters" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+filters: precision, alpha, kernels, tile halos, history and safety passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"image_filters" end time: Nov 05 17:10 “Œ‹ (•W€)
+"image_filters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/103 Testing: filter_workflow_8_0
+49/103 Test: filter_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"filter_workflow_8_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   3.81 sec
+----------------------------------------------------------
+Test Passed.
+"filter_workflow_8_0" end time: Nov 05 17:10 “Œ‹ (•W€)
+"filter_workflow_8_0" time elapsed: 00:00:03
+----------------------------------------------------------
+
+50/103 Testing: filter_workflow_8_1
+50/103 Test: filter_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"filter_workflow_8_1" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   3.76 sec
+----------------------------------------------------------
+Test Passed.
+"filter_workflow_8_1" end time: Nov 05 17:10 “Œ‹ (•W€)
+"filter_workflow_8_1" time elapsed: 00:00:03
+----------------------------------------------------------
+
+51/103 Testing: filter_workflow_16_0
+51/103 Test: filter_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"filter_workflow_16_0" start time: Nov 05 17:10 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   3.76 sec
+----------------------------------------------------------
+Test Passed.
+"filter_workflow_16_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"filter_workflow_16_0" time elapsed: 00:00:03
+----------------------------------------------------------
+
+52/103 Testing: filter_workflow_16_1
+52/103 Test: filter_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/filter_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"filter_workflow_16_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   3.80 sec
+----------------------------------------------------------
+Test Passed.
+"filter_workflow_16_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"filter_workflow_16_1" time elapsed: 00:00:03
+----------------------------------------------------------
+
+53/103 Testing: image_composite
+53/103 Test: image_composite
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/composite_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_composite" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+composite precision, tiles, history, conversion: passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"image_composite" end time: Nov 05 17:11 “Œ‹ (•W€)
+"image_composite" time elapsed: 00:00:00
+----------------------------------------------------------
+
+54/103 Testing: composite_workflow_8_0
+54/103 Test: composite_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/composite_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"composite_workflow_8_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.18 sec
+----------------------------------------------------------
+Test Passed.
+"composite_workflow_8_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"composite_workflow_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+55/103 Testing: composite_workflow_8_1
+55/103 Test: composite_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/composite_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"composite_workflow_8_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.13 sec
+----------------------------------------------------------
+Test Passed.
+"composite_workflow_8_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"composite_workflow_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+56/103 Testing: composite_workflow_16_0
+56/103 Test: composite_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/composite_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"composite_workflow_16_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.13 sec
+----------------------------------------------------------
+Test Passed.
+"composite_workflow_16_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"composite_workflow_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+57/103 Testing: composite_workflow_16_1
+57/103 Test: composite_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/composite_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"composite_workflow_16_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.13 sec
+----------------------------------------------------------
+Test Passed.
+"composite_workflow_16_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"composite_workflow_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+58/103 Testing: rotated_crop
+58/103 Test: rotated_crop
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/rotated_crop_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"rotated_crop" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+rotated crop: exact axes, bicubic/alpha, preview, geometry, PNG/ICC and history protection passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"rotated_crop" end time: Nov 05 17:11 “Œ‹ (•W€)
+"rotated_crop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+59/103 Testing: rotated_crop_workflow_8_0
+59/103 Test: rotated_crop_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/rotated_crop_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"rotated_crop_workflow_8_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.76 sec
+----------------------------------------------------------
+Test Passed.
+"rotated_crop_workflow_8_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"rotated_crop_workflow_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+60/103 Testing: rotated_crop_workflow_8_1
+60/103 Test: rotated_crop_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/rotated_crop_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"rotated_crop_workflow_8_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.72 sec
+----------------------------------------------------------
+Test Passed.
+"rotated_crop_workflow_8_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"rotated_crop_workflow_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+61/103 Testing: rotated_crop_workflow_16_0
+61/103 Test: rotated_crop_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/rotated_crop_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"rotated_crop_workflow_16_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.71 sec
+----------------------------------------------------------
+Test Passed.
+"rotated_crop_workflow_16_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"rotated_crop_workflow_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+62/103 Testing: rotated_crop_workflow_16_1
+62/103 Test: rotated_crop_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/rotated_crop_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"rotated_crop_workflow_16_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.71 sec
+----------------------------------------------------------
+Test Passed.
+"rotated_crop_workflow_16_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"rotated_crop_workflow_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+63/103 Testing: advanced_painting
+63/103 Test: advanced_painting
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/advanced_painting_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"advanced_painting" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+advanced painting: buildup, spray, frozen restoration, alpha, preview, history and PNG passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"advanced_painting" end time: Nov 05 17:11 “Œ‹ (•W€)
+"advanced_painting" time elapsed: 00:00:00
+----------------------------------------------------------
+
+64/103 Testing: advanced_painting_workflow_8_0
+64/103 Test: advanced_painting_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/advanced_painting_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"advanced_painting_workflow_8_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.64 sec
+----------------------------------------------------------
+Test Passed.
+"advanced_painting_workflow_8_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"advanced_painting_workflow_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+65/103 Testing: advanced_painting_workflow_8_1
+65/103 Test: advanced_painting_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/advanced_painting_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"advanced_painting_workflow_8_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.59 sec
+----------------------------------------------------------
+Test Passed.
+"advanced_painting_workflow_8_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"advanced_painting_workflow_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+66/103 Testing: advanced_painting_workflow_16_0
+66/103 Test: advanced_painting_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/advanced_painting_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"advanced_painting_workflow_16_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.59 sec
+----------------------------------------------------------
+Test Passed.
+"advanced_painting_workflow_16_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"advanced_painting_workflow_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+67/103 Testing: advanced_painting_workflow_16_1
+67/103 Test: advanced_painting_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/advanced_painting_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"advanced_painting_workflow_16_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.63 sec
+----------------------------------------------------------
+Test Passed.
+"advanced_painting_workflow_16_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"advanced_painting_workflow_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+68/103 Testing: painting
+68/103 Test: painting
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/painting_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"painting" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+painting: stroke coverage, source-over, preview, selection barriers, PNG/ICC, history and failure protection passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"painting" end time: Nov 05 17:11 “Œ‹ (•W€)
+"painting" time elapsed: 00:00:00
+----------------------------------------------------------
+
+69/103 Testing: painting_workflow_8_0
+69/103 Test: painting_workflow_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/painting_workflow_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"painting_workflow_8_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.67 sec
+----------------------------------------------------------
+Test Passed.
+"painting_workflow_8_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"painting_workflow_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+70/103 Testing: painting_workflow_8_1
+70/103 Test: painting_workflow_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/painting_workflow_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"painting_workflow_8_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.63 sec
+----------------------------------------------------------
+Test Passed.
+"painting_workflow_8_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"painting_workflow_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+71/103 Testing: painting_workflow_16_0
+71/103 Test: painting_workflow_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/painting_workflow_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"painting_workflow_16_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.64 sec
+----------------------------------------------------------
+Test Passed.
+"painting_workflow_16_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"painting_workflow_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+72/103 Testing: painting_workflow_16_1
+72/103 Test: painting_workflow_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/painting_workflow_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"painting_workflow_16_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.65 sec
+----------------------------------------------------------
+Test Passed.
+"painting_workflow_16_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"painting_workflow_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+73/103 Testing: paint_colors
+73/103 Test: paint_colors
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/paint_colors_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"paint_colors" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+paint colors: original RGB, transparent pixels, exact 8/16-bit conversion, swap/reset passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"paint_colors" end time: Nov 05 17:11 “Œ‹ (•W€)
+"paint_colors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+74/103 Testing: eyedropper_8_0
+74/103 Test: eyedropper_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/eyedropper_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"eyedropper_8_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.70 sec
+----------------------------------------------------------
+Test Passed.
+"eyedropper_8_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"eyedropper_8_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+75/103 Testing: eyedropper_8_1
+75/103 Test: eyedropper_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/eyedropper_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"eyedropper_8_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.69 sec
+----------------------------------------------------------
+Test Passed.
+"eyedropper_8_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"eyedropper_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+76/103 Testing: eyedropper_16_0
+76/103 Test: eyedropper_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/eyedropper_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"eyedropper_16_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.69 sec
+----------------------------------------------------------
+Test Passed.
+"eyedropper_16_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"eyedropper_16_0" time elapsed: 00:00:01
+----------------------------------------------------------
+
+77/103 Testing: eyedropper_16_1
+77/103 Test: eyedropper_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/eyedropper_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"eyedropper_16_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.68 sec
+----------------------------------------------------------
+Test Passed.
+"eyedropper_16_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"eyedropper_16_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+78/103 Testing: selection_operations
+78/103 Test: selection_operations
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/selection_operations_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"selection_operations" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+selection operations: flood/global, 8/16bit alpha, boolean masks, correction and crop history passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"selection_operations" end time: Nov 05 17:11 “Œ‹ (•W€)
+"selection_operations" time elapsed: 00:00:00
+----------------------------------------------------------
+
+79/103 Testing: similar_selection_8_0
+79/103 Test: similar_selection_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/similar_selection_test.exe" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"similar_selection_8_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.96 sec
+----------------------------------------------------------
+Test Passed.
+"similar_selection_8_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"similar_selection_8_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+80/103 Testing: similar_selection_8_1
+80/103 Test: similar_selection_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/similar_selection_test.exe" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"similar_selection_8_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.95 sec
+----------------------------------------------------------
+Test Passed.
+"similar_selection_8_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"similar_selection_8_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+81/103 Testing: similar_selection_16_0
+81/103 Test: similar_selection_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/similar_selection_test.exe" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"similar_selection_16_0" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.93 sec
+----------------------------------------------------------
+Test Passed.
+"similar_selection_16_0" end time: Nov 05 17:11 “Œ‹ (•W€)
+"similar_selection_16_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+82/103 Testing: similar_selection_16_1
+82/103 Test: similar_selection_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/similar_selection_test.exe" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"similar_selection_16_1" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.94 sec
+----------------------------------------------------------
+Test Passed.
+"similar_selection_16_1" end time: Nov 05 17:11 “Œ‹ (•W€)
+"similar_selection_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+83/103 Testing: selection_mask
+83/103 Test: selection_mask
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/selection_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"selection_mask" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+selection: coverage, copy, histogram, adjustment, crop, PNG and metadata history passed
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"selection_mask" end time: Nov 05 17:11 “Œ‹ (•W€)
+"selection_mask" time elapsed: 00:00:00
+----------------------------------------------------------
+
+84/103 Testing: document_workflow
+84/103 Test: document_workflow
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/document_workflow_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"document_workflow" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.44 sec
+----------------------------------------------------------
+Test Passed.
+"document_workflow" end time: Nov 05 17:11 “Œ‹ (•W€)
+"document_workflow" time elapsed: 00:00:01
+----------------------------------------------------------
+
+85/103 Testing: tile_rendering
+85/103 Test: tile_rendering
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/tile_render_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"tile_rendering" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+tile rendering: 5 scales, opaque and translucent passed
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"tile_rendering" end time: Nov 05 17:11 “Œ‹ (•W€)
+"tile_rendering" time elapsed: 00:00:00
+----------------------------------------------------------
+
+86/103 Testing: jpeg_preview
+86/103 Test: jpeg_preview
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/jpeg_preview_test.exe" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/jpeg-preview-ctest.jpg"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"jpeg_preview" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"jpeg_preview" end time: Nov 05 17:11 “Œ‹ (•W€)
+"jpeg_preview" time elapsed: 00:00:00
+----------------------------------------------------------
+
+87/103 Testing: image_history
+87/103 Test: image_history
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_tests.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"image_history" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"image_history" end time: Nov 05 17:11 “Œ‹ (•W€)
+"image_history" time elapsed: 00:00:00
+----------------------------------------------------------
+
+88/103 Testing: recent_files_workflow
+88/103 Test: recent_files_workflow
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/recent_files.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/recent_files_workflow_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"recent_files_workflow" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Recent file menu, success/failure events, controls and restart persistence verified
+<end of output>
+Test time =   1.98 sec
+----------------------------------------------------------
+Test Passed.
+"recent_files_workflow" end time: Nov 05 17:11 “Œ‹ (•W€)
+"recent_files_workflow" time elapsed: 00:00:01
+----------------------------------------------------------
+
+89/103 Testing: app_settings_workflow
+89/103 Test: app_settings_workflow
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/app_settings.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/app_settings_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"app_settings_workflow" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Settings persisted across processes; document defaults and session values verified
+<end of output>
+Test time =   1.32 sec
+----------------------------------------------------------
+Test Passed.
+"app_settings_workflow" end time: Nov 05 17:11 “Œ‹ (•W€)
+"app_settings_workflow" time elapsed: 00:00:01
+----------------------------------------------------------
+
+90/103 Testing: png_clipboard_decode
+90/103 Test: png_clipboard_decode
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/png_clipboard.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/png_clipboard_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"png_clipboard_decode" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+PNG file/memory/paste checks: 52 formats plus malformed inputs passed
+<end of output>
+Test time =   1.69 sec
+----------------------------------------------------------
+Test Passed.
+"png_clipboard_decode" end time: Nov 05 17:11 “Œ‹ (•W€)
+"png_clipboard_decode" time elapsed: 00:00:01
+----------------------------------------------------------
+
+91/103 Testing: png_animation_guard
+91/103 Test: png_animation_guard
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/png_animation.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/png_animation_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"png_animation_guard" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+APNG rejection and static preservation: 15 pixel formats passed
+<end of output>
+Test time =   6.63 sec
+----------------------------------------------------------
+Test Passed.
+"png_animation_guard" end time: Nov 05 17:11 “Œ‹ (•W€)
+"png_animation_guard" time elapsed: 00:00:06
+----------------------------------------------------------
+
+92/103 Testing: selection_panel
+92/103 Test: selection_panel
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/selection_panel.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/selection_panel_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"selection_panel" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+selection panel: 8/16-bit opaque/alpha workflows passed
+<end of output>
+Test time =   8.23 sec
+----------------------------------------------------------
+Test Passed.
+"selection_panel" end time: Nov 05 17:11 “Œ‹ (•W€)
+"selection_panel" time elapsed: 00:00:08
+----------------------------------------------------------
+
+93/103 Testing: gray_icc
+93/103 Test: gray_icc
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/gray_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_tests.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"gray_icc" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+gray ICC: 12 depth/profile/alpha combinations and mismatched ICC passed
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"gray_icc" end time: Nov 05 17:11 “Œ‹ (•W€)
+"gray_icc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+94/103 Testing: wallpaper_color
+94/103 Test: wallpaper_color
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/wallpaper_color.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/desktop_tools_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"wallpaper_color" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Wallpaper ICC and alpha independently verified: 8 outputs; system settings untouched
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"wallpaper_color" end time: Nov 05 17:11 “Œ‹ (•W€)
+"wallpaper_color" time elapsed: 00:00:00
+----------------------------------------------------------
+
+95/103 Testing: resolution_metadata
+95/103 Test: resolution_metadata
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/resolution.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/resolution_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"resolution_metadata" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Independent resolution metadata checks passed: 39 cases
+<end of output>
+Test time =   1.25 sec
+----------------------------------------------------------
+Test Passed.
+"resolution_metadata" end time: Nov 05 17:11 “Œ‹ (•W€)
+"resolution_metadata" time elapsed: 00:00:01
+----------------------------------------------------------
+
+96/103 Testing: tiff_roundtrip
+96/103 Test: tiff_roundtrip
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/tiff_roundtrip.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_tests.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"tiff_roundtrip" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"tiff_roundtrip" end time: Nov 05 17:11 “Œ‹ (•W€)
+"tiff_roundtrip" time elapsed: 00:00:00
+----------------------------------------------------------
+
+97/103 Testing: bmp_jpeg
+97/103 Test: bmp_jpeg
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/bmp_jpeg.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_tests.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"bmp_jpeg" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.58 sec
+----------------------------------------------------------
+Test Passed.
+"bmp_jpeg" end time: Nov 05 17:11 “Œ‹ (•W€)
+"bmp_jpeg" time elapsed: 00:00:00
+----------------------------------------------------------
+
+98/103 Testing: png_indexed_save
+98/103 Test: png_indexed_save
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/png_indexed_save.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/png_indexed_save_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"png_indexed_save" start time: Nov 05 17:11 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Indexed defaults, settings, failure and GUI Save: 64 outputs passed
+<end of output>
+Test time =   6.43 sec
+----------------------------------------------------------
+Test Passed.
+"png_indexed_save" end time: Nov 05 17:12 “Œ‹ (•W€)
+"png_indexed_save" time elapsed: 00:00:06
+----------------------------------------------------------
+
+99/103 Testing: gif_color
+99/103 Test: gif_color
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/gif_color.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/gif_color_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"gif_color" start time: Nov 05 17:12 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+GIF/PNG-8 ICC, color and alpha: 396 outputs passed
+<end of output>
+Test time =   2.09 sec
+----------------------------------------------------------
+Test Passed.
+"gif_color" end time: Nov 05 17:12 “Œ‹ (•W€)
+"gif_color" time elapsed: 00:00:02
+----------------------------------------------------------
+
+100/103 Testing: indexed_transparency
+100/103 Test: indexed_transparency
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/indexed_transparency.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_transparency_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"indexed_transparency" start time: Nov 05 17:12 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+Independent indexed transparency checks: 144 exports passed
+<end of output>
+Test time =   0.67 sec
+----------------------------------------------------------
+Test Passed.
+"indexed_transparency" end time: Nov 05 17:12 “Œ‹ (•W€)
+"indexed_transparency" time elapsed: 00:00:00
+----------------------------------------------------------
+
+101/103 Testing: exif_orientation
+101/103 Test: exif_orientation
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/orientation.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_tests.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"exif_orientation" start time: Nov 05 17:12 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+C:\Users\kenta\Dropbox\2026å¹´\ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º\Aldibas\src\tests\orientation.py:74: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  assert actual==list(plane.getdata()),(endian,tag,c)
+<end of output>
+Test time =   2.52 sec
+----------------------------------------------------------
+Test Passed.
+"exif_orientation" end time: Nov 05 17:12 “Œ‹ (•W€)
+"exif_orientation" time elapsed: 00:00:02
+----------------------------------------------------------
+
+102/103 Testing: png_roundtrip
+102/103 Test: png_roundtrip
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/png_roundtrip.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_tests.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"png_roundtrip" start time: Nov 05 17:12 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+PNGã®ãƒ‡ãƒ¼ã‚¿ãŒé€”åˆ‡ã‚Œã¦ã„ã¾ã™ã€‚
+ä¿å­˜å…ˆã‚’ç½®ãæ›ãˆã‚‰ã‚Œã¾ã›ã‚“ã€‚ (0x80070005)
+<end of output>
+Test time =   1.01 sec
+----------------------------------------------------------
+Test Passed.
+"png_roundtrip" end time: Nov 05 17:12 “Œ‹ (•W€)
+"png_roundtrip" time elapsed: 00:00:01
+----------------------------------------------------------
+
+103/103 Testing: window_workflow
+103/103 Test: window_workflow
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026å¹´/ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢é–‹ç™º/Aldibas/src/tests/png_roundtrip.py" "--window" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/window_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"window_workflow" start time: Nov 05 17:12 “Œ‹ (•W€)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.66 sec
+----------------------------------------------------------
+Test Passed.
+"window_workflow" end time: Nov 05 17:12 “Œ‹ (•W€)
+"window_workflow" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Nov 05 17:12 “Œ‹ (•W€)

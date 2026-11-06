@@ -1,0 +1,908 @@
+{
+  "sha256": "9f65c42437f6658bd5746ae66ba09d190d5b14d83e256051d3cf6f14e4f540e3",
+  "menus": [
+    {
+      "name": "COLORCNV",
+      "language": 0,
+      "items": [
+        {
+          "command": null,
+          "text": "対象色(&C)",
+          "children": [
+            {
+              "command": 730,
+              "text": "RGB"
+            },
+            {
+              "command": 731,
+              "text": "RGB:  R  赤"
+            },
+            {
+              "command": 732,
+              "text": "RGB:  G  緑"
+            },
+            {
+              "command": 733,
+              "text": "RGB:  B  青"
+            },
+            {
+              "command": 734,
+              "text": "HLS:  H  色相"
+            },
+            {
+              "command": 735,
+              "text": "HLS:  L  明度"
+            },
+            {
+              "command": 736,
+              "text": "HLS:  S  彩度"
+            },
+            {
+              "command": 737,
+              "text": "YCbCr:Y  輝度"
+            },
+            {
+              "command": 738,
+              "text": "YCbCr:Cb 色差(青)"
+            },
+            {
+              "command": 739,
+              "text": "YCbCr:Cr 色差(赤)"
+            }
+          ]
+        },
+        {
+          "command": null,
+          "text": "色調整(&T)",
+          "children": [
+            {
+              "command": 123,
+              "text": "明るさ/コントラスト"
+            },
+            {
+              "command": 124,
+              "text": "ガンマ補正"
+            },
+            {
+              "command": 125,
+              "text": "色合い"
+            },
+            {
+              "command": 126,
+              "text": "色の濃さ"
+            },
+            {
+              "command": 127,
+              "text": "カスタム"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DIBASWIN",
+      "language": 0,
+      "items": [
+        {
+          "command": null,
+          "text": "ﾌｧｲﾙ(&F)",
+          "children": [
+            {
+              "command": 102,
+              "text": "新規(&N)...\tCtrl+N"
+            },
+            {
+              "command": 103,
+              "text": "開く(&O)...\tCtrl+O"
+            },
+            {
+              "command": 104,
+              "text": "閉じる(&C)\tCtrl+F4"
+            },
+            {
+              "command": 105,
+              "text": "上書き保存(&S)\tCtrl+S"
+            },
+            {
+              "command": 107,
+              "text": "名前を付けて保存(&A)..."
+            },
+            {
+              "command": 106,
+              "text": "ﾊﾟﾗﾒｰﾀを変更して保存(&Q)..."
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 109,
+              "text": "ｽｸﾘｰﾝ ｷｬﾌﾟﾁｬｰ(&R)..."
+            },
+            {
+              "command": 110,
+              "text": "ｸﾘｯﾌﾟﾎﾞｰﾄﾞを開く(&V)"
+            },
+            {
+              "command": 111,
+              "text": "ｸﾘｯﾌﾟﾎﾞｰﾄﾞに保存(&B)"
+            },
+            {
+              "command": null,
+              "text": "TWAIN(&T)...",
+              "children": [
+                {
+                  "command": 112,
+                  "text": "ソース選択(&S)...\tShift+Ctrl+T"
+                },
+                {
+                  "command": 113,
+                  "text": "実行(&G)...\tCtrl+T"
+                }
+              ]
+            },
+            {
+              "command": 114,
+              "text": "壁紙にする(&W)"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 115,
+              "text": "終了(&X)"
+            }
+          ]
+        },
+        {
+          "command": null,
+          "text": "編集(&E)",
+          "children": [
+            {
+              "command": 116,
+              "text": "アンドゥ(&U)\tCtrl+Z"
+            },
+            {
+              "command": 117,
+              "text": "アンドゥの取り消し(&R)\tShift+Ctrl+Z"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 118,
+              "text": "画像全体のコピー(&D)"
+            },
+            {
+              "command": 119,
+              "text": "表示画像の切り出し(&I)"
+            },
+            {
+              "command": 120,
+              "text": "選択領域の切り出し(&C)"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 122,
+              "text": "選択領域解除\tCtrl+Del"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": null,
+              "text": "色調整(&L)...",
+              "children": [
+                {
+                  "command": 123,
+                  "text": "明るさ/コントラスト\tCtrl+B"
+                },
+                {
+                  "command": 124,
+                  "text": "ガンマ補正"
+                },
+                {
+                  "command": 125,
+                  "text": "色合い"
+                },
+                {
+                  "command": 126,
+                  "text": "色の濃さ"
+                },
+                {
+                  "command": 127,
+                  "text": "カスタム"
+                }
+              ]
+            },
+            {
+              "command": null,
+              "text": "減色(&Q)...",
+              "children": [
+                {
+                  "command": 129,
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 130,
+              "text": "左右反転(&H)"
+            },
+            {
+              "command": 131,
+              "text": "上下反転(&V)"
+            },
+            {
+              "command": 132,
+              "text": "サイズ変更(&S)..."
+            },
+            {
+              "command": null,
+              "text": "回転(&T)...",
+              "children": [
+                {
+                  "command": 134,
+                  "text": "右まわり90度(&R)"
+                },
+                {
+                  "command": 136,
+                  "text": "左まわり90度(&L)"
+                },
+                {
+                  "command": 135,
+                  "text": "180度(&T)"
+                },
+                {
+                  "command": 133,
+                  "text": "角度指定(&A)..."
+                }
+              ]
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 138,
+              "text": "ｱﾝﾄﾞｩ領域解放(&F)"
+            },
+            {
+              "command": 139,
+              "text": "全ｳｨﾝﾄﾞｳのｱﾝﾄﾞｩ領域解放"
+            }
+          ]
+        },
+        {
+          "command": null,
+          "text": "表示(&V)",
+          "children": [
+            {
+              "command": 141,
+              "text": "ｳｨﾝﾄﾞｳｻｲｽﾞの自動調整(&A)\tCtrl+A"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": null,
+              "text": "拡大率(&Z)...",
+              "children": [
+                {
+                  "command": 145,
+                  "text": "   6%"
+                },
+                {
+                  "command": 146,
+                  "text": "  13%"
+                },
+                {
+                  "command": 147,
+                  "text": "  25%"
+                },
+                {
+                  "command": 148,
+                  "text": "  50%"
+                },
+                {
+                  "command": 149,
+                  "text": "  75%"
+                },
+                {
+                  "command": 150,
+                  "text": " 100%"
+                },
+                {
+                  "command": 151,
+                  "text": " 133%"
+                },
+                {
+                  "command": 152,
+                  "text": " 150%"
+                },
+                {
+                  "command": 153,
+                  "text": " 200%"
+                },
+                {
+                  "command": 154,
+                  "text": " 300%"
+                },
+                {
+                  "command": 155,
+                  "text": " 400%"
+                },
+                {
+                  "command": 156,
+                  "text": " 800%"
+                },
+                {
+                  "command": 157,
+                  "text": "1600%"
+                }
+              ]
+            },
+            {
+              "command": 142,
+              "text": "ズームイン\tCtrl+I"
+            },
+            {
+              "command": 143,
+              "text": "ズームアウト\tShift+Ctrl+I"
+            },
+            {
+              "command": 177,
+              "text": "100% <-> 800% 切り替え\tCtrl+Q"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": null,
+              "text": "表示対象(&D)...",
+              "children": [
+                {
+                  "command": 158,
+                  "text": "通常表示\tCtrl+0"
+                },
+                {
+                  "command": 159,
+                  "text": "RGB:  R(赤)\tCtrl+1"
+                },
+                {
+                  "command": 160,
+                  "text": "RGB:  G(緑)\tCtrl+2"
+                },
+                {
+                  "command": 161,
+                  "text": "RGB:  B(青)\tCtrl+3"
+                },
+                {
+                  "command": 162,
+                  "text": "HLS:  H(色相)\tCtrl+4"
+                },
+                {
+                  "command": 163,
+                  "text": "HLS:  L(明度)\tCtrl+5"
+                },
+                {
+                  "command": 164,
+                  "text": "HLS:  S(彩度)\tCtrl+6"
+                },
+                {
+                  "command": 165,
+                  "text": "YCbCr:Y(輝度)\tCtrl+7"
+                },
+                {
+                  "command": 166,
+                  "text": "YCbCr:Cb(色差青)\tCtrl+8"
+                },
+                {
+                  "command": 167,
+                  "text": "YCbCr:Cr(色差赤)\tCtrl+9"
+                },
+                {
+                  "command": 168,
+                  "text": "マスク表示\tShift+1"
+                },
+                {
+                  "command": 169,
+                  "text": "マスク画像\tShift+2"
+                }
+              ]
+            },
+            {
+              "command": 171,
+              "text": "選択領域境界線の表示(&V)\tF5"
+            },
+            {
+              "command": 172,
+              "text": "拡大時に枠線表示(&G)"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 173,
+              "text": "画像情報(&I)\tCtrl+D"
+            },
+            {
+              "command": 174,
+              "text": "RGBヒストグラム(&H)\tF3"
+            },
+            {
+              "command": 175,
+              "text": "ピクセル情報(&X)\tF2"
+            },
+            {
+              "command": 184,
+              "text": "色パレット(&P)\tF7"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 178,
+              "text": "ﾌﾙｻｲｽﾞ表示\tShift+F9"
+            },
+            {
+              "command": 180,
+              "text": "ﾂｰﾙﾊﾞｰ\tF9"
+            },
+            {
+              "command": 181,
+              "text": "ｽﾃｰﾀｽﾊﾞｰ\tF8"
+            }
+          ]
+        },
+        {
+          "command": null,
+          "text": "ﾌｨﾙﾀ(&L)",
+          "children": [
+            {
+              "command": 0,
+              "text": ""
+            }
+          ]
+        },
+        {
+          "command": null,
+          "text": "ﾂｰﾙ(&T)",
+          "children": [
+            {
+              "command": 800,
+              "text": "ﾂｰﾙ:なにもしない(&N)"
+            },
+            {
+              "command": 801,
+              "text": "ﾂｰﾙ:ズーム(&Z)"
+            },
+            {
+              "command": 802,
+              "text": "ﾂｰﾙ:領域の設定(&A)"
+            },
+            {
+              "command": 803,
+              "text": "ﾂｰﾙ:画像の合成(&C)"
+            },
+            {
+              "command": 804,
+              "text": "ﾂｰﾙ:トリミング(&T)"
+            },
+            {
+              "command": 805,
+              "text": "ﾂｰﾙ:ペン(&P)"
+            },
+            {
+              "command": 806,
+              "text": "ﾂｰﾙ:スポイト(&S)"
+            }
+          ]
+        },
+        {
+          "command": null,
+          "text": "設定(&O)",
+          "children": [
+            {
+              "command": 185,
+              "text": "アンドゥバッファ数(&U)..."
+            },
+            {
+              "command": 186,
+              "text": "保存設定(&S)..."
+            },
+            {
+              "command": 187,
+              "text": "ファイルヒストリ(&H)..."
+            },
+            {
+              "command": 194,
+              "text": "壁紙の設定(&W)..."
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 188,
+              "text": "モニター補正(&R)..."
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 191,
+              "text": "ﾒｲﾝ ｳｨﾝﾄﾞｳ ﾌｫﾝﾄ(&M)..."
+            },
+            {
+              "command": 192,
+              "text": "その他のｳｨﾝﾄﾞｳ ﾌｫﾝﾄ(&O)..."
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 193,
+              "text": "Susieプラグイン(&P)..."
+            }
+          ]
+        },
+        {
+          "command": null,
+          "text": "ｳｨﾝﾄﾞｳ(&W)",
+          "children": [
+            {
+              "command": 197,
+              "text": "すべてクローズ(&C)"
+            },
+            {
+              "command": 198,
+              "text": "すべてアイコン化(&I)"
+            },
+            {
+              "command": 199,
+              "text": "画像ウィンドウの複製(&D)\tCtrl+W"
+            }
+          ]
+        },
+        {
+          "command": null,
+          "text": "ﾍﾙﾌﾟ(&H)",
+          "children": [
+            {
+              "command": 202,
+              "text": "目次(&C)\tCtrl+F1"
+            },
+            {
+              "command": 203,
+              "text": "ヘルプについて"
+            },
+            {
+              "command": 0,
+              "text": ""
+            },
+            {
+              "command": 205,
+              "text": "バージョン情報(&A)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "accelerators": [
+    {
+      "name": "DIBASWIN",
+      "language": 0,
+      "items": [
+        {
+          "flags": 1,
+          "key": 65,
+          "command": 141
+        },
+        {
+          "flags": 9,
+          "key": 65,
+          "command": 141
+        },
+        {
+          "flags": 1,
+          "key": 66,
+          "command": 123
+        },
+        {
+          "flags": 9,
+          "key": 66,
+          "command": 123
+        },
+        {
+          "flags": 1,
+          "key": 68,
+          "command": 173
+        },
+        {
+          "flags": 9,
+          "key": 68,
+          "command": 173
+        },
+        {
+          "flags": 1,
+          "key": 73,
+          "command": 142
+        },
+        {
+          "flags": 9,
+          "key": 73,
+          "command": 142
+        },
+        {
+          "flags": 5,
+          "key": 73,
+          "command": 143
+        },
+        {
+          "flags": 13,
+          "key": 73,
+          "command": 143
+        },
+        {
+          "flags": 9,
+          "key": 76,
+          "command": 140
+        },
+        {
+          "flags": 9,
+          "key": 78,
+          "command": 102
+        },
+        {
+          "flags": 9,
+          "key": 79,
+          "command": 103
+        },
+        {
+          "flags": 1,
+          "key": 81,
+          "command": 177
+        },
+        {
+          "flags": 9,
+          "key": 81,
+          "command": 177
+        },
+        {
+          "flags": 9,
+          "key": 83,
+          "command": 105
+        },
+        {
+          "flags": 9,
+          "key": 84,
+          "command": 113
+        },
+        {
+          "flags": 13,
+          "key": 84,
+          "command": 112
+        },
+        {
+          "flags": 9,
+          "key": 87,
+          "command": 199
+        },
+        {
+          "flags": 9,
+          "key": 90,
+          "command": 116
+        },
+        {
+          "flags": 5,
+          "key": 90,
+          "command": 117
+        },
+        {
+          "flags": 13,
+          "key": 90,
+          "command": 117
+        },
+        {
+          "flags": 9,
+          "key": 48,
+          "command": 158
+        },
+        {
+          "flags": 9,
+          "key": 49,
+          "command": 159
+        },
+        {
+          "flags": 9,
+          "key": 50,
+          "command": 160
+        },
+        {
+          "flags": 9,
+          "key": 51,
+          "command": 161
+        },
+        {
+          "flags": 9,
+          "key": 52,
+          "command": 162
+        },
+        {
+          "flags": 9,
+          "key": 53,
+          "command": 163
+        },
+        {
+          "flags": 9,
+          "key": 54,
+          "command": 164
+        },
+        {
+          "flags": 9,
+          "key": 55,
+          "command": 165
+        },
+        {
+          "flags": 9,
+          "key": 56,
+          "command": 166
+        },
+        {
+          "flags": 9,
+          "key": 57,
+          "command": 167
+        },
+        {
+          "flags": 5,
+          "key": 49,
+          "command": 168
+        },
+        {
+          "flags": 5,
+          "key": 50,
+          "command": 169
+        },
+        {
+          "flags": 9,
+          "key": 96,
+          "command": 158
+        },
+        {
+          "flags": 9,
+          "key": 97,
+          "command": 159
+        },
+        {
+          "flags": 9,
+          "key": 98,
+          "command": 160
+        },
+        {
+          "flags": 9,
+          "key": 99,
+          "command": 161
+        },
+        {
+          "flags": 9,
+          "key": 100,
+          "command": 162
+        },
+        {
+          "flags": 9,
+          "key": 101,
+          "command": 163
+        },
+        {
+          "flags": 9,
+          "key": 102,
+          "command": 164
+        },
+        {
+          "flags": 9,
+          "key": 103,
+          "command": 165
+        },
+        {
+          "flags": 9,
+          "key": 104,
+          "command": 166
+        },
+        {
+          "flags": 9,
+          "key": 105,
+          "command": 167
+        },
+        {
+          "flags": 5,
+          "key": 97,
+          "command": 168
+        },
+        {
+          "flags": 5,
+          "key": 98,
+          "command": 169
+        },
+        {
+          "flags": 9,
+          "key": 46,
+          "command": 122
+        },
+        {
+          "flags": 9,
+          "key": 112,
+          "command": 202
+        },
+        {
+          "flags": 1,
+          "key": 113,
+          "command": 175
+        },
+        {
+          "flags": 1,
+          "key": 114,
+          "command": 174
+        },
+        {
+          "flags": 9,
+          "key": 115,
+          "command": 104
+        },
+        {
+          "flags": 1,
+          "key": 116,
+          "command": 171
+        },
+        {
+          "flags": 9,
+          "key": 117,
+          "command": 201
+        },
+        {
+          "flags": 1,
+          "key": 118,
+          "command": 189
+        },
+        {
+          "flags": 1,
+          "key": 119,
+          "command": 181
+        },
+        {
+          "flags": 1,
+          "key": 120,
+          "command": 180
+        },
+        {
+          "flags": 5,
+          "key": 120,
+          "command": 178
+        },
+        {
+          "flags": 137,
+          "key": 9,
+          "command": 201
+        }
+      ]
+    }
+  ],
+  "note": "Resources only; runtime behavior is not inferred from labels."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "depth": 8,
+    "format": "jpeg",
+    "bytes": 3889,
+    "unicode_path": true,
+    "file_cancel": true,
+    "settings_cancel": true,
+    "color_accept_and_cancel": true
+  },
+  {
+    "depth": 8,
+    "format": "webp",
+    "bytes": 3312,
+    "unicode_path": true,
+    "file_cancel": true,
+    "settings_cancel": true,
+    "color_accept_and_cancel": false
+  },
+  {
+    "depth": 16,
+    "format": "jpeg",
+    "bytes": 3892,
+    "unicode_path": true,
+    "file_cancel": true,
+    "settings_cancel": true,
+    "color_accept_and_cancel": true
+  },
+  {
+    "depth": 16,
+    "format": "webp",
+    "bytes": 3312,
+    "unicode_path": true,
+    "file_cancel": true,
+    "settings_cancel": true,
+    "color_accept_and_cancel": false
+  }
+]

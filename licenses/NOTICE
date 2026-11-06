@@ -1,0 +1,17 @@
+Aldibas
+Copyright (c) 2026 Aldibas Project (Kenichiro Tanaka)
+
+This product was inspired by the usability and tool design of
+Dibas / Dibas32, created by ねたろ. We gratefully acknowledge the
+original author's work in making a lightweight image editor available.
+
+The author's name follows section 9 of the Dibas/Dibas32 v1.04 README.
+This acknowledgement does not imply participation in, supervision of,
+or endorsement of Aldibas by the original author.
+
+Dibas / Dibas32 remains the work of its respective rights holders.
+Aldibas's license does not relicense the original Dibas software.
+
+Third-party components retain their own licenses and notices;
+see THIRD_PARTY_NOTICES.md. See ACKNOWLEDGEMENTS.md for the Japanese
+acknowledgement and LICENSING.md for the scope of Aldibas's license.

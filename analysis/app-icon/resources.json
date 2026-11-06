@@ -1,0 +1,52 @@
+{
+  "source_sha256": "57bfb4bfb3149624390a5c343eb5876fb77464481b88acffd194f69dc7bcaaa4",
+  "group_id": 1,
+  "planes_normalized_by_rc": [
+    0,
+    1
+  ],
+  "entries": [
+    {
+      "size": 16,
+      "bytes": 740,
+      "resource_id": 1,
+      "sha256": "aab59cc87c435193289375928a702069e731918afe39c312f2a37ed88da5c2a5"
+    },
+    {
+      "size": 24,
+      "bytes": 1218,
+      "resource_id": 2,
+      "sha256": "13f48995e6be9756e997f24efb1d61bbe520275085784d6e6f0c2a52ca191da8"
+    },
+    {
+      "size": 32,
+      "bytes": 1752,
+      "resource_id": 3,
+      "sha256": "742acc8f6fe0a9385e3464e35b929fdb47a7bddaa2a9f0f4d136d8c12a9011e0"
+    },
+    {
+      "size": 48,
+      "bytes": 2808,
+      "resource_id": 4,
+      "sha256": "6a27af28f847d5b4db55a4f8642975d0bb160b8ce67d29301cee0bd6731c15a8"
+    },
+    {
+      "size": 64,
+      "bytes": 3841,
+      "resource_id": 5,
+      "sha256": "f05eabcccafa02dd69d92b733e9f4afde5a578b3243730188fff41b946f2e768"
+    },
+    {
+      "size": 128,
+      "bytes": 7849,
+      "resource_id": 6,
+      "sha256": "7db72e266db825e548229bdfb68c59e300b09ee3c026cb79e3da2187d1e6c462"
+    },
+    {
+      "size": 256,
+      "bytes": 2257,
+      "resource_id": 7,
+      "sha256": "91b376285538e233a6cbf8c7c7014209bb7151a85585a7c5cfbba9bc537c9714"
+    }
+  ]
+}

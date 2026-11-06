@@ -1,0 +1,14 @@
+{
+  "binary": "dibas/DIBAS32.EXE",
+  "size": 592928,
+  "sha256": "9f65c42437f6658bd5746ae66ba09d190d5b14d83e256051d3cf6f14e4f540e3",
+  "machine": "0x14c",
+  "image_base": "0x400000",
+  "exported_tab_procedures": [
+    {
+      "name": "@TabCtlWndProc$qqsp6HWND__uiuil",
+      "va": "0x446880"
+    }
+  ],
+  "note": "Addresses are virtual addresses, not file offsets. Original executable is not run."
+}

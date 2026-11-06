@@ -1,0 +1,54 @@
+#pragma once
+#include "core/ImageDocument.h"
+#include "DisplayCorrection.h"
+#include "MonitorProfile.h"
+#include "MonitorProfileChanges.h"
+#include <map>
+#include <windows.h>
+#include <wincodec.h>
+#include <wrl/client.h>
+
+namespace aldibas {
+using Microsoft::WRL::ComPtr;
+void check(HRESULT hr, const char* operation);
+bool isTiffPath(const std::filesystem::path& path);
+bool isJpegPath(const std::filesystem::path& path);
+bool isWebPPath(const std::filesystem::path& path);
+bool isAvifPath(const std::filesystem::path& path);
+void convertGrayToRgb(PngImage& image);
+PngImage prepareCompositeSource(const PngImage& source,const PngImage& destination);
+std::array<BYTE,3> jpegPixel(const BYTE* pixel, int depth, const JpegOptions& options);
+void encodeJpeg(const std::filesystem::path& path,const PngImage& image,const JpegOptions& options);
+// Borrows an empty writable handle; closes only its duplicate, after checked flush/close.
+void encodeJpegHandle(HANDLE output,const PngImage& image,const JpegOptions& options);
+PngImage decodeWebP(const std::filesystem::path& path);
+PngImage decodeAvif(const std::filesystem::path& path);
+void encodeWebP(const std::filesystem::path& path,const PngImage& image,const WebPOptions& options);
+class WicImageIO {
+public:
+    explicit WicImageIO(MonitorProfileLoader loader = loadMonitorProfile,std::shared_ptr<MonitorProfileChanges> changes={}):monitorLoader_(std::move(loader)),monitorChanges_(std::move(changes)){}
+    PngImage decode(IStream* stream);
+    void encodePng(IStream* stream, const PngImage& image, bool interlaced = false);
+    PngImage load(const std::filesystem::path& path);
+    void save(const std::filesystem::path& path, const PngImage& image, bool interlaced = false, const JpegOptions& jpeg = {}, int tiffCompression = 1, const WebPOptions& webp = {}, const IndexedOptions& indexed = {});
+    ComPtr<IWICBitmapSource> displayTile(const PngImage& image, Rect rect, bool premultiply = true,const DisplayCorrection& correction = {});
+    // Screen-only API: exports keep using displayTile's sRGB destination.
+    ComPtr<IWICBitmapSource> screenTile(const PngImage& image,Rect rect,HWND window,bool premultiply=true,const DisplayCorrection& correction={});
+    ComPtr<IWICBitmapSource> screenTile16(const PngImage& image,Rect rect,HWND window,bool premultiply=true,const DisplayCorrection& correction={});
+    std::shared_ptr<const MonitorProfile> screenProfile(HWND window);
+    void invalidateScreenProfiles(){monitorProfiles_.clear();}
+    bool pollScreenProfileChanges();
+private:
+    ComPtr<IWICBitmapSource> displayTileTo(const PngImage&,Rect,bool,const DisplayCorrection&,std::span<const std::uint8_t> outputIcc,bool highPrecision=false);
+    DisplayGamma16 gamma16_;
+    MonitorProfileLoader monitorLoader_;
+    std::shared_ptr<MonitorProfileChanges> monitorChanges_;
+    std::uint64_t monitorGeneration_{};
+    std::map<HMONITOR,std::shared_ptr<const MonitorProfile>> monitorProfiles_;
+    void encodeRaster(IStream*, const PngImage&, bool interlaced, bool tiff, int compression);
+    void encodeBmp(IStream* stream, const PngImage& image);
+    void encodeIndexed(IStream* stream, const PngImage& image, bool gif, const IndexedOptions& options);
+    IWICImagingFactory* factory();
+    ComPtr<IWICImagingFactory> factory_;
+};
+}

@@ -1,0 +1,35 @@
+Start testing: Nov 06 10:10 東京 (標準時)
+----------------------------------------------------------
+1/183 Testing: high_precision_display
+1/183 Test: high_precision_display
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"high_precision_display" start time: Nov 06 10:10 東京 (標準時)
+Output:
+----------------------------------------------------------
+65536-level precision/gamma, dither mean/identity, GPU alpha, pan/zoom, tile seams, stability and reset/resize passed.
+<end of output>
+Test time =   3.56 sec
+----------------------------------------------------------
+Test Passed.
+"high_precision_display" end time: Nov 06 10:10 東京 (標準時)
+"high_precision_display" time elapsed: 00:00:03
+----------------------------------------------------------
+
+170/183 Testing: high_precision_color
+170/183 Test: high_precision_color
+Command: "C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe" "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/high_precision_color.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/high_precision_display_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"high_precision_color" start time: Nov 06 10:10 東京 (標準時)
+Output:
+----------------------------------------------------------
+Native 16-bit ICC and analytic gamma checks passed: 32 conditions; identity codes=65536, nonlinear ICC codes=50911
+<end of output>
+Test time =   2.04 sec
+----------------------------------------------------------
+Test Passed.
+"high_precision_color" end time: Nov 06 10:10 東京 (標準時)
+"high_precision_color" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Nov 06 10:10 東京 (標準時)

@@ -1,0 +1,66 @@
+[
+  {
+    "file": "C:\\Users\\kenta\\Dropbox\\2026\u5e74\\\u30bd\u30d5\u30c8\u30a6\u30a7\u30a2\u958b\u767a\\Aldibas\\Aldibas.exe",
+    "bytes": 1809920,
+    "sha256": "3bea93cd3d9be4ccc2a55953126af4be22aeb57bf7d78d822cc50220782cd384",
+    "runs": [
+      {
+        "hwnd_ms": 57.56890005432069,
+        "working_set": 13549568,
+        "private_bytes": 2191360
+      },
+      {
+        "hwnd_ms": 27.7739999582991,
+        "working_set": 13549568,
+        "private_bytes": 2207744
+      },
+      {
+        "hwnd_ms": 28.00059993751347,
+        "working_set": 13623296,
+        "private_bytes": 2191360
+      },
+      {
+        "hwnd_ms": 28.652400011196733,
+        "working_set": 13619200,
+        "private_bytes": 2191360
+      },
+      {
+        "hwnd_ms": 30.746299889869988,
+        "working_set": 13631488,
+        "private_bytes": 2191360
+      }
+    ]
+  },
+  {
+    "file": "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\Release\\Aldibas.exe",
+    "bytes": 3811840,
+    "sha256": "3fdedba2097c3a9138ebbf5ba840af57f24c22a08786c01ba3c13ee15480f624",
+    "runs": [
+      {
+        "hwnd_ms": 57.09390004631132,
+        "working_set": 13713408,
+        "private_bytes": 2351104
+      },
+      {
+        "hwnd_ms": 30.6737000355497,
+        "working_set": 13623296,
+        "private_bytes": 2334720
+      },
+      {
+        "hwnd_ms": 31.140799983404577,
+        "working_set": 13570048,
+        "private_bytes": 2322432
+      },
+      {
+        "hwnd_ms": 28.603200102224946,
+        "working_set": 13586432,
+        "private_bytes": 2334720
+      },
+      {
+        "hwnd_ms": 27.810200001113117,
+        "working_set": 13582336,
+        "private_bytes": 2342912
+      }
+    ]
+  }
+]

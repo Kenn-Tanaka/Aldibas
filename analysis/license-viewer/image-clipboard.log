@@ -1,0 +1,18 @@
+Start testing: Nov 06 14:24 東京 (標準時)
+----------------------------------------------------------
+169/193 Testing: clipboard_formats
+169/193 Test: clipboard_formats
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/clipboard_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"clipboard_formats" start time: Nov 06 14:24 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"clipboard_formats" end time: Nov 06 14:24 東京 (標準時)
+"clipboard_formats" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 06 14:24 東京 (標準時)

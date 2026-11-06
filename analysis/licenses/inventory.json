@@ -1,0 +1,429 @@
+{
+  "date": "2026-11-06",
+  "executable_sha256": "3fdedba2097c3a9138ebbf5ba840af57f24c22a08786c01ba3c13ee15480f624",
+  "resources": [
+    {
+      "id": 301,
+      "bytes": 1496,
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+      "notice": "LIBWEBP-COPYING.txt",
+      "matches_vendor_file": true
+    },
+    {
+      "id": 302,
+      "bytes": 1436,
+      "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+      "notice": "LIBWEBP-PATENTS.txt",
+      "matches_vendor_file": true
+    },
+    {
+      "id": 303,
+      "bytes": 20415,
+      "sha256": "165abf92cc04b39e80d29cadea7a6a7e8fddf59407d4ad2616507a7ebe8216f9",
+      "notice": "LIBAVIF-LICENSE.txt",
+      "matches_vendor_file": true
+    },
+    {
+      "id": 304,
+      "bytes": 1317,
+      "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+      "notice": "DAV1D-COPYING.txt",
+      "matches_vendor_file": true
+    },
+    {
+      "id": 305,
+      "bytes": 1205,
+      "sha256": "55bd0a44002d9389272d6e1435a75f37c26a06b1a5de8b7019d90ab99fa5c9ae",
+      "notice": "DAV1D-X86INC-LICENSE.txt",
+      "matches_vendor_file": true
+    },
+    {
+      "id": 306,
+      "bytes": 1506,
+      "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+      "notice": "LIBYUV-LICENSE.txt",
+      "matches_vendor_file": true
+    },
+    {
+      "id": 307,
+      "bytes": 1387,
+      "sha256": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495",
+      "notice": "LIBYUV-PATENTS.txt",
+      "matches_vendor_file": true
+    },
+    {
+      "id": 308,
+      "bytes": 179,
+      "sha256": "0c4a51c72a06b3431bb2b750e3b04dbe3694b22e2fcae6e370216424eec56d52",
+      "notice": "LIBYUV-AUTHORS.txt",
+      "matches_vendor_file": true
+    }
+  ],
+  "source_archive_notices": [
+    {
+      "archive": "jpegsrc.v9f.tar.gz",
+      "member": "jpeg-9f/README",
+      "bytes": 18719,
+      "sha256": "7c25493a9f64fed34d01445467341bda77bc1cdbeccbe33558659ef173fb9ff2",
+      "contained_in_rcdata": false
+    },
+    {
+      "archive": "dav1d-1.5.4.tar.gz",
+      "member": "dav1d-1.5.4/doc/PATENTS",
+      "bytes": 5730,
+      "sha256": "335eca574598bf4ca181b12f708d6669e5a5e78c8e1513e5b35fa1f03901484b",
+      "contained_in_rcdata": false
+    }
+  ],
+  "contains_two_orioles_notice": false,
+  "contains_aom_patent_license": false,
+  "contains_ijg_1991_2024_notice": false,
+  "compiled_sources_inspected": 216,
+  "selected_source_copyrights": {
+    "Copyright © 2018, VideoLAN and dav1d authors": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\cdef_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\cdef_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\cpu.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\data.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\dequant_tables.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\fg_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\filmgrain_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\getbits.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\ipred_prepare_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\ipred_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\lf_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\lf_mask.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\lib.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\log.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\loopfilter_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\looprestoration_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\lr_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\mc_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\msac.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\picture.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\qm.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\ref.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\scan.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\thread_task.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\warpmv.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\wedge.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\x86\\cpu.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\obu.c"
+    ],
+    "Copyright © 2018, Two Orioles, LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\cdef_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\cdef_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\cdf.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\cpu.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\data.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\decode.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\dequant_tables.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\fg_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\filmgrain_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\getbits.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\ipred_prepare_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\ipred_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\lf_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\lf_mask.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\lib.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\loopfilter_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\looprestoration_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\lr_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\mc_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\msac.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\obu.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\picture.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\qm.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\recon_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\ref.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\scan.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\tables.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\thread_task.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\warpmv.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\wedge.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\win32\\thread.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\x86\\cpu.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\obu.c"
+    ],
+    "Copyright © 2018-2021, VideoLAN and dav1d authors": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\cdf.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\decode.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\obu.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\recon_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\tables.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\win32\\thread.c"
+    ],
+    "Copyright © 2024, VideoLAN and dav1d authors": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\ctx.c"
+    ],
+    "Copyright © 2024, Two Orioles, LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\ctx.c"
+    ],
+    "Copyright © 2018, Niklas Haas": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\fg_apply_tmpl.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\filmgrain_tmpl.c"
+    ],
+    "Copyright © 2018-2023, VideoLAN and dav1d authors": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\intra_edge.c"
+    ],
+    "Copyright © 2018-2023, Two Orioles, LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\intra_edge.c"
+    ],
+    "Copyright © 2018-2019, VideoLAN and dav1d authors": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\itx_1d.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\itx_tmpl.c"
+    ],
+    "Copyright © 2018-2019, Two Orioles, LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\itx_1d.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\itx_tmpl.c"
+    ],
+    "Copyright © 2020, VideoLAN and dav1d authors": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\mem.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\refmvs.c"
+    ],
+    "Copyright © 2020, Two Orioles, LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\mem.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\refmvs.c"
+    ],
+    "Copyright © 2023, VideoLAN and dav1d authors": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\pal.c"
+    ],
+    "Copyright © 2023, Two Orioles, LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\dav1d-1.5.4\\src\\pal.c"
+    ],
+    "Copyright (C) 1994-1998, Thomas G. Lane.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcapimin.c"
+    ],
+    "Copyright (C) 1994-1996, Thomas G. Lane.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcapistd.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcdctmgr.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcmainct.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcprepct.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jdatadst.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jfdctflt.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jfdctfst.c"
+    ],
+    "Copyright (C) 1994-1997, Thomas G. Lane.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jccoefct.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcomapi.c"
+    ],
+    "Copyright (C) 1991-1996, Thomas G. Lane.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jccolor.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcsample.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jfdctint.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jutils.c"
+    ],
+    "Copyright (C) 1991-1997, Thomas G. Lane.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jchuff.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcinit.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcmaster.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jmemmgr.c"
+    ],
+    "Copyright (C) 1991-1998, Thomas G. Lane.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcmarker.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jcparam.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jerror.c"
+    ],
+    "Copyright (C) 1992-1996, Thomas G. Lane.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\jpeg-9f\\jmemnobs.c"
+    ],
+    "Copyright 2020 Joe Drago. All rights reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\alpha.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\io.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\obu.c"
+    ],
+    "Copyright 2019 Joe Drago. All rights reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\avif.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\codec_dav1d.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\colr.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\mem.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\rawdata.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\read.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\reformat.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\reformat_libyuv.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\stream.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\write.c"
+    ],
+    "Copyright 2023 Google LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\colrconvert.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\gainmap.c"
+    ],
+    "Copyright 2021 Joe Drago. All rights reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\diag.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\scale.c"
+    ],
+    "Copyright 2022 Google LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\exif.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\reformat_libsharpyuv.c"
+    ],
+    "Copyright 2024 Brad Hards. All rights reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\properties.c"
+    ],
+    "Copyright 2024 Google LLC": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\src\\sampletransform.c"
+    ],
+    "Copyright 2011 The LibYuv Project Authors. All rights reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\third_party\\libyuv\\source\\planar_functions.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\third_party\\libyuv\\source\\row_common.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\third_party\\libyuv\\source\\scale.c"
+    ],
+    "Copyright 2015 The LibYuv Project Authors. All rights reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\third_party\\libyuv\\source\\scale_any.c"
+    ],
+    "Copyright 2013 The LibYuv Project Authors. All rights reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libavif-1.4.2\\third_party\\libyuv\\source\\scale_common.c"
+    ],
+    "Copyright 2022 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\sharpyuv\\sharpyuv.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\sharpyuv\\sharpyuv_cpu.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\sharpyuv\\sharpyuv_csp.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\sharpyuv\\sharpyuv_dsp.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\sharpyuv\\sharpyuv_gamma.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\sharpyuv\\sharpyuv_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\sharpyuv\\sharpyuv_sse2.c"
+    ],
+    "Copyright 2011 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\alpha_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\buffer_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\idec_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\io_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\cpu.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\dec_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\enc_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\filters.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\upsampling.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\upsampling_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\upsampling_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\upsampling_sse41.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\alpha_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\analysis_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\config_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\cost_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\filter_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\frame_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\iterator_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\picture_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\quant_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\syntax_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\token_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\tree_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\webp_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\mux\\muxedit.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\mux\\muxinternal.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\mux\\muxread.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\bit_writer_utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\filters_utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\huffman_encode_utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\quant_levels_utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\thread_utils.c"
+    ],
+    "Copyright 2010 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\frame_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\quant_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\tree_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\vp8_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\webp_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\yuv.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\bit_reader_utils.c"
+    ],
+    "Copyright 2012 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dec\\vp8l_dec.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\demux\\demux.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\dec_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\enc_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\backward_references_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\histogram_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\vp8l_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\color_cache_utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\huffman_utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\rescaler_utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\utils.c"
+    ],
+    "Copyright 2015 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\demux\\anim_decode.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\alpha_processing_sse41.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\cost_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\dec_sse41.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\enc_sse41.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\filters_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_enc_mips32.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_enc_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_enc_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_enc_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_enc_sse41.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\rescaler_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\rescaler_sse2.c"
+    ],
+    "Copyright 2013 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\alpha_processing.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\quant_levels_dec_utils.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\random_utils.c"
+    ],
+    "Copyright 2014 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\alpha_processing_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\alpha_processing_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\cost.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\cost_mips32.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\cost_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\dec_clip_tables.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\dec_mips32.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\dec_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\enc_mips32.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\enc_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\filters_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\rescaler.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\rescaler_mips32.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\rescaler_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\upsampling_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\yuv_mips32.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\yuv_mips_dsp_r2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\yuv_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\yuv_sse41.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\near_lossless_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\picture_csp_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\picture_psnr_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\picture_rescale_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\picture_tools_enc.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\mux\\anim_encode.c"
+    ],
+    "Copyright 2017 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\alpha_processing_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\filters_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\ssim.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\ssim_sse2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\yuv_neon.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\backward_references_cost_enc.c"
+    ],
+    "Copyright 2018 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\cost_neon.c"
+    ],
+    "Copyright 2016 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\dec_msa.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\enc_msa.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\filters_msa.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_enc_msa.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_msa.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\rescaler_msa.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\upsampling_msa.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\enc\\predictor_enc.c"
+    ],
+    "Copyright 2025 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_avx2.c",
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_enc_avx2.c"
+    ],
+    "Copyright 2021 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\dsp\\lossless_sse41.c"
+    ],
+    "Copyright 2023 Google Inc. All Rights Reserved.": [
+      "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\vendor\\libwebp-1.6.0\\src\\utils\\palette.c"
+    ]
+  }
+}

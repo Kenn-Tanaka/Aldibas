@@ -1,0 +1,19 @@
+Start testing: Nov 05 21:26 東京 (標準時)
+----------------------------------------------------------
+2/119 Testing: batch_export_job
+2/119 Test: batch_export_job
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_job_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_job" start time: Nov 05 21:26 東京 (標準時)
+Output:
+----------------------------------------------------------
+Sequential export: partial success, frozen identity/options, cancellation, join and validation passed
+<end of output>
+Test time =   0.60 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_job" end time: Nov 05 21:26 東京 (標準時)
+"batch_export_job" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 05 21:26 東京 (標準時)

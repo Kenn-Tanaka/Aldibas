@@ -1,0 +1,224 @@
+Start testing: Nov 06 00:00 東京 (標準時)
+----------------------------------------------------------
+1/137 Testing: batch_export_failure_0
+1/137 Test: batch_export_failure_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_acceptance_test.exe" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_failure_0" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.55 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_failure_0" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_failure_0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/137 Testing: batch_export_failure_1
+2/137 Test: batch_export_failure_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_acceptance_test.exe" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_failure_1" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.51 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_failure_1" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_failure_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/137 Testing: batch_export_failure_2
+3/137 Test: batch_export_failure_2
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_acceptance_test.exe" "2"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_failure_2" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.51 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_failure_2" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_failure_2" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/137 Testing: batch_export_failure_3
+4/137 Test: batch_export_failure_3
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_acceptance_test.exe" "3"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_failure_3" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_failure_3" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_failure_3" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/137 Testing: batch_export_failure_4
+5/137 Test: batch_export_failure_4
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_acceptance_test.exe" "4"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_failure_4" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_failure_4" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_failure_4" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/137 Testing: batch_export_4k_8_0
+6/137 Test: batch_export_4k_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_performance_test.exe" "--perf" "3840" "2160" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_4k_8_0" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"cancel":false,"wall_ms":2062.377,"cpu_ms":2062.500,"ui_max_ms":34.124,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"baseline_private":35430400,"peak_private":60698624,"extra_peak":25079808,"extra_limit":100286464,"success":3,"cancelled":0,"unprocessed":0,"output_bytes":11381682}
+<end of output>
+Test time =   2.45 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_4k_8_0" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_4k_8_0" time elapsed: 00:00:02
+----------------------------------------------------------
+
+7/137 Testing: batch_export_8k_8_0
+7/137 Test: batch_export_8k_8_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_performance_test.exe" "--perf" "7680" "4320" "8" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_8k_8_0" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"cancel":false,"wall_ms":8077.189,"cpu_ms":7953.125,"ui_max_ms":47.044,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"baseline_private":135163904,"peak_private":235532288,"extra_peak":100184064,"extra_limit":199819264,"success":3,"cancelled":0,"unprocessed":0,"output_bytes":45493182}
+<end of output>
+Test time =   8.80 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_8k_8_0" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_8k_8_0" time elapsed: 00:00:08
+----------------------------------------------------------
+
+8/137 Testing: batch_export_4k_8_1
+8/137 Test: batch_export_4k_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_performance_test.exe" "--perf" "3840" "2160" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_4k_8_1" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":8,"cancel":true,"wall_ms":729.561,"cpu_ms":687.500,"ui_max_ms":37.327,"cancel_ack_ms":3.993,"cancel_wait_ms":696.989,"baseline_private":35438592,"peak_private":60735488,"extra_peak":25116672,"extra_limit":100286464,"success":0,"cancelled":1,"unprocessed":2,"output_bytes":0}
+<end of output>
+Test time =   1.07 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_4k_8_1" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_4k_8_1" time elapsed: 00:00:01
+----------------------------------------------------------
+
+9/137 Testing: batch_export_8k_8_1
+9/137 Test: batch_export_8k_8_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_performance_test.exe" "--perf" "7680" "4320" "8" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_8k_8_1" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":8,"cancel":true,"wall_ms":2702.562,"cpu_ms":2593.750,"ui_max_ms":33.190,"cancel_ack_ms":2.065,"cancel_wait_ms":2674.714,"baseline_private":135151616,"peak_private":235474944,"extra_peak":100134912,"extra_limit":199819264,"success":0,"cancelled":1,"unprocessed":2,"output_bytes":0}
+<end of output>
+Test time =   3.44 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_8k_8_1" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_8k_8_1" time elapsed: 00:00:03
+----------------------------------------------------------
+
+10/137 Testing: batch_export_4k_16_0
+10/137 Test: batch_export_4k_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_performance_test.exe" "--perf" "3840" "2160" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_4k_16_0" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"cancel":false,"wall_ms":1644.315,"cpu_ms":1578.125,"ui_max_ms":46.903,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"baseline_private":68661248,"peak_private":93933568,"extra_peak":25083904,"extra_limit":100286464,"success":3,"cancelled":0,"unprocessed":0,"output_bytes":11402553}
+<end of output>
+Test time =   2.06 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_4k_16_0" end time: Nov 06 00:00 東京 (標準時)
+"batch_export_4k_16_0" time elapsed: 00:00:02
+----------------------------------------------------------
+
+11/137 Testing: batch_export_8k_16_0
+11/137 Test: batch_export_8k_16_0
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_performance_test.exe" "--perf" "7680" "4320" "16" "0"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_8k_16_0" start time: Nov 06 00:00 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"cancel":false,"wall_ms":6307.405,"cpu_ms":6218.750,"ui_max_ms":36.679,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"baseline_private":268107776,"peak_private":368455680,"extra_peak":100159488,"extra_limit":199819264,"success":3,"cancelled":0,"unprocessed":0,"output_bytes":45579687}
+<end of output>
+Test time =   7.30 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_8k_16_0" end time: Nov 06 00:01 東京 (標準時)
+"batch_export_8k_16_0" time elapsed: 00:00:07
+----------------------------------------------------------
+
+12/137 Testing: batch_export_4k_16_1
+12/137 Test: batch_export_4k_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_performance_test.exe" "--perf" "3840" "2160" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_4k_16_1" start time: Nov 06 00:01 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":3840,"height":2160,"depth":16,"cancel":true,"wall_ms":562.850,"cpu_ms":515.625,"ui_max_ms":45.683,"cancel_ack_ms":2.119,"cancel_wait_ms":535.039,"baseline_private":68661248,"peak_private":93937664,"extra_peak":25088000,"extra_limit":100286464,"success":0,"cancelled":1,"unprocessed":2,"output_bytes":0}
+<end of output>
+Test time =   0.96 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_4k_16_1" end time: Nov 06 00:01 東京 (標準時)
+"batch_export_4k_16_1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/137 Testing: batch_export_8k_16_1
+13/137 Test: batch_export_8k_16_1
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_performance_test.exe" "--perf" "7680" "4320" "16" "1"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_8k_16_1" start time: Nov 06 00:01 東京 (標準時)
+Output:
+----------------------------------------------------------
+METRIC {"width":7680,"height":4320,"depth":16,"cancel":true,"wall_ms":2072.802,"cpu_ms":2046.875,"ui_max_ms":34.323,"cancel_ack_ms":4.036,"cancel_wait_ms":2041.090,"baseline_private":268115968,"peak_private":368472064,"extra_peak":100171776,"extra_limit":199819264,"success":0,"cancelled":1,"unprocessed":2,"output_bytes":0}
+<end of output>
+Test time =   3.03 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_8k_16_1" end time: Nov 06 00:01 東京 (標準時)
+"batch_export_8k_16_1" time elapsed: 00:00:03
+----------------------------------------------------------
+
+16/137 Testing: batch_export_mixed_ui
+16/137 Test: batch_export_mixed_ui
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/batch_export_dialog_test.exe" "8" "0" "--mixed"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"batch_export_mixed_ui" start time: Nov 06 00:01 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.57 sec
+----------------------------------------------------------
+Test Passed.
+"batch_export_mixed_ui" end time: Nov 06 00:01 東京 (標準時)
+"batch_export_mixed_ui" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Nov 06 00:01 東京 (標準時)
+
+performance =  29.11 sec*proc
+

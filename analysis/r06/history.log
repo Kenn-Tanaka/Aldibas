@@ -1,0 +1,69 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+[HANDLER_OUTPUT] 
+    Start 1: background_processing
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+1: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\background_processing_test.exe
+
+1: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+1: Test timeout computed to be: 30
+1: Background processing passed
+[HANDLER_OUTPUT] 
+1/2 Test #1: background_processing .............
+   Passed    0.08 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 2
+
+[HANDLER_OUTPUT] 
+    Start 2: prepared_history_responsiveness
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+2: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\background_processing_test.exe "--commit-benchmark"
+
+2: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+2: Test timeout computed to be: 30
+2: width=3840 depth=8 commit_ms=2.9759 undo_ms=2.799 redo_ms=2.6423
+2: width=3840 depth=16 commit_ms=6.4447 undo_ms=5.8198 redo_ms=5.6693
+2: width=7680 depth=8 commit_ms=12.3778 undo_ms=12.7131 redo_ms=11.9357
+2: width=7680 depth=16 commit_ms=26.4402 undo_ms=27.6563 redo_ms=32.4021
+2: Background processing passed
+[HANDLER_OUTPUT] 
+2/2 Test #2: prepared_history_responsiveness ...
+   Passed    0.36 sec
+[HANDLER_VERBOSE_OUTPUT] 
+
+The following tests passed:
+
+	background_processing
+	prepared_history_responsiveness
+[HANDLER_OUTPUT] 
+
+100% tests passed, 0 tests failed out of 2
+
+
+Label Time Summary:
+performance    =   0.36 sec*proc (1 test)
+
+Total Test time (real) =   0.46 sec

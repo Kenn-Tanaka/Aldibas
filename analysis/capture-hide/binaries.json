@@ -1,0 +1,26 @@
+[
+  {
+    "path": "C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\Aldibas.exe",
+    "bytes": 4094464,
+    "sha256": "3466D9CD84158C87B489AB721ED5F4A9533BFEAE1B5B13170AF9BE25D7243B9A",
+    "fileVersion": "0.1",
+    "productVersion": "0.1",
+    "copyright": "Copyright (c) 2026 Aldibas Project (Kenichiro Tanaka)"
+  },
+  {
+    "path": "C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\Aldibas-0.1-updated.exe",
+    "bytes": 4094464,
+    "sha256": "3466D9CD84158C87B489AB721ED5F4A9533BFEAE1B5B13170AF9BE25D7243B9A",
+    "fileVersion": "0.1",
+    "productVersion": "0.1",
+    "copyright": "Copyright (c) 2026 Aldibas Project (Kenichiro Tanaka)"
+  },
+  {
+    "path": "C:\\Users\\kenta\\.codex\\visualizations\\2026\\11\\03\\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\\Aldibas-build-avif\\Release\\Aldibas.exe",
+    "bytes": 4094464,
+    "sha256": "3466D9CD84158C87B489AB721ED5F4A9533BFEAE1B5B13170AF9BE25D7243B9A",
+    "fileVersion": "0.1",
+    "productVersion": "0.1",
+    "copyright": "Copyright (c) 2026 Aldibas Project (Kenichiro Tanaka)"
+  }
+]

@@ -1,0 +1,129 @@
+#include "ui/MainFrame.h"
+#include <commctrl.h>
+#include <commdlg.h>
+#include <cstdio>
+#include <cstring>
+#include <format>
+#include <fstream>
+
+using namespace aldibas;
+namespace {
+int step{-1},depth{}; bool alpha{},success{};
+std::filesystem::path path;
+std::optional<PngImage> original,source,expected;
+void demand(bool ok,const char* text) { if(!ok) throw std::runtime_error(text); }
+void capture(HWND dlg) {
+    wchar_t name[32768]{}; if(!GetEnvironmentVariableW(L"ALDIBAS_COMPOSITE_CAPTURE",name,32768)) return;
+    RedrawWindow(dlg,nullptr,nullptr,RDW_INVALIDATE|RDW_ALLCHILDREN|RDW_UPDATENOW);
+    RECT r{}; GetWindowRect(dlg,&r); const int width=r.right-r.left,height=r.bottom-r.top;
+    auto screen=GetDC(nullptr),dc=CreateCompatibleDC(screen);
+    BITMAPINFO info{}; info.bmiHeader={sizeof(BITMAPINFOHEADER),width,-height,1,32,BI_RGB};
+    void* pixels{}; auto bitmap=CreateDIBSection(screen,&info,DIB_RGB_COLORS,&pixels,nullptr,0); demand(bitmap && dc,"capture bitmap");
+    auto old=SelectObject(dc,bitmap); const bool printed=PrintWindow(dlg,dc,PW_RENDERFULLCONTENT)!=FALSE; GdiFlush();
+    BITMAPFILEHEADER header{}; header.bfType=0x4d42; header.bfOffBits=sizeof(header)+sizeof(BITMAPINFOHEADER); header.bfSize=header.bfOffBits+width*height*4;
+    bool written{};
+    if(printed) { std::ofstream out(std::filesystem::path(name),std::ios::binary); written=bool(out.write(reinterpret_cast<char*>(&header),sizeof(header)).write(reinterpret_cast<char*>(&info.bmiHeader),sizeof(BITMAPINFOHEADER)).write(static_cast<char*>(pixels),std::streamsize(width)*height*4)); }
+    SelectObject(dc,old); DeleteObject(bitmap); DeleteDC(dc); ReleaseDC(nullptr,screen); demand(printed && written,"dialog capture");
+}
+HWND frame{};
+BOOL CALLBACK find(HWND hwnd,LPARAM) { wchar_t name[64]{}; GetClassNameW(hwnd,name,64); if(wcscmp(name,L"Aldibas.Frame")==0) frame=hwnd; return TRUE; }
+void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
+    EnumThreadWindows(GetCurrentThreadId(),find,0); if(!frame) return;
+    auto canvas=FindWindowExW(frame,nullptr,L"Aldibas.Canvas",nullptr),dlg=GetLastActivePopup(frame);
+    for(int i=0;i<4;++i) {auto next=GetLastActivePopup(dlg); if(next==dlg) break; dlg=next;}
+    auto command=[&](int id){SendMessageW(frame,WM_COMMAND,id,0);};
+    auto enabled=[&](int id){return (GetMenuState(GetMenu(frame),id,MF_BYCOMMAND)&MF_GRAYED)==0;};
+    auto saved=[&](){command(105); WicImageIO io; return io.load(path);};
+    auto tick=[&](){SendMessageW(dlg,WM_TIMER,1,0);};
+    auto drag=[&](int x,int y,bool finish) {
+        RECT r{}; GetClientRect(canvas,&r); POINT p{(r.right-9)/2+x,(r.bottom-9)/2+y}; MapWindowPoints(canvas,dlg,&p,1);
+        SendMessageW(GetDlgItem(dlg,106),WM_LBUTTONDOWN,MK_LBUTTON,MAKELPARAM(2,2));
+        demand(GetCapture()==dlg,"source thumbnail did not capture drag");
+        SendMessageW(dlg,WM_MOUSEMOVE,MK_LBUTTON,MAKELPARAM(p.x,p.y));
+        if(finish) SendMessageW(dlg,WM_LBUTTONUP,0,MAKELPARAM(p.x,p.y));
+    };
+    try {
+        switch(step++) {
+        case -1:
+            demand(enabled(803),"file composition unavailable with one document");
+            PostMessageW(frame,WM_COMMAND,803,0); break;
+        case 0:
+            demand(dlg!=frame && GetDlgItem(dlg,111) && !IsWindowEnabled(GetDlgItem(dlg,IDOK)),"empty source dialog");
+            SendMessageW(dlg,WM_COMMAND,IDCANCEL,0); break;
+        case 1:
+            // The duplicate is an independent source document, while the saved original is the destination.
+            command(199); command(130); command(900);
+            command(131); command(116);
+            demand(!enabled(116) && enabled(117) && enabled(803),"setup/source availability");
+            PostMessageW(frame,WM_COMMAND,803,0); break;
+        case 2:
+            demand(dlg!=frame && GetDlgItem(dlg,108) && !IsWindowEnabled(frame),"composite dialog missing");
+            demand(SendDlgItemMessageW(dlg,101,CB_GETCOUNT,0,0)==1,"source document list");
+            SetDlgItemInt(dlg,102,UINT(-2),TRUE); SetDlgItemInt(dlg,103,3,TRUE); SetDlgItemInt(dlg,104,37,FALSE);
+            SendDlgItemMessageW(dlg,105,CB_SETCURSEL,3,0); CheckDlgButton(dlg,107,BST_CHECKED); tick();
+            demand(IsWindowEnabled(GetDlgItem(dlg,IDOK)),"valid settings rejected");
+            SetDlgItemTextW(dlg,102,L"-"); tick(); demand(!IsWindowEnabled(GetDlgItem(dlg,IDOK)),"invalid coordinate accepted");
+            SetDlgItemInt(dlg,102,UINT(-2),TRUE); tick();
+            SendMessageW(GetDlgItem(dlg,102),WM_KEYDOWN,VK_RETURN,0); SendMessageW(GetDlgItem(dlg,102),WM_CHAR,VK_RETURN,0);
+            command(130); // A direct reentrant command must not modify the modal destination.
+            break;
+        case 3:
+            demand(IsWindow(dlg) && !IsWindowEnabled(frame),"Enter applied from numeric edit");
+            capture(dlg);
+            drag(2,1,false); demand(GetDlgItemInt(dlg,102,nullptr,TRUE)==2 && GetDlgItemInt(dlg,103,nullptr,TRUE)==1,"drag/image coordinates");
+            ReleaseCapture(); demand(int(GetDlgItemInt(dlg,102,nullptr,TRUE))==-2 && GetDlgItemInt(dlg,103,nullptr,TRUE)==3,"capture loss did not restore position");
+            drag(1,-1,true); demand(GetCapture()!=dlg && GetDlgItemInt(dlg,102,nullptr,TRUE)==1 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==-1,"drag placement");
+            SendMessageW(dlg,WM_COMMAND,IDCANCEL,0); break;
+        case 4:
+            demand(saved().buffer.pixels==original->buffer.pixels && !enabled(116) && enabled(117),"preview/cancel changed original/Redo");
+            PostMessageW(frame,WM_COMMAND,803,0); break;
+        case 5:
+            SetDlgItemInt(dlg,102,UINT(-2),TRUE); SetDlgItemInt(dlg,103,3,TRUE); SetDlgItemInt(dlg,104,37,FALSE);
+            SendDlgItemMessageW(dlg,105,CB_SETCURSEL,3,0); CheckDlgButton(dlg,107,BST_CHECKED); tick();
+            SendMessageW(dlg,WM_COMMAND,109,0); RedrawWindow(canvas,nullptr,nullptr,RDW_INVALIDATE|RDW_UPDATENOW);
+            SendMessageW(dlg,WM_COMMAND,IDOK,0); break;
+        case 6: {
+            auto result=saved(); demand(result.buffer.width==11 && result.buffer.height==12 && result.hasAlpha && result.buffer.pixels==expected->buffer.pixels,"composite result/expanded alpha");
+            demand(enabled(116) && !enabled(117),"composite Undo/Redo availability");
+            command(116); demand(!enabled(116) && saved().buffer.pixels==original->buffer.pixels,"composite must be one undo");
+            command(117); demand(saved().buffer.pixels==expected->buffer.pixels,"composite redo");
+            command(116); saved();
+            // Selected composition uses the common mask and prevents expansion.
+            command(902); RECT r{}; GetClientRect(canvas,&r); int ox=(r.right-9)/2,oy=(r.bottom-9)/2;
+            SendMessageW(canvas,WM_LBUTTONDOWN,MK_LBUTTON,MAKELPARAM(ox+2,oy+2)); SendMessageW(canvas,WM_MOUSEMOVE,MK_LBUTTON,MAKELPARAM(ox+7,oy+7)); SendMessageW(canvas,WM_LBUTTONUP,0,MAKELPARAM(ox+7,oy+7));
+            PostMessageW(frame,WM_COMMAND,803,0); break;
+        }
+        case 7:
+            demand(!IsWindowEnabled(GetDlgItem(dlg,107)),"selection did not fix canvas size");
+            SendMessageW(dlg,WM_COMMAND,IDOK,0); break;
+        case 8: {
+            auto result=saved(); CompositeOptions o; o.mask={{2,2,7,7}};
+            auto masked=compositeTile(*original,*source,o,{0,0,9,9});
+            demand(result.buffer.pixels==masked.buffer.pixels,"selection mask not applied");
+            success=true; KillTimer(nullptr,timer); DestroyWindow(frame); break;
+        }
+        default: throw std::runtime_error("composite workflow timeout");
+        }
+    } catch(const std::exception& ex) { std::fprintf(stderr,"composite step %d: %s\n",step,ex.what()); KillTimer(nullptr,timer); PostQuitMessage(1); }
+}
+}
+int wmain(int argc,wchar_t** argv) {
+    if(argc!=3 || FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED))) return 2;
+    SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    depth=_wtoi(argv[1]); alpha=_wtoi(argv[2])!=0;
+    path=std::filesystem::temp_directory_path()/std::format(L"aldibas-composite-ui-{}.png",GetCurrentProcessId());
+    struct Cleanup { ~Cleanup(){DeleteFileW(path.c_str());} } cleanup;
+    int result=1;
+    try {
+        original.emplace(PngImage{ImageBuffer(9,9,depth),alpha,{}}); const unsigned max=depth==16?65535:255;
+        for(int y=0;y<9;++y) for(int x=0;x<9;++x) for(int c=0;c<4;++c) {
+            unsigned value=c==3?(!alpha?max:unsigned((x+y)%3)*max/2):unsigned(x*123+y*37+c*71)%max;
+            std::memcpy(original->buffer.row(y)+size_t(x)*original->buffer.pixelBytes()+c*depth/8,&value,depth/8);
+        }
+        ImageDocument flipped(*original,{}); flipped.transform(Transform::FlipH); source.emplace(flipped.image());
+        expected.emplace(compositeTile(*original,*source,{-2,3,37,BlendMode::Multiply,true},{-2,0,9,12}));
+        WicImageIO io; io.save(path,*original); demand(SetTimer(nullptr,0,100,drive)!=0,"UI timer");
+        { MainFrame frameInstance; result=frameInstance.run(GetModuleHandleW(nullptr),SW_HIDE,path.c_str()); }
+    } catch(const std::exception& ex) { std::fprintf(stderr,"%s\n",ex.what()); success=false; }
+    CoUninitialize(); return success?result:1;
+}

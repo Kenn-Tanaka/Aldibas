@@ -1,0 +1,290 @@
+[
+  {
+    "source": [
+      3840,
+      2160
+    ],
+    "depth": 8,
+    "alpha": 0,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "cold_ms": 210.882,
+    "p95_ms": 17.193,
+    "max_ms": 17.193,
+    "tiles": 12,
+    "private_bytes": 194723840,
+    "intermediate_bytes": 16588800
+  },
+  {
+    "source": [
+      3840,
+      2160
+    ],
+    "depth": 8,
+    "alpha": 0,
+    "viewport": [
+      3840,
+      2160
+    ],
+    "cold_ms": 225.845,
+    "p95_ms": 16.333,
+    "max_ms": 16.333,
+    "tiles": 12,
+    "private_bytes": 270741504,
+    "intermediate_bytes": 66355200
+  },
+  {
+    "source": [
+      3840,
+      2160
+    ],
+    "depth": 8,
+    "alpha": 1,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "cold_ms": 221.151,
+    "p95_ms": 24.131,
+    "max_ms": 24.131,
+    "tiles": 12,
+    "private_bytes": 195149824,
+    "intermediate_bytes": 16588800
+  },
+  {
+    "source": [
+      3840,
+      2160
+    ],
+    "depth": 8,
+    "alpha": 1,
+    "viewport": [
+      3840,
+      2160
+    ],
+    "cold_ms": 230.533,
+    "p95_ms": 15.576,
+    "max_ms": 15.576,
+    "tiles": 12,
+    "private_bytes": 268492800,
+    "intermediate_bytes": 66355200
+  },
+  {
+    "source": [
+      3840,
+      2160
+    ],
+    "depth": 16,
+    "alpha": 0,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "cold_ms": 221.662,
+    "p95_ms": 28.003,
+    "max_ms": 28.003,
+    "tiles": 12,
+    "private_bytes": 229568512,
+    "intermediate_bytes": 16588800
+  },
+  {
+    "source": [
+      3840,
+      2160
+    ],
+    "depth": 16,
+    "alpha": 0,
+    "viewport": [
+      3840,
+      2160
+    ],
+    "cold_ms": 233.006,
+    "p95_ms": 18.466,
+    "max_ms": 18.466,
+    "tiles": 12,
+    "private_bytes": 302133248,
+    "intermediate_bytes": 66355200
+  },
+  {
+    "source": [
+      3840,
+      2160
+    ],
+    "depth": 16,
+    "alpha": 1,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "cold_ms": 238.986,
+    "p95_ms": 20.374,
+    "max_ms": 20.374,
+    "tiles": 12,
+    "private_bytes": 228286464,
+    "intermediate_bytes": 16588800
+  },
+  {
+    "source": [
+      3840,
+      2160
+    ],
+    "depth": 16,
+    "alpha": 1,
+    "viewport": [
+      3840,
+      2160
+    ],
+    "cold_ms": 246.757,
+    "p95_ms": 16.608,
+    "max_ms": 16.608,
+    "tiles": 12,
+    "private_bytes": 334815232,
+    "intermediate_bytes": 66355200
+  },
+  {
+    "source": [
+      7680,
+      4320
+    ],
+    "depth": 8,
+    "alpha": 0,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "cold_ms": 341.896,
+    "p95_ms": 17.08,
+    "max_ms": 17.08,
+    "tiles": 40,
+    "private_bytes": 494989312,
+    "intermediate_bytes": 16588800
+  },
+  {
+    "source": [
+      7680,
+      4320
+    ],
+    "depth": 8,
+    "alpha": 0,
+    "viewport": [
+      3840,
+      2160
+    ],
+    "cold_ms": 364.108,
+    "p95_ms": 16.227,
+    "max_ms": 16.227,
+    "tiles": 40,
+    "private_bytes": 572760064,
+    "intermediate_bytes": 66355200
+  },
+  {
+    "source": [
+      7680,
+      4320
+    ],
+    "depth": 8,
+    "alpha": 1,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "cold_ms": 385.116,
+    "p95_ms": 18.217,
+    "max_ms": 18.217,
+    "tiles": 40,
+    "private_bytes": 497278976,
+    "intermediate_bytes": 16588800
+  },
+  {
+    "source": [
+      7680,
+      4320
+    ],
+    "depth": 8,
+    "alpha": 1,
+    "viewport": [
+      3840,
+      2160
+    ],
+    "cold_ms": 387.008,
+    "p95_ms": 18.191,
+    "max_ms": 18.191,
+    "tiles": 40,
+    "private_bytes": 570769408,
+    "intermediate_bytes": 66355200
+  },
+  {
+    "source": [
+      7680,
+      4320
+    ],
+    "depth": 16,
+    "alpha": 0,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "cold_ms": 390.051,
+    "p95_ms": 17.613,
+    "max_ms": 17.613,
+    "tiles": 40,
+    "private_bytes": 631586816,
+    "intermediate_bytes": 16588800
+  },
+  {
+    "source": [
+      7680,
+      4320
+    ],
+    "depth": 16,
+    "alpha": 0,
+    "viewport": [
+      3840,
+      2160
+    ],
+    "cold_ms": 403.058,
+    "p95_ms": 17.836,
+    "max_ms": 17.836,
+    "tiles": 40,
+    "private_bytes": 705585152,
+    "intermediate_bytes": 66355200
+  },
+  {
+    "source": [
+      7680,
+      4320
+    ],
+    "depth": 16,
+    "alpha": 1,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "cold_ms": 426.697,
+    "p95_ms": 24.137,
+    "max_ms": 24.137,
+    "tiles": 40,
+    "private_bytes": 629571584,
+    "intermediate_bytes": 16588800
+  },
+  {
+    "source": [
+      7680,
+      4320
+    ],
+    "depth": 16,
+    "alpha": 1,
+    "viewport": [
+      3840,
+      2160
+    ],
+    "cold_ms": 440.648,
+    "p95_ms": 17.556,
+    "max_ms": 17.556,
+    "tiles": 40,
+    "private_bytes": 704688128,
+    "intermediate_bytes": 66355200
+  }
+]

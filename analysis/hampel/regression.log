@@ -1,0 +1,334 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+        Start   1: hampel
+  1/164 Test   #1: hampel ............................   Passed    0.02 sec
+        Start  18: hampel_workflow_8_0
+  2/164 Test  #18: hampel_workflow_8_0 ...............   Passed    0.36 sec
+        Start  19: hampel_workflow_8_1
+  3/164 Test  #19: hampel_workflow_8_1 ...............   Passed    0.36 sec
+        Start  36: hampel_workflow_16_0
+  4/164 Test  #36: hampel_workflow_16_0 ..............   Passed    0.36 sec
+        Start  37: hampel_workflow_16_1
+  5/164 Test  #37: hampel_workflow_16_1 ..............   Passed    0.34 sec
+        Start  38: sg_filter
+  6/164 Test  #38: sg_filter .........................   Passed    0.06 sec
+        Start  39: sg_detail
+  7/164 Test  #39: sg_detail .........................   Passed    0.06 sec
+        Start  40: sg_coefficients
+  8/164 Test  #40: sg_coefficients ...................   Passed    0.18 sec
+        Start  41: sg_detail_workflow_8_0
+  9/164 Test  #41: sg_detail_workflow_8_0 ............   Passed    1.04 sec
+        Start  42: sg_workflow_8_0
+ 10/164 Test  #42: sg_workflow_8_0 ...................   Passed    0.33 sec
+        Start  43: sg_detail_workflow_8_1
+ 11/164 Test  #43: sg_detail_workflow_8_1 ............   Passed    1.06 sec
+        Start  44: sg_workflow_8_1
+ 12/164 Test  #44: sg_workflow_8_1 ...................   Passed    0.29 sec
+        Start  61: sg_detail_workflow_16_0
+ 13/164 Test  #61: sg_detail_workflow_16_0 ...........   Passed    1.03 sec
+        Start  62: sg_workflow_16_0
+ 14/164 Test  #62: sg_workflow_16_0 ..................   Passed    0.29 sec
+        Start  63: sg_detail_workflow_16_1
+ 15/164 Test  #63: sg_detail_workflow_16_1 ...........   Passed    1.07 sec
+        Start  64: sg_workflow_16_1
+ 16/164 Test  #64: sg_workflow_16_1 ..................   Passed    0.28 sec
+        Start  81: license_documents
+ 17/164 Test  #81: license_documents .................   Passed    1.60 sec
+        Start  82: license_clipboard
+ 18/164 Test  #82: license_clipboard .................   Passed    0.01 sec
+        Start  83: license_generation
+ 19/164 Test  #83: license_generation ................   Passed    0.10 sec
+        Start  84: license_bundle
+ 20/164 Test  #84: license_bundle ....................   Passed    0.15 sec
+        Start  85: license_main_workflow
+ 21/164 Test  #85: license_main_workflow .............   Passed    0.54 sec
+        Start  86: license_dialog_9
+ 22/164 Test  #86: license_dialog_9 ..................   Passed    0.27 sec
+        Start  87: license_dialog_16
+ 23/164 Test  #87: license_dialog_16 .................   Passed    0.37 sec
+        Start  88: high_precision_display
+ 24/164 Test  #88: high_precision_display ............   Passed    3.61 sec
+        Start 105: monitor_profile_changes
+ 25/164 Test #105: monitor_profile_changes ...........   Passed    0.06 sec
+        Start 122: geometry_workflow_8_0
+ 26/164 Test #122: geometry_workflow_8_0 .............   Passed    1.25 sec
+        Start 123: geometry_workflow_8_1
+ 27/164 Test #123: geometry_workflow_8_1 .............   Passed    1.22 sec
+        Start 124: geometry_workflow_16_0
+ 28/164 Test #124: geometry_workflow_16_0 ............   Passed    1.23 sec
+        Start 125: geometry_workflow_16_1
+ 29/164 Test #125: geometry_workflow_16_1 ............   Passed    1.24 sec
+        Start 126: image_geometry
+ 30/164 Test #126: image_geometry ....................   Passed    0.11 sec
+        Start 127: command_compatibility_8_0
+ 31/164 Test #127: command_compatibility_8_0 .........   Passed    0.48 sec
+        Start 128: command_compatibility_8_1
+ 32/164 Test #128: command_compatibility_8_1 .........   Passed    0.43 sec
+        Start 129: command_compatibility_16_0
+ 33/164 Test #129: command_compatibility_16_0 ........   Passed    0.43 sec
+        Start 130: command_compatibility_16_1
+ 34/164 Test #130: command_compatibility_16_1 ........   Passed    0.42 sec
+        Start 131: batch_export_failure_0
+ 35/164 Test #131: batch_export_failure_0 ............   Passed    0.55 sec
+        Start 132: batch_export_failure_1
+ 36/164 Test #132: batch_export_failure_1 ............   Passed    0.52 sec
+        Start 133: batch_export_failure_2
+ 37/164 Test #133: batch_export_failure_2 ............   Passed    0.54 sec
+        Start 134: batch_export_failure_3
+ 38/164 Test #134: batch_export_failure_3 ............   Passed    0.48 sec
+        Start 135: batch_export_failure_4
+ 39/164 Test #135: batch_export_failure_4 ............   Passed    0.52 sec
+        Start 144: batch_export_cancel_ui
+ 40/164 Test #144: batch_export_cancel_ui ............   Passed    0.67 sec
+        Start 145: batch_export_job
+ 41/164 Test #145: batch_export_job ..................   Passed    0.62 sec
+        Start 146: batch_export_mixed_ui
+ 42/164 Test #146: batch_export_mixed_ui .............   Passed    2.60 sec
+        Start 147: batch_export_dialog_8_0
+ 43/164 Test #147: batch_export_dialog_8_0 ...........   Passed    2.59 sec
+        Start 148: batch_export_dialog_8_1
+ 44/164 Test #148: batch_export_dialog_8_1 ...........   Passed    2.67 sec
+        Start 149: batch_export_dialog_16_0
+ 45/164 Test #149: batch_export_dialog_16_0 ..........   Passed    2.50 sec
+        Start 150: batch_export_dialog_16_1
+ 46/164 Test #150: batch_export_dialog_16_1 ..........   Passed    2.59 sec
+        Start 151: batch_export_core
+ 47/164 Test #151: batch_export_core .................   Passed    0.18 sec
+        Start 152: document_tabs_8_0
+ 48/164 Test #152: document_tabs_8_0 .................   Passed    1.42 sec
+        Start 153: document_tabs_initial_8_0
+ 49/164 Test #153: document_tabs_initial_8_0 .........   Passed    1.40 sec
+        Start 154: document_tabs_8_1
+ 50/164 Test #154: document_tabs_8_1 .................   Passed    1.38 sec
+        Start 155: document_tabs_initial_8_1
+ 51/164 Test #155: document_tabs_initial_8_1 .........   Passed    1.38 sec
+        Start 156: document_tabs_16_0
+ 52/164 Test #156: document_tabs_16_0 ................   Passed    1.38 sec
+        Start 157: document_tabs_initial_16_0
+ 53/164 Test #157: document_tabs_initial_16_0 ........   Passed    1.38 sec
+        Start 158: document_tabs_16_1
+ 54/164 Test #158: document_tabs_16_1 ................   Passed    1.38 sec
+        Start 159: document_tabs_initial_16_1
+ 55/164 Test #159: document_tabs_initial_16_1 ........   Passed    1.38 sec
+        Start 160: display_correction
+ 56/164 Test #160: display_correction ................   Passed    0.09 sec
+        Start 161: recent_files_core
+ 57/164 Test #161: recent_files_core .................   Passed    0.07 sec
+        Start 162: app_settings_core
+ 58/164 Test #162: app_settings_core .................   Passed    0.12 sec
+        Start 163: bulk_documents_8_0
+ 59/164 Test #163: bulk_documents_8_0 ................   Passed    2.55 sec
+        Start 164: bulk_documents_8_1
+ 60/164 Test #164: bulk_documents_8_1 ................   Passed    2.62 sec
+        Start 165: bulk_documents_16_0
+ 61/164 Test #165: bulk_documents_16_0 ...............   Passed    2.62 sec
+        Start 166: bulk_documents_16_1
+ 62/164 Test #166: bulk_documents_16_1 ...............   Passed    2.60 sec
+        Start 167: desktop_tools
+ 63/164 Test #167: desktop_tools .....................   Passed    1.61 sec
+        Start 168: desktop_workflow_8_0
+ 64/164 Test #168: desktop_workflow_8_0 ..............   Passed    1.14 sec
+        Start 169: desktop_workflow_8_1
+ 65/164 Test #169: desktop_workflow_8_1 ..............   Passed    1.04 sec
+        Start 170: desktop_workflow_16_0
+ 66/164 Test #170: desktop_workflow_16_0 .............   Passed    1.10 sec
+        Start 171: desktop_workflow_16_1
+ 67/164 Test #171: desktop_workflow_16_1 .............   Passed    1.03 sec
+        Start 172: image_resolution
+ 68/164 Test #172: image_resolution ..................   Passed    0.16 sec
+        Start 173: image_info_8_0
+ 69/164 Test #173: image_info_8_0 ....................   Passed    0.41 sec
+        Start 174: image_info_8_1
+ 70/164 Test #174: image_info_8_1 ....................   Passed    0.37 sec
+        Start 175: image_info_16_0
+ 71/164 Test #175: image_info_16_0 ...................   Passed    0.36 sec
+        Start 176: image_info_16_1
+ 72/164 Test #176: image_info_16_1 ...................   Passed    0.38 sec
+        Start 177: window_display_8_0
+ 73/164 Test #177: window_display_8_0 ................   Passed    0.80 sec
+        Start 178: window_display_8_1
+ 74/164 Test #178: window_display_8_1 ................   Passed    0.74 sec
+        Start 179: window_display_16_0
+ 75/164 Test #179: window_display_16_0 ...............   Passed    0.73 sec
+        Start 180: window_display_16_1
+ 76/164 Test #180: window_display_16_1 ...............   Passed    0.75 sec
+        Start 181: zoom_native_8_0
+ 77/164 Test #181: zoom_native_8_0 ...................   Passed    0.25 sec
+        Start 182: zoom_native_8_1
+ 78/164 Test #182: zoom_native_8_1 ...................   Passed    0.20 sec
+        Start 183: zoom_native_16_0
+ 79/164 Test #183: zoom_native_16_0 ..................   Passed    0.20 sec
+        Start 184: zoom_native_16_1
+ 80/164 Test #184: zoom_native_16_1 ..................   Passed    0.21 sec
+        Start 185: zoom_workflow
+ 81/164 Test #185: zoom_workflow .....................   Passed    0.20 sec
+        Start 186: display_overlays
+ 82/164 Test #186: display_overlays ..................   Passed    0.18 sec
+        Start 187: display_overlay_workflow_8_0
+ 83/164 Test #187: display_overlay_workflow_8_0 ......   Passed    1.26 sec
+        Start 188: display_overlay_workflow_8_1
+ 84/164 Test #188: display_overlay_workflow_8_1 ......   Passed    1.22 sec
+        Start 189: display_overlay_workflow_16_0
+ 85/164 Test #189: display_overlay_workflow_16_0 .....   Passed    1.25 sec
+        Start 190: display_overlay_workflow_16_1
+ 86/164 Test #190: display_overlay_workflow_16_1 .....   Passed    1.24 sec
+        Start 191: grid_rendering
+ 87/164 Test #191: grid_rendering ....................   Passed    0.08 sec
+        Start 192: grid_workflow_8_0
+ 88/164 Test #192: grid_workflow_8_0 .................   Passed    1.50 sec
+        Start 193: grid_workflow_8_1
+ 89/164 Test #193: grid_workflow_8_1 .................   Passed    1.46 sec
+        Start 194: grid_workflow_16_0
+ 90/164 Test #194: grid_workflow_16_0 ................   Passed    1.47 sec
+        Start 195: grid_workflow_16_1
+ 91/164 Test #195: grid_workflow_16_1 ................   Passed    1.48 sec
+        Start 196: background_processing
+ 92/164 Test #196: background_processing .............   Passed    0.09 sec
+        Start 202: avif_native
+ 93/164 Test #202: avif_native .......................   Passed    0.43 sec
+        Start 203: avif_workflow
+ 94/164 Test #203: avif_workflow .....................   Passed    0.87 sec
+        Start 204: webp_save_failure
+ 95/164 Test #204: webp_save_failure .................   Passed    1.65 sec
+        Start 205: pixel_analysis
+ 96/164 Test #205: pixel_analysis ....................   Passed    0.05 sec
+        Start 206: analysis_workflow_8_0
+ 97/164 Test #206: analysis_workflow_8_0 .............   Passed    1.63 sec
+        Start 207: analysis_workflow_8_1
+ 98/164 Test #207: analysis_workflow_8_1 .............   Passed    1.47 sec
+        Start 208: analysis_workflow_16_0
+ 99/164 Test #208: analysis_workflow_16_0 ............   Passed    1.71 sec
+        Start 209: analysis_workflow_16_1
+100/164 Test #209: analysis_workflow_16_1 ............   Passed    1.59 sec
+        Start 210: image_filters
+101/164 Test #210: image_filters .....................   Passed    0.05 sec
+        Start 211: filter_workflow_8_0
+102/164 Test #211: filter_workflow_8_0 ...............   Passed    5.31 sec
+        Start 212: filter_workflow_8_1
+103/164 Test #212: filter_workflow_8_1 ...............   Passed    5.30 sec
+        Start 213: filter_workflow_16_0
+104/164 Test #213: filter_workflow_16_0 ..............   Passed    5.30 sec
+        Start 214: filter_workflow_16_1
+105/164 Test #214: filter_workflow_16_1 ..............   Passed    5.29 sec
+        Start 215: image_composite
+106/164 Test #215: image_composite ...................   Passed    0.10 sec
+        Start 216: composite_workflow_8_0
+107/164 Test #216: composite_workflow_8_0 ............   Passed    1.18 sec
+        Start 217: composite_workflow_8_1
+108/164 Test #217: composite_workflow_8_1 ............   Passed    1.13 sec
+        Start 218: composite_workflow_16_0
+109/164 Test #218: composite_workflow_16_0 ...........   Passed    1.14 sec
+        Start 219: composite_workflow_16_1
+110/164 Test #219: composite_workflow_16_1 ...........   Passed    1.15 sec
+        Start 220: rotated_crop
+111/164 Test #220: rotated_crop ......................   Passed    0.07 sec
+        Start 221: rotated_crop_workflow_8_0
+112/164 Test #221: rotated_crop_workflow_8_0 .........   Passed    0.77 sec
+        Start 222: rotated_crop_workflow_8_1
+113/164 Test #222: rotated_crop_workflow_8_1 .........   Passed    0.72 sec
+        Start 223: rotated_crop_workflow_16_0
+114/164 Test #223: rotated_crop_workflow_16_0 ........   Passed    0.82 sec
+        Start 224: rotated_crop_workflow_16_1
+115/164 Test #224: rotated_crop_workflow_16_1 ........   Passed    0.83 sec
+        Start 225: advanced_painting
+116/164 Test #225: advanced_painting .................   Passed    0.07 sec
+        Start 226: advanced_painting_workflow_8_0
+117/164 Test #226: advanced_painting_workflow_8_0 ....   Passed    1.62 sec
+        Start 227: advanced_painting_workflow_8_1
+118/164 Test #227: advanced_painting_workflow_8_1 ....   Passed    1.61 sec
+        Start 228: advanced_painting_workflow_16_0
+119/164 Test #228: advanced_painting_workflow_16_0 ...   Passed    1.60 sec
+        Start 229: advanced_painting_workflow_16_1
+120/164 Test #229: advanced_painting_workflow_16_1 ...   Passed    1.59 sec
+        Start 230: painting
+121/164 Test #230: painting ..........................   Passed    0.09 sec
+        Start 231: painting_workflow_8_0
+122/164 Test #231: painting_workflow_8_0 .............   Passed    0.70 sec
+        Start 232: painting_workflow_8_1
+123/164 Test #232: painting_workflow_8_1 .............   Passed    0.65 sec
+        Start 233: painting_workflow_16_0
+124/164 Test #233: painting_workflow_16_0 ............   Passed    0.65 sec
+        Start 234: painting_workflow_16_1
+125/164 Test #234: painting_workflow_16_1 ............   Passed    0.65 sec
+        Start 235: paint_colors
+126/164 Test #235: paint_colors ......................   Passed    0.04 sec
+        Start 236: eyedropper_8_0
+127/164 Test #236: eyedropper_8_0 ....................   Passed    1.72 sec
+        Start 237: eyedropper_8_1
+128/164 Test #237: eyedropper_8_1 ....................   Passed    1.68 sec
+        Start 238: eyedropper_16_0
+129/164 Test #238: eyedropper_16_0 ...................   Passed    1.68 sec
+        Start 239: eyedropper_16_1
+130/164 Test #239: eyedropper_16_1 ...................   Passed    1.69 sec
+        Start 240: selection_operations
+131/164 Test #240: selection_operations ..............   Passed    0.08 sec
+        Start 241: similar_selection_8_0
+132/164 Test #241: similar_selection_8_0 .............   Passed    1.00 sec
+        Start 242: similar_selection_8_1
+133/164 Test #242: similar_selection_8_1 .............   Passed    0.95 sec
+        Start 243: similar_selection_16_0
+134/164 Test #243: similar_selection_16_0 ............   Passed    0.95 sec
+        Start 244: similar_selection_16_1
+135/164 Test #244: similar_selection_16_1 ............   Passed    0.96 sec
+        Start 245: selection_mask
+136/164 Test #245: selection_mask ....................   Passed    0.18 sec
+        Start 246: document_workflow
+137/164 Test #246: document_workflow .................   Passed    1.38 sec
+        Start 247: tile_rendering
+138/164 Test #247: tile_rendering ....................   Passed    0.22 sec
+        Start 248: jpeg_preview
+139/164 Test #248: jpeg_preview ......................   Passed    0.51 sec
+        Start 249: clipboard_formats
+140/164 Test #249: clipboard_formats .................   Passed    0.07 sec
+        Start 250: image_history
+141/164 Test #250: image_history .....................   Passed    0.13 sec
+        Start 251: ui_font
+142/164 Test #251: ui_font ...........................   Passed    2.76 sec
+        Start 252: display_correction_workflow
+143/164 Test #252: display_correction_workflow .......   Passed    5.17 sec
+        Start 253: recent_files_workflow
+144/164 Test #253: recent_files_workflow .............   Passed    1.95 sec
+        Start 254: app_settings_workflow
+145/164 Test #254: app_settings_workflow .............   Passed    1.32 sec
+        Start 255: png_clipboard_decode
+146/164 Test #255: png_clipboard_decode ..............   Passed    1.62 sec
+        Start 256: png_animation_guard
+147/164 Test #256: png_animation_guard ...............   Passed    6.64 sec
+        Start 257: selection_panel
+148/164 Test #257: selection_panel ...................   Passed    8.36 sec
+        Start 258: gray_icc
+149/164 Test #258: gray_icc ..........................   Passed    0.71 sec
+        Start 259: avif_reference
+150/164 Test #259: avif_reference ....................   Passed    0.32 sec
+        Start 260: high_precision_color
+151/164 Test #260: high_precision_color ..............   Passed    2.01 sec
+        Start 261: monitor_profile_background
+152/164 Test #261: monitor_profile_background ........   Passed    7.01 sec
+        Start 262: monitor_profiles
+153/164 Test #262: monitor_profiles ..................   Passed    2.44 sec
+        Start 263: display_correction_color
+154/164 Test #263: display_correction_color ..........   Passed    0.33 sec
+        Start 264: wallpaper_color
+155/164 Test #264: wallpaper_color ...................   Passed    0.29 sec
+        Start 265: resolution_metadata
+156/164 Test #265: resolution_metadata ...............   Passed    1.13 sec
+        Start 266: tiff_roundtrip
+157/164 Test #266: tiff_roundtrip ....................   Passed    0.68 sec
+        Start 267: bmp_jpeg
+158/164 Test #267: bmp_jpeg ..........................   Passed    0.49 sec
+        Start 268: png_indexed_save
+159/164 Test #268: png_indexed_save ..................   Passed    6.64 sec
+        Start 269: gif_color
+160/164 Test #269: gif_color .........................   Passed    1.92 sec
+        Start 270: indexed_transparency
+161/164 Test #270: indexed_transparency ..............   Passed    0.59 sec
+        Start 271: exif_orientation
+162/164 Test #271: exif_orientation ..................   Passed    2.21 sec
+        Start 272: png_roundtrip
+163/164 Test #272: png_roundtrip .....................   Passed    0.87 sec
+        Start 273: window_workflow
+164/164 Test #273: window_workflow ...................   Passed    1.79 sec
+
+100% tests passed, 0 tests failed out of 164
+
+Total Test time (real) = 200.85 sec
