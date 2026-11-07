@@ -1,0 +1,38 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 163: wic_owned_save
+ 1/16 Test #163: wic_owned_save ...................   Passed    0.25 sec
+      Start 164: handle_stream
+ 2/16 Test #164: handle_stream ....................   Passed    0.02 sec
+      Start 166: jpeg_owned_save
+ 3/16 Test #166: jpeg_owned_save ..................   Passed    0.08 sec
+      Start 167: owned_temporary_file
+ 4/16 Test #167: owned_temporary_file .............   Passed    0.08 sec
+      Start 223: webp_save_failure
+ 5/16 Test #223: webp_save_failure ................   Passed    1.65 sec
+      Start 289: image_history
+ 6/16 Test #289: image_history ....................   Passed    0.13 sec
+      Start 298: save_acceptance
+ 7/16 Test #298: save_acceptance ..................   Passed   10.38 sec
+      Start 299: save_file_workflow
+ 8/16 Test #299: save_file_workflow ...............   Passed   10.99 sec
+      Start 306: resolution_metadata
+ 9/16 Test #306: resolution_metadata ..............   Passed    1.70 sec
+      Start 307: tiff_roundtrip
+10/16 Test #307: tiff_roundtrip ...................   Passed    0.99 sec
+      Start 308: tiff_acceptance
+11/16 Test #308: tiff_acceptance ..................   Passed    7.70 sec
+      Start 309: bmp_jpeg
+12/16 Test #309: bmp_jpeg .........................   Passed    0.72 sec
+      Start 310: png_indexed_save
+13/16 Test #310: png_indexed_save .................   Passed    6.52 sec
+      Start 311: gif_color
+14/16 Test #311: gif_color ........................   Passed    3.50 sec
+      Start 312: indexed_transparency
+15/16 Test #312: indexed_transparency .............   Passed    1.02 sec
+      Start 314: png_roundtrip
+16/16 Test #314: png_roundtrip ....................   Passed    1.38 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Total Test time (real) =  47.14 sec

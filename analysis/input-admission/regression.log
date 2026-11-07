@@ -1,0 +1,32 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 152: save_conflict
+ 1/13 Test #152: save_conflict ....................   Passed    3.49 sec
+      Start 173: image_resolution
+ 2/13 Test #173: image_resolution .................   Passed    0.23 sec
+      Start 205: webp_save_failure
+ 3/13 Test #205: webp_save_failure ................   Passed    1.64 sec
+      Start 247: document_workflow
+ 4/13 Test #247: document_workflow ................   Passed    1.46 sec
+      Start 250: input_admission
+ 5/13 Test #250: input_admission ..................   Passed    0.09 sec
+      Start 251: clipboard_formats
+ 6/13 Test #251: clipboard_formats ................   Passed    0.06 sec
+      Start 252: image_history
+ 7/13 Test #252: image_history ....................   Passed    0.13 sec
+      Start 257: png_clipboard_decode
+ 8/13 Test #257: png_clipboard_decode .............   Passed    1.78 sec
+      Start 261: save_acceptance
+ 9/13 Test #261: save_acceptance ..................   Passed   10.55 sec
+      Start 262: save_file_workflow
+10/13 Test #262: save_file_workflow ...............   Passed    9.82 sec
+      Start 269: resolution_metadata
+11/13 Test #269: resolution_metadata ..............   Passed    1.44 sec
+      Start 276: exif_orientation
+12/13 Test #276: exif_orientation .................   Passed    2.99 sec
+      Start 277: png_roundtrip
+13/13 Test #277: png_roundtrip ....................   Passed    1.15 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =  34.85 sec

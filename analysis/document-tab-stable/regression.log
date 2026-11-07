@@ -1,0 +1,90 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 144: batch_export_cancel_ui
+ 1/42 Test #144: batch_export_cancel_ui ...........   Passed    0.55 sec
+      Start 145: batch_export_job
+ 2/42 Test #145: batch_export_job .................   Passed    0.61 sec
+      Start 146: batch_export_mixed_ui
+ 3/42 Test #146: batch_export_mixed_ui ............   Passed    2.61 sec
+      Start 147: batch_export_dialog_8_0
+ 4/42 Test #147: batch_export_dialog_8_0 ..........   Passed    2.58 sec
+      Start 148: batch_export_dialog_8_1
+ 5/42 Test #148: batch_export_dialog_8_1 ..........   Passed    2.66 sec
+      Start 149: batch_export_dialog_16_0
+ 6/42 Test #149: batch_export_dialog_16_0 .........   Passed    2.57 sec
+      Start 150: batch_export_dialog_16_1
+ 7/42 Test #150: batch_export_dialog_16_1 .........   Passed    2.57 sec
+      Start 151: batch_export_core
+ 8/42 Test #151: batch_export_core ................   Passed    0.23 sec
+      Start 153: document_tabs_8_0
+ 9/42 Test #153: document_tabs_8_0 ................   Passed    1.43 sec
+      Start 154: document_tabs_initial_8_0
+10/42 Test #154: document_tabs_initial_8_0 ........   Passed    1.35 sec
+      Start 155: document_tabs_8_1
+11/42 Test #155: document_tabs_8_1 ................   Passed    1.36 sec
+      Start 156: document_tabs_initial_8_1
+12/42 Test #156: document_tabs_initial_8_1 ........   Passed    1.35 sec
+      Start 157: document_tabs_16_0
+13/42 Test #157: document_tabs_16_0 ...............   Passed    1.36 sec
+      Start 158: document_tabs_initial_16_0
+14/42 Test #158: document_tabs_initial_16_0 .......   Passed    1.37 sec
+      Start 159: document_tabs_16_1
+15/42 Test #159: document_tabs_16_1 ...............   Passed    1.36 sec
+      Start 160: document_tabs_initial_16_1
+16/42 Test #160: document_tabs_initial_16_1 .......   Passed    1.37 sec
+      Start 182: bulk_documents_8_0
+17/42 Test #182: bulk_documents_8_0 ...............   Passed    2.55 sec
+      Start 183: bulk_documents_8_1
+18/42 Test #183: bulk_documents_8_1 ...............   Passed    2.53 sec
+      Start 184: bulk_documents_16_0
+19/42 Test #184: bulk_documents_16_0 ..............   Passed    2.60 sec
+      Start 185: bulk_documents_16_1
+20/42 Test #185: bulk_documents_16_1 ..............   Passed    2.52 sec
+      Start 235: composite_workflow_8_0
+21/42 Test #235: composite_workflow_8_0 ...........   Passed    1.20 sec
+      Start 236: composite_workflow_8_1
+22/42 Test #236: composite_workflow_8_1 ...........   Passed    1.14 sec
+      Start 237: composite_workflow_16_0
+23/42 Test #237: composite_workflow_16_0 ..........   Passed    1.14 sec
+      Start 238: composite_workflow_16_1
+24/42 Test #238: composite_workflow_16_1 ..........   Passed    1.16 sec
+      Start 265: document_tab_store
+25/42 Test #265: document_tab_store ...............   Passed    0.04 sec
+      Start 266: document_workflow
+26/42 Test #266: document_workflow ................   Passed    1.44 sec
+      Start 273: webp_publish_boundary_8_0_0
+27/42 Test #273: webp_publish_boundary_8_0_0 ......   Passed    0.20 sec
+      Start 274: webp_publish_boundary_8_0_1
+28/42 Test #274: webp_publish_boundary_8_0_1 ......   Passed    0.16 sec
+      Start 275: webp_publish_boundary_8_0_2
+29/42 Test #275: webp_publish_boundary_8_0_2 ......   Passed    0.15 sec
+      Start 276: webp_publish_boundary_8_1_0
+30/42 Test #276: webp_publish_boundary_8_1_0 ......   Passed    0.19 sec
+      Start 277: webp_publish_boundary_8_1_1
+31/42 Test #277: webp_publish_boundary_8_1_1 ......   Passed    0.15 sec
+      Start 278: webp_publish_boundary_8_1_2
+32/42 Test #278: webp_publish_boundary_8_1_2 ......   Passed    0.16 sec
+      Start 279: webp_publish_boundary_16_0_0
+33/42 Test #279: webp_publish_boundary_16_0_0 .....   Passed    0.15 sec
+      Start 280: webp_publish_boundary_16_0_1
+34/42 Test #280: webp_publish_boundary_16_0_1 .....   Passed    0.16 sec
+      Start 281: webp_publish_boundary_16_0_2
+35/42 Test #281: webp_publish_boundary_16_0_2 .....   Passed    0.17 sec
+      Start 282: webp_publish_boundary_16_1_0
+36/42 Test #282: webp_publish_boundary_16_1_0 .....   Passed    0.16 sec
+      Start 283: webp_publish_boundary_16_1_1
+37/42 Test #283: webp_publish_boundary_16_1_1 .....   Passed    0.17 sec
+      Start 284: webp_publish_boundary_16_1_2
+38/42 Test #284: webp_publish_boundary_16_1_2 .....   Passed    0.17 sec
+      Start 303: memory_budget
+39/42 Test #303: memory_budget ....................   Passed    0.09 sec
+      Start 324: image_history
+40/42 Test #324: image_history ....................   Passed    0.10 sec
+      Start 333: save_acceptance
+41/42 Test #333: save_acceptance ..................   Passed   11.05 sec
+      Start 334: save_file_workflow
+42/42 Test #334: save_file_workflow ...............   Passed    7.07 sec
+
+100% tests passed, 0 tests failed out of 42
+
+Total Test time (real) =  62.02 sec

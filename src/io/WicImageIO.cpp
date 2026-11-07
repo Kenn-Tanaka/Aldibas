@@ -1,5 +1,8 @@
 #include "WicImageIO.h"
 #include "ResolutionMetadata.h"
+#include "ProcessMemory.h"
+#include "OwnedTemporaryFile.h"
+#include "HandleStream.h"
 #include <algorithm>
 #include <array>
 #include <cstring>
@@ -94,21 +97,6 @@ ComPtr<IWICColorContext> colorContext(IWICImagingFactory* factory, const std::ve
     check(context->InitializeFromMemory(icc.data(), static_cast<UINT>(icc.size())), "ICCが不正です。");
     return context;
 }
-
-struct TempFile {
-    std::filesystem::path path;
-    explicit TempFile(const std::filesystem::path& destination) {
-        GUID id{};
-        check(CoCreateGuid(&id), "一時ファイル名を生成できません。");
-        wchar_t name[40]{};
-        StringFromGUID2(id, name, 40);
-        path = destination.parent_path() / (std::wstring(name) + L".tmp");
-        HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
-        if (file == INVALID_HANDLE_VALUE) check(HRESULT_FROM_WIN32(GetLastError()), "保存先に一時ファイルを作成できません。");
-        CloseHandle(file);
-    }
-    ~TempFile() { if (!path.empty()) DeleteFileW(path.c_str()); }
-};
 
 unsigned orientation(IWICBitmapFrameDecode* frame, bool jpeg) {
     ComPtr<IWICMetadataQueryReader> metadata;
@@ -314,6 +302,7 @@ void WicImageIO::encodeRaster(IStream* stream, const PngImage& image, bool inter
 }
 
 PngImage WicImageIO::load(const std::filesystem::path& path) {
+    InputMemoryScope memory(checkProcessInputMemory);
     if (isWebPPath(path)) return decodeWebP(path);
     if (isAvifPath(path)) return decodeAvif(path);
     auto* f = factory();
@@ -321,12 +310,25 @@ PngImage WicImageIO::load(const std::filesystem::path& path) {
 
     check(f->CreateStream(&stream), "画像ストリームを作成できません。");
     check(stream->InitializeFromFilename(path.c_str(), GENERIC_READ), "画像を開けません。");
+    return loadRasterStream(stream.Get(),path);
+}
+
+PngImage WicImageIO::loadJpegHandle(HANDLE handle) {
+    ComPtr<IStream> stream;
+    check(createHandleStream(handle,&stream),"プレビューを開けません。");
+    check(stream->Seek({},STREAM_SEEK_SET,nullptr),"プレビューを読み直せません。");
+    return loadRasterStream(stream.Get(),L"preview.jpg");
+}
+
+PngImage WicImageIO::loadRasterStream(IStream* stream,const std::filesystem::path& path) {
+    InputMemoryScope memory(checkProcessInputMemory);
+    auto* f=factory();
     const auto ext=path.extension().wstring();
     bool bmp=_wcsicmp(ext.c_str(),L".bmp")==0;
     bool jpeg=_wcsicmp(ext.c_str(),L".jpg")==0 || _wcsicmp(ext.c_str(),L".jpeg")==0;
     bool tiff=isTiffPath(path);
     bool gif=_wcsicmp(ext.c_str(),L".gif")==0;
-    if (!bmp && !jpeg && !tiff && !gif) return decode(stream.Get());
+    if (!bmp && !jpeg && !tiff && !gif) return decode(stream);
 
     std::optional<ImageResolution> bmpResolution;
     if (bmp) {
@@ -340,7 +342,7 @@ PngImage WicImageIO::load(const std::filesystem::path& path) {
         check(stream->Seek({},STREAM_SEEK_SET,nullptr),"BMPを読み直せません。");
     }
     ComPtr<IWICBitmapDecoder> decoder;
-    HRESULT decodeResult=f->CreateDecoderFromStream(stream.Get(),nullptr,WICDecodeMetadataCacheOnDemand,&decoder);
+    HRESULT decodeResult=f->CreateDecoderFromStream(stream,nullptr,WICDecodeMetadataCacheOnDemand,&decoder);
     check(decodeResult,"画像を開けません。");
     GUID container{};
     check(decoder->GetContainerFormat(&container),"形式を取得できません。");
@@ -481,6 +483,7 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
 }
 
 PngImage WicImageIO::decode(IStream* stream) {
+    InputMemoryScope memory(checkProcessInputMemory);
     auto* f = factory();
     ComPtr<IWICBitmapDecoder> decoder;
     ComPtr<IWICBitmapFrameDecode> frame;
@@ -598,14 +601,28 @@ void WicImageIO::encodeBmp(IStream* stream, const PngImage& image) {
     check(stream->Commit(STGC_DEFAULT),"BMPを書き込めません。");
 }
 
-void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, bool interlaced, const JpegOptions& jpeg, int tiffCompression, const WebPOptions& webp, const IndexedOptions& indexed) {
-    TempFile temp(path);
-    if (isJpegPath(path)) encodeJpeg(temp.path,image,jpeg);
-    else if (isWebPPath(path)) encodeWebP(temp.path,image,webp);
-    else {
-        ComPtr<IWICStream> stream;
-        check(factory()->CreateStream(&stream), "保存ストリームを作成できません。");
-        check(stream->InitializeFromFilename(temp.path.c_str(), isTiffPath(path)?GENERIC_READ|GENERIC_WRITE:GENERIC_WRITE), "保存先を開けません。");
+void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, bool interlaced, const JpegOptions& jpeg, int tiffCompression, const WebPOptions& webp, const IndexedOptions& indexed,std::stop_token stop) {
+    if(isJpegPath(path) || isWebPPath(path)){
+        const auto destination=std::filesystem::absolute(path);
+        GUID id{};
+        check(CoCreateGuid(&id),"一時ファイル名を生成できません。");
+        wchar_t name[40]{};
+        StringFromGUID2(id,name,40);
+        OwnedTemporaryFile temp(destination.parent_path()/(std::wstring(name)+L".tmp"));
+        if(isJpegPath(path))encodeJpegHandle(temp.handle(),image,jpeg);
+        else encodeWebPHandle(temp.handle(),image,webp,stop);
+        if(!FlushFileBuffers(temp.handle()))
+            check(HRESULT_FROM_WIN32(GetLastError()),"画像をディスクへ反映できません。");
+        temp.publish(destination,FilePublishPolicy::ReplaceExisting,stop);
+        return;
+    }
+    const auto destination=std::filesystem::absolute(path);
+    GUID id{};check(CoCreateGuid(&id),"一時ファイル名を生成できません。");
+    wchar_t name[40]{};StringFromGUID2(id,name,40);
+    OwnedTemporaryFile temp(destination.parent_path()/(std::wstring(name)+L".tmp"),true);
+    {
+        ComPtr<IStream> stream;
+        check(createHandleStream(temp.handle(),&stream),"保存ストリームを作成できません。");
         auto ext=path.extension().wstring();
         if (_wcsicmp(ext.c_str(),L".bmp")==0) encodeBmp(stream.Get(),image);
         else if (isTiffPath(path)) encodeRaster(stream.Get(),image,false,true,tiffCompression);
@@ -616,10 +633,11 @@ void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, 
             else encodePng(stream.Get(),image,options.interlaced);
         }
         else throw std::invalid_argument("保存形式にはPNG・PNG-8・GIF・JPEG・BMP・TIFFを選んでください。");
+        check(finishHandleStream(stream.Get()),"保存ストリームを完了できません。");
     } // Release encoder and stream before replacing the destination.
-    if (!MoveFileExW(temp.path.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
-        check(HRESULT_FROM_WIN32(GetLastError()), "保存先を置き換えられません。");
-    temp.path.clear();
+    if(!FlushFileBuffers(temp.handle()))
+        check(HRESULT_FROM_WIN32(GetLastError()),"画像をディスクへ反映できません。");
+    temp.publish(destination,FilePublishPolicy::ReplaceExisting);
 }
 
 ComPtr<IWICBitmapSource> WicImageIO::displayTile(const PngImage& image, Rect rect, bool premultiply,const DisplayCorrection& correction) {

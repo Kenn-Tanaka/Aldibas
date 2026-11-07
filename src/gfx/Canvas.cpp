@@ -288,11 +288,15 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
                     r.top < previewRegion.bottom && r.bottom > previewRegion.top;
                 const auto painted=stroke?stroke->bounds():Rect{};
                 const bool paint=stroke && r.left<painted.right && r.right>painted.left && r.top<painted.bottom && r.bottom>painted.top;
-                if (tiles_.contains(key) && !preview && !paint) continue;
+                const bool filtered=filter && r.left<filterRegion.right && r.right>filterRegion.left && r.top<filterRegion.bottom && r.bottom>filterRegion.top;
+                // An affected tile has a preview replacement; retaining both GPU
+                // copies would double the cache for a full-image preview.
+                if(filtered)tiles_.erase(key);
+                if (!preview && !paint && (filtered ? filterTiles_.contains(key) : tiles_.contains(key))) continue;
                 std::optional<PngImage> previewImage;
                 const PngImage* source=&image;
                 Rect displayRect=r;
-                if(filter) {
+                if(filtered) {
                     ImageBuffer patch(r.width(),r.height(),src.depth);
                     for(int row=0;row<r.height();++row) {
                         const int py=r.top+row;
@@ -339,6 +343,7 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
                 }
                 auto bmp=uploadScreenTile(io,*source,displayRect,hwnd);
                 if (preview || paint) previewTiles.emplace(key,std::move(bmp));
+                else if(filtered) filterTiles_.emplace(key,std::move(bmp));
                 else tiles_.emplace(key, std::move(bmp));
             }
         }
@@ -396,7 +401,15 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
                 continue;
             }
             Rect r{x*side, y*side, std::min((x+1)*side,src.width), std::min((y+1)*side,src.height)};
-            if (overlays_.mask!=MaskView::Image && !previewTiles.contains(it->first)) context_->DrawBitmap(it->second.Get(),view.tileBounds(r),1.f,D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
+            if (overlays_.mask!=MaskView::Image && !previewTiles.contains(it->first) && !(filter && filterTiles_.contains(it->first))) context_->DrawBitmap(it->second.Get(),view.tileBounds(r),1.f,D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
+            ++it;
+        }
+        for(auto it=filterTiles_.begin();it!=filterTiles_.end();){
+            const auto [x,y]=it->first;
+            if(x<first.x/side || y<first.y/side || x>last.x/side || y>last.y/side){it=filterTiles_.erase(it);continue;}
+            Rect r{x*side,y*side,std::min((x+1)*side,src.width),std::min((y+1)*side,src.height)};
+            if(filter && overlays_.mask!=MaskView::Image && !previewTiles.contains(it->first) && r.left<filterRegion.right && r.right>filterRegion.left && r.top<filterRegion.bottom && r.bottom>filterRegion.top)
+                context_->DrawBitmap(it->second.Get(),view.tileBounds(r),1.f,D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
             ++it;
         }
         for (const auto& [key,bmp] : previewTiles) {

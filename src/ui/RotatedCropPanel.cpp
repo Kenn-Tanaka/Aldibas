@@ -71,7 +71,7 @@ void MainFrame::syncRotatedCropPanel(bool reset) {
     panelUpdating_=true;
     struct Guard { bool& flag; ~Guard(){flag=false;} } guard{panelUpdating_};
     if(!panelCrop_) setCropPanelMode(true);
-    cropPanelRevision_=cropRevision_; panelSupported_=document_.has_value(); panelPolygon_=false;
+    cropPanelRevision_=cropRevision_; panelSupported_=document_!=nullptr; panelPolygon_=false;
     const bool complete=document_ && rotatedCrop_.has_value(); panelValid_=complete;
     SendDlgItemMessageW(selectionPanel_,130,LB_RESETCONTENT,0,0);
     const wchar_t* labels[]{L"P1 左上",L"P2 右上",L"P3 右下"};

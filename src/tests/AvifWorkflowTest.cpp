@@ -8,7 +8,7 @@
 namespace aldibas {struct AvifWorkflowTestAccess {
     static ImageDocument& doc(MainFrame& a){return *a.document_;}
     static void open(MainFrame& a,const std::filesystem::path& p){a.open(p);}
-    static size_t count(MainFrame& a){return a.tabs_.size();}
+    static size_t count(MainFrame& a){return a.tabStore_.size();}
     static void tab(MainFrame& a,size_t n){a.switchTab(n);}
 };}
 using namespace aldibas;

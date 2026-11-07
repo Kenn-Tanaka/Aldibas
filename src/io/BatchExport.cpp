@@ -18,9 +18,8 @@ std::filesystem::path normalized(const std::filesystem::path& p){
 }
 struct Less {bool operator()(const std::wstring& a,const std::wstring& b)const{return CompareStringOrdinal(a.c_str(),int(a.size()),b.c_str(),int(b.size()),TRUE)==CSTR_LESS_THAN;}};
 bool same(const std::filesystem::path& a,const std::filesystem::path& b){Less less;return !less(a.native(),b.native())&&!less(b.native(),a.native());}
-std::wstring nativePath(const std::filesystem::path& path){auto text=path.wstring();if(text.starts_with(L"\\\\?\\"))return text;if(text.starts_with(L"\\\\"))return L"\\\\?\\UNC\\"+text.substr(2);return L"\\\\?\\"+text;}
 bool entryExists(const std::filesystem::path& path){
-    if(GetFileAttributesW(nativePath(path).c_str())!=INVALID_FILE_ATTRIBUTES)return true;
+    if(GetFileAttributesW(nativeFilePath(path).c_str())!=INVALID_FILE_ATTRIBUTES)return true;
     const auto error=GetLastError();if(error==ERROR_FILE_NOT_FOUND||error==ERROR_PATH_NOT_FOUND)return false;
     check(HRESULT_FROM_WIN32(error),"出力先の存在を確認できません。");return true;
 }
@@ -55,22 +54,18 @@ BatchExportFile::BatchExportFile(const BatchExportPlan& plan,size_t index):input
     output_=normalized(item.output);
     if(!same(output_.parent_path(),normalized(plan.directory))||!isJpegPath(output_)||output_.filename().native().find(L':')!=std::wstring::npos)throw std::invalid_argument("書き出し先が計画のフォルダーと一致しません。");
     protect(output_,inputs_);if(entryExists(output_))throw std::runtime_error("出力名が他のファイルと競合しました。計画を作り直してください。");
-    GUID id{};check(CoCreateGuid(&id),"一括出力の一時名を作成できません。");wchar_t text[40]{};StringFromGUID2(id,text,40);temporary_=output_.parent_path()/(std::wstring(L".aldibas-export-")+text+L".tmp");
-    file_=CreateFileW(nativePath(temporary_).c_str(),GENERIC_WRITE|DELETE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
-    if(file_==INVALID_HANDLE_VALUE)check(HRESULT_FROM_WIN32(GetLastError()),"一括出力の一時ファイルを作成できません。");
+    GUID id{};check(CoCreateGuid(&id),"一括出力の一時名を作成できません。");wchar_t text[40]{};StringFromGUID2(id,text,40);
+    auto temporary=output_.parent_path()/(std::wstring(L".aldibas-export-")+text+L".tmp");
+    file_=std::make_unique<OwnedTemporaryFile>(std::move(temporary));
 }
-BatchExportFile::~BatchExportFile(){if(file_!=INVALID_HANDLE_VALUE){if(!committed_){FILE_DISPOSITION_INFO info{TRUE};SetFileInformationByHandle(file_,FileDispositionInfo,&info,sizeof(info));}CloseHandle(file_);}}
+BatchExportFile::~BatchExportFile()=default;
 void BatchExportFile::commit(std::stop_token stop){
-    if(committed_)throw std::logic_error("書き出しはすでに確定しています。");checkCancellation(stop);protect(output_,inputs_);
-    auto flushed=FlushFileBuffers(file_);
+    if(file_->published())throw std::logic_error("書き出しはすでに確定しています。");checkCancellation(stop);protect(output_,inputs_);
+    auto flushed=FlushFileBuffers(file_->handle());
 #ifdef ALDIBAS_BATCH_OUTPUT_TEST
     flushed=testBatchOutput(4,flushed);
 #endif
     if(!flushed)check(HRESULT_FROM_WIN32(GetLastError()),"一括出力をディスクへ反映できません。");
-    const auto name=nativePath(output_);const auto size=offsetof(FILE_RENAME_INFO,FileName)+(name.size()+1)*sizeof(wchar_t);
-    std::vector<BYTE> buffer(size);auto* info=reinterpret_cast<FILE_RENAME_INFO*>(buffer.data());info->ReplaceIfExists=FALSE;info->RootDirectory=nullptr;info->FileNameLength=DWORD(name.size()*sizeof(wchar_t));std::memcpy(info->FileName,name.c_str(),(name.size()+1)*sizeof(wchar_t));
-    checkCancellation(stop);
-    if(!SetFileInformationByHandle(file_,FileRenameInfo,info,DWORD(size)))check(HRESULT_FROM_WIN32(GetLastError()),"一括出力を確定できません。既存ファイルは上書きしません。");
-    committed_=true;
+    file_->publish(output_,FilePublishPolicy::PreserveExisting,stop);
 }
 }

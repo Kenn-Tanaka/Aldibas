@@ -1,0 +1,39 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 267
+    Start 267: jpeg_preview_responsiveness_3840
+
+267: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\jpeg_preview_responsiveness_test.exe "3840"
+267: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+267: Test timeout computed to be: 180
+267: width=3840 height=2160 depth=8 ui_gap_ms=40.846 cancel_to_dialog_return_ms=2.481 post_dialog_worker_wait_ms=0.026 cancel_to_release_ms=2.508
+1/2 Test #267: jpeg_preview_responsiveness_3840 ...   Passed    0.24 sec
+test 268
+    Start 268: jpeg_preview_responsiveness_7680
+
+268: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\jpeg_preview_responsiveness_test.exe "7680"
+268: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+268: Test timeout computed to be: 180
+268: width=7680 height=4320 depth=8 ui_gap_ms=42.028 cancel_to_dialog_return_ms=2.620 post_dialog_worker_wait_ms=0.024 cancel_to_release_ms=2.644
+2/2 Test #268: jpeg_preview_responsiveness_7680 ...   Passed    0.37 sec
+
+The following tests passed:
+	jpeg_preview_responsiveness_3840
+	jpeg_preview_responsiveness_7680
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+performance    =   0.60 sec*proc (2 tests)
+
+Total Test time (real) =   0.63 sec

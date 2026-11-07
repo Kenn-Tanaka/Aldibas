@@ -1,0 +1,27 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 265
+    Start 265: document_tab_store
+
+265: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\document_tab_store_test.exe
+265: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+265: Test timeout computed to be: 30
+265: append_source_buffer_changed=1 nothrow_move_constructible=0
+1/1 Test #265: document_tab_store ...............   Passed    0.04 sec
+
+The following tests passed:
+	document_tab_store
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.06 sec

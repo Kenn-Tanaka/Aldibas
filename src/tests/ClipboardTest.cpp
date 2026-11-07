@@ -1,6 +1,17 @@
 #include "ui/Clipboard.h"
 #include <cstdio>
 using namespace aldibas;
+namespace {
+HGLOBAL delayed{};
+int renderCount{};
+LRESULT CALLBACK clipboardOwner(HWND window,UINT message,WPARAM w,LPARAM l){
+    if(message==WM_RENDERFORMAT && w==CF_DIBV5){
+        if(SetClipboardData(CF_DIBV5,delayed)){delayed=nullptr;++renderCount;}
+        return 0;
+    }
+    return DefWindowProcW(window,message,w,l);
+}
+}
 int wmain() {
     auto station = CreateWindowStationW(nullptr,0,WINSTA_ALL_ACCESS,nullptr);
     if (!station || !SetProcessWindowStation(station)) {
@@ -13,7 +24,9 @@ int wmain() {
         return 2;
     }
     if (FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED))) return 2;
-    HWND owner=CreateWindowW(L"STATIC",L"",0,0,0,1,1,HWND_MESSAGE,nullptr,nullptr,nullptr);
+    WNDCLASSW type{};type.lpfnWndProc=clipboardOwner;type.hInstance=GetModuleHandleW(nullptr);type.lpszClassName=L"Aldibas.ClipboardTest";
+    if(!RegisterClassW(&type))return 2;
+    HWND owner=CreateWindowW(type.lpszClassName,L"",0,0,0,1,1,HWND_MESSAGE,nullptr,type.hInstance,nullptr);
     if (!owner) return 2;
     try {
         WicImageIO io;
@@ -33,6 +46,15 @@ int wmain() {
             next=pasteImage(owner,io);
             if (next.buffer.width!=3 || next.buffer.height!=2 || next.buffer.depth!=8) return 1;
         }
+        copyImage(owner,io,image,{1,1,4,3});
+        if(!OpenClipboard(owner))return 1;
+        delayed=static_cast<HGLOBAL>(OleDuplicateData(GetClipboardData(CF_DIBV5),CF_DIBV5,0));
+        if(!delayed || !EmptyClipboard())return 1;
+        SetClipboardData(CF_DIBV5,nullptr);
+        if(!IsClipboardFormatAvailable(CF_DIBV5))return 1;
+        CloseClipboard();
+        next=pasteImage(owner,io);
+        if(renderCount!=1 || next.buffer.width!=3 || next.buffer.height!=2 || !next.hasAlpha)return 1;
         if (!OpenClipboard(owner) || !EmptyClipboard()) return 1;
         CloseClipboard();
         try { pasteImage(owner,io); return 1; } catch (const std::runtime_error&) {}

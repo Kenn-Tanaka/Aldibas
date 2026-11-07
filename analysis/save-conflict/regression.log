@@ -1,0 +1,42 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 152: save_conflict
+ 1/18 Test #152: save_conflict ....................   Passed    3.85 sec
+      Start 153: document_tabs_8_0
+ 2/18 Test #153: document_tabs_8_0 ................   Passed    1.52 sec
+      Start 154: document_tabs_initial_8_0
+ 3/18 Test #154: document_tabs_initial_8_0 ........   Passed    1.42 sec
+      Start 155: document_tabs_8_1
+ 4/18 Test #155: document_tabs_8_1 ................   Passed    1.42 sec
+      Start 156: document_tabs_initial_8_1
+ 5/18 Test #156: document_tabs_initial_8_1 ........   Passed    1.44 sec
+      Start 157: document_tabs_16_0
+ 6/18 Test #157: document_tabs_16_0 ...............   Passed    1.41 sec
+      Start 158: document_tabs_initial_16_0
+ 7/18 Test #158: document_tabs_initial_16_0 .......   Passed    1.39 sec
+      Start 159: document_tabs_16_1
+ 8/18 Test #159: document_tabs_16_1 ...............   Passed    1.39 sec
+      Start 160: document_tabs_initial_16_1
+ 9/18 Test #160: document_tabs_initial_16_1 .......   Passed    1.38 sec
+      Start 164: bulk_documents_8_0
+10/18 Test #164: bulk_documents_8_0 ...............   Passed    2.78 sec
+      Start 165: bulk_documents_8_1
+11/18 Test #165: bulk_documents_8_1 ...............   Passed    2.80 sec
+      Start 166: bulk_documents_16_0
+12/18 Test #166: bulk_documents_16_0 ..............   Passed    2.81 sec
+      Start 167: bulk_documents_16_1
+13/18 Test #167: bulk_documents_16_1 ..............   Passed    2.72 sec
+      Start 205: webp_save_failure
+14/18 Test #205: webp_save_failure ................   Passed    1.66 sec
+      Start 249: jpeg_preview
+15/18 Test #249: jpeg_preview .....................   Passed    0.53 sec
+      Start 251: image_history
+16/18 Test #251: image_history ....................   Passed    0.13 sec
+      Start 260: save_acceptance
+17/18 Test #260: save_acceptance ..................   Passed   11.47 sec
+      Start 261: save_file_workflow
+18/18 Test #261: save_file_workflow ...............   Passed   10.31 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) =  50.45 sec

@@ -1,0 +1,183 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 251
+      Start 251: input_memory_3840_8_documents
+
+251: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "documents" "3840" "2160" "8"
+251: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+251: Test timeout computed to be: 180
+251: {"mode":"documents","width":3840,"height":2160,"depth":8,"pixel_bytes":33177600,"history_bytes":1572864,"baseline_private":35147776,"sampled_peak_private":244531200,"sampled_peak_working":164974592,"process_peak_private":247943168,"tile_bytes":66355200,"gpu_usage":99749888,"wall_ms":217.896,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+ 1/18 Test #251: input_memory_3840_8_documents .....   Passed    0.38 sec
+test 252
+      Start 252: input_memory_3840_8_clipboard
+
+252: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "clipboard" "3840" "2160" "8"
+252: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+252: Test timeout computed to be: 180
+252: {"mode":"clipboard","width":3840,"height":2160,"depth":8,"pixel_bytes":33177600,"history_bytes":0,"baseline_private":94613504,"sampled_peak_private":127991808,"sampled_peak_working":137695232,"process_peak_private":219136000,"tile_bytes":0,"gpu_usage":0,"wall_ms":17.110,"clipboard_locked_ms":0.059,"clipboard_max_lock_ms":0.059}
+ 2/18 Test #252: input_memory_3840_8_clipboard .....   Passed    0.31 sec
+test 253
+      Start 253: input_memory_3840_8_fallback
+
+253: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "fallback" "3840" "2160" "8"
+253: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+253: Test timeout computed to be: 180
+253: {"mode":"fallback","width":3840,"height":2160,"depth":8,"pixel_bytes":33177600,"history_bytes":0,"baseline_private":94605312,"sampled_peak_private":127930368,"sampled_peak_working":136511488,"process_peak_private":226508800,"tile_bytes":0,"gpu_usage":0,"wall_ms":17.750,"clipboard_locked_ms":7.391,"clipboard_max_lock_ms":7.380}
+ 3/18 Test #253: input_memory_3840_8_fallback ......   Passed    0.29 sec
+test 254
+      Start 254: input_memory_3840_16_documents
+
+254: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "documents" "3840" "2160" "16"
+254: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+254: Test timeout computed to be: 180
+254: {"mode":"documents","width":3840,"height":2160,"depth":16,"pixel_bytes":66355200,"history_bytes":3145728,"baseline_private":68395008,"sampled_peak_private":346173440,"sampled_peak_working":272523264,"process_peak_private":352661504,"tile_bytes":66355200,"gpu_usage":99749888,"wall_ms":245.211,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+ 4/18 Test #254: input_memory_3840_16_documents ....   Passed    0.42 sec
+test 255
+      Start 255: input_memory_3840_16_clipboard
+
+255: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "clipboard" "3840" "2160" "16"
+255: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+255: Test timeout computed to be: 180
+255: {"mode":"clipboard","width":3840,"height":2160,"depth":16,"pixel_bytes":66355200,"history_bytes":0,"baseline_private":128868352,"sampled_peak_private":196239360,"sampled_peak_working":205451264,"process_peak_private":321388544,"tile_bytes":0,"gpu_usage":0,"wall_ms":44.831,"clipboard_locked_ms":0.088,"clipboard_max_lock_ms":0.088}
+ 5/18 Test #255: input_memory_3840_16_clipboard ....   Passed    0.49 sec
+test 256
+      Start 256: input_memory_3840_16_fallback
+
+256: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "fallback" "3840" "2160" "16"
+256: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+256: Test timeout computed to be: 180
+256: {"mode":"fallback","width":3840,"height":2160,"depth":16,"pixel_bytes":66355200,"history_bytes":0,"baseline_private":128884736,"sampled_peak_private":162164736,"sampled_peak_working":169693184,"process_peak_private":326696960,"tile_bytes":0,"gpu_usage":0,"wall_ms":18.581,"clipboard_locked_ms":7.446,"clipboard_max_lock_ms":7.434}
+ 6/18 Test #256: input_memory_3840_16_fallback .....   Passed    0.48 sec
+test 257
+      Start 257: input_memory_7680_8_documents
+
+257: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "documents" "7680" "4320" "8"
+257: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+257: Test timeout computed to be: 180
+257: {"mode":"documents","width":7680,"height":4320,"depth":8,"pixel_bytes":132710400,"history_bytes":1572864,"baseline_private":134860800,"sampled_peak_private":746377216,"sampled_peak_working":469245952,"process_peak_private":747249664,"tile_bytes":265420800,"gpu_usage":300158976,"wall_ms":376.751,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+ 7/18 Test #257: input_memory_7680_8_documents .....   Passed    0.72 sec
+test 258
+      Start 258: input_memory_7680_8_clipboard
+
+258: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "clipboard" "7680" "4320" "8"
+258: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+258: Test timeout computed to be: 180
+258: {"mode":"clipboard","width":7680,"height":4320,"depth":8,"pixel_bytes":132710400,"history_bytes":0,"baseline_private":368992256,"sampled_peak_private":504655872,"sampled_peak_working":513781760,"process_peak_private":870170624,"tile_bytes":0,"gpu_usage":0,"wall_ms":58.608,"clipboard_locked_ms":0.326,"clipboard_max_lock_ms":0.326}
+ 8/18 Test #258: input_memory_7680_8_clipboard .....   Passed    1.00 sec
+test 259
+      Start 259: input_memory_7680_8_fallback
+
+259: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "fallback" "7680" "4320" "8"
+259: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+259: Test timeout computed to be: 180
+259: {"mode":"fallback","width":7680,"height":4320,"depth":8,"pixel_bytes":132710400,"history_bytes":0,"baseline_private":367726592,"sampled_peak_private":633769984,"sampled_peak_working":642473984,"process_peak_private":899706880,"tile_bytes":0,"gpu_usage":0,"wall_ms":69.392,"clipboard_locked_ms":28.813,"clipboard_max_lock_ms":28.587}
+ 9/18 Test #259: input_memory_7680_8_fallback ......   Passed    1.12 sec
+test 260
+      Start 260: input_memory_7680_16_documents
+
+260: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "documents" "7680" "4320" "16"
+260: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+260: Test timeout computed to be: 180
+260: {"mode":"documents","width":7680,"height":4320,"depth":16,"pixel_bytes":265420800,"history_bytes":3145728,"baseline_private":267857920,"sampled_peak_private":1147092992,"sampled_peak_working":1000841216,"process_peak_private":1148284928,"tile_bytes":265420800,"gpu_usage":300158976,"wall_ms":512.427,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+10/18 Test #260: input_memory_7680_16_documents ....   Passed    1.11 sec
+test 261
+      Start 261: input_memory_7680_16_clipboard
+
+261: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "clipboard" "7680" "4320" "16"
+261: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+261: Test timeout computed to be: 180
+261: {"mode":"clipboard","width":7680,"height":4320,"depth":16,"pixel_bytes":265420800,"history_bytes":0,"baseline_private":504188928,"sampled_peak_private":776310784,"sampled_peak_working":784568320,"process_peak_private":1274744832,"tile_bytes":0,"gpu_usage":0,"wall_ms":173.843,"clipboard_locked_ms":0.698,"clipboard_max_lock_ms":0.698}
+11/18 Test #261: input_memory_7680_16_clipboard ....   Passed    1.88 sec
+test 262
+      Start 262: input_memory_7680_16_fallback
+
+262: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "fallback" "7680" "4320" "16"
+262: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+262: Test timeout computed to be: 180
+262: {"mode":"fallback","width":7680,"height":4320,"depth":16,"pixel_bytes":265420800,"history_bytes":0,"baseline_private":501198848,"sampled_peak_private":767184896,"sampled_peak_working":775270400,"process_peak_private":1299062784,"tile_bytes":0,"gpu_usage":0,"wall_ms":69.732,"clipboard_locked_ms":29.598,"clipboard_max_lock_ms":29.572}
+12/18 Test #262: input_memory_7680_16_fallback .....   Passed    1.88 sec
+test 263
+      Start 263: input_memory_10000_8_documents
+
+263: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "documents" "10000" "10000" "8"
+263: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+263: Test timeout computed to be: 180
+263: {"mode":"documents","width":10000,"height":10000,"depth":8,"pixel_bytes":400000000,"history_bytes":1572864,"baseline_private":402673664,"sampled_peak_private":2085294080,"sampled_peak_working":1602093056,"process_peak_private":2091061248,"tile_bytes":800000000,"gpu_usage":836636672,"wall_ms":865.919,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+13/18 Test #263: input_memory_10000_8_documents ....   Passed    1.82 sec
+test 264
+      Start 264: input_memory_10000_8_clipboard
+
+264: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "clipboard" "10000" "10000" "8"
+264: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+264: Test timeout computed to be: 180
+264: {"mode":"clipboard","width":10000,"height":10000,"depth":8,"pixel_bytes":400000000,"history_bytes":0,"baseline_private":1107972096,"sampled_peak_private":1516445696,"sampled_peak_working":1523593216,"process_peak_private":2618396672,"tile_bytes":0,"gpu_usage":0,"wall_ms":175.652,"clipboard_locked_ms":0.792,"clipboard_max_lock_ms":0.792}
+14/18 Test #264: input_memory_10000_8_clipboard ....   Passed    3.02 sec
+test 265
+      Start 265: input_memory_10000_8_fallback
+
+265: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "fallback" "10000" "10000" "8"
+265: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+265: Test timeout computed to be: 180
+265: {"mode":"fallback","width":10000,"height":10000,"depth":8,"pixel_bytes":400000000,"history_bytes":0,"baseline_private":1104203776,"sampled_peak_private":1905872896,"sampled_peak_working":1912094720,"process_peak_private":2707439616,"tile_bytes":0,"gpu_usage":0,"wall_ms":212.454,"clipboard_locked_ms":84.953,"clipboard_max_lock_ms":84.913}
+15/18 Test #265: input_memory_10000_8_fallback .....   Passed    3.47 sec
+test 266
+      Start 266: input_memory_10000_16_documents
+
+266: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "documents" "10000" "10000" "16"
+266: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+266: Test timeout computed to be: 180
+266: {"mode":"documents","width":10000,"height":10000,"depth":16,"pixel_bytes":800000000,"history_bytes":3145728,"baseline_private":803463168,"sampled_peak_private":3289722880,"sampled_peak_working":3145089024,"process_peak_private":3298062336,"tile_bytes":800000000,"gpu_usage":836636672,"wall_ms":1254.244,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+16/18 Test #266: input_memory_10000_16_documents ...   Passed    3.00 sec
+test 267
+      Start 267: input_memory_10000_16_clipboard
+
+267: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "clipboard" "10000" "10000" "16"
+267: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+267: Test timeout computed to be: 180
+267: {"mode":"clipboard","width":10000,"height":10000,"depth":16,"pixel_bytes":800000000,"history_bytes":0,"baseline_private":1514651648,"sampled_peak_private":2333761536,"sampled_peak_working":2339311616,"process_peak_private":3837075456,"tile_bytes":0,"gpu_usage":0,"wall_ms":544.352,"clipboard_locked_ms":2.162,"clipboard_max_lock_ms":2.162}
+17/18 Test #267: input_memory_10000_16_clipboard ...   Passed    5.69 sec
+test 268
+      Start 268: input_memory_10000_16_fallback
+
+268: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\input_memory_performance_test.exe "fallback" "10000" "10000" "16"
+268: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+268: Test timeout computed to be: 180
+268: {"mode":"fallback","width":10000,"height":10000,"depth":16,"pixel_bytes":800000000,"history_bytes":0,"baseline_private":1505677312,"sampled_peak_private":2307280896,"sampled_peak_working":2312232960,"process_peak_private":3910381568,"tile_bytes":0,"gpu_usage":0,"wall_ms":211.894,"clipboard_locked_ms":87.110,"clipboard_max_lock_ms":86.906}
+18/18 Test #268: input_memory_10000_16_fallback ....   Passed    5.67 sec
+
+The following tests passed:
+	input_memory_3840_8_documents
+	input_memory_3840_8_clipboard
+	input_memory_3840_8_fallback
+	input_memory_3840_16_documents
+	input_memory_3840_16_clipboard
+	input_memory_3840_16_fallback
+	input_memory_7680_8_documents
+	input_memory_7680_8_clipboard
+	input_memory_7680_8_fallback
+	input_memory_7680_16_documents
+	input_memory_7680_16_clipboard
+	input_memory_7680_16_fallback
+	input_memory_10000_8_documents
+	input_memory_10000_8_clipboard
+	input_memory_10000_8_fallback
+	input_memory_10000_16_documents
+	input_memory_10000_16_clipboard
+	input_memory_10000_16_fallback
+
+100% tests passed, 0 tests failed out of 18
+
+Label Time Summary:
+performance    =  32.75 sec*proc (18 tests)
+
+Total Test time (real) =  32.79 sec

@@ -1,0 +1,32 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 266
+    Start 266: filter_tile_baseline
+
+266: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\filter_tile_baseline_test.exe
+266: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+266: Test timeout computed to be: 180
+266: generation=1 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=36 uploaded_bytes=265420800 elapsed_ms=201.907
+266: generation=2 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=36 uploaded_bytes=265420800 elapsed_ms=200.315
+266: generation=3 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=36 uploaded_bytes=265420800 elapsed_ms=205.685
+1/1 Test #266: filter_tile_baseline .............   Passed    1.15 sec
+
+The following tests passed:
+	filter_tile_baseline
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+performance    =   1.15 sec*proc (1 test)
+
+Total Test time (real) =   1.18 sec

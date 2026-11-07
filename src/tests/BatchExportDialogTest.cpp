@@ -10,8 +10,8 @@
 namespace aldibas {struct BatchDialogTestAccess {
  static void add(MainFrame& a,ImageDocument d){a.addDocument(std::move(d));}
  static const ImageDocument& doc(MainFrame& a,size_t i){return a.tabDocument(i);}
- static size_t count(MainFrame& a){return a.tabs_.size();}
- static size_t active(MainFrame& a){return a.activeTab_;}
+ static size_t count(MainFrame& a){return a.tabStore_.size();}
+ static size_t active(MainFrame& a){return a.tabStore_.activeIndex();}
  static void select(MainFrame& a){a.fitView_=false;a.view_={17,31,2};a.setSelection({{1,1,5,4},true});a.document_->jpegOptions={73,1,false,{17,77,141}};}
  static View view(MainFrame& a){return a.view_;}
  static SelectionMask selection(MainFrame& a){return a.selectionMask();}

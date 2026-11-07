@@ -13,6 +13,7 @@ MainFrame* app{};HWND frame{};std::filesystem::path folder,target;int phase{},it
 std::optional<PngImage> source;std::vector<uint8_t> before,previewBytes;JpegOptions wantedJpeg;WebPOptions wantedWebp;
 void require(bool v,const char* text){if(!v)throw std::runtime_error(text);}
 std::vector<uint8_t> bytes(const std::filesystem::path& p){std::ifstream f(p,std::ios::binary);require(bool(f),"read output");return {std::istreambuf_iterator<char>(f),{}};}
+std::vector<uint8_t> previewData(HANDLE h){LARGE_INTEGER size{},pos{},zero{};require(GetFileSizeEx(h,&size)&&SetFilePointerEx(h,zero,&pos,FILE_CURRENT)&&SetFilePointerEx(h,zero,nullptr,FILE_BEGIN),"preview seek");std::vector<uint8_t> out(size_t(size.QuadPart));DWORD got{};require(ReadFile(h,out.data(),DWORD(out.size()),&got,nullptr)&&got==out.size()&&SetFilePointerEx(h,pos,nullptr,FILE_BEGIN),"preview read");return out;}
 bool same(const JpegOptions& a,const JpegOptions& b){return a.quality==b.quality&&a.sampling==b.sampling&&a.progressive==b.progressive&&a.background==b.background;}
 bool same(const WebPOptions& a,const WebPOptions& b){return a.quality==b.quality&&a.method==b.method&&a.lossless==b.lossless;}
 void unchanged(bool dirty){const auto& d=TabTestAccess::doc(*app);require(d.image().buffer.pixels==source->buffer.pixels&&d.image().icc==source->icc&&d.image().resolution==source->resolution&&d.image().buffer.depth==depth&&d.image().hasAlpha&&d.canUndo()&&d.canRedo()&&d.dirty()==dirty&&d.path()==target,"save changed image/metadata/history/path");}
@@ -23,6 +24,7 @@ void configure(HWND h){
 }
 void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrentThreadId(),find,0);if(!frame)return;
     try{require(++ticks<1800,"save workflow timeout");auto& d=TabTestAccess::doc(*app);const auto popup=GetLastActivePopup(frame);
+        wchar_t title[80]{};GetWindowTextW(popup,title,80);if(wcscmp(title,L"WebPを保存")==0)return;
         if(phase==0){
             target=folder/(std::to_wstring(item)+(webp?L".webp":L".jpg"));
             wantedJpeg={item%2?37:91,item/2,item%2!=0,{23,75,131}};
@@ -47,8 +49,8 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrent
             // Phase 5 is a transparency confirmation on ordinary JPEG Save.
             require(!webp&&popup!=frame,"JPEG preview missing");auto* state=reinterpret_cast<JpegDialogState*>(GetWindowLongPtrW(popup,DWLP_USER));require(state,"JPEG preview state");
             if(!state->decoded||state->ready!=state->generation||!IsWindowEnabled(GetDlgItem(popup,IDOK)))return;
-            require(same(state->options,wantedJpeg),"preview uses stale settings");previewBytes=bytes(state->temporary);wchar_t label[128]{};GetDlgItemTextW(popup,107,label,128);require(std::wstring(label).starts_with(std::to_wstring(previewBytes.size())+L" bytes"),"displayed byte count differs");
-            auto decoded=WicImageIO{}.load(state->temporary);require(decoded.buffer.pixels==state->decoded->buffer.pixels,"preview pixels differ from encoded output");
+            require(same(state->options,wantedJpeg),"preview uses stale settings");previewBytes=previewData(state->output->handle());wchar_t label[128]{};GetDlgItemTextW(popup,107,label,128);require(std::wstring(label).starts_with(std::to_wstring(previewBytes.size())+L" bytes"),"displayed byte count differs");
+            auto decoded=WicImageIO{}.loadJpegHandle(state->output->handle());require(decoded.buffer.pixels==state->decoded->buffer.pixels,"preview pixels differ from encoded output");
             CheckDlgButton(popup,108,BST_CHECKED);SendMessageW(popup,WM_COMMAND,108,0);require(state->zoom,"1:1 preview toggle");SendMessageW(popup,WM_COMMAND,IDOK,0);
         }
     }catch(const std::exception& e){fprintf(stderr,"save acceptance phase %d item %d: %s\n",phase,item,e.what());KillTimer(nullptr,timer);PostQuitMessage(1);}

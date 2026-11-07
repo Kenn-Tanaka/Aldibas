@@ -5,6 +5,8 @@
 using namespace aldibas;
 namespace {
 int failure=-1, reached=-1;
+bool verifyOwner{},ownerVerified{};
+std::filesystem::path ownerDirectory;
 void require(bool value,const char* message) {if(!value) throw std::runtime_error(message);}
 std::vector<uint8_t> bytes(const std::filesystem::path& path) {
     std::ifstream file(path,std::ios::binary); require(bool(file),"read file");
@@ -35,7 +37,7 @@ void core(const std::filesystem::path& dir) {
             if(stage==3) {lock=CreateFileW(target.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr); require(lock!=INVALID_HANDLE_VALUE,"lock target");}
             failure=stage<3?stage:-1; reached=-1; bool threw=false;
             try {io.save(path,doc.image(),false,{},1,options);} catch(const std::runtime_error& ex) {
-                const char* expected[]{"書き込めません","完了できません","閉じられません","置き換えられません"};
+                const char* expected[]{"書き込めません","完了できません","閉じられません","確定できません"};
                 require(std::string(ex.what()).find(expected[stage])!=std::string::npos,"wrong failure stage"); threw=true;
             }
             if(lock!=INVALID_HANDLE_VALUE) CloseHandle(lock);
@@ -47,7 +49,9 @@ void core(const std::filesystem::path& dir) {
             noTemporary(dir);
         }
         failure=-1;
+        verifyOwner=true;ownerVerified=false;ownerDirectory=dir;
         io.save(target,doc.image(),false,{},1,options);
+        verifyOwner=false;require(ownerVerified,"owner handle not verified");
         auto read=io.load(target);
         require(read.buffer.width==6 && read.buffer.height==4 && read.hasAlpha && read.icc==image.icc,"normal save decode");
         for(size_t p=0;p<read.buffer.pixels.size();++p) require(read.buffer.pixels[p]==edited[depth==8?p:p*2+1],"lossless/16bit quantization mismatch");
@@ -101,8 +105,18 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
 }
 }
 namespace aldibas {
-void testWebPOutput(std::ofstream& file,int stage) {
-    if(stage==failure){reached=stage;file.setstate(std::ios::badbit);}
+BOOL testWebPOutput(int stage,BOOL result) {
+    if(verifyOwner && stage==2){
+        std::filesystem::path temporary;
+        for(const auto& entry:std::filesystem::directory_iterator(ownerDirectory))
+            if(entry.path().extension()==L".tmp"){require(temporary.empty(),"multiple temporary files");temporary=entry.path();}
+        require(!temporary.empty(),"temporary file missing");
+        require(!DeleteFileW(temporary.c_str()),"temporary deletion permitted after writer close");
+        require(!MoveFileExW(temporary.c_str(),(ownerDirectory/L"stolen.tmp").c_str(),0),"temporary rename permitted");
+        ownerVerified=true;
+    }
+    if(stage==failure){reached=stage;return FALSE;}
+    return result;
 }
 }
 int wmain() {

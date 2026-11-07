@@ -1,21 +1,52 @@
 #include "WicImageIO.h"
 #include "ResolutionMetadata.h"
+#include "WebPInput.h"
+#include "core/BackgroundJob.h"
+#include "core/InputLimits.h"
+#include "core/MemoryAdmission.h"
 #include <webp/decode.h>
 #include <webp/demux.h>
 #include <webp/encode.h>
 #include <webp/mux.h>
 #include <algorithm>
+#include <array>
 #include <cstring>
 #include <fstream>
-#include <limits>
 #include <memory>
 #include <span>
 #include <stdexcept>
 
 namespace aldibas {
+std::vector<std::uint8_t> detail::readWebPInput(std::istream& stream,std::uint64_t length) {
+    if(length>MaxEncodedInputBytes)
+        throw std::length_error("WebPファイルの上限（2 GiB）を超えています。");
+    if(length<12) throw std::runtime_error("WebPヘッダーが不足しています。");
+    std::array<BYTE,30> header{};
+    const auto headerSize=static_cast<size_t>(std::min<std::uint64_t>(length,header.size()));
+    if(!stream.read(reinterpret_cast<char*>(header.data()),std::streamsize(headerSize)))
+        throw std::runtime_error("WebPヘッダーを読み取れません。");
+    const std::uint64_t riffSize=std::uint32_t(header[4]) | (std::uint32_t(header[5])<<8) |
+        (std::uint32_t(header[6])<<16) | (std::uint32_t(header[7])<<24);
+    if(std::memcmp(header.data(),"RIFF",4) || std::memcmp(header.data()+8,"WEBP",4) || riffSize+8!=length)
+        throw std::runtime_error("WebPコンテナのサイズまたは形式が不正です。");
+    WebPBitstreamFeatures features{};
+    if(WebPGetFeatures(header.data(),headerSize,&features)!=VP8_STATUS_OK ||
+        features.width<=0 || features.height<=0)
+        throw std::runtime_error("WebPヘッダーが不正です。");
+    if(features.has_animation)
+        throw std::runtime_error("アニメーションWebPの編集には対応していません。");
+    if(size_t(features.width)>MaxImageBytes/4/size_t(features.height))
+        throw std::length_error("WebP画像は展開後の上限（2 GiB）を超えます。");
+    checkInputAllocation(static_cast<size_t>(length));
+    std::vector<BYTE> bytes(static_cast<size_t>(length));
+    std::copy_n(header.begin(),headerSize,bytes.begin());
+    if(!stream.read(reinterpret_cast<char*>(bytes.data()+headerSize),std::streamsize(bytes.size()-headerSize)))
+        throw std::runtime_error("WebPファイルを読み取れません。");
+    return bytes;
+}
 #ifdef ALDIBAS_TEST_WEBP_IO
 // Only the fault-injection test target supplies this function; absent in the app.
-void testWebPOutput(std::ofstream& file,int stage);
+BOOL testWebPOutput(int stage,BOOL result);
 #endif
 namespace {
 constexpr std::size_t MaxMetadataBytes = 64ull * 1024 * 1024;
@@ -24,13 +55,10 @@ std::vector<BYTE> readFile(const std::filesystem::path& path) {
     std::ifstream file(path, std::ios::binary | std::ios::ate);
     if (!file) throw std::runtime_error("WebP画像を開けません。");
     const auto length = file.tellg();
-    if (length <= 0 || static_cast<std::uint64_t>(length) > std::numeric_limits<std::size_t>::max())
+    if (length <= 0)
         throw std::runtime_error("WebPファイルのサイズが不正です。");
-    std::vector<BYTE> bytes(static_cast<std::size_t>(length));
     file.seekg(0);
-    if (!file.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(bytes.size())))
-        throw std::runtime_error("WebPファイルを読み取れません。");
-    return bytes;
+    return detail::readWebPInput(file,static_cast<std::uint64_t>(length));
 }
 
 unsigned read16(std::span<const BYTE> data, std::size_t pos, bool little) {
@@ -129,7 +157,8 @@ PngImage decodeWebP(const std::filesystem::path& path) {
     return image;
 }
 
-void encodeWebP(const std::filesystem::path& path,const PngImage& image,const WebPOptions& options) {
+static void encodeWebPImpl(const std::filesystem::path* path,HANDLE output,const PngImage& image,const WebPOptions& options,std::stop_token stop={}) {
+    checkCancellation(stop);
     if (options.quality<0 || options.quality>100 || options.method<0 || options.method>6)
         throw std::invalid_argument("WebP保存設定が不正です。");
     if (image.buffer.width<=0 || image.buffer.height<=0)
@@ -153,24 +182,29 @@ void encodeWebP(const std::filesystem::path& path,const PngImage& image,const We
     struct FreeWriter { WebPMemoryWriter* value; ~FreeWriter(){ WebPMemoryWriterClear(value); } } freeWriter{&writer};
     picture.writer=WebPMemoryWrite;
     picture.custom_ptr=&writer;
+    picture.user_data=&stop;
+    picture.progress_hook=[](int,const WebPPicture* p)->int{return !static_cast<std::stop_token*>(p->user_data)->stop_requested();};
     std::vector<BYTE> converted;
     const BYTE* input=image.buffer.pixels.data();
     int stride=int(image.buffer.stride());
     if (image.buffer.depth==16 || !image.hasAlpha) {
         converted.resize(std::size_t(image.buffer.width)*image.buffer.height*4);
         const int unit=image.buffer.depth/8;
-        for (int y=0;y<image.buffer.height;++y) for (int x=0;x<image.buffer.width;++x) {
+        for (int y=0;y<image.buffer.height;++y) {checkCancellation(stop);for (int x=0;x<image.buffer.width;++x) {
             const auto* src=image.buffer.row(y)+std::size_t(x)*image.buffer.pixelBytes();
             auto* dst=converted.data()+(std::size_t(y)*image.buffer.width+x)*4;
             dst[0]=src[unit==1 ? 0 : 1]; dst[1]=src[unit==1 ? 1 : 3]; dst[2]=src[unit==1 ? 2 : 5];
             dst[3]=image.hasAlpha ? src[unit==1 ? 3 : 7] : 255;
-        }
+        }}
         input=converted.data();
         stride=image.buffer.width*4;
     }
     if (!WebPPictureImportBGRA(&picture,input,stride))
         throw std::runtime_error("WebP用画素を準備できません。");
-    if (!WebPEncode(&config,&picture) || writer.size==0)
+    checkCancellation(stop);
+    const auto encodedOk=WebPEncode(&config,&picture);
+    checkCancellation(stop);
+    if (!encodedOk || writer.size==0)
         throw std::runtime_error("WebP画像を圧縮できません。");
 
     WebPData encoded{writer.mem,writer.size};
@@ -192,23 +226,40 @@ void encodeWebP(const std::filesystem::path& path,const PngImage& image,const We
     if (WebPMuxAssemble(mux.get(),&result)!=WEBP_MUX_OK || !result.bytes)
         throw std::runtime_error("WebPファイルを生成できません。");
     struct FreeData { WebPData* value; ~FreeData(){ WebPDataClear(value); } } freeData{&result};
-    std::ofstream file(path,std::ios::binary|std::ios::trunc);
-    if (!file) throw std::runtime_error("WebP保存先を開けません。");
-    file.write(reinterpret_cast<const char*>(result.bytes),static_cast<std::streamsize>(result.size));
+    HANDLE file=INVALID_HANDLE_VALUE;
+    if(path)file=CreateFileW(path->c_str(),GENERIC_WRITE,0,nullptr,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
+    else if(!DuplicateHandle(GetCurrentProcess(),output,GetCurrentProcess(),&file,0,FALSE,DUPLICATE_SAME_ACCESS))
+        throw std::runtime_error("WebP保存先を開けません。");
+    if(file==INVALID_HANDLE_VALUE)throw std::runtime_error("WebP保存先を開けません。");
+    struct Writer {HANDLE value;~Writer(){if(value!=INVALID_HANDLE_VALUE)CloseHandle(value);}} guard{file};
+    size_t offset{};
+    while(offset<result.size){
+        checkCancellation(stop);
+        const auto chunk=DWORD(std::min<size_t>(result.size-offset,MAXDWORD));
+        DWORD written{};
+        auto success=WriteFile(file,result.bytes+offset,chunk,&written,nullptr);
 #ifdef ALDIBAS_TEST_WEBP_IO
-    testWebPOutput(file,0);
+        success=testWebPOutput(0,success);
 #endif
-    if (!file)
-        throw std::runtime_error("WebPファイルを書き込めません。");
-    file.flush();
+        if(!success || written!=chunk)throw std::runtime_error("WebPファイルを書き込めません。");
+        offset+=written;
+    }
+    auto flushed=FlushFileBuffers(file);
 #ifdef ALDIBAS_TEST_WEBP_IO
-    testWebPOutput(file,1);
+    flushed=testWebPOutput(1,flushed);
 #endif
-    if (!file) throw std::runtime_error("WebPファイルの書き込みを完了できません。");
-    file.close();
+    if(!flushed)throw std::runtime_error("WebPファイルの書き込みを完了できません。");
+    auto closed=CloseHandle(file);guard.value=INVALID_HANDLE_VALUE;
 #ifdef ALDIBAS_TEST_WEBP_IO
-    testWebPOutput(file,2);
+    closed=testWebPOutput(2,closed);
 #endif
-    if (!file) throw std::runtime_error("WebPファイルを閉じられません。");
+    if(!closed)throw std::runtime_error("WebPファイルを閉じられません。");
+}
+void encodeWebP(const std::filesystem::path& path,const PngImage& image,const WebPOptions& options){encodeWebPImpl(&path,INVALID_HANDLE_VALUE,image,options);}
+void encodeWebPHandle(HANDLE output,const PngImage& image,const WebPOptions& options,std::stop_token stop){
+    LARGE_INTEGER size{},position{};
+    if(!GetFileSizeEx(output,&size) || size.QuadPart!=0 || !SetFilePointerEx(output,position,nullptr,FILE_BEGIN))
+        throw std::invalid_argument("WebP出力には空の一時ファイルが必要です。");
+    encodeWebPImpl(nullptr,output,image,options,stop);
 }
 }

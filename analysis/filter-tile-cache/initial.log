@@ -1,0 +1,40 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 267
+    Start 267: filter_tile_8k
+
+267: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\filter_tile_baseline_test.exe "updated"
+267: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+267: Test timeout computed to be: 180
+267: generation=1 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=0 uploaded_bytes=33554432 elapsed_ms=26.717
+267: generation=2 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=0 uploaded_bytes=33554432 elapsed_ms=27.565
+267: generation=3 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=0 uploaded_bytes=33554432 elapsed_ms=25.634
+1/2 Test #267: filter_tile_8k ...................   Passed    0.62 sec
+test 268
+    Start 268: filter_tile_cache
+
+268: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\filter_tile_cache_test.exe
+268: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+268: Test timeout computed to be: 60
+2/2 Test #268: filter_tile_cache ................   Passed    2.53 sec
+
+The following tests passed:
+	filter_tile_8k
+	filter_tile_cache
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+performance    =   0.62 sec*proc (1 test)
+
+Total Test time (real) =   3.18 sec

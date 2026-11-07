@@ -1,0 +1,18 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 169: desktop_workflow_8_0
+1/6 Test #169: desktop_workflow_8_0 .............   Passed    1.04 sec
+    Start 170: desktop_workflow_8_1
+2/6 Test #170: desktop_workflow_8_1 .............   Passed    1.01 sec
+    Start 171: desktop_workflow_16_0
+3/6 Test #171: desktop_workflow_16_0 ............   Passed    1.04 sec
+    Start 172: desktop_workflow_16_1
+4/6 Test #172: desktop_workflow_16_1 ............   Passed    1.04 sec
+    Start 203: avif_native
+5/6 Test #203: avif_native ......................   Passed    0.42 sec
+    Start 204: avif_workflow
+6/6 Test #204: avif_workflow ....................   Passed    0.72 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   5.30 sec

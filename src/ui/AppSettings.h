@@ -4,6 +4,8 @@
 #include "gfx/DisplayOverlay.h"
 #include "RecentFiles.h"
 #include "io/DisplayCorrection.h"
+#include <span>
+#include <string>
 
 namespace aldibas {
 struct SaveDefaults {
@@ -28,5 +30,19 @@ struct AppSettings {
 std::filesystem::path appSettingsPath();
 AppSettings loadAppSettings(const std::filesystem::path& path);
 void saveAppSettings(const std::filesystem::path& path,const AppSettings& settings);
+enum class RecentChangeKind { None, Remember, Configure };
+struct RecentChange {
+    RecentChangeKind kind{RecentChangeKind::None};
+    std::filesystem::path path;
+    bool changeLimit{};
+    bool clear{};
+};
+struct SettingsTransactionResult {AppSettings settings;bool written{};};
+// Applies only explicitly changed scalar fields and the supplied history intent.
+// No-op transactions leave the file untouched. Cooperating writers must all use
+// this transaction entry point for the same destination.
+SettingsTransactionResult updateAppSettings(const std::filesystem::path& path,const AppSettings& baseline,
+                                             const AppSettings& desired,const RecentChange& recent={},
+                                             std::span<const std::string> explicitFields={});
 void applySaveDefaults(ImageDocument& document,const SaveDefaults& settings);
 }

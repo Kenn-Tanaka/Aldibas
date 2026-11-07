@@ -40,7 +40,7 @@ void MainFrame::syncSelectionPanel(bool reset) {
     if(rotatedCropMode_) { syncRotatedCropPanel(reset); return; }
     if(panelCrop_) { setCropPanelMode(false); reset=true; }
     const bool polygon=!selectionPolygon_.empty() || (polygonMode_ && !selection_.width());
-    const bool supported=document_.has_value() && polygonDraft_.empty() && (!polygon || selectionPolygon_.size()>=3);
+    const bool supported=document_!=nullptr && polygonDraft_.empty() && (!polygon || selectionPolygon_.size()>=3);
     const int width=document_?document_->image().buffer.width:0;
     const int height=document_?document_->image().buffer.height:0;
     const bool changed=reset || supported!=panelSupported_ || polygon!=panelPolygon_ || width!=panelImageWidth_ || height!=panelImageHeight_ || !equal(selection_,panelObserved_) || selectionPolygon_!=panelObservedPolygon_ || selectionRaster_!=panelObservedRaster_;

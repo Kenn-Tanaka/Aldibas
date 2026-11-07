@@ -1,0 +1,16 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 250: image_history
+1/5 Test #250: image_history ....................   Passed    0.11 sec
+    Start 267: resolution_metadata
+2/5 Test #267: resolution_metadata ..............   Passed    1.39 sec
+    Start 268: tiff_roundtrip
+3/5 Test #268: tiff_roundtrip ...................   Passed    0.73 sec
+    Start 269: tiff_acceptance
+4/5 Test #269: tiff_acceptance ..................   Passed    6.31 sec
+    Start 275: png_roundtrip
+5/5 Test #275: png_roundtrip ....................   Passed    0.89 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   9.46 sec

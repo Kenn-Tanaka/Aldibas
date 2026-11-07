@@ -1,0 +1,52 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 145: batch_export_job
+ 1/23 Test #145: batch_export_job .................   Passed    0.54 sec
+      Start 146: batch_export_mixed_ui
+ 2/23 Test #146: batch_export_mixed_ui ............   Passed    2.58 sec
+      Start 151: batch_export_core
+ 3/23 Test #151: batch_export_core ................   Passed    0.16 sec
+      Start 163: wic_owned_save
+ 4/23 Test #163: wic_owned_save ...................   Passed    0.19 sec
+      Start 165: jpeg_owned_save_failure
+ 5/23 Test #165: jpeg_owned_save_failure ..........   Passed    0.04 sec
+      Start 167: owned_temporary_file
+ 6/23 Test #167: owned_temporary_file .............   Passed    0.05 sec
+      Start 223: webp_save_failure
+ 7/23 Test #223: webp_save_failure ................   Passed    1.61 sec
+      Start 274: jpeg_preview_supersede_active
+ 8/23 Test #274: jpeg_preview_supersede_active ....   Passed    0.66 sec
+      Start 275: jpeg_preview_failure_8_0
+ 9/23 Test #275: jpeg_preview_failure_8_0 .........   Passed    0.66 sec
+      Start 276: jpeg_preview_failure_8_1
+10/23 Test #276: jpeg_preview_failure_8_1 .........   Passed    0.66 sec
+      Start 277: jpeg_preview_failure_8_2
+11/23 Test #277: jpeg_preview_failure_8_2 .........   Passed    0.65 sec
+      Start 278: jpeg_preview_failure_8_3
+12/23 Test #278: jpeg_preview_failure_8_3 .........   Passed    0.67 sec
+      Start 279: jpeg_preview_failure_16_0
+13/23 Test #279: jpeg_preview_failure_16_0 ........   Passed    0.66 sec
+      Start 280: jpeg_preview_failure_16_1
+14/23 Test #280: jpeg_preview_failure_16_1 ........   Passed    0.65 sec
+      Start 281: jpeg_preview_failure_16_2
+15/23 Test #281: jpeg_preview_failure_16_2 ........   Passed    0.67 sec
+      Start 282: jpeg_preview_failure_16_3
+16/23 Test #282: jpeg_preview_failure_16_3 ........   Passed    0.66 sec
+      Start 283: jpeg_preview
+17/23 Test #283: jpeg_preview .....................   Passed    0.45 sec
+      Start 305: image_history
+18/23 Test #305: image_history ....................   Passed    0.09 sec
+      Start 314: save_acceptance
+19/23 Test #314: save_acceptance ..................   Passed   10.83 sec
+      Start 315: save_file_workflow
+20/23 Test #315: save_file_workflow ...............   Passed    6.64 sec
+      Start 322: resolution_metadata
+21/23 Test #322: resolution_metadata ..............   Passed    1.21 sec
+      Start 324: tiff_acceptance
+22/23 Test #324: tiff_acceptance ..................   Passed    6.57 sec
+      Start 330: png_roundtrip
+23/23 Test #330: png_roundtrip ....................   Passed    0.97 sec
+
+100% tests passed, 0 tests failed out of 23
+
+Total Test time (real) =  37.93 sec

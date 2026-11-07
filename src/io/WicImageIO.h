@@ -4,6 +4,7 @@
 #include "MonitorProfile.h"
 #include "MonitorProfileChanges.h"
 #include <map>
+#include <stop_token>
 #include <windows.h>
 #include <wincodec.h>
 #include <wrl/client.h>
@@ -20,17 +21,19 @@ PngImage prepareCompositeSource(const PngImage& source,const PngImage& destinati
 std::array<BYTE,3> jpegPixel(const BYTE* pixel, int depth, const JpegOptions& options);
 void encodeJpeg(const std::filesystem::path& path,const PngImage& image,const JpegOptions& options);
 // Borrows an empty writable handle; closes only its duplicate, after checked flush/close.
-void encodeJpegHandle(HANDLE output,const PngImage& image,const JpegOptions& options);
+void encodeJpegHandle(HANDLE output,const PngImage& image,const JpegOptions& options,std::stop_token stop={});
 PngImage decodeWebP(const std::filesystem::path& path);
 PngImage decodeAvif(const std::filesystem::path& path);
 void encodeWebP(const std::filesystem::path& path,const PngImage& image,const WebPOptions& options);
+void encodeWebPHandle(HANDLE output,const PngImage& image,const WebPOptions& options,std::stop_token stop={});
 class WicImageIO {
 public:
     explicit WicImageIO(MonitorProfileLoader loader = loadMonitorProfile,std::shared_ptr<MonitorProfileChanges> changes={}):monitorLoader_(std::move(loader)),monitorChanges_(std::move(changes)){}
     PngImage decode(IStream* stream);
     void encodePng(IStream* stream, const PngImage& image, bool interlaced = false);
     PngImage load(const std::filesystem::path& path);
-    void save(const std::filesystem::path& path, const PngImage& image, bool interlaced = false, const JpegOptions& jpeg = {}, int tiffCompression = 1, const WebPOptions& webp = {}, const IndexedOptions& indexed = {});
+    PngImage loadJpegHandle(HANDLE handle);
+    void save(const std::filesystem::path& path, const PngImage& image, bool interlaced = false, const JpegOptions& jpeg = {}, int tiffCompression = 1, const WebPOptions& webp = {}, const IndexedOptions& indexed = {},std::stop_token stop={});
     ComPtr<IWICBitmapSource> displayTile(const PngImage& image, Rect rect, bool premultiply = true,const DisplayCorrection& correction = {});
     // Screen-only API: exports keep using displayTile's sRGB destination.
     ComPtr<IWICBitmapSource> screenTile(const PngImage& image,Rect rect,HWND window,bool premultiply=true,const DisplayCorrection& correction={});
@@ -39,6 +42,7 @@ public:
     void invalidateScreenProfiles(){monitorProfiles_.clear();}
     bool pollScreenProfileChanges();
 private:
+    PngImage loadRasterStream(IStream* stream,const std::filesystem::path& path);
     ComPtr<IWICBitmapSource> displayTileTo(const PngImage&,Rect,bool,const DisplayCorrection&,std::span<const std::uint8_t> outputIcc,bool highPrecision=false);
     DisplayGamma16 gamma16_;
     MonitorProfileLoader monitorLoader_;

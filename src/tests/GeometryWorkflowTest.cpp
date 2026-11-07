@@ -9,7 +9,7 @@ namespace aldibas {struct GeometryTestAccess {
     static const ImageDocument& doc(MainFrame& a){return *a.document_;}
     static void seed(MainFrame& a){a.document_->transform(Transform::FlipH);a.document_->undo();a.document_->jpegOptions.quality=73;a.fitView_=false;a.view_={17,31,2};a.setSelection({{1,1,5,4},true});a.paintColors_.background={0x1234,0xabcd,0x5678};a.refresh();}
     static bool view(MainFrame& a){return a.view_.x==17&&a.view_.y==31&&a.view_.scale==2&&a.selection_.right==5&&a.currentEllipse_;}
-    static size_t count(MainFrame& a){return a.tabs_.size();}
+    static size_t count(MainFrame& a){return a.tabStore_.size();}
     static void budget(MainFrame& a){a.document_->clearHistory();a.document_->setHistoryLimit(a.document_->image().buffer.pixels.size());a.document_->transform(Transform::FlipH);a.document_->undo();}
 };}
 using namespace aldibas;

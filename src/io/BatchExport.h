@@ -9,6 +9,7 @@
 #include <memory>
 #include <thread>
 #include "core/ImageDocument.h"
+#include "OwnedTemporaryFile.h"
 namespace aldibas {
 struct BatchExportSource {uint64_t id{};std::filesystem::path input;bool selected{true};};
 struct BatchExportItem {uint64_t id{};std::filesystem::path output;};
@@ -26,14 +27,13 @@ public:
     ~BatchExportFile();
     BatchExportFile(const BatchExportFile&)=delete;
     BatchExportFile& operator=(const BatchExportFile&)=delete;
-    HANDLE handle() const {return file_;}
-    const std::filesystem::path& temporaryPath() const {return temporary_;}
+    HANDLE handle() const {return file_->handle();}
+    const std::filesystem::path& temporaryPath() const {return file_->path();}
     void commit(std::stop_token stop = {});
 private:
-    HANDLE file_{INVALID_HANDLE_VALUE};
-    std::filesystem::path output_,temporary_;
+    std::unique_ptr<OwnedTemporaryFile> file_;
+    std::filesystem::path output_;
     std::vector<std::filesystem::path> inputs_;
-    bool committed_{};
 };
 enum class BatchExportStatus {Pending,Running,Success,Failure,Cancelled,NotProcessed};
 struct BatchExportResult {uint64_t id{};std::filesystem::path output;BatchExportStatus status{BatchExportStatus::Pending};std::array<char,512> error{};};

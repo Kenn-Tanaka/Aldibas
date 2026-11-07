@@ -7,7 +7,7 @@
 #include <fstream>
 namespace aldibas {struct DesktopWorkflowTestAccess {
     static const ImageDocument& doc(const MainFrame& a){return *a.document_;}
-    static const std::vector<ImageDocument>& others(const MainFrame& a){return a.others_;}
+    static std::vector<const ImageDocument*> others(const MainFrame& a){return a.tabStore_.inactive();}
     static View view(const MainFrame& a){return a.view_;}
     static SelectionMask selection(const MainFrame& a){return a.selectionMask();}
     static std::array<HWND,3> panels(const MainFrame& a){return {a.selectionPanel_,a.pixelInfoPanel_,a.imageHistogramPanel_};}
@@ -53,7 +53,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){
     case 9:{require(picker&&!IsWindowVisible(frame)&&!IsWindowEnabled(frame),"capture picker/visible MainFrame repeat");panelState(false);RECT screen{};GetWindowRect(picker,&screen);const auto r=captureBounds(fixture,CaptureMode::Client);const int x=r.left+30-screen.left,y=r.top+30-screen.top;SendMessageW(picker,WM_LBUTTONDOWN,MK_LBUTTON,MAKELPARAM(x,y));SendMessageW(picker,WM_LBUTTONUP,0,MAKELPARAM(x+32,y+24));break;}
     case 10:{
         const auto& doc=DesktopWorkflowTestAccess::doc(*app);const auto& image=doc.image();
-        require(DesktopWorkflowTestAccess::others(*app).size()==1,"capture did not add independent document");document(DesktopWorkflowTestAccess::others(*app).back());
+        require(DesktopWorkflowTestAccess::others(*app).size()==1,"capture did not add independent document");document(*DesktopWorkflowTestAccess::others(*app).back());
         require(doc.path().empty()&&!doc.canUndo()&&!doc.canRedo()&&image.buffer.width==32&&image.buffer.height==24&&image.buffer.depth==8&&!image.hasAlpha&&image.icc.empty()&&!image.resolution,"capture document metadata");
         require(image.buffer.pixels[0]==161&&image.buffer.pixels[1]==84&&image.buffer.pixels[2]==27&&image.buffer.pixels[3]==255,"capture document pixels");
         require(IsWindowVisible(frame)&&IsWindowEnabled(frame),"MainFrame not restored after capture success");

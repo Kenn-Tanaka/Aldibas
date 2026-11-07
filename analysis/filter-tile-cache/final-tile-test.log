@@ -1,0 +1,8 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 268: filter_tile_cache
+1/1 Test #268: filter_tile_cache ................   Passed    3.97 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   4.00 sec

@@ -1,5 +1,6 @@
 #include "UiFont.h"
 #include "ScreenCapture.h"
+#include "io/ProcessMemory.h"
 #include <windowsx.h>
 #include <algorithm>
 #include <cstring>
@@ -149,6 +150,7 @@ RECT captureBounds(HWND target,CaptureMode mode) {
     return clipped(bounds,desktopBounds());
 }
 PngImage captureScreen(RECT bounds) {
+    InputMemoryScope admission(checkProcessInputMemory);
     RECT clippedBounds=clipped(bounds,desktopBounds());
     require(!IsRectEmpty(&bounds)&&EqualRect(&bounds,&clippedBounds),"キャプチャー範囲が画面外です。");
     PngImage result{ImageBuffer(bounds.right-bounds.left,bounds.bottom-bounds.top,8),false,{}};
@@ -156,6 +158,7 @@ PngImage captureScreen(RECT bounds) {
     MemoryDC memory{CreateCompatibleDC(screen.value)};require(memory.value!=nullptr,"キャプチャー用DCを作成できません。");
     BITMAPINFO info{};info.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);info.bmiHeader.biWidth=result.buffer.width;info.bmiHeader.biHeight=-result.buffer.height;
     info.bmiHeader.biPlanes=1;info.bmiHeader.biBitCount=32;info.bmiHeader.biCompression=BI_RGB;
+    checkInputAllocation(result.buffer.pixels.size());
     void* pixels{};Bitmap bitmap{CreateDIBSection(screen.value,&info,DIB_RGB_COLORS,&pixels,nullptr,0)};
     require(bitmap.value&&pixels,"キャプチャー用画像を作成できません。");
     auto previous=SelectObject(memory.value,bitmap.value);require(previous&&previous!=HGDI_ERROR,"キャプチャー用画像を選べません。");
@@ -166,6 +169,7 @@ PngImage captureScreen(RECT bounds) {
     return result;
 }
 std::optional<PngImage> showScreenCapture(HWND owner) {
+    InputMemoryScope admission(checkProcessInputMemory);
     CaptureMode mode{};
     const auto choice=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(220),owner,optionsProc,reinterpret_cast<LPARAM>(&mode));
     if(choice==-1)throw std::runtime_error("キャプチャー設定を開けません。");

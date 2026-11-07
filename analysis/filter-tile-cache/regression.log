@@ -1,0 +1,62 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start  38: sg_filter
+ 1/24 Test  #38: sg_filter ........................   Passed    0.04 sec
+      Start  88: high_precision_display
+ 2/24 Test  #88: high_precision_display ...........   Passed    3.57 sec
+      Start 105: monitor_profile_changes
+ 3/24 Test #105: monitor_profile_changes ..........***Failed    0.06 sec
+create isolated test registry key: error=5, disposition=2
+
+      Start 161: display_correction
+ 4/24 Test #161: display_correction ...............   Passed    0.08 sec
+      Start 196: window_display_8_0
+ 5/24 Test #196: window_display_8_0 ...............   Passed    0.75 sec
+      Start 197: window_display_8_1
+ 6/24 Test #197: window_display_8_1 ...............   Passed    0.73 sec
+      Start 198: window_display_16_0
+ 7/24 Test #198: window_display_16_0 ..............   Passed    0.72 sec
+      Start 199: window_display_16_1
+ 8/24 Test #199: window_display_16_1 ..............   Passed    0.72 sec
+      Start 205: display_overlays
+ 9/24 Test #205: display_overlays .................   Passed    0.17 sec
+      Start 206: display_overlay_workflow_8_0
+10/24 Test #206: display_overlay_workflow_8_0 .....   Passed    1.28 sec
+      Start 207: display_overlay_workflow_8_1
+11/24 Test #207: display_overlay_workflow_8_1 .....   Passed    1.24 sec
+      Start 208: display_overlay_workflow_16_0
+12/24 Test #208: display_overlay_workflow_16_0 ....   Passed    1.24 sec
+      Start 209: display_overlay_workflow_16_1
+13/24 Test #209: display_overlay_workflow_16_1 ....   Passed    1.25 sec
+      Start 229: image_filters
+14/24 Test #229: image_filters ....................   Passed    0.08 sec
+      Start 230: filter_workflow_8_0
+15/24 Test #230: filter_workflow_8_0 ..............   Passed    5.35 sec
+      Start 231: filter_workflow_8_1
+16/24 Test #231: filter_workflow_8_1 ..............   Passed    5.30 sec
+      Start 232: filter_workflow_16_0
+17/24 Test #232: filter_workflow_16_0 .............   Passed    5.36 sec
+      Start 233: filter_workflow_16_1
+18/24 Test #233: filter_workflow_16_1 .............   Passed    5.34 sec
+      Start 265: document_workflow
+19/24 Test #265: document_workflow ................   Passed    1.41 sec
+      Start 267: filter_tile_8k
+20/24 Test #267: filter_tile_8k ...................   Passed    0.51 sec
+      Start 268: filter_tile_cache
+21/24 Test #268: filter_tile_cache ................   Passed    2.97 sec
+      Start 269: tile_rendering
+22/24 Test #269: tile_rendering ...................   Passed    0.22 sec
+      Start 323: image_history
+23/24 Test #323: image_history ....................   Passed    0.09 sec
+      Start 325: display_correction_workflow
+24/24 Test #325: display_correction_workflow ......   Passed    5.23 sec
+
+96% tests passed, 1 tests failed out of 24
+
+Label Time Summary:
+performance    =   0.51 sec*proc (1 test)
+
+Total Test time (real) =  43.76 sec
+
+The following tests FAILED:
+	105 - monitor_profile_changes (Failed)

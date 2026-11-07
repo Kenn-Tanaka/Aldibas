@@ -1,0 +1,24 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 162: recent_files_core
+1/9 Test #162: recent_files_core ................   Passed    0.11 sec
+    Start 173: app_settings_core
+2/9 Test #173: app_settings_core ................   Passed    0.09 sec
+    Start 281: image_history
+3/9 Test #281: image_history ....................   Passed    0.10 sec
+    Start 282: ui_font
+4/9 Test #282: ui_font ..........................   Passed    2.58 sec
+    Start 283: display_correction_workflow
+5/9 Test #283: display_correction_workflow ......   Passed    5.42 sec
+    Start 284: recent_files_workflow
+6/9 Test #284: recent_files_workflow ............   Passed    2.04 sec
+    Start 285: app_settings_workflow
+7/9 Test #285: app_settings_workflow ............   Passed    1.39 sec
+    Start 290: save_acceptance
+8/9 Test #290: save_acceptance ..................   Passed   10.56 sec
+    Start 291: save_file_workflow
+9/9 Test #291: save_file_workflow ...............   Passed    9.40 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =  31.72 sec

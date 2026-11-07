@@ -1,0 +1,65 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 145: batch_export_job
+ 1/28 Test #145: batch_export_job .................   Passed    0.73 sec
+      Start 146: batch_export_mixed_ui
+ 2/28 Test #146: batch_export_mixed_ui ............   Passed    2.61 sec
+      Start 151: batch_export_core
+ 3/28 Test #151: batch_export_core ................   Passed    0.26 sec
+      Start 163: wic_owned_save
+ 4/28 Test #163: wic_owned_save ...................   Passed    0.29 sec
+      Start 165: jpeg_owned_save_failure
+ 5/28 Test #165: jpeg_owned_save_failure ..........   Passed    0.11 sec
+      Start 167: owned_temporary_file
+ 6/28 Test #167: owned_temporary_file .............   Passed    0.09 sec
+      Start 223: webp_save_failure
+ 7/28 Test #223: webp_save_failure ................   Passed    1.69 sec
+      Start 267: jpeg_preview_wait_0
+ 8/28 Test #267: jpeg_preview_wait_0 ..............   Passed    0.55 sec
+      Start 268: jpeg_preview_wait_1
+ 9/28 Test #268: jpeg_preview_wait_1 ..............   Passed    0.50 sec
+      Start 269: webp_publish_boundary_8_0_0
+10/28 Test #269: webp_publish_boundary_8_0_0 ......   Passed    0.19 sec
+      Start 270: webp_publish_boundary_8_0_1
+11/28 Test #270: webp_publish_boundary_8_0_1 ......   Passed    0.16 sec
+      Start 271: webp_publish_boundary_8_0_2
+12/28 Test #271: webp_publish_boundary_8_0_2 ......   Passed    0.15 sec
+      Start 272: webp_publish_boundary_8_1_0
+13/28 Test #272: webp_publish_boundary_8_1_0 ......   Passed    0.15 sec
+      Start 273: webp_publish_boundary_8_1_1
+14/28 Test #273: webp_publish_boundary_8_1_1 ......   Passed    0.17 sec
+      Start 274: webp_publish_boundary_8_1_2
+15/28 Test #274: webp_publish_boundary_8_1_2 ......   Passed    0.17 sec
+      Start 275: webp_publish_boundary_16_0_0
+16/28 Test #275: webp_publish_boundary_16_0_0 .....   Passed    0.15 sec
+      Start 276: webp_publish_boundary_16_0_1
+17/28 Test #276: webp_publish_boundary_16_0_1 .....   Passed    0.16 sec
+      Start 277: webp_publish_boundary_16_0_2
+18/28 Test #277: webp_publish_boundary_16_0_2 .....   Passed    0.17 sec
+      Start 278: webp_publish_boundary_16_1_0
+19/28 Test #278: webp_publish_boundary_16_1_0 .....   Passed    0.17 sec
+      Start 279: webp_publish_boundary_16_1_1
+20/28 Test #279: webp_publish_boundary_16_1_1 .....   Passed    0.17 sec
+      Start 280: webp_publish_boundary_16_1_2
+21/28 Test #280: webp_publish_boundary_16_1_2 .....   Passed    0.17 sec
+      Start 282: webp_save_cancel_3840
+22/28 Test #282: webp_save_cancel_3840 ............   Passed    0.25 sec
+      Start 284: webp_save_cancel_7680
+23/28 Test #284: webp_save_cancel_7680 ............   Passed    0.44 sec
+      Start 285: webp_save_cancel_late
+24/28 Test #285: webp_save_cancel_late ............   Passed    0.51 sec
+      Start 286: webp_save_cancel_16bit
+25/28 Test #286: webp_save_cancel_16bit ...........   Passed    0.31 sec
+      Start 320: image_history
+26/28 Test #320: image_history ....................   Passed    0.15 sec
+      Start 329: save_acceptance
+27/28 Test #329: save_acceptance ..................   Passed   11.19 sec
+      Start 330: save_file_workflow
+28/28 Test #330: save_file_workflow ...............   Passed   10.99 sec
+
+100% tests passed, 0 tests failed out of 28
+
+Label Time Summary:
+performance    =   1.51 sec*proc (4 tests)
+
+Total Test time (real) =  32.73 sec

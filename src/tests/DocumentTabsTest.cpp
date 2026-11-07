@@ -11,10 +11,11 @@
 namespace aldibas {struct TabTestAccess {
  static void add(MainFrame& a,ImageDocument d){a.addDocument(std::move(d));}
  static void open(MainFrame& a,const std::filesystem::path& p){a.open(p);}
- static size_t count(MainFrame& a){return a.tabs_.size();}
- static size_t index(MainFrame& a){return a.activeTab_;}
+ static size_t count(MainFrame& a){return a.tabStore_.size();}
+ static size_t index(MainFrame& a){return a.tabStore_.activeIndex();}
  static const ImageDocument& doc(MainFrame& a){return *a.document_;}
- static uint64_t id(MainFrame& a){return a.tabs_.at(a.activeTab_).id;}
+ static const ImageDocument* at(MainFrame& a,size_t i){return &a.tabDocument(i);}
+ static uint64_t id(MainFrame& a){return a.tabStore_.state(a.tabStore_.activeIndex()).id;}
  static HWND tabs(MainFrame& a){return a.tabsWindow_;}
  static void view(MainFrame& a,float x){a.fitView_=false;a.view_={x,42,2};a.setSelection({{1,1,5,4},true});a.refresh();}
  static void polygon(MainFrame& a){a.setSelection({{1,1,5,4},false,{{1,1},{5,1},{2,4}}});a.refresh();}
@@ -36,7 +37,7 @@ namespace aldibas {struct TabTestAccess {
 };}
 using namespace aldibas;
 namespace {
-MainFrame* app{};HWND frame{};int stage{};bool passed{},initialMode{};PngImage source{ImageBuffer(1,1,8),false,{}};std::filesystem::path folder,qa;std::vector<BYTE> pixels;
+MainFrame* app{};HWND frame{};int stage{};bool passed{},initialMode{};const ImageDocument* firstAddress{};PngImage source{ImageBuffer(1,1,8),false,{}};std::filesystem::path folder,qa;std::vector<BYTE> pixels;
 void require(bool value,const char* text){if(!value)throw std::runtime_error(text);}
 void repaint(){RedrawWindow(frame,nullptr,nullptr,RDW_INVALIDATE|RDW_UPDATENOW|RDW_ALLCHILDREN);DwmFlush();}
 void emptyCanvas(){
@@ -59,7 +60,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrent
         auto path=(folder/L"A/image.png").wstring();auto bytes=sizeof(DROPFILES)+(path.size()+2)*sizeof(wchar_t);auto drop=GlobalAlloc(GMEM_MOVEABLE|GMEM_ZEROINIT,bytes);require(drop!=nullptr,"first drop allocation");auto* data=static_cast<DROPFILES*>(GlobalLock(drop));data->pFiles=sizeof(DROPFILES);data->fWide=TRUE;memcpy(reinterpret_cast<BYTE*>(data)+sizeof(DROPFILES),path.c_str(),(path.size()+1)*sizeof(wchar_t));GlobalUnlock(drop);SendMessageW(frame,WM_DROPFILES,reinterpret_cast<WPARAM>(drop),0);
         require(TabTestAccess::count(*app)==1&&TabTestAccess::id(*app)==1,"first drop missing from tabs");
     }
-    TabTestAccess::view(*app,17);
+    firstAddress=TabTestAccess::at(*app,0);TabTestAccess::view(*app,17);
     TabTestAccess::add(*app,ImageDocument(source,folder/L"B/image.png"));TabTestAccess::view(*app,71);TabTestAccess::polygon(*app);
     TabTestAccess::add(*app,ImageDocument(source,folder/L"C/image.png"));
     require(TabTestAccess::count(*app)==3&&TabTestAccess::id(*app)==3,"append order");
@@ -78,6 +79,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrent
     auto drop=GlobalAlloc(GMEM_MOVEABLE|GMEM_ZEROINIT,sizeof(DROPFILES)+dropPaths.size()*sizeof(wchar_t));require(drop!=nullptr,"drop allocation");auto* data=static_cast<DROPFILES*>(GlobalLock(drop));data->pFiles=sizeof(DROPFILES);data->fWide=TRUE;memcpy(reinterpret_cast<BYTE*>(data)+sizeof(DROPFILES),dropPaths.data(),dropPaths.size()*sizeof(wchar_t));GlobalUnlock(drop);SendMessageW(frame,WM_DROPFILES,reinterpret_cast<WPARAM>(drop),0);require(TabTestAccess::count(*app)==5&&TabTestAccess::id(*app)==7,"multiple drop order");
     NMTTDISPINFOW tooltip{};tooltip.hdr.hwndFrom=TabCtrl_GetToolTips(TabTestAccess::tabs(*app));tooltip.hdr.code=TTN_GETDISPINFOW;tooltip.hdr.idFrom=0;SendMessageW(frame,WM_NOTIFY,0,reinterpret_cast<LPARAM>(&tooltip));require(tooltip.lpszText&&std::wstring(tooltip.lpszText)==(folder/L"A/image.png").wstring(),"tab tooltip path");
     for(int i=0;i<20;++i)TabTestAccess::add(*app,ImageDocument(source,folder/std::format(L"image-{}.png",i)));
+    require(TabTestAccess::at(*app,0)==firstAddress,"adding or switching relocated the first document");
     require(TabCtrl_GetItemCount(TabTestAccess::tabs(*app))==25,"overflow tabs lost");screenshot();
     TabCtrl_SetCurSel(TabTestAccess::tabs(*app),0);NMHDR n{TabTestAccess::tabs(*app),961,TCN_SELCHANGE};SendMessageW(frame,WM_NOTIFY,961,reinterpret_cast<LPARAM>(&n));require(TabTestAccess::id(*app)==1,"overflow selection");cmd(803);break;}
  case 5:{require(popup!=frame,"composite absent");wchar_t text[512]{};SendDlgItemMessageW(popup,101,CB_GETLBTEXT,0,reinterpret_cast<LPARAM>(text));require(std::wstring(text).find(L"[3]")!=std::wstring::npos,"composite tab identity");cmd(900);require(TabTestAccess::id(*app)==1,"modal tab switch");SendMessageW(popup,WM_COMMAND,IDCANCEL,0);break;}

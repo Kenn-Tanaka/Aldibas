@@ -1,22 +1,37 @@
 #include "Clipboard.h"
 #include "io/ResolutionMetadata.h"
+#include "core/InputLimits.h"
+#include "io/ProcessMemory.h"
 #include <array>
 #include <cstring>
 #include <stdexcept>
 #include <memory>
+#include <chrono>
 
 namespace aldibas {
 namespace {
 using Bytes = std::vector<BYTE>;
 struct Clipboard {
-    explicit Clipboard(HWND owner) {
+    explicit Clipboard(HWND owner,ClipboardReadMetrics* measurement=nullptr):metrics(measurement) {
         if (!OpenClipboard(owner)) throw std::runtime_error("クリップボードを使用中です。");
+        if(metrics)opened=std::chrono::steady_clock::now();
     }
-    ~Clipboard() { CloseClipboard(); }
+    ~Clipboard() {
+        CloseClipboard();
+        if(metrics){
+            const auto duration=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-opened).count();
+            metrics->lockedMilliseconds+=duration;
+            metrics->maximumLockMilliseconds=std::max(metrics->maximumLockMilliseconds,duration);
+            ++metrics->acquisitions;
+        }
+    }
+    ClipboardReadMetrics* metrics{};
+    std::chrono::steady_clock::time_point opened;
 };
 struct FreeBlock { void operator()(void* p) const { GlobalFree(p); } };
 using Block = std::unique_ptr<void, FreeBlock>;
 Block block(const Bytes& bytes) {
+    checkInputAllocation(bytes.size());
     Block result(GlobalAlloc(GMEM_MOVEABLE, bytes.size()));
     auto p = result ? GlobalLock(result.get()) : nullptr;
     if (!p) throw std::bad_alloc();
@@ -86,6 +101,14 @@ PngImage parseDib(const Bytes& data) {
     }
     return result;
 }
+PngImage decodeClipboardImage(WicImageIO& io,size_t index,const Bytes& bytes) {
+    if(index) return parseDib(bytes);
+    auto data=block(bytes);
+    ComPtr<IStream> stream;
+    check(CreateStreamOnHGlobal(data.get(),TRUE,&stream),"PNGストリーム");
+    data.release();
+    return io.decode(stream.Get());
+}
 }
 
 void copyImage(HWND owner,WicImageIO& io,const PngImage& image,Rect r,const SelectionMask& mask) {
@@ -115,37 +138,60 @@ void copyImage(HWND owner,WicImageIO& io,const PngImage& image,Rect r,const Sele
     }
 }
 
-PngImage pasteImage(HWND owner,WicImageIO& io) {
+PngImage pasteImage(HWND owner,WicImageIO& io,ClipboardReadMetrics* metrics) {
+    InputMemoryScope memory(checkProcessInputMemory);
     const std::array<UINT,3> formats{pngFormat(),CF_DIBV5,CF_DIB};
-    std::array<Bytes,3> inputs;
-    {
-        Clipboard clipboard(owner);
-        for (size_t i=0;i<formats.size();++i) {
-            if (!IsClipboardFormatAvailable(formats[i])) continue;
-            auto handle=GetClipboardData(formats[i]);
-            auto size=GlobalSize(handle);
-            if (!size || size>2ull*1024*1024*1024) continue;
-            inputs[i].resize(size);
-            auto ptr=GlobalLock(handle);
-            if (!ptr) { inputs[i].clear(); continue; }
-            memcpy(inputs[i].data(),ptr,size);
-            GlobalUnlock(handle);
+    return detail::readClipboardImages(io,[&](size_t index,std::optional<DWORD> expected) {
+        Clipboard clipboard(owner,metrics);
+        auto sequence=GetClipboardSequenceNumber();
+        if(!sequence || (expected && *expected!=sequence))
+            throw std::runtime_error("クリップボードが変更されたため、もう一度貼り付けてください。");
+        detail::ClipboardInput input{{},sequence,sequence};
+        if(IsClipboardFormatAvailable(formats[index])) {
+            const auto handle=GetClipboardData(formats[index]);
+            // Rendering while this acquisition owns the clipboard can advance the sequence.
+            sequence=GetClipboardSequenceNumber();
+            if(!sequence)
+                throw std::runtime_error("クリップボードが変更されたため、もう一度貼り付けてください。");
+            input.sequence=sequence;
+            const auto size=GlobalSize(handle);
+            if(size && size<=MaxClipboardPayloadBytes) {
+                checkInputAllocation(size);
+                input.bytes.resize(size);
+                auto ptr=GlobalLock(handle);
+                if(ptr) {
+                    memcpy(input.bytes.data(),ptr,size);
+                    GlobalUnlock(handle);
+                } else input.bytes.clear();
+            }
         }
+        return input;
+    });
+}
+
+PngImage detail::readClipboardImages(WicImageIO& io,const ClipboardReader& reader) {
+    std::optional<DWORD> sequence;
+    for(size_t index=0;index<3;++index) {
+        auto input=reader(index,sequence);
+        if(!input.sequence || (sequence && *sequence!=input.sequence && *sequence!=input.sequenceBeforeRead))
+            throw std::runtime_error("クリップボードが変更されたため、もう一度貼り付けてください。");
+        sequence=input.sequence;
+        if(input.bytes.empty()) continue;
+        try {return decodeClipboardImage(io,index,input.bytes);}
+        catch(const MemoryBudgetExceeded&) {throw;}
+        catch(const std::runtime_error&) {}
+        catch(const std::length_error&) {}
     }
-    return detail::decodeClipboardImages(io,inputs);
+    throw std::runtime_error("貼り付け可能な画像がありません。");
 }
 
 PngImage detail::decodeClipboardImages(WicImageIO& io,const std::array<std::vector<BYTE>,3>& inputs) {
     for (size_t i=0;i<inputs.size();++i) {
         if (inputs[i].empty()) continue;
         try {
-            if (i) return parseDib(inputs[i]);
-            auto data=block(inputs[i]);
-            ComPtr<IStream> stream;
-            check(CreateStreamOnHGlobal(data.get(),TRUE,&stream),"PNGストリーム");
-            data.release();
-            return io.decode(stream.Get());
-        } catch (const std::runtime_error&) { /* Try the next advertised format. */ }
+            return decodeClipboardImage(io,i,inputs[i]);
+        } catch (const MemoryBudgetExceeded&) {throw;}
+          catch (const std::runtime_error&) { /* Try the next advertised format. */ }
           catch (const std::length_error&) { /* Decoded image exceeds the size budget. */ }
     }
     throw std::runtime_error("貼り付け可能な画像がありません。");

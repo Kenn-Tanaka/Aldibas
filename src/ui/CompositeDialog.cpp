@@ -16,7 +16,7 @@ struct State {
     HWND canvas;
     WicImageIO& io;
     const PngImage& target;
-    std::span<const ImageDocument> sources;
+    std::span<const ImageDocument* const> sources;
     View view;
     std::optional<PngImage>& prepared;
     CompositeOptions& options;
@@ -46,7 +46,7 @@ bool update(HWND dlg,State& s) {
         CompositeOptions next{x,y,opacity,BlendMode(mode),IsDlgButtonChecked(dlg,107)==BST_CHECKED};
         next.mask=s.options.mask;
         if(source!=s.source) {
-            auto converted=prepareCompositeSource(size_t(source)<s.sources.size()?s.sources[source].image():*s.fileSource,s.target);
+            auto converted=prepareCompositeSource(size_t(source)<s.sources.size()?s.sources[source]->image():*s.fileSource,s.target);
             compositeBounds(s.target,converted,next);
             // Clear the borrowed preview pointer before replacing its storage.
             s.preview(nullptr,s.options,s.view);
@@ -85,7 +85,7 @@ INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
         state=reinterpret_cast<State*>(l); SetWindowLongPtrW(dlg,DWLP_USER,l); auto& s=*state;
         s.updating=true;
         for(size_t i=0;i<s.sources.size();++i) {
-            const auto& doc=s.sources[i];
+            const auto& doc=*s.sources[i];
             auto name=std::format(L"{}: {} ({} × {})",i+1,i<s.labels.size()?s.labels[i]:(doc.path().empty()?L"名称未設定":doc.path().filename().wstring()),doc.image().buffer.width,doc.image().buffer.height);
             SendDlgItemMessageW(dlg,101,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(name.c_str()));
         }
@@ -176,8 +176,9 @@ INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     return FALSE;
 }
 }
-bool editComposite(HWND owner,HWND canvas,WicImageIO& io,const PngImage& target,std::span<const ImageDocument> sources,
+bool editComposite(HWND owner,HWND canvas,WicImageIO& io,const PngImage& target,std::span<const ImageDocument* const> sources,
                    const View& view,std::optional<PngImage>& prepared,CompositeOptions& options,const CompositePreview& preview,const DisplayCorrection& correction,std::span<const std::wstring> labels) {
+    for(const auto* source:sources)if(!source)throw std::invalid_argument("合成元の文書がありません。");
     State state{canvas,io,target,sources,view,prepared,options,preview,correction,labels};
     auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(214),owner,dialogProc,reinterpret_cast<LPARAM>(&state));
     preview(nullptr,options,view);

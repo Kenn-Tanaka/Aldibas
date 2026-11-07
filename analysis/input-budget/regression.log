@@ -1,0 +1,40 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 152: save_conflict
+ 1/17 Test #152: save_conflict ....................   Passed    2.81 sec
+      Start 159: document_tabs_16_1
+ 2/17 Test #159: document_tabs_16_1 ...............   Passed    1.39 sec
+      Start 168: desktop_tools
+ 3/17 Test #168: desktop_tools ....................   Passed    1.37 sec
+      Start 173: image_resolution
+ 4/17 Test #173: image_resolution .................   Passed    0.17 sec
+      Start 205: webp_save_failure
+ 5/17 Test #205: webp_save_failure ................   Passed    1.63 sec
+      Start 247: document_workflow
+ 6/17 Test #247: document_workflow ................   Passed    1.40 sec
+      Start 250: memory_budget
+ 7/17 Test #250: memory_budget ....................   Passed    0.07 sec
+      Start 269: input_admission
+ 8/17 Test #269: input_admission ..................   Passed    0.06 sec
+      Start 270: clipboard_formats
+ 9/17 Test #270: clipboard_formats ................   Passed    0.10 sec
+      Start 271: image_history
+10/17 Test #271: image_history ....................   Passed    0.14 sec
+      Start 276: png_clipboard_decode
+11/17 Test #276: png_clipboard_decode .............   Passed    1.74 sec
+      Start 280: save_acceptance
+12/17 Test #280: save_acceptance ..................   Passed   10.26 sec
+      Start 281: save_file_workflow
+13/17 Test #281: save_file_workflow ...............   Passed    6.68 sec
+      Start 282: avif_reference
+14/17 Test #282: avif_reference ...................   Passed    0.34 sec
+      Start 288: resolution_metadata
+15/17 Test #288: resolution_metadata ..............   Passed    1.05 sec
+      Start 295: exif_orientation
+16/17 Test #295: exif_orientation .................   Passed    2.00 sec
+      Start 296: png_roundtrip
+17/17 Test #296: png_roundtrip ....................   Passed    0.76 sec
+
+100% tests passed, 0 tests failed out of 17
+
+Total Test time (real) =  31.98 sec

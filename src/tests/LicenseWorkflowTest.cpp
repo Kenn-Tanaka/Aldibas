@@ -17,7 +17,7 @@ namespace aldibas {struct LicenseWorkflowAccess {
         f.fitView_=false;f.view_={17,31,2};f.setSelection({{1,1,5,4},true});f.refresh();
     }
     static const ImageDocument& doc(MainFrame& f){return *f.document_;}
-    static bool unchanged(MainFrame& f){return f.tabs_.size()==1 && f.document_->path()==L"original.tif" && !f.document_->dirty() && f.document_->canRedo() && !f.document_->canUndo() && f.view_.x==17 && f.view_.y==31 && f.view_.scale==2 && f.selection_.left==1 && f.selection_.right==5 && f.currentEllipse_;}
+    static bool unchanged(MainFrame& f){return f.tabStore_.size()==1 && f.document_->path()==L"original.tif" && !f.document_->dirty() && f.document_->canRedo() && !f.document_->canUndo() && f.view_.x==17 && f.view_.y==31 && f.view_.scale==2 && f.selection_.left==1 && f.selection_.right==5 && f.currentEllipse_;}
 };}
 using namespace aldibas;
 namespace {

@@ -6,7 +6,7 @@
 #include <fstream>
 #include <cstdio>
 using namespace aldibas;
-namespace aldibas {struct FontTestAccess {static const AppSettings& settings(MainFrame& f){return f.settings_;}static HWND status(MainFrame& f){return f.status_;}static bool document(MainFrame& f){return f.document_.has_value();}};}
+namespace aldibas {struct FontTestAccess {static const AppSettings& settings(MainFrame& f){return f.settings_;}static HWND status(MainFrame& f){return f.status_;}static bool document(MainFrame& f){return f.document_!=nullptr;}};}
 namespace {
 void require(bool v,const char* text){if(!v)throw std::runtime_error(text);}
 LOGFONTW font(HWND h){LOGFONTW f{};require(GetObjectW(reinterpret_cast<HFONT>(SendMessageW(h,WM_GETFONT,0,0)),sizeof(f),&f)!=0,"missing font");return f;}

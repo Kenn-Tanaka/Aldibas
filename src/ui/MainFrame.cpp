@@ -15,6 +15,8 @@
 #include "GridDialog.h"
 #include "ImageInfoDialog.h"
 #include "ScreenCapture.h"
+#include "io/ProcessMemory.h"
+#include "io/OwnedTemporaryFile.h"
 #include "Wallpaper.h"
 #include "SaveDefaultsDialog.h"
 #include "RecentFilesDialog.h"
@@ -33,6 +35,9 @@
 #include <numbers>
 
 namespace aldibas {
+#ifdef ALDIBAS_TEST_JPEG_PREVIEW_WAIT
+void testJpegPreviewWait();
+#endif
 namespace {
 constexpr UINT TonePreviewMessage = WM_APP + 1;
 constexpr UINT_PTR SprayTimer=2;
@@ -369,10 +374,51 @@ INT_PTR CALLBACK webpDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
     }
     return FALSE;
 }
+struct WebPSaveProgress {
+    const PngImage& image;
+    std::filesystem::path path;
+    WebPOptions options;
+    std::stop_source stop;
+    std::future<void> job;
+    std::exception_ptr error;
+    bool stopping{};
+    ~WebPSaveProgress(){stop.request_stop();if(job.valid())job.wait();}
+};
+INT_PTR CALLBACK webpSaveProgress(HWND dlg,UINT msg,WPARAM w,LPARAM l){
+    auto* state=reinterpret_cast<WebPSaveProgress*>(GetWindowLongPtrW(dlg,DWLP_USER));
+    if(msg==WM_INITDIALOG){
+        state=reinterpret_cast<WebPSaveProgress*>(l);SetWindowLongPtrW(dlg,DWLP_USER,l);
+        try{
+            auto stop=state->stop.get_token();
+            state->job=std::async(std::launch::async,[state,stop]{
+                check(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED),"保存処理を初期化できません。");
+                struct Guard{~Guard(){CoUninitialize();}} guard;
+                WicImageIO io;io.save(state->path,state->image,false,{},1,state->options,{},stop);
+            });
+            if(!SetTimer(dlg,1,20,nullptr))throw std::runtime_error("保存処理の監視を開始できません。");
+        }catch(...){state->error=std::current_exception();state->stop.request_stop();EndDialog(dlg,-1);}
+        return TRUE;
+    }
+    if(!state)return FALSE;
+    if(msg==WM_TIMER && w==1 && state->job.valid() && state->job.wait_for(std::chrono::seconds(0))==std::future_status::ready){
+        KillTimer(dlg,1);
+        try{state->job.get();EndDialog(dlg,IDOK);}
+        catch(const OperationCancelled&){EndDialog(dlg,IDCANCEL);}
+        catch(...){state->error=std::current_exception();EndDialog(dlg,-1);}
+        return TRUE;
+    }
+    if(msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)){
+        if(!state->stopping){state->stopping=true;state->stop.request_stop();EnableWindow(GetDlgItem(dlg,IDCANCEL),FALSE);SetDlgItemTextW(dlg,100,L"中止を要求しました。処理の終了を待っています…");}
+        return TRUE;
+    }
+    return FALSE;
+}
+
 struct JpegPreviewResult {
     PngImage image;
     std::uintmax_t bytes;
     unsigned generation;
+    std::unique_ptr<OwnedTemporaryFile> output;
 };
 struct JpegDialogState {
     const PngImage& image;
@@ -381,21 +427,24 @@ struct JpegDialogState {
     DisplayCorrection correction;
     COLORREF customColors[16]{};
     std::filesystem::path temporary;
+    std::unique_ptr<OwnedTemporaryFile> output;
     std::future<JpegPreviewResult> job;
+    std::stop_source stop;
     std::optional<PngImage> decoded;
     unsigned generation{}, ready{};
-    bool pending{}, zoom{}, initializing{true};
+    bool pending{}, zoom{}, initializing{true}, closing{};
     POINT pan{}, drag{};
     bool previewOnly{};
     uint64_t sourceId{};
     std::uintmax_t bytes{};
     ~JpegDialogState() {
+        stop.request_stop();
         if (job.valid()) job.wait();
-        if (!temporary.empty()) DeleteFileW(temporary.c_str());
     }
 };
 
 void requestJpegPreview(HWND dlg,JpegDialogState& state) {
+    state.stop.request_stop();
     ++state.generation;
     state.pending=true;
     state.decoded.reset();
@@ -438,33 +487,56 @@ INT_PTR CALLBACK jpegDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
     auto* state=reinterpret_cast<JpegDialogState*>(GetWindowLongPtrW(dlg,DWLP_USER));
     if (!state) return FALSE;
     if (state->initializing) return FALSE;
+    if(state->closing){
+        if(msg==WM_TIMER && w==1 && (!state->job.valid() || state->job.wait_for(std::chrono::seconds(0))==std::future_status::ready)){
+            if(state->job.valid()){try{state->job.get();}catch(...){}}
+            KillTimer(dlg,1);EndDialog(dlg,IDCANCEL);
+        }
+        if(msg==WM_CLOSE || msg==WM_COMMAND || (msg==WM_TIMER && w==1))return TRUE;
+        return FALSE;
+    }
     screenColorMessage(state->io,dlg,msg,w);
     if (msg==WM_TIMER && w==1) {
         try {
             if (state->job.valid() && state->job.wait_for(std::chrono::seconds(0))==std::future_status::ready) {
+                try {
                 auto result=state->job.get();
                 if (result.generation==state->generation && !state->pending) {
                     state->decoded.emplace(std::move(result.image));
                     state->ready=result.generation;state->bytes=result.bytes;
+                    state->output=std::move(result.output);
+                    state->temporary=state->output->path();
                     auto label=std::format(L"{} bytes ({:.2f} KiB)",result.bytes,result.bytes/1024.0);
                     SetDlgItemTextW(dlg,107,label.c_str());
                     EnableWindow(GetDlgItem(dlg,IDOK),TRUE);
                     InvalidateRect(GetDlgItem(dlg,105),nullptr,FALSE);
                 }
+                } catch (const OperationCancelled&) {}
             }
             if (!state->job.valid() && state->pending) {
                 state->pending=false;
                 auto options=state->options;
-                auto path=state->temporary;
+                auto folder=std::filesystem::absolute(state->temporary).parent_path();
                 auto image=&state->image;
                 unsigned generation=state->generation;
-                state->job=std::async(std::launch::async,[options,path,image,generation] {
+                state->stop=std::stop_source{};auto stop=state->stop.get_token();
+                state->job=std::async(std::launch::async,[options,folder,image,generation,stop] {
                     check(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED),"プレビューを初期化できません。");
                     struct ComGuard { ~ComGuard(){ CoUninitialize(); } } guard;
-                    encodeJpeg(path,*image,options);
+                    GUID id{};check(CoCreateGuid(&id),"プレビュー名を作成できません。");
+                    wchar_t name[40]{};StringFromGUID2(id,name,40);
+                    auto output=std::make_unique<OwnedTemporaryFile>(folder/(std::wstring(name)+L".jpg"),true);
+                    encodeJpegHandle(output->handle(),*image,options,stop);
+                    checkCancellation(stop);
+                    if(!FlushFileBuffers(output->handle()))check(HRESULT_FROM_WIN32(GetLastError()),"プレビューを確定できません。");
                     WicImageIO io;
-                    auto decoded=io.load(path);
-                    return JpegPreviewResult{std::move(decoded),std::filesystem::file_size(path),generation};
+#ifdef ALDIBAS_TEST_JPEG_PREVIEW_WAIT
+                    testJpegPreviewWait();
+#endif
+                    auto decoded=io.loadJpegHandle(output->handle());
+                    checkCancellation(stop);
+                    LARGE_INTEGER size{};if(!GetFileSizeEx(output->handle(),&size))check(HRESULT_FROM_WIN32(GetLastError()),"プレビューのサイズを取得できません。");
+                    return JpegPreviewResult{std::move(decoded),static_cast<std::uintmax_t>(size.QuadPart),generation,std::move(output)};
                 });
             }
         } catch (const std::exception& ex) {
@@ -504,7 +576,16 @@ INT_PTR CALLBACK jpegDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
         SetDlgItemInt(dlg,101,std::clamp(pos,1,100),FALSE);
         return TRUE;
     }
-    if (msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)) { EndDialog(dlg,IDCANCEL); return TRUE; }
+    if (msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)) {
+        state->stop.request_stop();state->pending=false;state->closing=true;
+        for(int id:{101,102,103,104,105,106,108,IDOK,IDCANCEL})EnableWindow(GetDlgItem(dlg,id),FALSE);
+        SetDlgItemTextW(dlg,107,L"中止中… 処理の終了を待っています");
+        if(!state->job.valid() || state->job.wait_for(std::chrono::seconds(0))==std::future_status::ready){
+            if(state->job.valid()){try{state->job.get();}catch(...){}}
+            KillTimer(dlg,1);EndDialog(dlg,IDCANCEL);
+        }else if(!SetTimer(dlg,1,20,nullptr))EndDialog(dlg,IDCANCEL);
+        return TRUE;
+    }
     if (msg!=WM_COMMAND) return FALSE;
     if (LOWORD(w)==108) {
         state->zoom=IsDlgButtonChecked(dlg,108)==BST_CHECKED; state->pan={};
@@ -530,6 +611,7 @@ INT_PTR CALLBACK jpegDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
         BOOL valid{};
         UINT quality=GetDlgItemInt(dlg,101,&valid,FALSE);
         if (!valid || quality<1 || quality>100) {
+            state->stop.request_stop();
             ++state->generation; state->pending=false; state->decoded.reset();
             EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
             SetDlgItemTextW(dlg,107,L"品質は1〜100で入力してください。");
@@ -1202,7 +1284,7 @@ void MainFrame::refresh(bool changed) {
     CheckMenuItem(GetMenu(window_),ZoomTool,MF_BYCOMMAND|(zoomTool_?MF_CHECKED:MF_UNCHECKED));
     CheckMenuRadioItem(GetMenu(window_),SelectionReplace,SelectionIntersect,SelectionReplace+int(selectionOperation_),MF_BYCOMMAND);
     for (const auto& a : actions) {
-        bool enabled = document_.has_value() || a.id == Capture || a.id == Paste || a.id == Open || a.id == New || a.id == Exit || a.id == HistorySettings;
+        bool enabled = document_!=nullptr || a.id == Capture || a.id == Paste || a.id == Open || a.id == New || a.id == Exit || a.id == HistorySettings;
         if(a.id>=Zoom6&&a.id<=Zoom1600)CheckMenuItem(GetMenu(window_),a.id,MF_BYCOMMAND|((document_&&std::abs(view_.scale-commandZooms[size_t(a.id-Zoom6)])<.00001f)?MF_CHECKED:MF_UNCHECKED));
         if(a.id==ViewportCopy&&document_){RECT area{};GetClientRect(canvasWindow_,&area);const auto visible=view_.visibleRect(document_->image().buffer,area.right,area.bottom);enabled=visible.width()>0&&visible.height()>0;}
         if(a.id==PixelInfo || a.id==ImageHistogramWindow || a.id==GridToggle || a.id==GridOptions) enabled=true;
@@ -1215,8 +1297,8 @@ void MainFrame::refresh(bool changed) {
         }
         if(a.id>=ChannelNormal && a.id<=ChannelCr) CheckMenuItem(GetMenu(window_),a.id,MF_BYCOMMAND|(overlays_.mask==MaskView::None && int(displayChannel_)==a.id-ChannelNormal?MF_CHECKED:MF_UNCHECKED));
         if(a.id==PaintColorSettings || a.id==SwapPaintColors || a.id==ResetPaintColors || a.id==BrushOptions || a.id==CommonSaveSettings || a.id==RecentSettings || a.id==MonitorCorrection || a.id==FontSettings || a.id==About || a.id==LicenseInfo) enabled=true;
-        if (a.id == Switch || a.id==PreviousTab) enabled = !others_.empty();
-        if(a.id==TabList||a.id==BatchPrepare)enabled=document_.has_value();
+        if (a.id == Switch || a.id==PreviousTab) enabled = tabStore_.size()>1;
+        if(a.id==TabList||a.id==BatchPrepare)enabled=document_!=nullptr;
         if (a.id == MinimizeAll) enabled=true;
         if (a.id == Undo) enabled = document_ && document_->canUndo();
         if (a.id == Redo) enabled = document_ && document_->canRedo();
@@ -1283,7 +1365,17 @@ bool MainFrame::save(bool as, bool detailed) {
     as = as || (_wcsicmp(ext.c_str(),L".png") && _wcsicmp(ext.c_str(),L".bmp") && !isJpegPath(document_->path()) && !isTiffPath(document_->path()) && !isWebPPath(document_->path()) && !currentGif);
     as = as || document_->image().multiplePages;
     auto path = as ? chooseFile(true) : document_->path();
+    while(!path.empty() && tabStore_.state(tabStore_.activeIndex()).savedElsewhere && sameSaveTarget(path,document_->path())) {
+        const auto answer=MessageBoxW(window_,
+            L"この画像の保存先は、別のタブから保存されています。\n\n"
+            L"はい：このタブの内容で上書き\nいいえ：名前を付けて保存\nキャンセル：保存を中止",
+            L"別のタブによる保存",MB_YESNOCANCEL|MB_ICONWARNING|MB_DEFBUTTON3);
+        if(answer==IDCANCEL) return false;
+        if(answer==IDYES) break;
+        path=chooseFile(true);
+    }
     if (path.empty()) return false;
+    const auto peers=savingPeers(path);
     bool gifOutput=_wcsicmp(path.extension().c_str(),L".gif")==0;
     if (document_->image().multiplePages && std::filesystem::exists(path) &&
         std::filesystem::equivalent(path,document_->path()))
@@ -1331,21 +1423,30 @@ bool MainFrame::save(bool as, bool detailed) {
         if (result<0) throw std::runtime_error("JPEG保存プレビューを表示できません。");
         if (result!=IDOK) return false;
         options=state.options;
-        if (!MoveFileExW(state.temporary.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))
-            check(HRESULT_FROM_WIN32(GetLastError()),"保存先を置き換えられません。");
-        state.temporary.clear();
+        if(!state.output || state.ready!=state.generation)throw std::logic_error("最新のプレビューがありません。");
+        state.output->publish(std::filesystem::absolute(path),FilePublishPolicy::ReplaceExisting);
         document_->jpegOptions=options;
         document_->markSaved(std::move(path));
+        notifySaved(peers);
         refresh();
         rememberFile(document_->path());
         return true;
     }
-    io_.save(path,document_->image(),indexed.interlaced,options,compression,webp,indexed);
+    if(isWebPPath(path)){
+        WebPSaveProgress progress{document_->image(),path,webp};
+        const bool previous=modalPreviewActive_;modalPreviewActive_=true;
+        struct Guard{bool& value;bool previous;~Guard(){value=previous;}} guard{modalPreviewActive_,previous};
+        const auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(231),window_,webpSaveProgress,reinterpret_cast<LPARAM>(&progress));
+        if(progress.error)std::rethrow_exception(progress.error);
+        if(result==-1)throw std::runtime_error("WebP保存画面を表示できません。");
+        if(result!=IDOK)return false;
+    }else io_.save(path,document_->image(),indexed.interlaced,options,compression,webp,indexed);
     if (isTiffPath(path)) document_->tiffCompression=compression;
     if (isJpegPath(path)) document_->jpegOptions=options;
     if (isWebPPath(path)) document_->webpOptions=webp;
     if (_wcsicmp(path.extension().c_str(),L".png")==0 || gifOutput) document_->indexedOptions=indexed;
     document_->markSaved(std::move(path));
+    notifySaved(peers);
     refresh();
     rememberFile(document_->path());
     return true;
@@ -1353,7 +1454,7 @@ bool MainFrame::save(bool as, bool detailed) {
 bool MainFrame::mayReplace() {
     if (!document_ || (!document_->path().empty() && !document_->dirty())) return true;
     const auto& b=document_->image().buffer;
-    const auto name=document_->path().empty()?tabName(activeTab_):document_->path().wstring()+L"\n"+tabName(activeTab_);
+    const auto name=document_->path().empty()?tabName(tabStore_.activeIndex()):document_->path().wstring()+L"\n"+tabName(tabStore_.activeIndex());
     const auto text=std::format(L"次の画像を保存しますか？\n\n{}\n{} × {} px / {} bit\n\nキャンセルすると、この画像を保持して操作を中止します。",name,b.width,b.height,b.depth);
     const bool previous=modalPreviewActive_;
     modalPreviewActive_=true;
@@ -1365,12 +1466,7 @@ bool MainFrame::closeCurrent() {
     if(!document_)return true;
     if(!mayReplace())return false;
     stopTabGesture();
-    const auto oldIndex=activeTab_;
-    document_.reset();tabs_.erase(tabs_.begin()+oldIndex);
-    if(!others_.empty()){
-        activeTab_=std::min(oldIndex,tabs_.size()-1);
-        document_.emplace(std::move(others_.at(activeTab_)));others_.erase(others_.begin()+activeTab_);
-    }else activeTab_=0;
+    tabStore_.closeCurrent();document_=tabStore_.current();
     restoreTab();
     return true;
 }
@@ -1384,11 +1480,9 @@ void MainFrame::open(const std::filesystem::path& path) {
 }
 void MainFrame::addDocument(ImageDocument next,bool inheritSaveSettings) {
     if(!inheritSaveSettings)applySaveDefaults(next,settings_.save);
-    others_.reserve(others_.size()+1);tabs_.reserve(tabs_.size()+1);
+    tabStore_.reserveAppend();
     stopTabGesture();zoomTool_=false;rememberTab();
-    if(document_)others_.insert(others_.begin()+activeTab_,std::move(*document_));
-    document_.emplace(std::move(next));
-    tabs_.push_back(TabState{nextTabId_++,{}, {},true});activeTab_=tabs_.size()-1;
+    tabStore_.append(std::move(next));document_=tabStore_.current();
     refresh(true);
 }
 AppSettings MainFrame::sessionSettings() const {
@@ -1490,11 +1584,11 @@ void MainFrame::command(int id) {
         if(legacySelection)showSelectionPanel();
         refresh();return;
     }
-    if(id==Switch||id==PreviousTab){if(tabs_.size()>1)switchTab((activeTab_+tabs_.size()+(id==Switch?1:-1))%tabs_.size());return;}
+    if(id==Switch||id==PreviousTab){if(tabStore_.size()>1)switchTab((tabStore_.activeIndex()+tabStore_.size()+(id==Switch?1:-1))%tabStore_.size());return;}
     if(id==TabList){showTabList();return;}
     if(id==BatchPrepare){
         if(!document_||paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
-        std::vector<BatchDialogSource> sources;for(size_t i=0;i<tabs_.size();++i){const auto& doc=tabDocument(i);sources.push_back({{tabs_[i].id,doc.path(),true},tabName(i),&doc.image()});}
+        std::vector<BatchDialogSource> sources;for(size_t i=0;i<tabStore_.size();++i){const auto& doc=tabDocument(i);sources.push_back({{tabStore_.state(i).id,doc.path(),true},tabName(i),&doc.image()});}
         modalPreviewActive_=true;
         try{
             showBatchJpegExport(window_,sources,document_->jpegOptions,[&](HWND owner,uint64_t id,const PngImage& image,const JpegOptions& options)->std::optional<BatchPreviewSummary>{
@@ -1645,13 +1739,13 @@ void MainFrame::command(int id) {
         modalPreviewActive_=true;
         auto preview=[&](const PngImage* next,Rect region) {
             filterPreview_=next; filterPreviewRegion_=region;
-            canvas_.clearImage(); InvalidateRect(canvasWindow_,nullptr,FALSE);
+            canvas_.invalidateFilterPreview(); InvalidateRect(canvasWindow_,nullptr,FALSE);
         };
         std::optional<PngImage> accepted;
         try {accepted=editFilter(window_,document_->image(),document_->historyLimit(),options,preview);}
-        catch(...) {filterPreview_=nullptr; modalPreviewActive_=false; canvas_.clearImage(); InvalidateRect(canvasWindow_,nullptr,FALSE); throw;}
-        filterPreview_=nullptr; modalPreviewActive_=false; canvas_.clearImage();
-        if(accepted) document_->commitFilter(options,std::move(accepted->buffer));
+        catch(...) {filterPreview_=nullptr; modalPreviewActive_=false; canvas_.invalidateFilterPreview(); InvalidateRect(canvasWindow_,nullptr,FALSE); throw;}
+        filterPreview_=nullptr; modalPreviewActive_=false; canvas_.invalidateFilterPreview();
+        if(accepted && document_->commitFilter(options,std::move(accepted->buffer)))canvas_.clearImage();
         refresh();
         return;
     }
@@ -1665,8 +1759,11 @@ void MainFrame::command(int id) {
             compositeSource_=source; compositeOptions_=next; view_=view;
             canvas_.clearImage(); InvalidateRect(canvasWindow_,nullptr,FALSE); UpdateWindow(canvasWindow_);
         };
-        std::vector<std::wstring> sourceLabels;for(size_t i=0;i<tabs_.size();++i)if(i!=activeTab_)sourceLabels.push_back(tabName(i));
-        try { accepted=editComposite(window_,canvasWindow_,io_,document_->image(),others_,originalView,prepared,options,preview,displayCorrection_,sourceLabels); }
+        try {
+            std::vector<std::wstring> sourceLabels;for(size_t i=0;i<tabStore_.size();++i)if(i!=tabStore_.activeIndex())sourceLabels.push_back(tabName(i));
+            auto sources=tabStore_.inactive();
+            accepted=editComposite(window_,canvasWindow_,io_,document_->image(),sources,originalView,prepared,options,preview,displayCorrection_,sourceLabels);
+        }
         catch(...) { compositeSource_=nullptr; modalPreviewActive_=false; view_=originalView; canvas_.clearImage(); InvalidateRect(canvasWindow_,nullptr,FALSE); throw; }
         compositeSource_=nullptr; modalPreviewActive_=false; view_=originalView; canvas_.clearImage();
         if(accepted && prepared && document_->composite(*prepared,options)) refresh(true); else refresh();
@@ -1771,8 +1868,7 @@ void MainFrame::command(int id) {
         if (result==-1) throw std::runtime_error("履歴設定画面を開けません。");
         if (result==IDOK) {
             const size_t bytes=size_t(historyMiB_) << 20;
-            if (document_) document_->setHistoryLimit(bytes);
-            for (auto& other : others_) other.setHistoryLimit(bytes);
+            tabStore_.setHistoryLimit(bytes);
             if(undoPaintSource_ && undoPaintSource_->buffer.pixels.size()>bytes) {
                 undoPaintSource_.reset(); if(paintTool_==PaintTool::Restore) paintTool_=PaintTool::None;
             }
@@ -1784,7 +1880,10 @@ void MainFrame::command(int id) {
         NewImageOptions options;
         auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(102),window_,newImageDialog,reinterpret_cast<LPARAM>(&options));
         if (result==-1) throw std::runtime_error("新規画像の設定画面を開けません。");
-        if (result==IDOK) addDocument(ImageDocument::create(options.width,options.height,options.depth,options.transparent,size_t(historyMiB_)<<20));
+        if (result==IDOK) {
+            InputMemoryScope memory(checkProcessInputMemory);
+            addDocument(ImageDocument::create(options.width,options.height,options.depth,options.transparent,size_t(historyMiB_)<<20));
+        }
     } else if (id == Open) {
         auto path = chooseFile(false);
         if (!path.empty()) open(path);
@@ -1796,10 +1895,13 @@ void MainFrame::command(int id) {
     else if(id==CloseAll) {closeAll();}
     else if (document_) {
         switch (id) {
-        case Duplicate:
+        case Duplicate: {
+            InputMemoryScope memory(checkProcessInputMemory);
             addDocument(document_->duplicate(),true);
             break;
+        }
         case ViewportCopy:{
+            InputMemoryScope memory(checkProcessInputMemory);
             if(!polygonDraft_.empty())break;
             RECT area{};GetClientRect(canvasWindow_,&area);
             const auto visible=view_.visibleRect(document_->image().buffer,area.right,area.bottom);
@@ -1942,7 +2044,7 @@ LRESULT MainFrame::handle(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
             previewRegion_={};
             previewCurve_.clear();
         }
-        canvas_.clearImage();
+        canvas_.invalidateFilterPreview();
         InvalidateRect(canvasWindow_,nullptr,FALSE);
         return 0;
     case WM_CREATE: {
@@ -1986,7 +2088,7 @@ LRESULT MainFrame::handle(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
         if(notification->hwndFrom==tabsWindow_&&notification->code==TCN_SELCHANGE){const auto index=TabCtrl_GetCurSel(tabsWindow_);if(index>=0)switchTab(size_t(index));return 0;}
         if(notification->code==TTN_GETDISPINFOW&&notification->hwndFrom==TabCtrl_GetToolTips(tabsWindow_)){
             auto* info=reinterpret_cast<NMTTDISPINFOW*>(l);auto index=size_t(info->hdr.idFrom);
-            if(index<tabs_.size()){const auto& d=tabDocument(index);tabTooltip_=d.path().empty()?tabName(index):d.path().wstring();info->lpszText=tabTooltip_.data();}return 0;
+            if(index<tabStore_.size()){const auto& d=tabDocument(index);tabTooltip_=d.path().empty()?tabName(index):d.path().wstring();info->lpszText=tabTooltip_.data();}return 0;
         }
         break;
     }

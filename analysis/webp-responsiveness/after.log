@@ -1,0 +1,57 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 267
+    Start 267: webp_save_responsiveness_3840
+
+267: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\webp_save_responsiveness_test.exe "3840"
+267: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+267: Test timeout computed to be: 180
+267: width=3840 height=2160 depth=8 lossless=0 quality=75 method=4 cancelled=0 save_command_ms=789.407 ui_timer_gap_ms=36.573 cancel_to_release_ms=0.000
+1/4 Test #267: webp_save_responsiveness_3840 ....   Passed    0.93 sec
+test 268
+    Start 268: webp_save_cancel_3840
+
+268: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\webp_save_responsiveness_test.exe "3840" "cancel"
+268: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+268: Test timeout computed to be: 180
+268: width=3840 height=2160 depth=8 lossless=0 quality=75 method=4 cancelled=1 save_command_ms=64.965 ui_timer_gap_ms=35.345 cancel_to_release_ms=35.273
+2/4 Test #268: webp_save_cancel_3840 ............   Passed    0.18 sec
+test 269
+    Start 269: webp_save_responsiveness_7680
+
+269: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\webp_save_responsiveness_test.exe "7680"
+269: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+269: Test timeout computed to be: 180
+269: width=7680 height=4320 depth=8 lossless=0 quality=75 method=4 cancelled=0 save_command_ms=3028.413 ui_timer_gap_ms=46.834 cancel_to_release_ms=0.000
+3/4 Test #269: webp_save_responsiveness_7680 ....   Passed    3.35 sec
+test 270
+    Start 270: webp_save_cancel_7680
+
+270: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\webp_save_responsiveness_test.exe "7680" "cancel"
+270: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+270: Test timeout computed to be: 180
+270: width=7680 height=4320 depth=8 lossless=0 quality=75 method=4 cancelled=1 save_command_ms=62.874 ui_timer_gap_ms=33.183 cancel_to_release_ms=33.099
+4/4 Test #270: webp_save_cancel_7680 ............   Passed    0.37 sec
+
+The following tests passed:
+	webp_save_responsiveness_3840
+	webp_save_cancel_3840
+	webp_save_responsiveness_7680
+	webp_save_cancel_7680
+
+100% tests passed, 0 tests failed out of 4
+
+Label Time Summary:
+performance    =   4.83 sec*proc (4 tests)
+
+Total Test time (real) =   4.85 sec

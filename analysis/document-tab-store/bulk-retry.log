@@ -1,0 +1,14 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 182: bulk_documents_8_0
+1/4 Test #182: bulk_documents_8_0 ...............   Passed    2.66 sec
+    Start 183: bulk_documents_8_1
+2/4 Test #183: bulk_documents_8_1 ...............   Passed    2.50 sec
+    Start 184: bulk_documents_16_0
+3/4 Test #184: bulk_documents_16_0 ..............   Passed    2.52 sec
+    Start 185: bulk_documents_16_1
+4/4 Test #185: bulk_documents_16_1 ..............   Passed    2.51 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  10.22 sec

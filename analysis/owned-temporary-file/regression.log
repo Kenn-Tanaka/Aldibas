@@ -1,0 +1,74 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 131: batch_export_failure_0
+ 1/34 Test #131: batch_export_failure_0 ...........   Passed    0.51 sec
+      Start 132: batch_export_failure_1
+ 2/34 Test #132: batch_export_failure_1 ...........   Passed    0.50 sec
+      Start 133: batch_export_failure_2
+ 3/34 Test #133: batch_export_failure_2 ...........   Passed    0.47 sec
+      Start 134: batch_export_failure_3
+ 4/34 Test #134: batch_export_failure_3 ...........   Passed    0.50 sec
+      Start 135: batch_export_failure_4
+ 5/34 Test #135: batch_export_failure_4 ...........   Passed    0.50 sec
+      Start 144: batch_export_cancel_ui
+ 6/34 Test #144: batch_export_cancel_ui ...........   Passed    0.63 sec
+      Start 145: batch_export_job
+ 7/34 Test #145: batch_export_job .................   Passed    0.63 sec
+      Start 146: batch_export_mixed_ui
+ 8/34 Test #146: batch_export_mixed_ui ............   Passed    2.51 sec
+      Start 147: batch_export_dialog_8_0
+ 9/34 Test #147: batch_export_dialog_8_0 ..........   Passed    3.14 sec
+      Start 148: batch_export_dialog_8_1
+10/34 Test #148: batch_export_dialog_8_1 ..........   Passed    2.59 sec
+      Start 149: batch_export_dialog_16_0
+11/34 Test #149: batch_export_dialog_16_0 .........   Passed    2.57 sec
+      Start 150: batch_export_dialog_16_1
+12/34 Test #150: batch_export_dialog_16_1 .........   Passed    2.57 sec
+      Start 151: batch_export_core
+13/34 Test #151: batch_export_core ................   Passed    0.21 sec
+      Start 162: recent_files_core
+14/34 Test #162: recent_files_core ................   Passed    0.08 sec
+      Start 163: owned_temporary_file
+15/34 Test #163: owned_temporary_file .............   Passed    0.04 sec
+      Start 164: settings_save_handle_ownership
+16/34 Test #164: settings_save_handle_ownership ...   Passed    0.07 sec
+      Start 165: settings_save_failure_core_0
+17/34 Test #165: settings_save_failure_core_0 .....   Passed    0.04 sec
+      Start 166: settings_save_failure_ui_0
+18/34 Test #166: settings_save_failure_ui_0 .......   Passed    0.22 sec
+      Start 167: settings_save_failure_core_1
+19/34 Test #167: settings_save_failure_core_1 .....   Passed    0.04 sec
+      Start 168: settings_save_failure_ui_1
+20/34 Test #168: settings_save_failure_ui_1 .......   Passed    0.22 sec
+      Start 169: settings_save_failure_core_2
+21/34 Test #169: settings_save_failure_core_2 .....   Passed    0.05 sec
+      Start 170: settings_save_failure_ui_2
+22/34 Test #170: settings_save_failure_ui_2 .......   Passed    0.21 sec
+      Start 171: settings_save_failure_core_3
+23/34 Test #171: settings_save_failure_core_3 .....   Passed    0.04 sec
+      Start 172: settings_save_failure_ui_3
+24/34 Test #172: settings_save_failure_ui_3 .......   Passed    0.21 sec
+      Start 173: settings_save_failure_core_4
+25/34 Test #173: settings_save_failure_core_4 .....   Passed    0.04 sec
+      Start 174: settings_save_failure_ui_4
+26/34 Test #174: settings_save_failure_ui_4 .......   Passed    0.22 sec
+      Start 175: settings_save_failure_core_5
+27/34 Test #175: settings_save_failure_core_5 .....   Passed    0.04 sec
+      Start 176: settings_save_failure_ui_5
+28/34 Test #176: settings_save_failure_ui_5 .......   Passed    0.21 sec
+      Start 177: app_settings_core
+29/34 Test #177: app_settings_core ................   Passed    0.09 sec
+      Start 285: image_history
+30/34 Test #285: image_history ....................   Passed    0.13 sec
+      Start 286: ui_font
+31/34 Test #286: ui_font ..........................   Passed    2.40 sec
+      Start 287: display_correction_workflow
+32/34 Test #287: display_correction_workflow ......   Passed    5.14 sec
+      Start 288: recent_files_workflow
+33/34 Test #288: recent_files_workflow ............   Passed    1.99 sec
+      Start 289: app_settings_workflow
+34/34 Test #289: app_settings_workflow ............   Passed    1.27 sec
+
+100% tests passed, 0 tests failed out of 34
+
+Total Test time (real) =  30.13 sec

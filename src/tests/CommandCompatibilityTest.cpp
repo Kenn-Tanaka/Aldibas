@@ -9,8 +9,8 @@
 #include <limits>
 namespace aldibas {struct CommandCompatibilityTestAccess {
     static const ImageDocument& doc(MainFrame& a){return *a.document_;}
-    static size_t count(MainFrame& a){return a.tabs_.size();}
-    static size_t active(MainFrame& a){return a.activeTab_;}
+    static size_t count(MainFrame& a){return a.tabStore_.size();}
+    static size_t active(MainFrame& a){return a.tabStore_.activeIndex();}
     static View view(MainFrame& a){return a.view_;}
     static void view(MainFrame& a,View v){a.fitView_=false;a.view_=v;a.refresh();}
     static SelectionMask selection(MainFrame& a){return a.selectionMask();}

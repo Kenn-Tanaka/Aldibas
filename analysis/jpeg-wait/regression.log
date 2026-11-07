@@ -1,0 +1,57 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 145: batch_export_job
+ 1/24 Test #145: batch_export_job ...................   Passed    0.58 sec
+      Start 146: batch_export_mixed_ui
+ 2/24 Test #146: batch_export_mixed_ui ..............   Passed    2.62 sec
+      Start 151: batch_export_core
+ 3/24 Test #151: batch_export_core ..................   Passed    0.21 sec
+      Start 163: wic_owned_save
+ 4/24 Test #163: wic_owned_save .....................   Passed    0.20 sec
+      Start 165: jpeg_owned_save_failure
+ 5/24 Test #165: jpeg_owned_save_failure ............   Passed    0.05 sec
+      Start 223: webp_save_failure
+ 6/24 Test #223: webp_save_failure ..................   Passed    1.66 sec
+      Start 267: jpeg_preview_wait_0
+ 7/24 Test #267: jpeg_preview_wait_0 ................   Passed    0.49 sec
+      Start 268: jpeg_preview_wait_1
+ 8/24 Test #268: jpeg_preview_wait_1 ................   Passed    0.51 sec
+      Start 274: webp_save_cancel_16bit
+ 9/24 Test #274: webp_save_cancel_16bit .............   Passed    0.30 sec
+      Start 275: jpeg_preview_responsiveness_3840
+10/24 Test #275: jpeg_preview_responsiveness_3840 ...   Passed    0.24 sec
+      Start 276: jpeg_preview_responsiveness_7680
+11/24 Test #276: jpeg_preview_responsiveness_7680 ...   Passed    0.39 sec
+      Start 277: jpeg_preview_supersede_active
+12/24 Test #277: jpeg_preview_supersede_active ......   Passed    0.66 sec
+      Start 278: jpeg_preview_failure_8_0
+13/24 Test #278: jpeg_preview_failure_8_0 ...........   Passed    0.75 sec
+      Start 279: jpeg_preview_failure_8_1
+14/24 Test #279: jpeg_preview_failure_8_1 ...........   Passed    0.65 sec
+      Start 280: jpeg_preview_failure_8_2
+15/24 Test #280: jpeg_preview_failure_8_2 ...........   Passed    0.66 sec
+      Start 281: jpeg_preview_failure_8_3
+16/24 Test #281: jpeg_preview_failure_8_3 ...........   Passed    0.68 sec
+      Start 282: jpeg_preview_failure_16_0
+17/24 Test #282: jpeg_preview_failure_16_0 ..........   Passed    0.67 sec
+      Start 283: jpeg_preview_failure_16_1
+18/24 Test #283: jpeg_preview_failure_16_1 ..........   Passed    0.62 sec
+      Start 284: jpeg_preview_failure_16_2
+19/24 Test #284: jpeg_preview_failure_16_2 ..........   Passed    0.66 sec
+      Start 285: jpeg_preview_failure_16_3
+20/24 Test #285: jpeg_preview_failure_16_3 ..........   Passed    0.66 sec
+      Start 286: jpeg_preview
+21/24 Test #286: jpeg_preview .......................   Passed    0.52 sec
+      Start 308: image_history
+22/24 Test #308: image_history ......................   Passed    0.09 sec
+      Start 317: save_acceptance
+23/24 Test #317: save_acceptance ....................   Passed   10.95 sec
+      Start 318: save_file_workflow
+24/24 Test #318: save_file_workflow .................   Passed    6.05 sec
+
+100% tests passed, 0 tests failed out of 24
+
+Label Time Summary:
+performance    =   0.94 sec*proc (3 tests)
+
+Total Test time (real) =  30.91 sec

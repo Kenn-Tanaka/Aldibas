@@ -1,13 +1,19 @@
 #include "AppSettings.h"
 #include "io/WicImageIO.h"
+#include "io/OwnedTemporaryFile.h"
 #include <shlobj.h>
 #include <charconv>
 #include <fstream>
 #include <map>
 #include <sstream>
+#include <set>
 #include <type_traits>
 
 namespace aldibas {
+#ifdef ALDIBAS_TEST_SETTINGS_IO
+std::filesystem::path testSettingsTemporaryPath(const std::filesystem::path& generated);
+BOOL testSettingsOutput(int stage,BOOL result);
+#endif
 namespace {
 template<class F>void fields(AppSettings& s,F f,bool display=true,bool font=true) {
     if(font){f("font.family",s.font.family,0,3);f("font.points",s.font.points,8,16);}
@@ -87,14 +93,97 @@ void saveAppSettings(const std::filesystem::path& destination,const AppSettings&
     const auto path=std::filesystem::absolute(destination);
     std::filesystem::create_directories(path.parent_path());
     GUID id{};check(CoCreateGuid(&id),"設定の一時名を作成できません。");wchar_t name[40]{};StringFromGUID2(id,name,40);
-    struct Temp {std::filesystem::path path;HANDLE handle{INVALID_HANDLE_VALUE};~Temp(){if(handle!=INVALID_HANDLE_VALUE)CloseHandle(handle);if(!path.empty())DeleteFileW(path.c_str());}} temp{path.parent_path()/(std::wstring(name)+L".tmp")};
-    temp.handle=CreateFileW(temp.path.c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
-    if(temp.handle==INVALID_HANDLE_VALUE)throw std::runtime_error("設定の一時ファイルを作成できません。");
+    auto temporary=path.parent_path()/(std::wstring(name)+L".tmp");
+#ifdef ALDIBAS_TEST_SETTINGS_IO
+    temporary=testSettingsTemporaryPath(temporary);
+#endif
+    OwnedTemporaryFile temp(std::move(temporary));
+    HANDLE duplicate{};
+    if(!DuplicateHandle(GetCurrentProcess(),temp.handle(),GetCurrentProcess(),&duplicate,0,FALSE,DUPLICATE_SAME_ACCESS))
+        check(HRESULT_FROM_WIN32(GetLastError()),"設定の書込みハンドルを作成できません。");
+    struct Writer {
+        HANDLE handle;
+        ~Writer(){if(handle!=INVALID_HANDLE_VALUE)CloseHandle(handle);}
+    } writer{duplicate};
+#ifdef ALDIBAS_TEST_SETTINGS_IO
+    if(!testSettingsOutput(5,TRUE))throw std::runtime_error("設定の書込みハンドルを準備できません。");
+#endif
     DWORD written{};
-    if(!WriteFile(temp.handle,data.data(),DWORD(data.size()),&written,nullptr)||written!=data.size()||!FlushFileBuffers(temp.handle))throw std::runtime_error("設定を書き込めません。");
-    const auto closed=CloseHandle(temp.handle);temp.handle=INVALID_HANDLE_VALUE;if(!closed)throw std::runtime_error("設定ファイルを閉じられません。");
-    if(!MoveFileExW(temp.path.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))throw std::runtime_error("設定ファイルを置き換えられません。");
-    temp.path.clear();
+    auto completed=WriteFile(writer.handle,data.data(),DWORD(data.size()),&written,nullptr);
+#ifdef ALDIBAS_TEST_SETTINGS_IO
+    completed=testSettingsOutput(1,completed);
+#endif
+    if(!completed || written!=data.size())throw std::runtime_error("設定を書き込めません。");
+    auto flushed=FlushFileBuffers(writer.handle);
+#ifdef ALDIBAS_TEST_SETTINGS_IO
+    flushed=testSettingsOutput(2,flushed);
+#endif
+    if(!flushed)throw std::runtime_error("設定の書き込みを完了できません。");
+    auto closed=CloseHandle(writer.handle);writer.handle=INVALID_HANDLE_VALUE;
+#ifdef ALDIBAS_TEST_SETTINGS_IO
+    closed=testSettingsOutput(3,closed);
+#endif
+    if(!closed)throw std::runtime_error("設定ファイルを閉じられません。");
+#ifdef ALDIBAS_TEST_SETTINGS_IO
+    if(!testSettingsOutput(4,TRUE))throw std::runtime_error("設定ファイルを置き換えられません。");
+#endif
+    temp.publish(path,FilePublishPolicy::ReplaceExisting);
+}
+
+SettingsTransactionResult updateAppSettings(const std::filesystem::path& destination,const AppSettings& baseline,
+                                             const AppSettings& desired,const RecentChange& recent,
+                                             std::span<const std::string> explicitFields) {
+    auto values=[](AppSettings copy){
+        std::map<std::string,long long> result;
+        fields(copy,[&](const char* name,auto& value,int low,int high){
+            const auto n=static_cast<long long>(value);if(n<low || n>high)invalid();result.emplace(name,n);
+        });
+        if(copy.recent.limit>MaxRecentFiles || copy.recent.paths.size()>copy.recent.limit)invalid();
+        return result;
+    };
+    const auto before=values(baseline),after=values(desired);
+    std::set<std::string> changed;
+    for(const auto& [name,value]:after)if(before.at(name)!=value)changed.insert(name);
+    for(const auto& name:explicitFields){if(!after.contains(name))invalid();changed.insert(name);}
+    if(recent.kind!=RecentChangeKind::None && recent.kind!=RecentChangeKind::Remember && recent.kind!=RecentChangeKind::Configure)invalid();
+    if(recent.kind==RecentChangeKind::Remember)(void)normalizedRecentPath(recent.path);
+    if(recent.kind==RecentChangeKind::Configure && desired.recent.limit>MaxRecentFiles)invalid();
+    const bool historyAction=recent.kind==RecentChangeKind::Remember ||
+        (recent.kind==RecentChangeKind::Configure && (recent.changeLimit || recent.clear));
+    if(changed.empty() && !historyAction)return {baseline,false};
+
+    const auto path=std::filesystem::absolute(destination).lexically_normal();
+    if(path.filename().empty())throw std::invalid_argument("設定の保存先が不正です。");
+    std::filesystem::create_directories(path.parent_path());
+    const auto lockPath=std::filesystem::path(path.wstring()+L".lock");
+    HANDLE lock=CreateFileW(nativeFilePath(lockPath).c_str(),GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,
+        nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_HIDDEN,nullptr);
+    if(lock==INVALID_HANDLE_VALUE)check(HRESULT_FROM_WIN32(GetLastError()),"設定のロックを開けません。");
+    struct LockGuard {
+        HANDLE handle;OVERLAPPED overlap{};bool locked{};
+        ~LockGuard(){if(locked)UnlockFileEx(handle,0,1,0,&overlap);CloseHandle(handle);}
+    } guard{lock};
+    const auto start=GetTickCount64();
+    while(!LockFileEx(lock,LOCKFILE_EXCLUSIVE_LOCK|LOCKFILE_FAIL_IMMEDIATELY,0,1,0,&guard.overlap)){
+        const auto error=GetLastError();
+        if(error!=ERROR_LOCK_VIOLATION && error!=ERROR_IO_PENDING)check(HRESULT_FROM_WIN32(error),"設定をロックできません。");
+        if(GetTickCount64()-start>=2000)throw std::runtime_error("別のプロセスが設定を使用中です。もう一度お試しください。");
+        Sleep(10);
+    }
+    guard.locked=true;
+    auto merged=loadAppSettings(path);
+    fields(merged,[&](const char* name,auto& value,int,int){
+        if(changed.contains(name))value=static_cast<std::remove_reference_t<decltype(value)>>(after.at(name));
+    });
+    if(recent.kind==RecentChangeKind::Remember){
+        if(merged.recent.limit)rememberRecentFile(merged.recent,recent.path);
+        else if(changed.empty())return {std::move(merged),false};
+    } else if(recent.kind==RecentChangeKind::Configure){
+        if(recent.changeLimit)resizeRecentFiles(merged.recent,desired.recent.limit);
+        if(recent.clear)merged.recent.paths.clear();
+    }
+    saveAppSettings(path,merged);
+    return {std::move(merged),true};
 }
 void applySaveDefaults(ImageDocument& document,const SaveDefaults& settings) {
     const bool png8=document.indexedOptions.png8;

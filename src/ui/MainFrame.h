@@ -6,6 +6,7 @@
 #include "core/PaintStroke.h"
 #include "core/RotatedCrop.h"
 #include "AppSettings.h"
+#include "DocumentTabStore.h"
 #include <optional>
 #include <vector>
 
@@ -13,6 +14,10 @@ namespace aldibas {
 class MainFrame {
 public:
     explicit MainFrame(std::filesystem::path settingsPath = {}):settingsPath_(std::move(settingsPath)){}
+    MainFrame(const MainFrame&)=delete;
+    MainFrame& operator=(const MainFrame&)=delete;
+    MainFrame(MainFrame&&)=delete;
+    MainFrame& operator=(MainFrame&&)=delete;
     int run(HINSTANCE instance, int show, const wchar_t* initialPath);
 private:
     friend struct BatchDialogTestAccess;
@@ -90,10 +95,10 @@ private:
     LONG_PTR windowedStyle_{};
     WINDOWPLACEMENT windowedPlacement_{sizeof(WINDOWPLACEMENT)};
     void fit();
-    struct TabState {uint64_t id{}; View view; SelectionMask selection; bool fit{true};};
-    std::vector<TabState> tabs_;
-    size_t activeTab_{};
-    uint64_t nextTabId_{1};
+    std::vector<uint64_t> savingPeers(const std::filesystem::path& path) const;
+    static bool sameSaveTarget(const std::filesystem::path& left,const std::filesystem::path& right);
+    void notifySaved(const std::vector<uint64_t>& peers);
+    DocumentTabStore tabStore_;
     HWND tabsWindow_{},tabClose_{},tabList_{};
     bool tabsVisible_{};
     std::wstring tabTooltip_;
@@ -151,8 +156,7 @@ private:
     CompositeOptions compositeOptions_;
     const PngImage* filterPreview_{};
     Rect filterPreviewRegion_{};
-    std::optional<ImageDocument> document_;
-    std::vector<ImageDocument> others_;
+    ImageDocument* document_{}; // Borrowed from the active stable tab record.
     unsigned historyMiB_{512};
     PaintColors paintColors_;
     bool eyedropper_{},noTool_{};

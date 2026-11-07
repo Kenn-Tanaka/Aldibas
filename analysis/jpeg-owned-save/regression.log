@@ -1,0 +1,36 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 131: batch_export_failure_0
+ 1/15 Test #131: batch_export_failure_0 ...........   Passed    0.55 sec
+      Start 132: batch_export_failure_1
+ 2/15 Test #132: batch_export_failure_1 ...........   Passed    0.50 sec
+      Start 133: batch_export_failure_2
+ 3/15 Test #133: batch_export_failure_2 ...........   Passed    0.48 sec
+      Start 134: batch_export_failure_3
+ 4/15 Test #134: batch_export_failure_3 ...........   Passed    0.50 sec
+      Start 135: batch_export_failure_4
+ 5/15 Test #135: batch_export_failure_4 ...........   Passed    0.50 sec
+      Start 151: batch_export_core
+ 6/15 Test #151: batch_export_core ................   Passed    0.22 sec
+      Start 163: jpeg_owned_save
+ 7/15 Test #163: jpeg_owned_save ..................   Passed    0.10 sec
+      Start 164: owned_temporary_file
+ 8/15 Test #164: owned_temporary_file .............   Passed    0.08 sec
+      Start 220: webp_save_failure
+ 9/15 Test #220: webp_save_failure ................   Passed    1.65 sec
+      Start 264: jpeg_preview
+10/15 Test #264: jpeg_preview .....................   Passed    0.49 sec
+      Start 286: image_history
+11/15 Test #286: image_history ....................   Passed    0.13 sec
+      Start 295: save_acceptance
+12/15 Test #295: save_acceptance ..................   Passed   10.29 sec
+      Start 296: save_file_workflow
+13/15 Test #296: save_file_workflow ...............   Passed    6.32 sec
+      Start 305: tiff_acceptance
+14/15 Test #305: tiff_acceptance ..................   Passed    6.58 sec
+      Start 306: bmp_jpeg
+15/15 Test #306: bmp_jpeg .........................   Passed    0.62 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time (real) =  29.04 sec

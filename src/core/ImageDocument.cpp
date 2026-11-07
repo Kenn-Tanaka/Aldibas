@@ -4,6 +4,8 @@
 #include "SelectionOperations.h"
 #include "Histogram.h"
 #include "ImageGeometry.h"
+#include "InputLimits.h"
+#include "MemoryAdmission.h"
 #include <cstring>
 #include <algorithm>
 #include <cmath>
@@ -14,9 +16,9 @@ namespace aldibas {
 ImageBuffer::ImageBuffer(int w, int h, int bits) : width(w), height(h), depth(bits) {
     if (w <= 0 || h <= 0 || (bits != 8 && bits != 16))
         throw std::invalid_argument("画像の寸法またはビット深度が不正です。");
-    constexpr std::size_t maxBytes = 2ull * 1024 * 1024 * 1024;
-    if (stride() > maxBytes / std::size_t(h))
+    if (stride() > MaxImageBytes / std::size_t(h))
         throw std::length_error("この画像は展開後の上限（2 GiB）を超えます。");
+    checkInputAllocation(stride()*h);
     pixels.resize(stride() * h);
 }
 
@@ -32,6 +34,7 @@ ImageDocument ImageDocument::create(int width,int height,int depth,bool transpar
 }
 
 ImageDocument ImageDocument::duplicate() const {
+    checkInputAllocation(image_.buffer.pixels.size()+image_.icc.size());
     auto image=image_;
     image.multiplePages=false;
     ImageDocument copy(std::move(image),{},historyLimit_);

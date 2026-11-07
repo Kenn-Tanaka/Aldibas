@@ -1,5 +1,6 @@
 #include "WicImageIO.h"
 #include "ResolutionMetadata.h"
+#include "core/BackgroundJob.h"
 #include <cstdio>
 #include <cstring>
 #include <memory>
@@ -47,7 +48,7 @@ void validateJpeg(const PngImage& image,const JpegOptions& options) {
     size_t chunks=(image.icc.size()+payload-1)/payload;
     if (chunks>255) throw std::length_error("ICCがJPEGの上限を超えています。");
 }
-void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& options){
+void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& options,std::stop_token stop={}){
     std::unique_ptr<FILE,decltype(&fclose)> file(stream,fclose);
 #ifdef ALDIBAS_BATCH_OUTPUT_TEST
     testBatchOutput(0,0); // May simulate allocation failure after opening output.
@@ -89,6 +90,7 @@ void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& option
     }
     std::vector<BYTE> row(size_t(image.buffer.width)*3);
     for (int y=0;y<image.buffer.height;++y) {
+        checkCancellation(stop);
         auto pixel=image.buffer.row(y);
         for (int x=0;x<image.buffer.width;++x,pixel+=image.buffer.pixelBytes()) {
             auto rgb=jpegPixel(pixel,image.buffer.depth,options);
@@ -100,7 +102,9 @@ void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& option
         if(y==0&&testBatchOutput(1,0))ERREXIT(&encoder,JERR_FILE_WRITE);
 #endif
     }
+    checkCancellation(stop);
     jpeg_finish_compress(&encoder);
+    checkCancellation(stop);
     auto flushed=fflush(file.get());
 #ifdef ALDIBAS_BATCH_OUTPUT_TEST
     flushed=testBatchOutput(2,flushed);
@@ -116,12 +120,12 @@ void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& option
 void encodeJpeg(const std::filesystem::path& path,const PngImage& image,const JpegOptions& options){
     validateJpeg(image,options);auto* file=_wfopen(path.c_str(),L"wb");if(!file)throw std::runtime_error("JPEG保存先を開けません。");encodeJpegFile(file,image,options);
 }
-void encodeJpegHandle(HANDLE output,const PngImage& image,const JpegOptions& options){
-    validateJpeg(image,options);LARGE_INTEGER length{};if(!GetFileSizeEx(output,&length)||length.QuadPart!=0)throw std::invalid_argument("JPEG出力には空の一時ファイルが必要です。");
+void encodeJpegHandle(HANDLE output,const PngImage& image,const JpegOptions& options,std::stop_token stop){
+    checkCancellation(stop);validateJpeg(image,options);LARGE_INTEGER length{};if(!GetFileSizeEx(output,&length)||length.QuadPart!=0)throw std::invalid_argument("JPEG出力には空の一時ファイルが必要です。");
     LARGE_INTEGER start{};if(!SetFilePointerEx(output,start,nullptr,FILE_BEGIN))check(HRESULT_FROM_WIN32(GetLastError()),"JPEG出力位置を設定できません。");
     HANDLE duplicate{};if(!DuplicateHandle(GetCurrentProcess(),output,GetCurrentProcess(),&duplicate,0,FALSE,DUPLICATE_SAME_ACCESS))check(HRESULT_FROM_WIN32(GetLastError()),"JPEG出力ハンドルを複製できません。");
     const auto fd=_open_osfhandle(reinterpret_cast<intptr_t>(duplicate),_O_WRONLY|_O_BINARY);if(fd==-1){CloseHandle(duplicate);throw std::runtime_error("JPEG出力を開けません。");}
-    auto* file=_fdopen(fd,"wb");if(!file){_close(fd);throw std::runtime_error("JPEG出力ストリームを作成できません。");}encodeJpegFile(file,image,options);
+    auto* file=_fdopen(fd,"wb");if(!file){_close(fd);throw std::runtime_error("JPEG出力ストリームを作成できません。");}encodeJpegFile(file,image,options,stop);
 }
 
 }

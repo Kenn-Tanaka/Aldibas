@@ -6,7 +6,7 @@
 namespace aldibas {struct BulkDocumentsTestAccess {
     static void add(MainFrame& a,ImageDocument doc){a.addDocument(std::move(doc));}
     static const ImageDocument& doc(const MainFrame& a){return *a.document_;}
-    static size_t count(const MainFrame& a){return a.others_.size()+(a.document_?1:0);}
+    static size_t count(const MainFrame& a){return a.tabStore_.size();}
     static View view(const MainFrame& a){return a.view_;}
     static void select(MainFrame& a){a.setSelection({{1,1,4,3},true});}
     static SelectionMask selection(const MainFrame& a){return a.selectionMask();}
@@ -50,7 +50,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){
         lock=CreateFileW(bPath.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr);require(lock!=INVALID_HANDLE_VALUE,"lock destination");cmd(197);break;
     case 8:answer(IDYES);break;
     case 9:
-        require(popup!=frame&&dialogText(popup).find(L"置き換え")!=std::wstring::npos,"save failure dialog");CloseHandle(lock);lock=INVALID_HANDLE_VALUE;SendMessageW(popup,WM_CLOSE,0,0);break;
+        require(popup!=frame&&(dialogText(popup).find(L"置き換え")!=std::wstring::npos || dialogText(popup).find(L"確定")!=std::wstring::npos),"save failure dialog");CloseHandle(lock);lock=INVALID_HANDLE_VALUE;SendMessageW(popup,WM_CLOSE,0,0);break;
     case 10:current(*bImage,bPath,2);require(bytes(bPath)==bBytes,"failed save changed file");cmd(197);break;
     case 11:answer(IDYES);break;
     case 12:{

@@ -28,7 +28,9 @@ public:
     void setGrid(const GridSettings& settings) { grid_=settings; }
     void setOverlays(const OverlaySettings& settings) { overlays_=settings; }
     void setDisplayCorrection(const DisplayCorrection& settings){validateDisplayCorrection(settings);if(correction_!=settings){correction_=settings;clearImage();}}
-    void clearImage() { tiles_.clear(); selectionOverlay_.Reset(); overlayMask_.reset(); maskDisplay_.Reset(); maskDisplayValid_=false; maskDisplaySelection_={}; }
+    void clearImage() { tiles_.clear(); filterTiles_.clear(); selectionOverlay_.Reset(); overlayMask_.reset(); maskDisplay_.Reset(); maskDisplayValid_=false; maskDisplaySelection_={}; }
+    // Call whenever the preview pixels or their image-space region change.
+    void invalidateFilterPreview() { filterTiles_.clear(); }
     void resize();
     bool drawMessage(HWND hwnd,const wchar_t* text);
     void drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel=DisplayChannel::Normal);
@@ -77,5 +79,6 @@ private:
     D2D1_SIZE_U overlaySize_{};
     D2D1_RECT_F overlayBounds_{};
     std::map<std::pair<int,int>, ComPtr<ID2D1Bitmap1>> tiles_;
+    std::map<std::pair<int,int>, ComPtr<ID2D1Bitmap1>> filterTiles_;
 };
 }
