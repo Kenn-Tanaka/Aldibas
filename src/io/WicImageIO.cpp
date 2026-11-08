@@ -407,10 +407,11 @@ PngImage WicImageIO::loadRasterStream(IStream* stream,const std::filesystem::pat
 
 void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,const IndexedOptions& options) {
     if (options.dither<0 || options.dither>2) throw std::invalid_argument("ディザリング設定が不正です。");
+    if (options.threshold<0 || options.threshold>255) throw std::invalid_argument("2値化の閾値が不正です。");
     const auto& src=image.buffer;
     if (src.width<=0 || src.height<=0 || src.width>INT_MAX/4) throw std::invalid_argument("画像サイズが不正です。");
     std::vector<BYTE> pixels(std::size_t(src.width)*src.height*4);
-    const bool srgbGif=gif && !image.icc.empty();
+    const bool srgbGif=(gif || options.monochrome) && !image.icc.empty();
     if (srgbGif) {
         // GIF cannot carry the input ICC through this encoder. Convert before
         // palette generation, using straight RGB; alpha is decided below from
@@ -419,7 +420,7 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
         const int bandHeight=std::max(1,int((4u<<20)/src.stride()));
         for (int top=0;top<src.height;) {
             const int bottom=top+std::min(bandHeight,src.height-top);
-            auto band=displayTile(image,{0,top,src.width,bottom},false);
+            auto band=exportTileSrgb(image,{0,top,src.width,bottom},false);
             check(band->CopyPixels(nullptr,pitch,pitch*UINT(bottom-top),pixels.data()+size_t(top)*pitch),"GIF用のsRGB画素を取得できません。");
             top=bottom;
         }
@@ -442,7 +443,28 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
         UINT(src.width*4),UINT(pixels.size()),pixels.data(),&bitmap),"減色用画像を作成できません。");
     ComPtr<IWICPalette> palette;
     check(factory()->CreatePalette(&palette),"減色パレットを作成できません。");
-    check(palette->InitializeFromBitmap(bitmap.Get(),256,options.transparency && image.hasAlpha ? TRUE : FALSE),"256色パレットを作成できません。");
+    std::vector<BYTE> indices;
+    ComPtr<IWICBitmap> monochrome;
+    if(options.monochrome){
+        static constexpr int bayer[8][8]={{0,48,12,60,3,51,15,63},{32,16,44,28,35,19,47,31},{8,56,4,52,11,59,7,55},{40,24,36,20,43,27,39,23},{2,50,14,62,1,49,13,61},{34,18,46,30,33,17,45,29},{10,58,6,54,9,57,5,53},{42,26,38,22,41,25,37,21}};
+        indices.resize(std::size_t(src.width)*src.height);std::vector<double> current(size_t(src.width)+2),next(size_t(src.width)+2);
+        for(int y=0;y<src.height;++y){
+            for(int x=0;x<src.width;++x){
+                const auto* p=pixels.data()+(std::size_t(y)*src.width+x)*4;auto& index=indices[std::size_t(y)*src.width+x];
+                if(p[3]==0){index=2;continue;}
+                double gray=(299.0*p[2]+587.0*p[1]+114.0*p[0])/1000.0;
+                if(options.dither==2)gray=std::clamp(gray+current[size_t(x)+1],0.0,255.0);
+                const double threshold=options.dither==0?double(options.threshold):options.dither==1?(bayer[y%8][x%8]+0.5)*255.0/64.0:127.5;
+                index=gray>=threshold?1:0;
+                if(options.dither==2){const double error=gray-(index?255.0:0.0);current[size_t(x)+2]+=error*7/16;next[size_t(x)]+=error*3/16;next[size_t(x)+1]+=error*5/16;next[size_t(x)+2]+=error/16;}
+            }
+            current.swap(next);std::fill(next.begin(),next.end(),0.0);
+        }
+        WICColor colors[]{0xff000000,0xffffffff,0x00000000};
+        check(palette->InitializeCustom(colors,options.transparency&&image.hasAlpha?3:2),"モノクロパレットを作成できません。");
+        check(factory()->CreateBitmapFromMemory(src.width,src.height,GUID_WICPixelFormat8bppIndexed,UINT(src.width),UINT(indices.size()),indices.data(),&monochrome),"モノクロ画像を作成できません。");
+        check(monochrome->SetPalette(palette.Get()),"モノクロパレットを設定できません。");
+    }else check(palette->InitializeFromBitmap(bitmap.Get(),256,options.transparency && image.hasAlpha ? TRUE : FALSE),"256色パレットを作成できません。");
 
     ComPtr<IWICBitmapEncoder> encoder;
     ComPtr<IWICBitmapFrameEncode> frame;
@@ -466,17 +488,20 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
     check(frame->SetPixelFormat(&format),"256色形式を設定できません。");
     if (format!=GUID_WICPixelFormat8bppIndexed) throw std::runtime_error("このエンコーダーは8bitインデックスカラーに対応していません。");
     check(frame->SetPalette(palette.Get()),"減色パレットを設定できません。");
-    if (!gif && !image.icc.empty()) {
+    if (!gif && !options.monochrome && !image.icc.empty()) {
         auto context=colorContext(factory(),image.icc);
         IWICColorContext* ptr=context.Get();
         check(frame->SetColorContexts(1,&ptr),"ICCを埋め込めません。");
     }
-    ComPtr<IWICFormatConverter> converter;
-    check(factory()->CreateFormatConverter(&converter),"減色変換器を作成できません。");
-    const WICBitmapDitherType dithers[]{WICBitmapDitherTypeNone,WICBitmapDitherTypeOrdered8x8,WICBitmapDitherTypeErrorDiffusion};
-    check(converter->Initialize(bitmap.Get(),GUID_WICPixelFormat8bppIndexed,dithers[options.dither],palette.Get(),options.transparency && image.hasAlpha ? 50.0 : 0.0,
-        options.dither==1 ? WICBitmapPaletteTypeFixedHalftone256 : WICBitmapPaletteTypeCustom),"256色へ減色できません。");
-    check(frame->WriteSource(converter.Get(),nullptr),"減色画素を書き込めません。");
+    if(options.monochrome)check(frame->WriteSource(monochrome.Get(),nullptr),"モノクロ画素を書き込めません。");
+    else{
+        ComPtr<IWICFormatConverter> converter;
+        check(factory()->CreateFormatConverter(&converter),"減色変換器を作成できません。");
+        const WICBitmapDitherType dithers[]{WICBitmapDitherTypeNone,WICBitmapDitherTypeOrdered8x8,WICBitmapDitherTypeErrorDiffusion};
+        check(converter->Initialize(bitmap.Get(),GUID_WICPixelFormat8bppIndexed,dithers[options.dither],palette.Get(),options.transparency && image.hasAlpha ? 50.0 : 0.0,
+            options.dither==1 ? WICBitmapPaletteTypeFixedHalftone256 : WICBitmapPaletteTypeCustom),"256色へ減色できません。");
+        check(frame->WriteSource(converter.Get(),nullptr),"減色画素を書き込めません。");
+    }
     check(frame->Commit(),"減色画像フレームを確定できません。");
     check(encoder->Commit(),"減色画像を確定できません。");
     check(stream->Commit(STGC_DEFAULT),"減色画像を書き込めません。");
@@ -584,7 +609,7 @@ void WicImageIO::encodeBmp(IStream* stream, const PngImage& image) {
     const int bandHeight=std::max(1,int((4u<<20)/src.stride()));
     for (int bottom=src.height;bottom>0;) {
         const int top=std::max(0,bottom-bandHeight);
-        auto tile=displayTile(image,{0,top,src.width,bottom},false);
+        auto tile=exportTileSrgb(image,{0,top,src.width,bottom},false);
         UINT pitch=UINT(src.width)*4;
         std::vector<BYTE> bgra(size_t(pitch)*(bottom-top));
         check(tile->CopyPixels(nullptr,pitch,UINT(bgra.size()),bgra.data()),"BMP画素を変換できません。");
@@ -640,8 +665,8 @@ void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, 
     temp.publish(destination,FilePublishPolicy::ReplaceExisting);
 }
 
-ComPtr<IWICBitmapSource> WicImageIO::displayTile(const PngImage& image, Rect rect, bool premultiply,const DisplayCorrection& correction) {
-    return displayTileTo(image,rect,premultiply,correction,{});
+ComPtr<IWICBitmapSource> WicImageIO::exportTileSrgb(const PngImage& image, Rect rect, bool premultiply,const DisplayCorrection& correction) {
+    return convertTileToOutputProfile(image,rect,premultiply,correction,{});
 }
 std::shared_ptr<const MonitorProfile> WicImageIO::screenProfile(HWND window) {
     // Start before the first query so assignments changed during loading are
@@ -672,13 +697,13 @@ bool WicImageIO::pollScreenProfileChanges() {
 }
 ComPtr<IWICBitmapSource> WicImageIO::screenTile(const PngImage& image,Rect rect,HWND window,bool premultiply,const DisplayCorrection& correction) {
     const auto profile=screenProfile(window);
-    return displayTileTo(image,rect,premultiply,correction,profile->icc);
+    return convertTileToOutputProfile(image,rect,premultiply,correction,profile->icc);
 }
 ComPtr<IWICBitmapSource> WicImageIO::screenTile16(const PngImage& image,Rect rect,HWND window,bool premultiply,const DisplayCorrection& correction) {
     const auto profile=screenProfile(window);
-    return displayTileTo(image,rect,premultiply,correction,profile->icc,true);
+    return convertTileToOutputProfile(image,rect,premultiply,correction,profile->icc,true);
 }
-ComPtr<IWICBitmapSource> WicImageIO::displayTileTo(const PngImage& image, Rect rect, bool premultiply,const DisplayCorrection& correction,std::span<const std::uint8_t> outputIcc,bool highPrecision) {
+ComPtr<IWICBitmapSource> WicImageIO::convertTileToOutputProfile(const PngImage& image, Rect rect, bool premultiply,const DisplayCorrection& correction,std::span<const std::uint8_t> outputIcc,bool highPrecision) {
     validateDisplayCorrection(correction);
     const auto& buffer = image.buffer;
     if(rect.left<0||rect.top<0||rect.right>buffer.width||rect.bottom>buffer.height||rect.width()<=0||rect.height()<=0)throw std::invalid_argument("表示タイルの範囲が不正です。");

@@ -1,0 +1,66 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+      Start  84: license_bundle
+ 1/28 Test  #84: license_bundle ...................   Passed    0.17 sec
+      Start 127: command_compatibility_8_0
+ 2/28 Test #127: command_compatibility_8_0 ........   Passed    0.45 sec
+      Start 128: command_compatibility_8_1
+ 3/28 Test #128: command_compatibility_8_1 ........   Passed    0.42 sec
+      Start 129: command_compatibility_16_0
+ 4/28 Test #129: command_compatibility_16_0 .......   Passed    0.44 sec
+      Start 130: command_compatibility_16_1
+ 5/28 Test #130: command_compatibility_16_1 .......   Passed    0.47 sec
+      Start 146: batch_export_mixed_ui
+ 6/28 Test #146: batch_export_mixed_ui ............   Passed    2.55 sec
+      Start 147: batch_export_dialog_8_0
+ 7/28 Test #147: batch_export_dialog_8_0 ..........   Passed    2.58 sec
+      Start 148: batch_export_dialog_8_1
+ 8/28 Test #148: batch_export_dialog_8_1 ..........   Passed    2.66 sec
+      Start 149: batch_export_dialog_16_0
+ 9/28 Test #149: batch_export_dialog_16_0 .........   Passed    2.57 sec
+      Start 150: batch_export_dialog_16_1
+10/28 Test #150: batch_export_dialog_16_1 .........   Passed    2.48 sec
+      Start 272: jpeg_preview_wait_0
+11/28 Test #272: jpeg_preview_wait_0 ..............   Passed    0.54 sec
+      Start 273: jpeg_preview_wait_1
+12/28 Test #273: jpeg_preview_wait_1 ..............   Passed    0.52 sec
+      Start 294: jpeg_preview_supersede_active
+13/28 Test #294: jpeg_preview_supersede_active ....   Passed    0.73 sec
+      Start 295: jpeg_preview_failure_8_0
+14/28 Test #295: jpeg_preview_failure_8_0 .........   Passed    0.72 sec
+      Start 296: jpeg_preview_failure_8_1
+15/28 Test #296: jpeg_preview_failure_8_1 .........   Passed    0.69 sec
+      Start 297: jpeg_preview_failure_8_2
+16/28 Test #297: jpeg_preview_failure_8_2 .........   Passed    0.67 sec
+      Start 298: jpeg_preview_failure_8_3
+17/28 Test #298: jpeg_preview_failure_8_3 .........   Passed    0.67 sec
+      Start 299: jpeg_preview_failure_16_0
+18/28 Test #299: jpeg_preview_failure_16_0 ........   Passed    0.67 sec
+      Start 300: jpeg_preview_failure_16_1
+19/28 Test #300: jpeg_preview_failure_16_1 ........   Passed    0.68 sec
+      Start 301: jpeg_preview_failure_16_2
+20/28 Test #301: jpeg_preview_failure_16_2 ........   Passed    0.68 sec
+      Start 302: jpeg_preview_failure_16_3
+21/28 Test #302: jpeg_preview_failure_16_3 ........   Passed    0.68 sec
+      Start 303: jpeg_preview
+22/28 Test #303: jpeg_preview .....................   Passed    0.51 sec
+      Start 325: image_history
+23/28 Test #325: image_history ....................   Passed    0.09 sec
+      Start 334: save_acceptance
+24/28 Test #334: save_acceptance ..................   Passed   11.12 sec
+      Start 335: save_file_workflow
+25/28 Test #335: save_file_workflow ...............   Passed    7.79 sec
+      Start 351: window_workflow
+26/28 Test #351: window_workflow ..................   Passed    1.66 sec
+      Start 352: release_test_inventory
+27/28 Test #352: release_test_inventory ...........   Passed    0.03 sec
+      Start 353: test_inventory_selftest
+28/28 Test #353: test_inventory_selftest ..........   Passed    0.25 sec
+
+100% tests passed, 0 tests failed out of 28
+
+Total Test time (real) =  43.51 sec

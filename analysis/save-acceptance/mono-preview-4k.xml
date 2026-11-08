@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Win32-MSBuild"
+	tests="8"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="ThinkStation01"
+	time="3"
+	timestamp="2026-11-08T14:22:34"
+	>
+	<testcase name="indexed_preview_3840_8_0_0" classname="indexed_preview_3840_8_0_0" time="0.424569" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"format":"png","cancel":false,"wall_ms":305.523,"ui_max_ms":41.053,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84291584}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_3840_8_0_1" classname="indexed_preview_3840_8_0_1" time="0.32664" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"format":"png","cancel":true,"wall_ms":238.427,"ui_max_ms":38.930,"cancel_ack_ms":9.155,"cancel_wait_ms":137.666,"extra_peak_bytes":84324352}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_3840_8_1_0" classname="indexed_preview_3840_8_1_0" time="0.388326" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"format":"gif","cancel":false,"wall_ms":298.528,"ui_max_ms":40.360,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84041728}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_3840_8_1_1" classname="indexed_preview_3840_8_1_1" time="0.360247" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"format":"gif","cancel":true,"wall_ms":271.895,"ui_max_ms":36.619,"cancel_ack_ms":7.557,"cancel_wait_ms":171.788,"extra_peak_bytes":84045824}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_3840_16_0_0" classname="indexed_preview_3840_16_0_0" time="0.359572" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"format":"png","cancel":false,"wall_ms":200.289,"ui_max_ms":38.082,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84332544}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_3840_16_0_1" classname="indexed_preview_3840_16_0_1" time="0.365794" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"format":"png","cancel":true,"wall_ms":206.565,"ui_max_ms":34.398,"cancel_ack_ms":13.332,"cancel_wait_ms":111.858,"extra_peak_bytes":84316160}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_3840_16_1_0" classname="indexed_preview_3840_16_1_0" time="0.480222" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"format":"gif","cancel":false,"wall_ms":319.921,"ui_max_ms":33.661,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84045824}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_3840_16_1_1" classname="indexed_preview_3840_16_1_1" time="0.434444" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"format":"gif","cancel":true,"wall_ms":277.127,"ui_max_ms":39.114,"cancel_ack_ms":16.408,"cancel_wait_ms":175.577,"extra_peak_bytes":84041728}
+</system-out>
+	</testcase>
+</testsuite>

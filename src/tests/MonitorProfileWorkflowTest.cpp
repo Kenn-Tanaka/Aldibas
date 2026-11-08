@@ -108,7 +108,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
         const auto srgb=MonitorProfileTestAccess::gpu(*app);require(srgb!=changed,"no-profile fallback did not invalidate cache");
         selected=second;SendMessageW(frame,WM_ACTIVATE,WA_ACTIVE,0);
         require(MonitorProfileTestAccess::gpu(*app)==changed,"activation did not re-query profile");
-        WicImageIO plain;std::array<BYTE,4> expected{};auto standard=plain.displayTile(*original,{0,0,1,1},true);check(standard->CopyPixels(nullptr,4,4,expected.data()),"legacy sRGB pixel");require(srgb==expected,"fallback GPU differs from sRGB");
+        WicImageIO plain;std::array<BYTE,4> expected{};auto standard=plain.exportTileSrgb(*original,{0,0,1,1},true);check(standard->CopyPixels(nullptr,4,4,expected.data()),"legacy sRGB pixel");require(srgb==expected,"fallback GPU differs from sRGB");
         const auto afterView=MonitorProfileTestAccess::view(*app);
         require(doc.image().buffer.pixels==original->buffer.pixels && doc.image().icc==original->icc && doc.image().resolution==original->resolution && doc.image().buffer.depth==original->buffer.depth && doc.image().hasAlpha==original->hasAlpha,"monitor changed native image");
         require(doc.path()==path && !doc.dirty() && doc.canRedo() && doc.revision()==revision,"monitor changed document/history");

@@ -1,0 +1,46 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 349
+[HANDLER_OUTPUT] 
+    Start 349: indexed_transparency
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+349: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_transparency.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_transparency_test.exe"
+
+349: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+349: Test timeout computed to be: 90
+349: Independent indexed transparency checks: 144 exports passed
+349: Independent monochrome threshold and dither checks: 72 exports passed
+[HANDLER_OUTPUT] 
+1/1 Test #349: indexed_transparency .............
+   Passed    1.19 sec
+[HANDLER_VERBOSE_OUTPUT] 
+
+The following tests passed:
+
+	indexed_transparency
+[HANDLER_OUTPUT] 
+
+100% tests passed, 0 tests failed out of 1
+
+
+Total Test time (real) =   1.21 sec

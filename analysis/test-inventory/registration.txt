@@ -1,0 +1,13 @@
+Required: 353
+Registered: 353
+Missing: 0
+
+Dependencies (configure-time probes):
+Python: C:/Users/kenta/.pyenv/pyenv-win/versions/3.10.6/python.exe
+Pillow probe result: 0
+Pillow AVIF probe result: 0
+BUILD_TESTING: ON
+Probe result 0 means available; nonzero or empty means unavailable or not checked.
+
+
+Registration only; this does not certify build freshness, test results or release acceptance.

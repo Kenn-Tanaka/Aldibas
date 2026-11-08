@@ -1,5 +1,8 @@
 // Exercise the production JPEG dialog, including its asynchronous result handling.
-#include "../ui/MainFrame.cpp"
+#include "ui/JpegDialogInternal.h"
+#include <commctrl.h>
+#include <algorithm>
+#include <format>
 #include <cstdio>
 namespace {
 aldibas::JpegDialogState* active{};

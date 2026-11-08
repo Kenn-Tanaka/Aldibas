@@ -1,0 +1,20 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 164: wic_owned_save
+1/5 Test #164: wic_owned_save ...................   Passed    0.38 sec
+    Start 326: image_history
+2/5 Test #326: image_history ....................   Passed    0.09 sec
+    Start 330: app_settings_workflow
+3/5 Test #330: app_settings_workflow ............   Passed    1.31 sec
+    Start 348: gif_color
+4/5 Test #348: gif_color ........................   Passed    3.58 sec
+    Start 349: indexed_transparency
+5/5 Test #349: indexed_transparency .............   Passed    1.14 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   6.52 sec

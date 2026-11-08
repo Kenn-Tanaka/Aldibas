@@ -1,5 +1,9 @@
 // Production save dialogs and MainFrame::save; only fixture installation uses a friend.
-#include "../ui/MainFrame.cpp"
+#include "ui/JpegDialogInternal.h"
+#include <commctrl.h>
+#include <algorithm>
+#include <format>
+#include "ui/MainFrame.h"
 #include <fstream>
 #include <cstdio>
 #include <cstring>

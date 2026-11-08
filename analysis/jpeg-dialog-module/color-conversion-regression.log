@@ -1,0 +1,30 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+      Start 337: high_precision_color
+ 1/10 Test #337: high_precision_color .............   Passed    2.63 sec
+      Start 342: resolution_metadata
+      Start 343: tiff_roundtrip
+ 2/10 Test #343: tiff_roundtrip ...................   Passed    0.91 sec
+      Start 348: indexed_transparency
+ 3/10 Test #342: resolution_metadata ..............   Passed    1.41 sec
+      Start 340: display_correction_color
+ 4/10 Test #340: display_correction_color .........   Passed    0.47 sec
+      Start 350: png_roundtrip
+ 5/10 Test #348: indexed_transparency .............   Passed    1.02 sec
+      Start 345: bmp_jpeg
+ 6/10 Test #345: bmp_jpeg .........................   Passed    0.73 sec
+      Start 333: gray_icc
+ 7/10 Test #350: png_roundtrip ....................   Passed    1.14 sec
+      Start 341: wallpaper_color
+ 8/10 Test #341: wallpaper_color ..................   Passed    0.43 sec
+      Start 161: display_correction
+ 9/10 Test #161: display_correction ...............   Passed    0.04 sec
+10/10 Test #333: gray_icc .........................   Passed    0.87 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   6.20 sec

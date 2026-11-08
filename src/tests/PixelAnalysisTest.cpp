@@ -71,7 +71,7 @@ void matrix(int depth,bool alpha) {
     require(im.buffer.pixels==original,"analysis modifies source");
     bool rejected=false; try {inspectPixel(im,11,0);} catch(const std::out_of_range&) {rejected=true;} require(rejected,"out-of-bounds inspection");
     auto different=fixture(depth,alpha,3,3); rejected=false; try {chunked.advance(different.buffer,1);} catch(const std::invalid_argument&) {rejected=true;} require(rejected,"histogram accepts changed dimensions");
-    WicImageIO io; auto gray=channelTile(im,DisplayChannel::H,{0,0,11,7}); auto display=io.displayTile(gray,{0,0,11,7},false);
+    WicImageIO io; auto gray=channelTile(im,DisplayChannel::H,{0,0,11,7}); auto display=io.exportTileSrgb(gray,{0,0,11,7},false);
     std::vector<BYTE> pixels(11*7*4); check(display->CopyPixels(nullptr,44,UINT(pixels.size()),pixels.data()),"channel display");
     for(size_t i=0;i<pixels.size();i+=4) require(pixels[i]==pixels[i+1] && pixels[i+1]==pixels[i+2],"component display is not neutral gray");
 }

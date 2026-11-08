@@ -14,7 +14,7 @@ int wmain(int argc,wchar_t** argv){
     if(FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED)))return 2;
     try{
         WicImageIO io;DisplayCorrection correction{true,{200,50,100}};
-        if(argc==3){auto image=io.load(argv[1]);PngImage out{ImageBuffer(image.buffer.width,image.buffer.height,8),image.hasAlpha,{}};auto tile=io.displayTile(image,{0,0,image.buffer.width,image.buffer.height},false,correction);out.buffer.pixels=pixels(tile.Get(),image.buffer.width,image.buffer.height);io.save(argv[2],out);CoUninitialize();return 0;}
+        if(argc==3){auto image=io.load(argv[1]);PngImage out{ImageBuffer(image.buffer.width,image.buffer.height,8),image.hasAlpha,{}};auto tile=io.exportTileSrgb(image,{0,0,image.buffer.width,image.buffer.height},false,correction);out.buffer.pixels=pixels(tile.Get(),image.buffer.width,image.buffer.height);io.save(argv[2],out);CoUninitialize();return 0;}
         std::array<BYTE,12> row{16,128,64,128,16,128,64,0,99,99,99,99};auto original=row;
         correctDisplayBgra(row,12,2,1,correction);require(row[0]==16&&row[1]==64&&row[2]==128&&row[3]==128&&row[7]==0&&row[8]==99,"LUT order/alpha/padding");
         auto neutral=original;correctDisplayBgra(neutral,12,2,1,{true,{100,100,100}});require(neutral==original,"neutral identity");
@@ -25,13 +25,13 @@ int wmain(int argc,wchar_t** argv){
             PngImage image{ImageBuffer(1031,7,depth),alpha,{}};const int unit=depth/8;
             for(int y=0;y<7;++y)for(int x=0;x<1031;++x){unsigned values[]{16u,128u,64u,alpha?(x%3==0?128u:x%3==1?0u:255u):255u};for(int c=0;c<4;++c){auto v=values[c]*(unit==2?257:1);std::memcpy(image.buffer.row(y)+size_t(x)*image.buffer.pixelBytes()+c*unit,&v,unit);}}
             const auto originalPixels=image.buffer.pixels;
-            const auto base=pixels(io.displayTile(image,{0,0,1031,7},false).Get(),1031,7);
-            auto corrected=pixels(io.displayTile(image,{0,0,1031,7},false,correction).Get(),1031,7);
+            const auto base=pixels(io.exportTileSrgb(image,{0,0,1031,7},false).Get(),1031,7);
+            auto corrected=pixels(io.exportTileSrgb(image,{0,0,1031,7},false,correction).Get(),1031,7);
             for(size_t i=0;i<corrected.size();i+=4){require(std::abs(int(corrected[i])-16)<=1&&std::abs(int(corrected[i+1])-64)<=1&&std::abs(int(corrected[i+2])-128)<=1&&corrected[i+3]==base[i+3],"native depth/alpha conversion");}
-            auto premult=pixels(io.displayTile(image,{0,0,1031,7},true,correction).Get(),1031,7);
+            auto premult=pixels(io.exportTileSrgb(image,{0,0,1031,7},true,correction).Get(),1031,7);
             for(size_t i=0;i<premult.size();i+=4)for(int c=0;c<3;++c)require(std::abs(int(premult[i+c])-int(std::lround(corrected[i+c]*corrected[i+3]/255.)))<=1,"gamma must precede premultiplication");
-            for(int left:{0,1024}){const int w=std::min(1024,1031-left);auto tile=pixels(io.displayTile(image,{left,0,left+w,7},false,correction).Get(),w,7);for(int y=0;y<7;++y)require(!std::memcmp(tile.data()+size_t(y)*w*4,corrected.data()+(size_t(y)*1031+left)*4,w*4),"tile continuity");}
-            require(pixels(io.displayTile(image,{0,0,1031,7},false,{true,{100,100,100}}).Get(),1031,7)==base,"WIC neutral identity");
+            for(int left:{0,1024}){const int w=std::min(1024,1031-left);auto tile=pixels(io.exportTileSrgb(image,{left,0,left+w,7},false,correction).Get(),w,7);for(int y=0;y<7;++y)require(!std::memcmp(tile.data()+size_t(y)*w*4,corrected.data()+(size_t(y)*1031+left)*4,w*4),"tile continuity");}
+            require(pixels(io.exportTileSrgb(image,{0,0,1031,7},false,{true,{100,100,100}}).Get(),1031,7)==base,"WIC neutral identity");
             require(image.buffer.pixels==originalPixels,"display mutated native source");
             ComPtr<IStream> stream;check(CreateStreamOnHGlobal(nullptr,TRUE,&stream),"test stream");io.encodePng(stream.Get(),image);auto decoded=io.decode(stream.Get());require(decoded.buffer.pixels==originalPixels,"display affected PNG export");
         }

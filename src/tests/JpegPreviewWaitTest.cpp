@@ -1,6 +1,8 @@
 // Hold the preview worker at the WIC boundary to exercise an uninterruptible wait.
-#define ALDIBAS_TEST_JPEG_PREVIEW_WAIT
-#include "../ui/MainFrame.cpp"
+#include "ui/JpegDialogInternal.h"
+#include <commctrl.h>
+#include <algorithm>
+#include <format>
 #include <fstream>
 #include <cstdio>
 using namespace aldibas;

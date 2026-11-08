@@ -142,7 +142,7 @@ int wmain(int argc,wchar_t** argv){
             require(metrics.acquisitions==(fallback?2u:1u),"unexpected clipboard acquisitions");
             if(fallback){
                 ImageBuffer expected(width,height,8);
-                auto converted=io.displayTile(source.image(),{0,0,width,height},false);
+                auto converted=io.exportTileSrgb(source.image(),{0,0,width,height},false);
                 check(converted->CopyPixels(nullptr,UINT(expected.stride()),UINT(expected.pixels.size()),expected.pixels.data()),"fallback reference");
                 require(pasted.buffer.depth==8 && pasted.buffer.pixels==expected.pixels,"DIB fallback pixels");
             }else require(pasted.buffer.depth==depth && hash(pasted)==original,"clipboard pixels");

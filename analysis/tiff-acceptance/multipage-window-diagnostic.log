@@ -1,0 +1,450 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 336: save_file_workflow
+1/1 Test #336: save_file_workflow ...............***Failed   40.17 sec
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: Auto-Suggest Dropdown |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ??????????? | visible=1 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: _SearchEditBoxFakeWindow |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: tooltips_class32 |  | visible=0 enabled=1
+window: #32770 | ???????? | visible=1 enabled=0
+window: tooltips_class32 |  | visible=0 enabled=1
+window: Aldibas.Frame | input.tif ? Aldibas | visible=0 enabled=0
+window: WorkerW |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: ComboLBox |  | visible=0 enabled=1
+window: MSCTFIME UI | MSCTFIME UI | visible=0 enabled=0
+window: IME | Default IME | visible=0 enabled=0
+multipage workflow phase 8: multipage workflow timeout
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\save_file_workflow.py", line 12, in <module>
+    subprocess.run([sys.argv[1],'multi','0',str(folder)],check=True,timeout=40)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 503, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1171, in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1207, in wait
+    return self._wait(timeout=timeout)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1491, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/save_file_workflow_test.exe', 'multi', '0', 'C:\\Users\\kenta\\AppData\\Local\\Temp\\aldibas-save-file-t30yncrw\\multipage']' timed out after 40.0 seconds
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =  40.19 sec
+
+The following tests FAILED:
+	336 - save_file_workflow (Failed)
+[ERROR_MESSAGE] 
+Errors while running CTest
+

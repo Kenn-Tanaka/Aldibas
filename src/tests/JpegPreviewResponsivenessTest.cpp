@@ -1,5 +1,8 @@
 // R12 baseline: production JPEG dialog cancellation before cooperative stopping.
-#include "../ui/MainFrame.cpp"
+#include "ui/JpegDialogInternal.h"
+#include <commctrl.h>
+#include <algorithm>
+#include <format>
 #include <chrono>
 #include <cstdio>
 using namespace aldibas;

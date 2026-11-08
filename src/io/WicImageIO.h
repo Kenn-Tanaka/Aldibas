@@ -34,8 +34,9 @@ public:
     PngImage load(const std::filesystem::path& path);
     PngImage loadJpegHandle(HANDLE handle);
     void save(const std::filesystem::path& path, const PngImage& image, bool interlaced = false, const JpegOptions& jpeg = {}, int tiffCompression = 1, const WebPOptions& webp = {}, const IndexedOptions& indexed = {},std::stop_token stop={});
-    ComPtr<IWICBitmapSource> displayTile(const PngImage& image, Rect rect, bool premultiply = true,const DisplayCorrection& correction = {});
-    // Screen-only API: exports keep using displayTile's sRGB destination.
+    // Convert an editing image for file/clipboard/desktop output using sRGB.
+    ComPtr<IWICBitmapSource> exportTileSrgb(const PngImage& image, Rect rect, bool premultiply = true,const DisplayCorrection& correction = {});
+    // Screen-only conversion; never use the monitor profile for exported pixels.
     ComPtr<IWICBitmapSource> screenTile(const PngImage& image,Rect rect,HWND window,bool premultiply=true,const DisplayCorrection& correction={});
     ComPtr<IWICBitmapSource> screenTile16(const PngImage& image,Rect rect,HWND window,bool premultiply=true,const DisplayCorrection& correction={});
     std::shared_ptr<const MonitorProfile> screenProfile(HWND window);
@@ -43,7 +44,7 @@ public:
     bool pollScreenProfileChanges();
 private:
     PngImage loadRasterStream(IStream* stream,const std::filesystem::path& path);
-    ComPtr<IWICBitmapSource> displayTileTo(const PngImage&,Rect,bool,const DisplayCorrection&,std::span<const std::uint8_t> outputIcc,bool highPrecision=false);
+    ComPtr<IWICBitmapSource> convertTileToOutputProfile(const PngImage&,Rect,bool,const DisplayCorrection&,std::span<const std::uint8_t> outputIcc,bool highPrecision=false);
     DisplayGamma16 gamma16_;
     MonitorProfileLoader monitorLoader_;
     std::shared_ptr<MonitorProfileChanges> monitorChanges_;

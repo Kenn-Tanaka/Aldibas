@@ -1,0 +1,70 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 336
+[HANDLER_OUTPUT] 
+    Start 336: save_file_workflow
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+336: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026蟷ｴ/繧ｽ繝輔ヨ繧ｦ繧ｧ繧｢髢狗匱/Aldibas/src/tests/save_file_workflow.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/save_file_workflow_test.exe"
+
+336: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+336: Test timeout computed to be: 120
+336: multipage workflow phase 8: multipage workflow timeout
+336: Traceback (most recent call last):
+336:   File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\save_file_workflow.py", line 13, in <module>
+336:     subprocess.run([sys.argv[1],'multi','0',str(folder)],check=True,timeout=40)
+336:   File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 503, in run
+336:     stdout, stderr = process.communicate(input, timeout=timeout)
+336:   File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1171, in communicate
+336:     sts = self.wait(timeout=self._remaining_time(endtime))
+336:   File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1207, in wait
+336:     return self._wait(timeout=timeout)
+336:   File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1491, in _wait
+336:     raise TimeoutExpired(self.args, timeout)
+336: subprocess.TimeoutExpired: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/save_file_workflow_test.exe', 'multi', '0', 'C:\\Users\\kenta\\AppData\\Local\\Temp\\aldibas-save-file-2subezqd\\multipage']' timed out after 40.0 seconds
+[HANDLER_OUTPUT] 
+1/1 Test #336: save_file_workflow ...............
+***Failed   40.17 sec
+multipage workflow phase 8: multipage workflow timeout
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\save_file_workflow.py", line 13, in <module>
+    subprocess.run([sys.argv[1],'multi','0',str(folder)],check=True,timeout=40)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 503, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1171, in communicate
+    sts = self.wait(timeout=self._remaining_time(endtime))
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1207, in wait
+    return self._wait(timeout=timeout)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 1491, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/save_file_workflow_test.exe', 'multi', '0', 'C:\\Users\\kenta\\AppData\\Local\\Temp\\aldibas-save-file-2subezqd\\multipage']' timed out after 40.0 seconds
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =  40.19 sec
+
+The following tests FAILED:
+	336 - save_file_workflow (Failed)
+[ERROR_MESSAGE] 
+Errors while running CTest
+

@@ -1,0 +1,16 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start  85: license_bundle
+1/3 Test  #85: license_bundle ...................   Passed    0.16 sec
+    Start 343: ui_font
+2/3 Test #343: ui_font ..........................   Passed    2.42 sec
+    Start 369: release_test_inventory
+3/3 Test #369: release_test_inventory ...........   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   2.63 sec

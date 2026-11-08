@@ -1,0 +1,16 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 343: resolution_metadata
+1/3 Test #343: resolution_metadata ..............   Passed    1.16 sec
+    Start 346: bmp_jpeg
+2/3 Test #346: bmp_jpeg .........................   Passed    1.31 sec
+    Start 348: gif_color
+3/3 Test #348: gif_color ........................   Passed    3.07 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   5.56 sec

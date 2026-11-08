@@ -30,7 +30,13 @@ int wmain(int argc,wchar_t** argv){if((argc!=6&&argc!=7)||FAILED(CoInitializeEx(
     if(argc==7)setSgDetail(options,SgOperation(_wtoi(argv[6])),SgDegree(degree));
     const auto baseline=memory().PrivateUsage;const auto cpuStart=cpu();const auto began=Clock::now();lastTick=began;const auto timer=SetTimer(nullptr,0,20,drive);require(timer!=0,"timer");
     auto result=editFilter(nullptr,document.image(),document.historyLimit(),options,[](const PngImage*,Rect){});const auto ended=Clock::now();KillTimer(nullptr,timer);const auto peak=memory().PeakPagefileUsage;const auto extra=peak>baseline?peak-baseline:0;
-    require(started&&!failed&&maxGap<250,"SG UI response exceeds 250ms");const auto bytes=uint64_t(width)*height*(depth/2);
+    if(!started||failed||maxGap>=250){
+        fprintf(stderr,"SG response diagnostic: started=%d callback_failed=%d ticks=%d max_gap_ms=%.3f wall_ms=%.3f cancel=%d sent=%d result=%d\n",
+            int(started),int(failed),ticks,maxGap,ms(ended-began),int(cancelling),int(sent),int(result.has_value()));
+    }
+    require(started,"SG dialog did not start");
+    require(!failed,"SG timer callback failed");
+    require(maxGap<250,"SG UI response exceeds 250ms");const auto bytes=uint64_t(width)*height*(depth/2);
     require(extra<=bytes+64ull*1024*1024,"SG scratch exceeds output plus 64MiB");
     if(cancelling)require(sent&&!result&&!document.canUndo()&&hash(document.image().buffer.pixels)==before&&ack<250,"SG cancel protection");
     else{require(result.has_value(),"SG result missing");require(document.commitFilter(options,std::move(result->buffer))&&document.undo()&&hash(document.image().buffer.pixels)==before&&!document.canUndo(),"SG commit/Undo");}

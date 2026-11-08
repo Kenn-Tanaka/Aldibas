@@ -26,7 +26,7 @@ PngImage wallpaperImage(WicImageIO& io,const PngImage& image) {
     const int rows=std::max(1,int((4u<<20)/src.stride()));
     for(int top=0;top<src.height;) {
         const int bottom=top+std::min(rows,src.height-top);
-        auto tile=io.displayTile(image,{0,top,src.width,bottom},false);
+        auto tile=io.exportTileSrgb(image,{0,top,src.width,bottom},false);
         auto* start=result.buffer.row(top);
         check(tile->CopyPixels(nullptr,UINT(result.buffer.stride()),UINT(result.buffer.stride()*(bottom-top)),start),"壁紙用の色変換に失敗しました。");
         for(size_t i=0;i<result.buffer.stride()*size_t(bottom-top);i+=4) {

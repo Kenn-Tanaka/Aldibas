@@ -1,0 +1,18 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 153: save_conflict
+1/4 Test #153: save_conflict ....................   Passed    2.58 sec
+    Start 336: save_file_workflow
+2/4 Test #336: save_file_workflow ...............   Passed   14.35 sec
+    Start 343: resolution_metadata
+3/4 Test #343: resolution_metadata ..............   Passed    1.31 sec
+    Start 346: bmp_jpeg
+4/4 Test #346: bmp_jpeg .........................   Passed    1.13 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  19.39 sec

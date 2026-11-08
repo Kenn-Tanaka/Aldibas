@@ -1,0 +1,24 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 82: license_documents
+1/7 Test #82: license_documents ................   Passed    1.52 sec
+    Start 83: license_clipboard
+2/7 Test #83: license_clipboard ................   Passed    0.01 sec
+    Start 84: license_generation
+3/7 Test #84: license_generation ...............   Passed    0.11 sec
+    Start 85: license_bundle
+4/7 Test #85: license_bundle ...................   Passed    0.15 sec
+    Start 86: license_main_workflow
+5/7 Test #86: license_main_workflow ............   Passed    0.55 sec
+    Start 87: license_dialog_9
+6/7 Test #87: license_dialog_9 .................   Passed    0.26 sec
+    Start 88: license_dialog_16
+7/7 Test #88: license_dialog_16 ................   Passed    0.35 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   2.97 sec

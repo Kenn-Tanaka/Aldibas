@@ -1,0 +1,979 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Win32-MSBuild"
+	tests="137"
+	failures="1"
+	disabled="0"
+	skipped="0"
+	hostname="ThinkStation01"
+	time="742"
+	timestamp="2026-11-08T01:23:34"
+	>
+	<testcase name="hampel_performance_3840_8_3_1_0" classname="hampel_performance_3840_8_3_1_0" time="1.51777" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"side":3,"color":1,"cancel":false,"wall_ms":1323.121,"cpu_ms":1343.750,"ui_max_ms":58.859,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":3.528,"extra_peak":35418112,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_8_3_1_1" classname="hampel_performance_3840_8_3_1_1" time="0.262257" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"side":3,"color":1,"cancel":true,"wall_ms":105.917,"cpu_ms":156.250,"ui_max_ms":45.003,"cancel_ack_ms":3.440,"cancel_wait_ms":25.223,"commit_ms":0.000,"extra_peak":35401728,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_8_5_1_0" classname="hampel_performance_3840_8_5_1_0" time="3.33951" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"side":5,"color":1,"cancel":false,"wall_ms":3178.609,"cpu_ms":3171.875,"ui_max_ms":44.215,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":3.129,"extra_peak":35422208,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_8_5_1_1" classname="hampel_performance_3840_8_5_1_1" time="0.264035" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"side":5,"color":1,"cancel":true,"wall_ms":110.855,"cpu_ms":156.250,"ui_max_ms":63.864,"cancel_ack_ms":2.067,"cancel_wait_ms":21.623,"commit_ms":0.000,"extra_peak":35381248,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_8_7_0_0" classname="hampel_performance_3840_8_7_0_0" time="9.78353" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"side":7,"color":0,"cancel":false,"wall_ms":9620.409,"cpu_ms":9515.625,"ui_max_ms":51.762,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":3.439,"extra_peak":35393536,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_8_7_0_1" classname="hampel_performance_3840_8_7_0_1" time="0.264843" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"side":7,"color":0,"cancel":true,"wall_ms":111.554,"cpu_ms":171.875,"ui_max_ms":45.231,"cancel_ack_ms":2.205,"cancel_wait_ms":22.495,"commit_ms":0.000,"extra_peak":35389440,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_8_7_1_0" classname="hampel_performance_3840_8_7_1_0" time="6.03468" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"side":7,"color":1,"cancel":false,"wall_ms":5873.910,"cpu_ms":5796.875,"ui_max_ms":58.615,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":3.496,"extra_peak":35377152,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_8_7_1_1" classname="hampel_performance_3840_8_7_1_1" time="0.26482" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"side":7,"color":1,"cancel":true,"wall_ms":106.030,"cpu_ms":125.000,"ui_max_ms":41.169,"cancel_ack_ms":2.370,"cancel_wait_ms":22.269,"commit_ms":0.000,"extra_peak":35377152,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_8_3_1_0" classname="hampel_performance_7680_8_3_1_0" time="5.23963" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"side":3,"color":1,"cancel":false,"wall_ms":4645.514,"cpu_ms":4765.625,"ui_max_ms":45.999,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":14.019,"extra_peak":135122944,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_8_3_1_1" classname="hampel_performance_7680_8_3_1_1" time="0.679099" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"side":3,"color":1,"cancel":true,"wall_ms":116.247,"cpu_ms":234.375,"ui_max_ms":67.230,"cancel_ack_ms":2.149,"cancel_wait_ms":23.422,"commit_ms":0.000,"extra_peak":135122944,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_8_5_1_0" classname="hampel_performance_7680_8_5_1_0" time="12.7287" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"side":5,"color":1,"cancel":false,"wall_ms":12134.876,"cpu_ms":12296.875,"ui_max_ms":47.270,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":15.474,"extra_peak":135135232,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_8_5_1_1" classname="hampel_performance_7680_8_5_1_1" time="0.679016" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"side":5,"color":1,"cancel":true,"wall_ms":114.763,"cpu_ms":250.000,"ui_max_ms":60.024,"cancel_ack_ms":3.532,"cancel_wait_ms":24.965,"commit_ms":0.000,"extra_peak":135114752,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_8_7_0_0" classname="hampel_performance_7680_8_7_0_0" time="38.7251" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"side":7,"color":0,"cancel":false,"wall_ms":38129.207,"cpu_ms":38109.375,"ui_max_ms":47.749,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":16.573,"extra_peak":135200768,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_8_7_0_1" classname="hampel_performance_7680_8_7_0_1" time="0.708673" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"side":7,"color":0,"cancel":true,"wall_ms":117.030,"cpu_ms":265.625,"ui_max_ms":43.406,"cancel_ack_ms":3.229,"cancel_wait_ms":20.594,"commit_ms":0.000,"extra_peak":135114752,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_8_7_1_0" classname="hampel_performance_7680_8_7_1_0" time="23.4348" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"side":7,"color":1,"cancel":false,"wall_ms":22836.097,"cpu_ms":22890.625,"ui_max_ms":64.622,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":15.765,"extra_peak":135122944,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_8_7_1_1" classname="hampel_performance_7680_8_7_1_1" time="0.679531" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"side":7,"color":1,"cancel":true,"wall_ms":117.164,"cpu_ms":265.625,"ui_max_ms":46.188,"cancel_ack_ms":3.162,"cancel_wait_ms":25.308,"commit_ms":0.000,"extra_peak":135106560,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_16_3_1_0" classname="hampel_performance_3840_16_3_1_0" time="1.47322" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"side":3,"color":1,"cancel":false,"wall_ms":1233.832,"cpu_ms":1296.875,"ui_max_ms":46.325,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":6.490,"extra_peak":68653056,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_16_3_1_1" classname="hampel_performance_3840_16_3_1_1" time="0.323393" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"side":3,"color":1,"cancel":true,"wall_ms":112.071,"cpu_ms":171.875,"ui_max_ms":62.410,"cancel_ack_ms":2.234,"cancel_wait_ms":16.920,"commit_ms":0.000,"extra_peak":68632576,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_16_5_1_0" classname="hampel_performance_3840_16_5_1_0" time="3.23543" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"side":5,"color":1,"cancel":false,"wall_ms":3008.768,"cpu_ms":3109.375,"ui_max_ms":60.614,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":6.457,"extra_peak":68677632,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_16_5_1_1" classname="hampel_performance_3840_16_5_1_1" time="0.290265" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"side":5,"color":1,"cancel":true,"wall_ms":77.005,"cpu_ms":140.625,"ui_max_ms":57.428,"cancel_ack_ms":1.705,"cancel_wait_ms":18.281,"commit_ms":0.000,"extra_peak":68632576,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_16_7_0_0" classname="hampel_performance_3840_16_7_0_0" time="9.79644" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"side":7,"color":0,"cancel":false,"wall_ms":9565.474,"cpu_ms":9562.500,"ui_max_ms":57.366,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":6.668,"extra_peak":68632576,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_16_7_0_1" classname="hampel_performance_3840_16_7_0_1" time="0.320037" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"side":7,"color":0,"cancel":true,"wall_ms":106.609,"cpu_ms":187.500,"ui_max_ms":41.327,"cancel_ack_ms":2.793,"cancel_wait_ms":24.648,"commit_ms":0.000,"extra_peak":68632576,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_16_7_1_0" classname="hampel_performance_3840_16_7_1_0" time="5.98423" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"side":7,"color":1,"cancel":false,"wall_ms":5757.245,"cpu_ms":5781.250,"ui_max_ms":55.175,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":6.814,"extra_peak":68648960,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_3840_16_7_1_1" classname="hampel_performance_3840_16_7_1_1" time="0.330648" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"side":7,"color":1,"cancel":true,"wall_ms":118.627,"cpu_ms":171.875,"ui_max_ms":63.445,"cancel_ack_ms":2.065,"cancel_wait_ms":21.101,"commit_ms":0.000,"extra_peak":68632576,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_16_3_1_0" classname="hampel_performance_7680_16_3_1_0" time="5.49516" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"side":3,"color":1,"cancel":false,"wall_ms":4623.104,"cpu_ms":4828.125,"ui_max_ms":63.933,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":26.130,"extra_peak":268091392,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_16_3_1_1" classname="hampel_performance_7680_16_3_1_1" time="0.938628" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"side":3,"color":1,"cancel":true,"wall_ms":130.884,"cpu_ms":359.375,"ui_max_ms":60.819,"cancel_ack_ms":2.111,"cancel_wait_ms":27.169,"commit_ms":0.000,"extra_peak":268091392,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_16_5_1_0" classname="hampel_performance_7680_16_5_1_0" time="12.7103" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"side":5,"color":1,"cancel":false,"wall_ms":11847.985,"cpu_ms":12031.250,"ui_max_ms":47.475,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":26.379,"extra_peak":268091392,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_16_5_1_1" classname="hampel_performance_7680_16_5_1_1" time="0.890663" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"side":5,"color":1,"cancel":true,"wall_ms":88.645,"cpu_ms":312.500,"ui_max_ms":59.999,"cancel_ack_ms":2.452,"cancel_wait_ms":27.570,"commit_ms":0.000,"extra_peak":268091392,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_16_7_0_0" classname="hampel_performance_7680_16_7_0_0" time="38.4759" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"side":7,"color":0,"cancel":false,"wall_ms":37611.708,"cpu_ms":37921.875,"ui_max_ms":55.597,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":28.424,"extra_peak":268144640,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_16_7_0_1" classname="hampel_performance_7680_16_7_0_1" time="0.917659" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"side":7,"color":0,"cancel":true,"wall_ms":123.022,"cpu_ms":375.000,"ui_max_ms":58.124,"cancel_ack_ms":3.104,"cancel_wait_ms":29.160,"commit_ms":0.000,"extra_peak":268083200,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_16_7_1_0" classname="hampel_performance_7680_16_7_1_0" time="23.3387" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"side":7,"color":1,"cancel":false,"wall_ms":22485.878,"cpu_ms":22656.250,"ui_max_ms":70.963,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":27.760,"extra_peak":268095488,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="hampel_performance_7680_16_7_1_1" classname="hampel_performance_7680_16_7_1_1" time="0.921454" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"side":7,"color":1,"cancel":true,"wall_ms":119.302,"cpu_ms":375.000,"ui_max_ms":60.857,"cancel_ack_ms":2.523,"cancel_wait_ms":23.986,"commit_ms":0.000,"extra_peak":268087296,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_3840_8_5_0" classname="sg_detail_performance_3840_8_5_0" time="7.60965" status="fail">
+		<failure message="Failed"/>
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>SG performance: SG UI response exceeds 250ms
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_3840_8_5_1" classname="sg_detail_performance_3840_8_5_1" time="0.20122" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":5,"cancel":true,"wall_ms":110.132,"cpu_ms":140.625,"ui_max_ms":42.040,"cancel_ack_ms":3.569,"cancel_wait_ms":24.058,"extra_peak":35385344,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_3840_8_7_0" classname="sg_detail_performance_3840_8_7_0" time="7.14648" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":7,"cancel":false,"wall_ms":7049.434,"cpu_ms":7015.625,"ui_max_ms":46.963,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":35397632,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_3840_8_7_1" classname="sg_detail_performance_3840_8_7_1" time="0.202283" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":7,"cancel":true,"wall_ms":102.923,"cpu_ms":140.625,"ui_max_ms":40.580,"cancel_ack_ms":2.183,"cancel_wait_ms":20.404,"extra_peak":35381248,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_3840_8_2_0" classname="sg_performance_3840_8_2_0" time="6.25968" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"degree":2,"operation":-1,"cancel":false,"wall_ms":6162.904,"cpu_ms":6203.125,"ui_max_ms":49.831,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":35381248,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_3840_8_2_1" classname="sg_performance_3840_8_2_1" time="0.196111" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"degree":2,"operation":-1,"cancel":true,"wall_ms":104.540,"cpu_ms":140.625,"ui_max_ms":40.848,"cancel_ack_ms":3.401,"cancel_wait_ms":22.145,"extra_peak":35381248,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_3840_8_4_0" classname="sg_performance_3840_8_4_0" time="6.28372" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":-1,"cancel":false,"wall_ms":6189.071,"cpu_ms":6234.375,"ui_max_ms":59.293,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":35311616,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_3840_8_4_1" classname="sg_performance_3840_8_4_1" time="0.201548" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"degree":4,"operation":-1,"cancel":true,"wall_ms":113.305,"cpu_ms":203.125,"ui_max_ms":47.041,"cancel_ack_ms":3.380,"cancel_wait_ms":22.207,"extra_peak":35377152,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_7680_8_5_0" classname="sg_detail_performance_7680_8_5_0" time="30.0415" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":5,"cancel":false,"wall_ms":29700.882,"cpu_ms":29593.750,"ui_max_ms":47.460,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":135127040,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_7680_8_5_1" classname="sg_detail_performance_7680_8_5_1" time="0.414021" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":5,"cancel":true,"wall_ms":110.006,"cpu_ms":234.375,"ui_max_ms":41.801,"cancel_ack_ms":3.529,"cancel_wait_ms":25.952,"extra_peak":135081984,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_7680_8_7_0" classname="sg_detail_performance_7680_8_7_0" time="28.2969" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":7,"cancel":false,"wall_ms":27959.815,"cpu_ms":27921.875,"ui_max_ms":58.153,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":135114752,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_7680_8_7_1" classname="sg_detail_performance_7680_8_7_1" time="0.420727" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":7,"cancel":true,"wall_ms":116.702,"cpu_ms":250.000,"ui_max_ms":56.806,"cancel_ack_ms":2.471,"cancel_wait_ms":23.190,"extra_peak":135118848,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_7680_8_2_0" classname="sg_performance_7680_8_2_0" time="24.6485" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"degree":2,"operation":-1,"cancel":false,"wall_ms":24319.440,"cpu_ms":24265.625,"ui_max_ms":64.900,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":135090176,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_7680_8_2_1" classname="sg_performance_7680_8_2_1" time="0.420112" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"degree":2,"operation":-1,"cancel":true,"wall_ms":116.028,"cpu_ms":265.625,"ui_max_ms":41.945,"cancel_ack_ms":2.826,"cancel_wait_ms":24.520,"extra_peak":135102464,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_7680_8_4_0" classname="sg_performance_7680_8_4_0" time="24.4489" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":-1,"cancel":false,"wall_ms":24116.855,"cpu_ms":24218.750,"ui_max_ms":47.515,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":135122944,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_7680_8_4_1" classname="sg_performance_7680_8_4_1" time="0.438048" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"degree":4,"operation":-1,"cancel":true,"wall_ms":135.402,"cpu_ms":296.875,"ui_max_ms":62.030,"cancel_ack_ms":3.169,"cancel_wait_ms":37.356,"extra_peak":135114752,"output_bytes":132710400}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_3840_16_5_0" classname="sg_detail_performance_3840_16_5_0" time="7.7758" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":5,"cancel":false,"wall_ms":7599.924,"cpu_ms":7593.750,"ui_max_ms":46.812,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":68640768,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_3840_16_5_1" classname="sg_detail_performance_3840_16_5_1" time="0.273002" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":5,"cancel":true,"wall_ms":113.354,"cpu_ms":203.125,"ui_max_ms":41.220,"cancel_ack_ms":1.852,"cancel_wait_ms":21.612,"extra_peak":68632576,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_3840_16_7_0" classname="sg_detail_performance_3840_16_7_0" time="7.8073" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":7,"cancel":false,"wall_ms":7632.761,"cpu_ms":7718.750,"ui_max_ms":46.912,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":68620288,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_3840_16_7_1" classname="sg_detail_performance_3840_16_7_1" time="0.269732" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":7,"cancel":true,"wall_ms":109.300,"cpu_ms":203.125,"ui_max_ms":42.050,"cancel_ack_ms":3.271,"cancel_wait_ms":21.938,"extra_peak":68620288,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_3840_16_2_0" classname="sg_performance_3840_16_2_0" time="6.34419" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"degree":2,"operation":-1,"cancel":false,"wall_ms":6162.091,"cpu_ms":6140.625,"ui_max_ms":62.263,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":68640768,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_3840_16_2_1" classname="sg_performance_3840_16_2_1" time="0.243542" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"degree":2,"operation":-1,"cancel":true,"wall_ms":82.889,"cpu_ms":171.875,"ui_max_ms":58.885,"cancel_ack_ms":2.382,"cancel_wait_ms":23.071,"extra_peak":68628480,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_3840_16_4_0" classname="sg_performance_3840_16_4_0" time="6.36366" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":-1,"cancel":false,"wall_ms":6190.202,"cpu_ms":6140.625,"ui_max_ms":46.207,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":68640768,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_3840_16_4_1" classname="sg_performance_3840_16_4_1" time="0.281714" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"degree":4,"operation":-1,"cancel":true,"wall_ms":120.690,"cpu_ms":203.125,"ui_max_ms":62.046,"cancel_ack_ms":2.303,"cancel_wait_ms":21.015,"extra_peak":68554752,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_7680_16_5_0" classname="sg_detail_performance_7680_16_5_0" time="30.8069" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":5,"cancel":false,"wall_ms":30153.566,"cpu_ms":30187.500,"ui_max_ms":47.194,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":268181504,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_7680_16_5_1" classname="sg_detail_performance_7680_16_5_1" time="0.696521" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":5,"cancel":true,"wall_ms":115.879,"cpu_ms":375.000,"ui_max_ms":41.987,"cancel_ack_ms":3.843,"cancel_wait_ms":29.983,"extra_peak":268050432,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_7680_16_7_0" classname="sg_detail_performance_7680_16_7_0" time="30.3933" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":7,"cancel":false,"wall_ms":29750.303,"cpu_ms":29937.500,"ui_max_ms":59.178,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":268095488,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_performance_7680_16_7_1" classname="sg_detail_performance_7680_16_7_1" time="0.699503" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":7,"cancel":true,"wall_ms":117.439,"cpu_ms":375.000,"ui_max_ms":43.477,"cancel_ack_ms":2.883,"cancel_wait_ms":27.677,"extra_peak":268087296,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_7680_16_2_0" classname="sg_performance_7680_16_2_0" time="24.5833" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"degree":2,"operation":-1,"cancel":false,"wall_ms":23944.592,"cpu_ms":24203.125,"ui_max_ms":66.739,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":268009472,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_7680_16_2_1" classname="sg_performance_7680_16_2_1" time="0.716477" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"degree":2,"operation":-1,"cancel":true,"wall_ms":117.439,"cpu_ms":328.125,"ui_max_ms":40.734,"cancel_ack_ms":2.255,"cancel_wait_ms":26.567,"extra_peak":268087296,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_7680_16_4_0" classname="sg_performance_7680_16_4_0" time="24.5794" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":-1,"cancel":false,"wall_ms":23931.726,"cpu_ms":24203.125,"ui_max_ms":47.283,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak":268132352,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="sg_performance_7680_16_4_1" classname="sg_performance_7680_16_4_1" time="0.723212" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"degree":4,"operation":-1,"cancel":true,"wall_ms":133.706,"cpu_ms":359.375,"ui_max_ms":64.258,"cancel_ack_ms":2.040,"cancel_wait_ms":26.538,"extra_peak":268087296,"output_bytes":265420800}
+</system-out>
+	</testcase>
+	<testcase name="display_4k_8_0_1920" classname="display_4k_8_0_1920" time="0.534911" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[3840,2160],"depth":8,"alpha":0,"viewport":[1920,1080],"cold_ms":209.115,"p95_ms":16.858,"max_ms":16.858,"tiles":12,"private_bytes":194662400,"intermediate_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="display_4k_8_0_3840" classname="display_4k_8_0_3840" time="0.499714" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[3840,2160],"depth":8,"alpha":0,"viewport":[3840,2160],"cold_ms":213.455,"p95_ms":16.434,"max_ms":16.434,"tiles":12,"private_bytes":269295616,"intermediate_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="display_4k_8_1_1920" classname="display_4k_8_1_1920" time="0.519146" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[3840,2160],"depth":8,"alpha":1,"viewport":[1920,1080],"cold_ms":206.561,"p95_ms":23.304,"max_ms":23.304,"tiles":12,"private_bytes":196325376,"intermediate_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="display_4k_8_1_3840" classname="display_4k_8_1_3840" time="0.533663" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[3840,2160],"depth":8,"alpha":1,"viewport":[3840,2160],"cold_ms":223.998,"p95_ms":17.151,"max_ms":17.151,"tiles":12,"private_bytes":268701696,"intermediate_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="display_4k_16_0_1920" classname="display_4k_16_0_1920" time="0.496064" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[3840,2160],"depth":16,"alpha":0,"viewport":[1920,1080],"cold_ms":210.743,"p95_ms":27.871,"max_ms":27.871,"tiles":12,"private_bytes":237527040,"intermediate_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="display_4k_16_0_3840" classname="display_4k_16_0_3840" time="0.503218" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[3840,2160],"depth":16,"alpha":0,"viewport":[3840,2160],"cold_ms":223.941,"p95_ms":16.757,"max_ms":16.757,"tiles":12,"private_bytes":303345664,"intermediate_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="display_4k_16_1_1920" classname="display_4k_16_1_1920" time="0.546757" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[3840,2160],"depth":16,"alpha":1,"viewport":[1920,1080],"cold_ms":222.610,"p95_ms":22.356,"max_ms":22.356,"tiles":12,"private_bytes":228921344,"intermediate_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="display_4k_16_1_3840" classname="display_4k_16_1_3840" time="0.562446" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[3840,2160],"depth":16,"alpha":1,"viewport":[3840,2160],"cold_ms":235.606,"p95_ms":15.789,"max_ms":15.789,"tiles":12,"private_bytes":302256128,"intermediate_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="display_8k_8_0_1920" classname="display_8k_8_0_1920" time="0.723875" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[7680,4320],"depth":8,"alpha":0,"viewport":[1920,1080],"cold_ms":330.043,"p95_ms":16.789,"max_ms":16.789,"tiles":40,"private_bytes":496881664,"intermediate_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="display_8k_8_0_3840" classname="display_8k_8_0_3840" time="0.764466" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[7680,4320],"depth":8,"alpha":0,"viewport":[3840,2160],"cold_ms":344.963,"p95_ms":16.674,"max_ms":16.674,"tiles":40,"private_bytes":572080128,"intermediate_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="display_8k_8_1_1920" classname="display_8k_8_1_1920" time="0.883701" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[7680,4320],"depth":8,"alpha":1,"viewport":[1920,1080],"cold_ms":370.399,"p95_ms":16.763,"max_ms":16.763,"tiles":40,"private_bytes":495267840,"intermediate_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="display_8k_8_1_3840" classname="display_8k_8_1_3840" time="0.919325" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[7680,4320],"depth":8,"alpha":1,"viewport":[3840,2160],"cold_ms":386.311,"p95_ms":16.489,"max_ms":16.489,"tiles":40,"private_bytes":571969536,"intermediate_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="display_8k_16_0_1920" classname="display_8k_16_0_1920" time="0.782347" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[7680,4320],"depth":16,"alpha":0,"viewport":[1920,1080],"cold_ms":382.142,"p95_ms":19.569,"max_ms":19.569,"tiles":40,"private_bytes":630259712,"intermediate_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="display_8k_16_0_3840" classname="display_8k_16_0_3840" time="0.813452" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[7680,4320],"depth":16,"alpha":0,"viewport":[3840,2160],"cold_ms":394.941,"p95_ms":16.594,"max_ms":16.594,"tiles":40,"private_bytes":706191360,"intermediate_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="display_8k_16_1_1920" classname="display_8k_16_1_1920" time="1.00321" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[7680,4320],"depth":16,"alpha":1,"viewport":[1920,1080],"cold_ms":424.544,"p95_ms":28.306,"max_ms":28.306,"tiles":40,"private_bytes":630255616,"intermediate_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="display_8k_16_1_3840" classname="display_8k_16_1_3840" time="1.02499" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"source":[7680,4320],"depth":16,"alpha":1,"viewport":[3840,2160],"cold_ms":436.818,"p95_ms":16.874,"max_ms":16.874,"tiles":40,"private_bytes":704077824,"intermediate_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="geometry_4k_8_0_0" classname="geometry_4k_8_0_0" time="0.98203" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"rotation":false,"cancel":false,"method":4,"wall_ms":833.162,"cpu_ms":812.500,"ui_max_ms":33.287,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.001,"peak_private":52539392,"extra_peak":16138240,"output_bytes":8294400}
+</system-out>
+	</testcase>
+	<testcase name="geometry_8k_8_0_0" classname="geometry_8k_8_0_0" time="3.5102" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"rotation":false,"cancel":false,"method":4,"wall_ms":3186.171,"cpu_ms":3156.250,"ui_max_ms":47.389,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.002,"peak_private":184975360,"extra_peak":48861184,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="geometry_4k_8_0_1" classname="geometry_4k_8_0_1" time="0.190643" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"rotation":false,"cancel":true,"method":4,"wall_ms":68.414,"cpu_ms":46.875,"ui_max_ms":42.921,"cancel_ack_ms":2.964,"cancel_wait_ms":42.921,"commit_ms":0.000,"peak_private":51417088,"extra_peak":15036416,"output_bytes":8294400}
+</system-out>
+	</testcase>
+	<testcase name="geometry_8k_8_0_1" classname="geometry_8k_8_0_1" time="0.385849" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"rotation":false,"cancel":true,"method":4,"wall_ms":65.583,"cpu_ms":15.625,"ui_max_ms":44.266,"cancel_ack_ms":5.748,"cancel_wait_ms":44.266,"commit_ms":0.000,"peak_private":174518272,"extra_peak":38404096,"output_bytes":33177600}
+</system-out>
+	</testcase>
+	<testcase name="geometry_4k_8_1_0" classname="geometry_4k_8_1_0" time="1.01217" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"rotation":true,"cancel":false,"method":2,"wall_ms":896.822,"cpu_ms":890.625,"ui_max_ms":45.411,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.006,"peak_private":87396352,"extra_peak":50999296,"output_bytes":50817132}
+</system-out>
+	</testcase>
+	<testcase name="geometry_8k_8_1_0" classname="geometry_8k_8_1_0" time="3.77158" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"rotation":true,"cancel":false,"method":2,"wall_ms":3447.443,"cpu_ms":3437.500,"ui_max_ms":45.501,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.006,"peak_private":339841024,"extra_peak":203718656,"output_bytes":203244552}
+</system-out>
+	</testcase>
+	<testcase name="geometry_4k_8_1_1" classname="geometry_4k_8_1_1" time="0.181282" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"rotation":true,"cancel":true,"method":3,"wall_ms":67.527,"cpu_ms":31.250,"ui_max_ms":41.091,"cancel_ack_ms":7.331,"cancel_wait_ms":41.090,"commit_ms":0.000,"peak_private":87375872,"extra_peak":50978816,"output_bytes":50817132}
+</system-out>
+	</testcase>
+	<testcase name="geometry_8k_8_1_1" classname="geometry_8k_8_1_1" time="0.399676" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"rotation":true,"cancel":true,"method":3,"wall_ms":77.173,"cpu_ms":62.500,"ui_max_ms":44.551,"cancel_ack_ms":1.680,"cancel_wait_ms":44.551,"commit_ms":0.000,"peak_private":339824640,"extra_peak":203706368,"output_bytes":203244552}
+</system-out>
+	</testcase>
+	<testcase name="geometry_4k_16_0_0" classname="geometry_4k_16_0_0" time="0.849105" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"rotation":false,"cancel":false,"method":4,"wall_ms":648.762,"cpu_ms":609.375,"ui_max_ms":33.423,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.002,"peak_private":94121984,"extra_peak":24465408,"output_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="geometry_8k_16_0_0" classname="geometry_8k_16_0_0" time="3.06811" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"rotation":false,"cancel":false,"method":4,"wall_ms":2464.674,"cpu_ms":2437.500,"ui_max_ms":44.476,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.002,"peak_private":351186944,"extra_peak":82100224,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="geometry_4k_16_0_1" classname="geometry_4k_16_0_1" time="0.257956" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"rotation":false,"cancel":true,"method":4,"wall_ms":70.929,"cpu_ms":46.875,"ui_max_ms":42.263,"cancel_ack_ms":1.882,"cancel_wait_ms":42.263,"commit_ms":0.000,"peak_private":94093312,"extra_peak":24461312,"output_bytes":16588800}
+</system-out>
+	</testcase>
+	<testcase name="geometry_8k_16_0_1" classname="geometry_8k_16_0_1" time="0.669945" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"rotation":false,"cancel":true,"method":4,"wall_ms":67.453,"cpu_ms":31.250,"ui_max_ms":37.719,"cancel_ack_ms":6.054,"cancel_wait_ms":37.718,"commit_ms":0.000,"peak_private":343150592,"extra_peak":74043392,"output_bytes":66355200}
+</system-out>
+	</testcase>
+	<testcase name="geometry_4k_16_1_0" classname="geometry_4k_16_1_0" time="0.970083" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"rotation":true,"cancel":false,"method":2,"wall_ms":773.326,"cpu_ms":734.375,"ui_max_ms":47.408,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.008,"peak_private":171585536,"extra_peak":101928960,"output_bytes":101634264}
+</system-out>
+	</testcase>
+	<testcase name="geometry_8k_16_1_0" classname="geometry_8k_16_1_0" time="3.67181" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"rotation":true,"cancel":false,"method":2,"wall_ms":3052.226,"cpu_ms":2984.375,"ui_max_ms":47.463,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"commit_ms":0.006,"peak_private":676487168,"extra_peak":407392256,"output_bytes":406489104}
+</system-out>
+	</testcase>
+	<testcase name="geometry_4k_16_1_1" classname="geometry_4k_16_1_1" time="0.243764" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"rotation":true,"cancel":true,"method":3,"wall_ms":48.900,"cpu_ms":31.250,"ui_max_ms":31.474,"cancel_ack_ms":7.288,"cancel_wait_ms":17.426,"commit_ms":0.000,"peak_private":171585536,"extra_peak":101941248,"output_bytes":101634264}
+</system-out>
+	</testcase>
+	<testcase name="geometry_8k_16_1_1" classname="geometry_8k_16_1_1" time="0.753191" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"rotation":true,"cancel":true,"method":3,"wall_ms":143.102,"cpu_ms":125.000,"ui_max_ms":34.308,"cancel_ack_ms":5.961,"cancel_wait_ms":109.300,"commit_ms":0.000,"peak_private":676499456,"extra_peak":407384064,"output_bytes":406489104}
+</system-out>
+	</testcase>
+	<testcase name="batch_export_4k_8_0" classname="batch_export_4k_8_0" time="2.42954" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"cancel":false,"wall_ms":2034.334,"cpu_ms":1953.125,"ui_max_ms":47.190,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"baseline_private":37023744,"peak_private":62046208,"extra_peak":25014272,"extra_limit":100286464,"success":3,"cancelled":0,"unprocessed":0,"output_bytes":11381682}
+</system-out>
+	</testcase>
+	<testcase name="batch_export_8k_8_0" classname="batch_export_8k_8_0" time="8.65529" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"cancel":false,"wall_ms":7951.628,"cpu_ms":7875.000,"ui_max_ms":43.438,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"baseline_private":136749056,"peak_private":236830720,"extra_peak":100073472,"extra_limit":199819264,"success":3,"cancelled":0,"unprocessed":0,"output_bytes":45493182}
+</system-out>
+	</testcase>
+	<testcase name="batch_export_4k_8_1" classname="batch_export_4k_8_1" time="1.09445" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":8,"cancel":true,"wall_ms":711.191,"cpu_ms":671.875,"ui_max_ms":33.192,"cancel_ack_ms":7.268,"cancel_wait_ms":679.393,"baseline_private":37019648,"peak_private":62042112,"extra_peak":25014272,"extra_limit":100286464,"success":0,"cancelled":1,"unprocessed":2,"output_bytes":0}
+</system-out>
+	</testcase>
+	<testcase name="batch_export_8k_8_1" classname="batch_export_8k_8_1" time="3.38364" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":8,"cancel":true,"wall_ms":2646.006,"cpu_ms":2609.375,"ui_max_ms":36.935,"cancel_ack_ms":9.633,"cancel_wait_ms":2617.312,"baseline_private":136744960,"peak_private":236711936,"extra_peak":99958784,"extra_limit":199819264,"success":0,"cancelled":1,"unprocessed":2,"output_bytes":0}
+</system-out>
+	</testcase>
+	<testcase name="batch_export_4k_16_0" classname="batch_export_4k_16_0" time="2.02043" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"cancel":false,"wall_ms":1624.964,"cpu_ms":1531.250,"ui_max_ms":47.306,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"baseline_private":70254592,"peak_private":95293440,"extra_peak":25030656,"extra_limit":100286464,"success":3,"cancelled":0,"unprocessed":0,"output_bytes":11402553}
+</system-out>
+	</testcase>
+	<testcase name="batch_export_8k_16_0" classname="batch_export_8k_16_0" time="7.05914" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"cancel":false,"wall_ms":6083.667,"cpu_ms":5921.875,"ui_max_ms":34.262,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"baseline_private":269713408,"peak_private":369807360,"extra_peak":100085760,"extra_limit":199819264,"success":3,"cancelled":0,"unprocessed":0,"output_bytes":45579687}
+</system-out>
+	</testcase>
+	<testcase name="batch_export_4k_16_1" classname="batch_export_4k_16_1" time="0.965513" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":3840,"height":2160,"depth":16,"cancel":true,"wall_ms":532.222,"cpu_ms":531.250,"ui_max_ms":46.653,"cancel_ack_ms":1.871,"cancel_wait_ms":502.170,"baseline_private":70262784,"peak_private":95313920,"extra_peak":25042944,"extra_limit":100286464,"success":0,"cancelled":1,"unprocessed":2,"output_bytes":0}
+</system-out>
+	</testcase>
+	<testcase name="batch_export_8k_16_1" classname="batch_export_8k_16_1" time="3.0104" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>METRIC {"width":7680,"height":4320,"depth":16,"cancel":true,"wall_ms":2031.280,"cpu_ms":1968.750,"ui_max_ms":45.521,"cancel_ack_ms":1.963,"cancel_wait_ms":2001.458,"baseline_private":269725696,"peak_private":369688576,"extra_peak":99954688,"extra_limit":199819264,"success":0,"cancelled":1,"unprocessed":2,"output_bytes":0}
+</system-out>
+	</testcase>
+	<testcase name="prepared_history_responsiveness" classname="prepared_history_responsiveness" time="0.393459" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=3840 depth=8 commit_ms=2.9837 undo_ms=2.5479 redo_ms=2.6875
+width=3840 depth=16 commit_ms=5.769 undo_ms=5.701 redo_ms=5.7482
+width=7680 depth=8 commit_ms=11.4733 undo_ms=12.8942 redo_ms=12.5429
+width=7680 depth=16 commit_ms=28.0036 undo_ms=25.4015 redo_ms=24.3561
+Background processing passed
+</system-out>
+	</testcase>
+	<testcase name="processing_responsiveness_3840_8" classname="processing_responsiveness_3840_8" time="15.2869" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=3840 depth=8 sync_filter_ms=6224.5 sync_histogram_ms=649.1 async_filter_ms=6185.8 async_tone_ms=1327.9 filter_ui_gap_ms=53.9 tone_ui_gap_ms=44.9 filter_cancel_ms=19.0 tone_cancel_ms=18.7 sync_peak_MiB=71.4 cumulative_async_peak_MiB=84.0
+</system-out>
+	</testcase>
+	<testcase name="processing_responsiveness_3840_16" classname="processing_responsiveness_3840_16" time="15.1197" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=3840 depth=16 sync_filter_ms=6202.4 sync_histogram_ms=547.1 async_filter_ms=6135.6 async_tone_ms=1214.8 filter_ui_gap_ms=54.9 tone_ui_gap_ms=35.2 filter_cancel_ms=23.9 tone_cancel_ms=13.9 sync_peak_MiB=134.7 cumulative_async_peak_MiB=154.9
+</system-out>
+	</testcase>
+	<testcase name="processing_responsiveness_7680_8" classname="processing_responsiveness_7680_8" time="59.5089" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=7680 depth=8 sync_filter_ms=24870.3 sync_histogram_ms=2604.0 async_filter_ms=24249.8 async_tone_ms=4785.8 filter_ui_gap_ms=57.1 tone_ui_gap_ms=47.7 filter_cancel_ms=21.3 tone_cancel_ms=19.2 sync_peak_MiB=261.3 cumulative_async_peak_MiB=273.8
+</system-out>
+	</testcase>
+	<testcase name="processing_responsiveness_7680_16" classname="processing_responsiveness_7680_16" time="59.3359" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=7680 depth=16 sync_filter_ms=24935.6 sync_histogram_ms=2209.8 async_filter_ms=24161.1 async_tone_ms=4381.7 filter_ui_gap_ms=47.2 tone_ui_gap_ms=46.9 filter_cancel_ms=43.9 tone_cancel_ms=14.8 sync_peak_MiB=514.4 cumulative_async_peak_MiB=534.6
+</system-out>
+	</testcase>
+	<testcase name="filter_tile_baseline" classname="filter_tile_baseline" time="1.06405" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>generation=1 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=36 uploaded_bytes=265420800 elapsed_ms=174.344
+generation=2 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=36 uploaded_bytes=265420800 elapsed_ms=173.876
+generation=3 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=36 uploaded_bytes=265420800 elapsed_ms=172.837
+</system-out>
+	</testcase>
+	<testcase name="filter_tile_8k" classname="filter_tile_8k" time="0.492434" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>generation=1 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=0 uploaded_bytes=33554432 elapsed_ms=26.195
+generation=2 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=0 uploaded_bytes=33554432 elapsed_ms=25.701
+generation=3 visible_tiles=40 affected_tiles=4 unaffected_tiles_reuploaded=0 uploaded_bytes=33554432 elapsed_ms=26.522
+</system-out>
+	</testcase>
+	<testcase name="webp_save_responsiveness_3840" classname="webp_save_responsiveness_3840" time="0.953173" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=3840 height=2160 depth=8 lossless=0 quality=75 method=4 cancelled=0 save_command_ms=778.141 ui_timer_gap_ms=44.982 cancel_to_release_ms=0.000
+</system-out>
+	</testcase>
+	<testcase name="webp_save_cancel_3840" classname="webp_save_cancel_3840" time="0.206034" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=3840 height=2160 depth=8 lossless=0 quality=75 method=4 cancelled=1 save_command_ms=71.307 ui_timer_gap_ms=45.093 cancel_to_release_ms=44.110
+</system-out>
+	</testcase>
+	<testcase name="webp_save_responsiveness_7680" classname="webp_save_responsiveness_7680" time="3.24258" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=7680 height=4320 depth=8 lossless=0 quality=75 method=4 cancelled=0 save_command_ms=2921.400 ui_timer_gap_ms=44.172 cancel_to_release_ms=0.000
+</system-out>
+	</testcase>
+	<testcase name="webp_save_cancel_7680" classname="webp_save_cancel_7680" time="0.363596" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=7680 height=4320 depth=8 lossless=0 quality=75 method=4 cancelled=1 save_command_ms=43.711 ui_timer_gap_ms=28.402 cancel_to_release_ms=15.017
+</system-out>
+	</testcase>
+	<testcase name="webp_save_cancel_late" classname="webp_save_cancel_late" time="0.506709" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=3840 height=2160 depth=8 lossless=0 quality=75 method=4 cancelled=1 save_command_ms=373.814 ui_timer_gap_ms=44.686 cancel_to_release_ms=44.389
+</system-out>
+	</testcase>
+	<testcase name="webp_save_cancel_16bit" classname="webp_save_cancel_16bit" time="0.286028" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=3840 height=2160 depth=16 lossless=0 quality=75 method=4 cancelled=1 save_command_ms=72.368 ui_timer_gap_ms=44.900 cancel_to_release_ms=44.280
+</system-out>
+	</testcase>
+	<testcase name="jpeg_preview_responsiveness_3840" classname="jpeg_preview_responsiveness_3840" time="0.280602" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=3840 height=2160 depth=8 ui_gap_ms=33.154 cancel_to_dialog_return_ms=22.975 post_dialog_worker_wait_ms=0.034 cancel_to_release_ms=23.009
+</system-out>
+	</testcase>
+	<testcase name="jpeg_preview_responsiveness_7680" classname="jpeg_preview_responsiveness_7680" time="0.401562" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>width=7680 height=4320 depth=8 ui_gap_ms=31.477 cancel_to_dialog_return_ms=16.595 post_dialog_worker_wait_ms=0.246 cancel_to_release_ms=16.841
+</system-out>
+	</testcase>
+	<testcase name="input_memory_3840_8_documents" classname="input_memory_3840_8_documents" time="0.374187" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"documents","width":3840,"height":2160,"depth":8,"pixel_bytes":33177600,"history_bytes":1572864,"baseline_private":35168256,"sampled_peak_private":245956608,"sampled_peak_working":168374272,"process_peak_private":249237504,"tile_bytes":66355200,"gpu_usage":99749888,"wall_ms":222.037,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_3840_8_clipboard" classname="input_memory_3840_8_clipboard" time="0.280328" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"clipboard","width":3840,"height":2160,"depth":8,"pixel_bytes":33177600,"history_bytes":0,"baseline_private":94613504,"sampled_peak_private":127995904,"sampled_peak_working":137687040,"process_peak_private":219152384,"tile_bytes":0,"gpu_usage":0,"wall_ms":17.129,"clipboard_locked_ms":0.056,"clipboard_max_lock_ms":0.056}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_3840_8_fallback" classname="input_memory_3840_8_fallback" time="0.313719" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"fallback","width":3840,"height":2160,"depth":8,"pixel_bytes":33177600,"history_bytes":0,"baseline_private":94593024,"sampled_peak_private":161165312,"sampled_peak_working":170627072,"process_peak_private":226471936,"tile_bytes":0,"gpu_usage":0,"wall_ms":18.738,"clipboard_locked_ms":7.747,"clipboard_max_lock_ms":7.736}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_3840_16_documents" classname="input_memory_3840_16_documents" time="0.449444" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"documents","width":3840,"height":2160,"depth":16,"pixel_bytes":66355200,"history_bytes":3145728,"baseline_private":68403200,"sampled_peak_private":352526336,"sampled_peak_working":272506880,"process_peak_private":352526336,"tile_bytes":66355200,"gpu_usage":99749888,"wall_ms":251.262,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_3840_16_clipboard" classname="input_memory_3840_16_clipboard" time="0.504038" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"clipboard","width":3840,"height":2160,"depth":16,"pixel_bytes":66355200,"history_bytes":0,"baseline_private":128909312,"sampled_peak_private":196276224,"sampled_peak_working":205475840,"process_peak_private":321400832,"tile_bytes":0,"gpu_usage":0,"wall_ms":47.777,"clipboard_locked_ms":0.099,"clipboard_max_lock_ms":0.099}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_3840_16_fallback" classname="input_memory_3840_16_fallback" time="0.49914" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"fallback","width":3840,"height":2160,"depth":16,"pixel_bytes":66355200,"history_bytes":0,"baseline_private":128872448,"sampled_peak_private":195399680,"sampled_peak_working":198963200,"process_peak_private":326692864,"tile_bytes":0,"gpu_usage":0,"wall_ms":17.985,"clipboard_locked_ms":7.297,"clipboard_max_lock_ms":7.279}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_7680_8_documents" classname="input_memory_7680_8_documents" time="0.779766" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"documents","width":7680,"height":4320,"depth":8,"pixel_bytes":132710400,"history_bytes":1572864,"baseline_private":134873088,"sampled_peak_private":747053056,"sampled_peak_working":509583360,"process_peak_private":747094016,"tile_bytes":265420800,"gpu_usage":300158976,"wall_ms":408.888,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_7680_8_clipboard" classname="input_memory_7680_8_clipboard" time="1.05524" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"clipboard","width":7680,"height":4320,"depth":8,"pixel_bytes":132710400,"history_bytes":0,"baseline_private":368971776,"sampled_peak_private":504631296,"sampled_peak_working":513765376,"process_peak_private":870174720,"tile_bytes":0,"gpu_usage":0,"wall_ms":61.577,"clipboard_locked_ms":0.290,"clipboard_max_lock_ms":0.290}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_7680_8_fallback" classname="input_memory_7680_8_fallback" time="1.24414" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"fallback","width":7680,"height":4320,"depth":8,"pixel_bytes":132710400,"history_bytes":0,"baseline_private":367722496,"sampled_peak_private":633769984,"sampled_peak_working":642465792,"process_peak_private":899702784,"tile_bytes":0,"gpu_usage":0,"wall_ms":68.389,"clipboard_locked_ms":29.033,"clipboard_max_lock_ms":29.018}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_7680_16_documents" classname="input_memory_7680_16_documents" time="1.15679" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"documents","width":7680,"height":4320,"depth":16,"pixel_bytes":265420800,"history_bytes":3145728,"baseline_private":267849728,"sampled_peak_private":1146662912,"sampled_peak_working":1015685120,"process_peak_private":1147678720,"tile_bytes":265420800,"gpu_usage":300158976,"wall_ms":532.316,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_7680_16_clipboard" classname="input_memory_7680_16_clipboard" time="1.96699" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"clipboard","width":7680,"height":4320,"depth":16,"pixel_bytes":265420800,"history_bytes":0,"baseline_private":504176640,"sampled_peak_private":776298496,"sampled_peak_working":784592896,"process_peak_private":1274748928,"tile_bytes":0,"gpu_usage":0,"wall_ms":180.832,"clipboard_locked_ms":0.689,"clipboard_max_lock_ms":0.689}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_7680_16_fallback" classname="input_memory_7680_16_fallback" time="1.95064" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"fallback","width":7680,"height":4320,"depth":16,"pixel_bytes":265420800,"history_bytes":0,"baseline_private":501194752,"sampled_peak_private":767176704,"sampled_peak_working":775290880,"process_peak_private":1299030016,"tile_bytes":0,"gpu_usage":0,"wall_ms":69.914,"clipboard_locked_ms":29.214,"clipboard_max_lock_ms":29.200}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_10000_8_documents" classname="input_memory_10000_8_documents" time="1.9295" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"documents","width":10000,"height":10000,"depth":8,"pixel_bytes":400000000,"history_bytes":1572864,"baseline_private":402690048,"sampled_peak_private":2086649856,"sampled_peak_working":1605775360,"process_peak_private":2092564480,"tile_bytes":800000000,"gpu_usage":836636672,"wall_ms":922.532,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_10000_8_clipboard" classname="input_memory_10000_8_clipboard" time="3.24467" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"clipboard","width":10000,"height":10000,"depth":8,"pixel_bytes":400000000,"history_bytes":0,"baseline_private":1107972096,"sampled_peak_private":1516441600,"sampled_peak_working":1523593216,"process_peak_private":2618429440,"tile_bytes":0,"gpu_usage":0,"wall_ms":187.085,"clipboard_locked_ms":0.999,"clipboard_max_lock_ms":0.999}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_10000_8_fallback" classname="input_memory_10000_8_fallback" time="3.68691" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"fallback","width":10000,"height":10000,"depth":8,"pixel_bytes":400000000,"history_bytes":0,"baseline_private":1104216064,"sampled_peak_private":1905881088,"sampled_peak_working":1912086528,"process_peak_private":2707431424,"tile_bytes":0,"gpu_usage":0,"wall_ms":222.386,"clipboard_locked_ms":89.811,"clipboard_max_lock_ms":89.797}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_10000_16_documents" classname="input_memory_10000_16_documents" time="3.11309" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"documents","width":10000,"height":10000,"depth":16,"pixel_bytes":800000000,"history_bytes":3145728,"baseline_private":803463168,"sampled_peak_private":3294138368,"sampled_peak_working":3162562560,"process_peak_private":3299389440,"tile_bytes":800000000,"gpu_usage":836636672,"wall_ms":1302.657,"clipboard_locked_ms":0.000,"clipboard_max_lock_ms":0.000}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_10000_16_clipboard" classname="input_memory_10000_16_clipboard" time="5.81783" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"clipboard","width":10000,"height":10000,"depth":16,"pixel_bytes":800000000,"history_bytes":0,"baseline_private":1514647552,"sampled_peak_private":2334384128,"sampled_peak_working":2339438592,"process_peak_private":3837091840,"tile_bytes":0,"gpu_usage":0,"wall_ms":530.283,"clipboard_locked_ms":1.944,"clipboard_max_lock_ms":1.944}
+</system-out>
+	</testcase>
+	<testcase name="input_memory_10000_16_fallback" classname="input_memory_10000_16_fallback" time="5.94505" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>{"mode":"fallback","width":10000,"height":10000,"depth":16,"pixel_bytes":800000000,"history_bytes":0,"baseline_private":1505693696,"sampled_peak_private":2307297280,"sampled_peak_working":2312237056,"process_peak_private":3910451200,"tile_bytes":0,"gpu_usage":0,"wall_ms":212.619,"clipboard_locked_ms":88.075,"clipboard_max_lock_ms":88.059}
+</system-out>
+	</testcase>
+</testsuite>

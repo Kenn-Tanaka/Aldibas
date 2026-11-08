@@ -30,7 +30,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrent
  if(reading){auto lf=font(FontTestAccess::status(*app));require(FontTestAccess::settings(*app).font==UiFontSettings{1,16}&&std::wstring(lf.lfFaceName)==L"Meiryo"&&lf.lfHeight==-MulDiv(16,int(GetDpiForWindow(frame)),72),"restart font");passed=true;KillTimer(nullptr,timer);DestroyWindow(frame);return;}
  switch(stage++){
  case 0:require((GetMenuState(GetMenu(frame),205,MF_BYCOMMAND)&(MF_DISABLED|MF_GRAYED))==0,"about menu disabled");SendMessageW(frame,WM_COMMAND,205,0);break;
- case 1:{require(popup!=frame&&!IsWindowEnabled(frame),"about modal missing");wchar_t text[64]{};GetDlgItemTextW(popup,100,text,64);require(std::wstring(text)==L"Aldibas  0.1","about version");SendMessageW(frame,WM_COMMAND,102,0);require(!FontTestAccess::document(*app),"about reentry changed document");
+ case 1:{require(popup!=frame&&!IsWindowEnabled(frame),"about modal missing");wchar_t text[64]{};GetDlgItemTextW(popup,100,text,64);require(std::wstring(text)==L"Aldibas  0.101","about version");SendMessageW(frame,WM_COMMAND,102,0);require(!FontTestAccess::document(*app),"about reentry changed document");
  if(!qa.empty()){SetWindowPos(popup,HWND_TOPMOST,250,150,0,0,SWP_NOSIZE|SWP_SHOWWINDOW);RedrawWindow(popup,nullptr,nullptr,RDW_INVALIDATE|RDW_UPDATENOW|RDW_ALLCHILDREN);DwmFlush();WicImageIO io;io.save(qa/L"about.bmp",captureScreen(captureBounds(popup,CaptureMode::Window)));}
  SendMessageW(popup,WM_COMMAND,IDCANCEL,0);break;}
 

@@ -49,7 +49,7 @@
 
 [Savitzky–Golay原論文のDOI](https://pubs.acs.org/doi/10.1021/ac60214a047)は基本発想の書誌確認に用いた。本文アクセスは403のため今回未精読で、公開係数表を採用していない。2次元総次数の定義・導出と検証は本仕様に明記し、係数生成は将来の実装作業とする。
 
-[NISTのMAD定義](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/mad.htm)で中央値からの絶対偏差と正規分布のスケール近似を確認した。1.4826はその近似係数としてユーザー指定に従う。NISTの定義は、今回の2次元近傍・カラー置換方式・しきい値候補の画質を保証する根拠とはしない。
+[NISTのMAD定義](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/mad.htm)で中央値からの絶対偏差と正規分布のスケール近似を確認した。1.4826はその近似係数として採用する。NISTの定義は、今回の2次元近傍・カラー置換方式・しきい値候補の画質を保証する根拠とはしない。
 
 ## 今回の確認範囲
 

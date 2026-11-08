@@ -1,6 +1,12 @@
 // Exercise the real modal dialogs without GPU upload, so CPU work and UI dispatch
 // are measured separately from the display-driver acceptance tests.
-#include "../ui/MainFrame.cpp"
+#include "ui/ToneDialog.h"
+#include <objbase.h>
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <stdexcept>
+#include <vector>
 #include "ui/FilterDialog.h"
 #include <psapi.h>
 #include <cstdio>

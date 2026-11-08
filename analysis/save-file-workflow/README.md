@@ -28,3 +28,12 @@ ctest --test-dir $buildDir -C Release -R '^(save_file_workflow|save_acceptance|j
 ```
 
 Python／Pillowと書込み可能なTEMPが必要。試験データは専用TEMPに作成し、試験後に解放する。ユーザーの既存画像や設定を変更しない。
+# BMP別名保存画面の検証（2026-11-08追記）
+
+非sRGB ICCの画面操作（2026-11-08）: 線形RGBの合成ICCを持つ8／16bit・不透明／透過画像を編集し、BMP別名保存画面のキャンセル後に原本ファイル・画素・ICC・dpi・保存先・Undo／Redoを保持して再度保存できることを確認した。編集後のPNGを独立復号し、RGBを8bitに換算したうえでLittleCMSの相対測色sRGB変換とBMPの全画素を比較した。RGBは各成分±4、透過は8bit換算±1を許容し、透明画素のRGBも対象とした。`save_file_workflow`、`bmp_jpeg`、`gif_color`、`wic_owned_save`の4試験が合格（24.17秒、[ログ](bmp-icc-ui-regression.log)）。単一の合成ICCを使った自動検証であり、全ICCの厳密な一致、実素材・実キー・実機故障を保証しない。製品コードや設計判断の変更はなく、ADRの追加・変更はない。
+
+不透明画像の追加検証: 8／16bitの不透明PNGについても、編集・Undo後の保存画面キャンセル、文書状態・原本・履歴の維持、別名保存を実際の画面経由で自動確認した。出力は24bit BMPであり、独立復号した編集後PNGの全RGBと照合した。16bitからの換算には最近傍値±1を許容する。透過条件も併せて`save_file_workflow`、`wic_owned_save`、`bmp_jpeg`、`resolution_metadata`の4件が合格（19.52秒、[ログ](bmp-opaque-ui-regression.log)）。ICCなしの試験画像であり、非sRGB ICCを含む画面操作・実キー・実機故障時保護は残る。製品コード・設計方針の変更はなくADRの追加・変更はない。
+
+8／16bitの透過PNGを開いて左右反転・上下反転・Undoし、共通の「名前を付けて保存」をキャンセルした後、BMPへ別名保存する実際の画面操作を自動試験へ追加した。キャンセル後は出力が存在せず、原本ファイルのバイト、画像・深度・ICC・dpi、保存先・未保存状態、Undo／Redoを維持する。保存成功後も文書画素と履歴・原本ファイルを保持し、新しい保存先になることを確認した。
+
+編集後の原本をPNGとして取得し、試験側でPNGとBMPをそれぞれ独立に復号して全RGBAを比較した。16bitから8bitへの換算は最近傍値±1を許容し、完全透明画素のRGBも対象とした。`save_file_workflow`、`wic_owned_save`、`bmp_jpeg`、`resolution_metadata`の4件が合格（17.78秒、[ログ](bmp-ui-regression.log)）。今回の画面操作は透過原本・ICCなしの自動操作であり、不透明原本、非sRGB ICC、実キーボード・実機の画面操作や実ディスク満杯の検証ではない。製品コード・設計判断の変更はなく、ADRの追加・変更はない。

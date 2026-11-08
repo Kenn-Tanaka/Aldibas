@@ -1,5 +1,6 @@
 // Exercise the production settings dialog and ordinary Save command.
-#include "../ui/MainFrame.cpp"
+#include "ui/MainFrame.h"
+#include "ui/IndexedSaveDialogInternal.h"
 #include <fstream>
 #include <cstdio>
 using namespace aldibas;
@@ -16,10 +17,49 @@ void CALLBACK pngConfigure(HWND,UINT,UINT_PTR timer,DWORD){
     KillTimer(nullptr,timer);SendMessageW(dialog,WM_COMMAND,pngCancel?IDCANCEL:IDOK,0);
 }
 IndexedOptions pngSettings(IndexedOptions input,bool cancel){
-    pngCancel=cancel;pngDialogChecked=false;IndexedDialogState state{&input,false};
+    pngCancel=cancel;pngDialogChecked=false;
     requirePng(SetTimer(nullptr,0,50,pngConfigure)!=0,"dialog timer");
-    auto result=DialogBoxParamW(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(106),nullptr,indexedDialog,reinterpret_cast<LPARAM>(&state));
+    auto result=showIndexedSaveDialog(nullptr,input);
     requirePng(pngDialogChecked && result==(cancel?IDCANCEL:IDOK),"settings dialog");return input;
+}
+int previewStep{},previewTicks{};bool previewGif{},previewPassed{},previewMono{};const PngImage* previewSource{};WicImageIO* previewIo{};std::filesystem::path previewFolder;
+void CALLBACK pngPreviewDrive(HWND,UINT,UINT_PTR timer,DWORD){
+    HWND dialog{};EnumThreadWindows(GetCurrentThreadId(),pngFindDialog,reinterpret_cast<LPARAM>(&dialog));if(!dialog)return;
+    try{
+        requirePng(++previewTicks<600,"indexed preview timeout");
+        if(previewStep==0){if(!IsWindowEnabled(GetDlgItem(dialog,IDOK)))return;previewStep=1;
+            if(previewMono){CheckDlgButton(dialog,109,BST_CHECKED);SendMessageW(dialog,WM_COMMAND,MAKEWPARAM(109,BN_CLICKED),0);requirePng(IsWindowEnabled(GetDlgItem(dialog,110)),"monochrome threshold slider disabled");SendMessageW(dialog,WM_HSCROLL,MAKEWPARAM(SB_THUMBPOSITION,42),reinterpret_cast<LPARAM>(GetDlgItem(dialog,110)));requirePng(GetScrollPos(GetDlgItem(dialog,110),SB_CTL)==42,"threshold slider did not move");previewStep=3;return;}
+            SendDlgItemMessageW(dialog,103,CB_SETCURSEL,1,0);SendMessageW(dialog,WM_COMMAND,MAKEWPARAM(103,CBN_SELCHANGE),0);
+            requirePng(!IsWindowEnabled(GetDlgItem(dialog,IDOK)),"stale preview accepted");return;}
+        if(previewStep==3){if(!IsWindowEnabled(GetDlgItem(dialog,IDOK)))return;
+            auto* state=reinterpret_cast<IndexedDialogState*>(GetWindowLongPtrW(dialog,DWLP_USER));requirePng(state&&state->decoded&&state->ready==state->generation,"threshold preview missing");
+            IndexedOptions o;o.png8=true;o.monochrome=true;o.dither=0;o.threshold=42;const auto path=previewFolder/(previewGif?L"threshold-check.gif":L"threshold-check.png");
+            previewIo->save(path,*previewSource,false,{},1,{},o);auto actual=previewIo->load(path);std::filesystem::remove(path);
+            requirePng(actual.buffer.pixels==state->decoded->buffer.pixels&&actual.icc==state->decoded->icc,"threshold preview differs from save");
+            previewStep=1;SendDlgItemMessageW(dialog,103,CB_SETCURSEL,1,0);SendMessageW(dialog,WM_COMMAND,MAKEWPARAM(103,CBN_SELCHANGE),0);requirePng(!IsWindowEnabled(GetDlgItem(dialog,IDOK)),"ordered preview not pending");return;}
+        if(previewStep==1){if(!IsWindowEnabled(GetDlgItem(dialog,IDOK)))return;previewStep=2;
+            SendDlgItemMessageW(dialog,103,CB_SETCURSEL,2,0);SendMessageW(dialog,WM_COMMAND,MAKEWPARAM(103,CBN_SELCHANGE),0);
+            requirePng(!IsWindowEnabled(GetDlgItem(dialog,IDOK)),"latest preview not pending");return;}
+        if(previewStep==2){if(!IsWindowEnabled(GetDlgItem(dialog,IDOK)))return;
+            wchar_t status[128]{};GetDlgItemTextW(dialog,107,status,128);requirePng(wcsstr(status,L"プレビュー")!=nullptr,"preview status missing");
+            auto* state=reinterpret_cast<IndexedDialogState*>(GetWindowLongPtrW(dialog,DWLP_USER));
+            requirePng(state&&state->decoded&&state->ready==state->generation,"preview image missing");
+            IndexedOptions options;options.png8=true;options.dither=2;options.monochrome=previewMono;options.threshold=previewMono?42:128;
+            const auto path=previewFolder/(previewGif?L"preview-check.gif":L"preview-check.png");
+            previewIo->save(path,*previewSource,false,{},1,{},options);auto actual=previewIo->load(path);std::filesystem::remove(path);
+            requirePng(actual.buffer.width==state->decoded->buffer.width&&actual.buffer.height==state->decoded->buffer.height&&actual.buffer.pixels==state->decoded->buffer.pixels&&actual.icc==state->decoded->icc&&actual.hasAlpha==state->decoded->hasAlpha,"preview differs from saved image");
+            CheckDlgButton(dialog,108,BST_CHECKED);SendMessageW(dialog,WM_COMMAND,MAKEWPARAM(108,BN_CLICKED),0);
+            previewPassed=true;KillTimer(nullptr,timer);SendMessageW(dialog,WM_COMMAND,previewGif?IDCANCEL:IDOK,0);}
+    }catch(const std::exception& e){std::fprintf(stderr,"indexed preview: %s\n",e.what());KillTimer(nullptr,timer);SendMessageW(dialog,WM_COMMAND,IDCANCEL,0);}
+}
+void pngPreviewSettings(const PngImage& image,WicImageIO& io,bool gif,const std::filesystem::path& folder,bool mono=false){
+    IndexedOptions options;options.png8=true;options.dither=0;previewStep=previewTicks=0;previewGif=gif;previewPassed=false;
+    previewSource=&image;previewIo=&io;previewFolder=folder;previewMono=mono;
+    requirePng(SetTimer(nullptr,0,50,pngPreviewDrive)!=0,"preview timer");
+    const auto result=showIndexedSaveDialog(nullptr,options,gif,&image,&io);
+    requirePng(previewPassed&&result==(gif?IDCANCEL:IDOK),"indexed preview workflow failed");
+    requirePng(options.dither==(gif?0:2),"preview cancel or selected settings changed");
+    requirePng(options.monochrome==(!gif&&mono) && options.threshold==(!gif&&mono?42:128),"monochrome settings not preserved on accept/cancel");
 }
 std::filesystem::path pngUiPath;
 int pngStep{};bool pngUiPassed{};
@@ -42,6 +82,11 @@ int wmain(int argc,wchar_t**argv){
     try{
         if(argc!=3)return 2;check(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED),"COM");WicImageIO io;
         auto original=io.load(argv[1]);requirePng(original.sourcePngIndexed,"import hint missing");
+        pngPreviewSettings(original,io,false,argv[2]);pngPreviewSettings(original,io,true,argv[2]);
+        auto high=ImageDocument::create(9,7,16,true).image();
+        for(size_t i=0;i<high.buffer.pixels.size();++i)high.buffer.pixels[i]=BYTE(i*37+13);
+        const auto highBefore=high.buffer.pixels;pngPreviewSettings(high,io,false,argv[2],true);pngPreviewSettings(high,io,true,argv[2],true);
+        requirePng(high.buffer.pixels==highBefore,"preview changed 16-bit source");
         ImageDocument doc(original,argv[1]);requirePng(doc.indexedOptions.png8,"import setting missing");
         requirePng(!ImageDocument::create(2,2,8,false).indexedOptions.png8 && !ImageDocument::create(2,2,16,true).indexedOptions.png8,"new image default");
         doc.transform(Transform::Right90);doc.undo();auto revision=doc.revision();

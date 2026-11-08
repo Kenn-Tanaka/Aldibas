@@ -1,0 +1,12 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 336: save_file_workflow
+1/1 Test #336: save_file_workflow ...............   Passed    8.06 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   8.08 sec

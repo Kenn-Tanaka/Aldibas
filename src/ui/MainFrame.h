@@ -54,13 +54,14 @@ private:
     void open(const std::filesystem::path&);
     void addDocument(ImageDocument next,bool inheritSaveSettings = false);
     AppSettings sessionSettings() const;
-    void writeSettings(const AppSettings& settings);
+    void writeSettings(const AppSettings& settings,const RecentChange& recent = {},std::span<const std::string> explicitFields = {});
     void setDisplayCorrection(const DisplayCorrection& settings);
     DisplayCorrection displayCorrection_;
     void rememberFile(const std::filesystem::path& path);
     void syncRecentMenu();
     HMENU recentMenu_{};
     AppSettings settings_;
+    AppSettings persistedSettings_;
     std::filesystem::path settingsPath_;
     bool settingsWritable_{true};
     void finishPolygon();

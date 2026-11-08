@@ -1,6 +1,8 @@
 """Compare GIF sRGB output with independent LittleCMS conversion and PNG-8 ICC."""
 from pathlib import Path
 import io
+import json
+import math
 import struct
 import subprocess
 import sys
@@ -81,6 +83,55 @@ def main():
                                                 want = expected if ext == "gif" else rgb
                                                 assert max(abs(actual[c]-want[c]) for c in range(3)) <= 4, (depth,alpha,dither,keep,ext,x,actual,want)
                                         count += 1
+        # Linear RGB mid-gray is ~188 in sRGB; threshold 160 detects a missing ICC conversion.
+        for depth in (8,16):
+            folder=root/f'mono-icc-{depth}';folder.mkdir();source=folder/'source.png';icc=profile(1)
+            original=fixture(depth,True,(128,128,128),icc);source.write_bytes(original)
+            subprocess.run([sys.argv[1],source,folder,'mono'],check=True,timeout=30)
+            assert source.read_bytes()==original
+            for keep in (0,1):
+                for ext in ('png','gif'):
+                    with Image.open(folder/f'0-{keep}.{ext}') as output:
+                        assert not output.info.get('icc_profile',b'')
+                        rgba=output.convert('RGBA')
+                        for x in range(20):
+                            a=[0,1,(1<<depth)//2-1,(1<<depth)//2,(1<<depth)-1][x%5]
+                            want=0 if keep and a<(1<<(depth-1)) else 255
+                            pixel=rgba.getpixel((x,0));assert pixel[3]==want and (not want or pixel[:3]==(255,255,255)),(depth,keep,ext,x,pixel)
+        # Full alpha and RGB gradients: compare all decoded alpha samples and report
+        # RGB error on pixels that remain visible after binary transparency.
+        gradient_results=[]
+        for depth in (8,16):
+            width,height=257,64; maximum=(1<<depth)-1; raw=[]; colors=[]; alphas=[]
+            for y in range(height):
+                row=bytearray()
+                for x in range(width):
+                    rgb=(x*255//256,y*255//63,(x*3+y*5)%256)
+                    a=x*maximum//256;colors.append(rgb);alphas.append(a)
+                    for value in rgb:row.extend((value if depth==8 else value*257).to_bytes(depth//8,'big'))
+                    row.extend(a.to_bytes(depth//8,'big'))
+                raw.append(bytes(row))
+            source=root/f'gradient-{depth}.png';folder=root/f'gradient-{depth}';folder.mkdir()
+            original=(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,depth,6,0,0,0))+
+                      chunk(b'IDAT',zlib.compress(b''.join(b'\0'+r for r in raw)))+chunk(b'IEND',b''))
+            source.write_bytes(original);subprocess.run([sys.argv[1],source,folder],check=True,timeout=30)
+            assert source.read_bytes()==original
+            for dither in range(3):
+                for keep in (0,1):
+                    for ext in ('gif','png'):
+                        with Image.open(folder/f'{dither}-{keep}.{ext}') as output:
+                            assert output.size==(width,height) and output.mode=='P'
+                            decoded=output.convert('RGBA').tobytes();squared=0;visible=0
+                            for i in range(width*height):
+                                p=decoded[i*4:i*4+4]
+                                want=0 if keep and alphas[i] < (1<<(depth-1)) else 255
+                                assert p[3]==want,(depth,dither,keep,ext,i,p[3],want)
+                                if want:
+                                    squared+=sum((p[c]-colors[i][c])**2 for c in range(3));visible+=1
+                            mse=squared/(visible*3)
+                            gradient_results.append(dict(depth=depth,dither=dither,keep=keep,format=ext,visible=visible,psnr_db=round(10*math.log10(255**2/mse),3) if mse else None))
+            assert not list(folder.glob('*.tmp'))
+        print('Gradient RGB comparison (PSNR over binary-visible pixels; higher is not a release criterion): '+json.dumps(gradient_results))
         # Native 16-bit input spans the 4 MiB conversion-band boundary (512 rows).
         large = root / "bands"
         large.mkdir()

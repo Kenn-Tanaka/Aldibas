@@ -1,0 +1,20 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 106: monitor_profile_changes
+1/5 Test #106: monitor_profile_changes ..........   Passed    0.02 sec
+    Start 153: save_conflict
+2/5 Test #153: save_conflict ....................   Passed    2.85 sec
+    Start 231: filter_workflow_8_0
+3/5 Test #231: filter_workflow_8_0 ..............   Passed    5.33 sec
+    Start 267: settings_transaction
+4/5 Test #267: settings_transaction .............   Passed    0.48 sec
+    Start 325: clipboard_formats
+5/5 Test #325: clipboard_formats ................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   8.72 sec

@@ -194,7 +194,7 @@ int wmain(int argc, wchar_t** argv) {
                 require(doc.undo() && doc.redo());
             }
             auto& b = doc.image().buffer;
-            auto tile = io.displayTile(doc.image(),{0,0,b.width,b.height});
+            auto tile = io.exportTileSrgb(doc.image(),{0,0,b.width,b.height});
             std::vector<BYTE> preview(std::size_t(b.width)*b.height*4);
             check(tile->CopyPixels(nullptr,b.width*4,static_cast<UINT>(preview.size()),preview.data()),"preview");
             JpegOptions jpeg;

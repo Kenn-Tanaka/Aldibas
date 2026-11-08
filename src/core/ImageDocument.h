@@ -90,6 +90,8 @@ struct IndexedOptions {
     bool interlaced{};
     bool transparency{true};
     int dither{2}; // 0 none, 1 ordered, 2 error diffusion
+    bool monochrome{};
+    int threshold{128}; // 0..255, only used for monochrome without dithering
 };
 
 struct ImageResolution {

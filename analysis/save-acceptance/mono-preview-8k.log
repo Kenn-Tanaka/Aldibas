@@ -1,0 +1,167 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 230
+[HANDLER_OUTPUT] 
+    Start 230: indexed_preview_7680_8_0_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+230: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\indexed_preview_performance_test.exe "7680" "4320" "8" "0" "0"
+
+230: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+230: Test timeout computed to be: 240
+230: METRIC {"width":7680,"height":4320,"depth":8,"format":"png","cancel":false,"wall_ms":595.659,"ui_max_ms":43.680,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333631488}
+[HANDLER_OUTPUT] 
+1/8 Test #230: indexed_preview_7680_8_0_0 .......
+   Passed    0.90 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 231
+
+[HANDLER_OUTPUT] 
+    Start 231: indexed_preview_7680_8_0_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+231: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\indexed_preview_performance_test.exe "7680" "4320" "8" "0" "1"
+
+231: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+231: Test timeout computed to be: 240
+231: METRIC {"width":7680,"height":4320,"depth":8,"format":"png","cancel":true,"wall_ms":524.366,"ui_max_ms":35.567,"cancel_ack_ms":11.776,"cancel_wait_ms":423.255,"extra_peak_bytes":333631488}
+[HANDLER_OUTPUT] 
+2/8 Test #231: indexed_preview_7680_8_0_1 .......
+   Passed    0.83 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 232
+
+[HANDLER_OUTPUT] 
+    Start 232: indexed_preview_7680_8_1_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+232: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\indexed_preview_performance_test.exe "7680" "4320" "8" "1" "0"
+
+232: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+232: Test timeout computed to be: 240
+232: METRIC {"width":7680,"height":4320,"depth":8,"format":"gif","cancel":false,"wall_ms":758.657,"ui_max_ms":43.956,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333381632}
+[HANDLER_OUTPUT] 
+3/8 Test #232: indexed_preview_7680_8_1_0 .......
+   Passed    1.06 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 233
+
+[HANDLER_OUTPUT] 
+    Start 233: indexed_preview_7680_8_1_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+233: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\indexed_preview_performance_test.exe "7680" "4320" "8" "1" "1"
+
+233: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+233: Test timeout computed to be: 240
+233: METRIC {"width":7680,"height":4320,"depth":8,"format":"gif","cancel":true,"wall_ms":742.330,"ui_max_ms":45.654,"cancel_ack_ms":7.651,"cancel_wait_ms":650.488,"extra_peak_bytes":333393920}
+[HANDLER_OUTPUT] 
+4/8 Test #233: indexed_preview_7680_8_1_1 .......
+   Passed    1.04 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 234
+
+[HANDLER_OUTPUT] 
+    Start 234: indexed_preview_7680_16_0_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+234: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\indexed_preview_performance_test.exe "7680" "4320" "16" "0" "0"
+
+234: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+234: Test timeout computed to be: 240
+234: METRIC {"width":7680,"height":4320,"depth":16,"format":"png","cancel":false,"wall_ms":497.926,"ui_max_ms":42.864,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333623296}
+[HANDLER_OUTPUT] 
+5/8 Test #234: indexed_preview_7680_16_0_0 ......
+   Passed    1.08 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 235
+
+[HANDLER_OUTPUT] 
+    Start 235: indexed_preview_7680_16_0_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+235: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\indexed_preview_performance_test.exe "7680" "4320" "16" "0" "1"
+
+235: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+235: Test timeout computed to be: 240
+235: METRIC {"width":7680,"height":4320,"depth":16,"format":"png","cancel":true,"wall_ms":447.841,"ui_max_ms":33.604,"cancel_ack_ms":12.445,"cancel_wait_ms":355.825,"extra_peak_bytes":333631488}
+[HANDLER_OUTPUT] 
+6/8 Test #235: indexed_preview_7680_16_0_1 ......
+   Passed    1.03 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 236
+
+[HANDLER_OUTPUT] 
+    Start 236: indexed_preview_7680_16_1_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+236: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\indexed_preview_performance_test.exe "7680" "4320" "16" "1" "0"
+
+236: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+236: Test timeout computed to be: 240
+236: METRIC {"width":7680,"height":4320,"depth":16,"format":"gif","cancel":false,"wall_ms":693.433,"ui_max_ms":34.018,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333422592}
+[HANDLER_OUTPUT] 
+7/8 Test #236: indexed_preview_7680_16_1_0 ......
+   Passed    1.27 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 237
+
+[HANDLER_OUTPUT] 
+    Start 237: indexed_preview_7680_16_1_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+237: Test command: C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8\Aldibas-build-avif\Release\indexed_preview_performance_test.exe "7680" "4320" "16" "1" "1"
+
+237: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+237: Test timeout computed to be: 240
+237: METRIC {"width":7680,"height":4320,"depth":16,"format":"gif","cancel":true,"wall_ms":636.096,"ui_max_ms":44.387,"cancel_ack_ms":5.473,"cancel_wait_ms":546.766,"extra_peak_bytes":333414400}
+[HANDLER_OUTPUT] 
+8/8 Test #237: indexed_preview_7680_16_1_1 ......
+   Passed    1.22 sec
+[HANDLER_VERBOSE_OUTPUT] 
+
+The following tests passed:
+
+	indexed_preview_7680_8_0_0
+	indexed_preview_7680_8_0_1
+	indexed_preview_7680_8_1_0
+	indexed_preview_7680_8_1_1
+	indexed_preview_7680_16_0_0
+	indexed_preview_7680_16_0_1
+	indexed_preview_7680_16_1_0
+	indexed_preview_7680_16_1_1
+[HANDLER_OUTPUT] 
+
+100% tests passed, 0 tests failed out of 8
+
+
+Label Time Summary:
+performance    =   8.43 sec*proc (8 tests)
+
+Total Test time (real) =   8.45 sec

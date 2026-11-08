@@ -1,0 +1,46 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 348
+[HANDLER_OUTPUT] 
+    Start 348: gif_color
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+348: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/gif_color.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/gif_color_test.exe"
+
+348: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+348: Test timeout computed to be: 90
+348: Gradient RGB comparison (PSNR over binary-visible pixels; higher is not a release criterion): [{"depth": 8, "dither": 0, "keep": 0, "format": "gif", "visible": 16448, "psnr_db": 26.376}, {"depth": 8, "dither": 0, "keep": 0, "format": "png", "visible": 16448, "psnr_db": 26.376}, {"depth": 8, "dither": 0, "keep": 1, "format": "gif", "visible": 8192, "psnr_db": 26.436}, {"depth": 8, "dither": 0, "keep": 1, "format": "png", "visible": 8192, "psnr_db": 26.436}, {"depth": 8, "dither": 1, "keep": 0, "format": "gif", "visible": 16448, "psnr_db": 21.073}, {"depth": 8, "dither": 1, "keep": 0, "format": "png", "visible": 16448, "psnr_db": 21.073}, {"depth": 8, "dither": 1, "keep": 1, "format": "gif", "visible": 8192, "psnr_db": 20.985}, {"depth": 8, "dither": 1, "keep": 1, "format": "png", "visible": 8192, "psnr_db": 20.985}, {"depth": 8, "dither": 2, "keep": 0, "format": "gif", "visible": 16448, "psnr_db": 24.466}, {"depth": 8, "dither": 2, "keep": 0, "format": "png", "visible": 16448, "psnr_db": 24.466}, {"depth": 8, "dither": 2, "keep": 1, "format": "gif", "visible": 8192, "psnr_db": 24.557}, {"depth": 8, "dither": 2, "keep": 1, "format": "png", "visible": 8192, "psnr_db": 24.557}, {"depth": 16, "dither": 0, "keep": 0, "format": "gif", "visible": 16448, "psnr_db": 26.376}, {"depth": 16, "dither": 0, "keep": 0, "format": "png", "visible": 16448, "psnr_db": 26.376}, {"depth": 16, "dither": 0, "keep": 1, "format": "gif", "visible": 8192, "psnr_db": 26.436}, {"depth": 16, "dither": 0, "keep": 1, "format": "png", "visible": 8192, "psnr_db": 26.436}, {"depth": 16, "dither": 1, "keep": 0, "format": "gif", "visible": 16448, "psnr_db": 21.073}, {"depth": 16, "dither": 1, "keep": 0, "format": "png", "visible": 16448, "psnr_db": 21.073}, {"depth": 16, "dither": 1, "keep": 1, "format": "gif", "visible": 8192, "psnr_db": 20.985}, {"depth": 16, "dither": 1, "keep": 1, "format": "png", "visible": 8192, "psnr_db": 20.985}, {"depth": 16, "dither": 2, "keep": 0, "format": "gif", "visible": 16448, "psnr_db": 24.466}, {"depth": 16, "dither": 2, "keep": 0, "format": "png", "visible": 16448, "psnr_db": 24.466}, {"depth": 16, "dither": 2, "keep": 1, "format": "gif", "visible": 8192, "psnr_db": 24.557}, {"depth": 16, "dither": 2, "keep": 1, "format": "png", "visible": 8192, "psnr_db": 24.557}]
+348: GIF/PNG-8 ICC, color and alpha: 396 outputs passed
+[HANDLER_OUTPUT] 
+1/1 Test #348: gif_color ........................
+   Passed    3.46 sec
+[HANDLER_VERBOSE_OUTPUT] 
+
+The following tests passed:
+
+	gif_color
+[HANDLER_OUTPUT] 
+
+100% tests passed, 0 tests failed out of 1
+
+
+Total Test time (real) =   3.47 sec

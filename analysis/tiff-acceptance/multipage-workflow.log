@@ -1,0 +1,408 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 336
+[HANDLER_OUTPUT] 
+    Start 336: save_file_workflow
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+336: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/save_file_workflow.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/save_file_workflow_test.exe"
+
+336: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+336: Test timeout computed to be: 120
+336: [
+336:   {
+336:     "format": "multipage_tiff",
+336:     "cancel": true,
+336:     "save_as": true,
+336:     "original_unchanged": true
+336:   },
+336:   {
+336:     "depth": 8,
+336:     "format": "jpeg",
+336:     "bytes": 3889,
+336:     "unicode_path": true,
+336:     "file_cancel": true,
+336:     "settings_cancel": true,
+336:     "color_accept_and_cancel": true
+336:   },
+336:   {
+336:     "depth": 8,
+336:     "format": "webp",
+336:     "bytes": 3312,
+336:     "unicode_path": true,
+336:     "file_cancel": true,
+336:     "settings_cancel": true,
+336:     "color_accept_and_cancel": false
+336:   },
+336:   {
+336:     "depth": 16,
+336:     "format": "jpeg",
+336:     "bytes": 3892,
+336:     "unicode_path": true,
+336:     "file_cancel": true,
+336:     "settings_cancel": true,
+336:     "color_accept_and_cancel": true
+336:   },
+336:   {
+336:     "depth": 16,
+336:     "format": "webp",
+336:     "bytes": 3312,
+336:     "unicode_path": true,
+336:     "file_cancel": true,
+336:     "settings_cancel": true,
+336:     "color_accept_and_cancel": false
+336:   }
+336: ]
+[HANDLER_OUTPUT] 
+1/3 Test #336: save_file_workflow ...............
+   Passed    6.31 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 344
+
+[HANDLER_OUTPUT] 
+    Start 344: tiff_roundtrip
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+344: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/tiff_roundtrip.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_tests.exe"
+
+344: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+344: Test timeout computed to be: 90
+[HANDLER_OUTPUT] 
+2/3 Test #344: tiff_roundtrip ...................
+   Passed    0.77 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 345
+
+[HANDLER_OUTPUT] 
+    Start 345: tiff_acceptance
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+345: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/tiff_acceptance.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/image_tests.exe"
+
+345: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+345: Test timeout computed to be: 120
+345: {
+345:   "size": [
+345:     257,
+345:     129
+345:   ],
+345:   "cases": [
+345:     {
+345:       "depth": 8,
+345:       "alpha": false,
+345:       "icc": false,
+345:       "compression": 1,
+345:       "predictor": 1,
+345:       "strips": 9,
+345:       "bytes": 99736,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": false,
+345:       "icc": false,
+345:       "compression": 5,
+345:       "predictor": 1,
+345:       "strips": 9,
+345:       "bytes": 97398,
+345:       "lzw_widths": [
+345:         9,
+345:         10,
+345:         11,
+345:         12
+345:       ]
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": false,
+345:       "icc": false,
+345:       "compression": 8,
+345:       "predictor": 1,
+345:       "strips": 9,
+345:       "bytes": 70514,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": false,
+345:       "icc": true,
+345:       "compression": 1,
+345:       "predictor": 1,
+345:       "strips": 9,
+345:       "bytes": 102892,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": false,
+345:       "icc": true,
+345:       "compression": 5,
+345:       "predictor": 1,
+345:       "strips": 9,
+345:       "bytes": 100554,
+345:       "lzw_widths": [
+345:         9,
+345:         10,
+345:         11,
+345:         12
+345:       ]
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": false,
+345:       "icc": true,
+345:       "compression": 8,
+345:       "predictor": 1,
+345:       "strips": 9,
+345:       "bytes": 73670,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": true,
+345:       "icc": false,
+345:       "compression": 1,
+345:       "predictor": 1,
+345:       "strips": 12,
+345:       "bytes": 132926,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": true,
+345:       "icc": false,
+345:       "compression": 5,
+345:       "predictor": 1,
+345:       "strips": 12,
+345:       "bytes": 134246,
+345:       "lzw_widths": [
+345:         9,
+345:         10,
+345:         11,
+345:         12
+345:       ]
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": true,
+345:       "icc": false,
+345:       "compression": 8,
+345:       "predictor": 1,
+345:       "strips": 12,
+345:       "bytes": 104354,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": true,
+345:       "icc": true,
+345:       "compression": 1,
+345:       "predictor": 1,
+345:       "strips": 12,
+345:       "bytes": 136082,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": true,
+345:       "icc": true,
+345:       "compression": 5,
+345:       "predictor": 1,
+345:       "strips": 12,
+345:       "bytes": 137402,
+345:       "lzw_widths": [
+345:         9,
+345:         10,
+345:         11,
+345:         12
+345:       ]
+345:     },
+345:     {
+345:       "depth": 8,
+345:       "alpha": true,
+345:       "icc": true,
+345:       "compression": 8,
+345:       "predictor": 1,
+345:       "strips": 12,
+345:       "bytes": 107510,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": false,
+345:       "icc": false,
+345:       "compression": 1,
+345:       "predictor": 1,
+345:       "strips": 19,
+345:       "bytes": 199274,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": false,
+345:       "icc": false,
+345:       "compression": 5,
+345:       "predictor": 1,
+345:       "strips": 19,
+345:       "bytes": 271146,
+345:       "lzw_widths": [
+345:         9,
+345:         10,
+345:         11,
+345:         12
+345:       ]
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": false,
+345:       "icc": false,
+345:       "compression": 8,
+345:       "predictor": 1,
+345:       "strips": 19,
+345:       "bytes": 199484,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": false,
+345:       "icc": true,
+345:       "compression": 1,
+345:       "predictor": 1,
+345:       "strips": 19,
+345:       "bytes": 202430,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": false,
+345:       "icc": true,
+345:       "compression": 5,
+345:       "predictor": 1,
+345:       "strips": 19,
+345:       "bytes": 274302,
+345:       "lzw_widths": [
+345:         9,
+345:         10,
+345:         11,
+345:         12
+345:       ]
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": false,
+345:       "icc": true,
+345:       "compression": 8,
+345:       "predictor": 1,
+345:       "strips": 19,
+345:       "bytes": 202640,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": true,
+345:       "icc": false,
+345:       "compression": 1,
+345:       "predictor": 1,
+345:       "strips": 26,
+345:       "bytes": 265650,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": true,
+345:       "icc": false,
+345:       "compression": 5,
+345:       "predictor": 1,
+345:       "strips": 26,
+345:       "bytes": 308792,
+345:       "lzw_widths": [
+345:         9,
+345:         10,
+345:         11,
+345:         12
+345:       ]
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": true,
+345:       "icc": false,
+345:       "compression": 8,
+345:       "predictor": 1,
+345:       "strips": 26,
+345:       "bytes": 242796,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": true,
+345:       "icc": true,
+345:       "compression": 1,
+345:       "predictor": 1,
+345:       "strips": 26,
+345:       "bytes": 268806,
+345:       "lzw_widths": []
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": true,
+345:       "icc": true,
+345:       "compression": 5,
+345:       "predictor": 1,
+345:       "strips": 26,
+345:       "bytes": 311948,
+345:       "lzw_widths": [
+345:         9,
+345:         10,
+345:         11,
+345:         12
+345:       ]
+345:     },
+345:     {
+345:       "depth": 16,
+345:       "alpha": true,
+345:       "icc": true,
+345:       "compression": 8,
+345:       "predictor": 1,
+345:       "strips": 26,
+345:       "bytes": 245952,
+345:       "lzw_widths": []
+345:     }
+345:   ]
+345: }
+[HANDLER_OUTPUT] 
+3/3 Test #345: tiff_acceptance ..................
+   Passed    6.10 sec
+[HANDLER_VERBOSE_OUTPUT] 
+
+The following tests passed:
+
+	save_file_workflow
+	tiff_roundtrip
+	tiff_acceptance
+[HANDLER_OUTPUT] 
+
+100% tests passed, 0 tests failed out of 3
+
+
+Total Test time (real) =  13.20 sec

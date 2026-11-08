@@ -1,0 +1,18 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 364: gif_color
+1/4 Test #364: gif_color ........................   Passed    3.53 sec
+    Start 365: indexed_transparency
+2/4 Test #365: indexed_transparency .............   Passed    1.10 sec
+    Start 369: release_test_inventory
+3/4 Test #369: release_test_inventory ...........   Passed    0.03 sec
+    Start 370: test_inventory_selftest
+4/4 Test #370: test_inventory_selftest ..........   Passed    0.27 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   4.95 sec

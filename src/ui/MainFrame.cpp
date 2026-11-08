@@ -1,7 +1,7 @@
 #include "UiFont.h"
 #include "LicenseDialog.h"
 #include "ScreenColor.h"
-#include "ScreenImage.h"
+#include "JpegDialog.h"
 #include "BatchExportDialog.h"
 #include "CommandCompatibility.h"
 #include "GeometryDialog.h"
@@ -21,6 +21,8 @@
 #include "SaveDefaultsDialog.h"
 #include "RecentFilesDialog.h"
 #include "DisplayCorrectionDialog.h"
+#include "IndexedSaveDialog.h"
+#include "ToneDialog.h"
 #include "core/Histogram.h"
 #include <windowsx.h>
 #include <commdlg.h>
@@ -35,11 +37,7 @@
 #include <numbers>
 
 namespace aldibas {
-#ifdef ALDIBAS_TEST_JPEG_PREVIEW_WAIT
-void testJpegPreviewWait();
-#endif
 namespace {
-constexpr UINT TonePreviewMessage = WM_APP + 1;
 constexpr UINT_PTR SprayTimer=2;
 enum Command : WORD { NoTool=800, ViewportCopy=119, ImageInfo=173, FullScreen=178, ToolbarToggle=180, StatusToggle=181, ZoomTool=801, ZoomQuick=177, Zoom6=145, Zoom13=146, Zoom25=147, Zoom50=148, Zoom75=149, Zoom100=150, Zoom133=151, Zoom150=152, Zoom200=153, Zoom300=154, Zoom400=155, Zoom800=156, Zoom1600=157, MaskOverlay=168, MaskImage=169, SelectionBoundary=171, PixelGrid=172, GridToggle=924, GridOptions=925, SimilarSelect=906, SelectionReplace=910, SelectionAdd=911, SelectionSubtract=912, SelectionIntersect=913, SelectionInvert=914, NumericSelection=905, RectSelect=902, EllipseSelect=903, PolygonSelect=904, New=102, Duplicate=199, ClearHistory=138, HistorySettings=185, CustomCurve=127, Gamma=124, Hue=125, Saturation=126, Open=103, Close=104, Save=105, SaveOptions=106, SaveAs=107, Exit=115, Undo=116, Redo=117,
                       Brightness=123, FlipH=130, FlipV=131, Resize=132, Right90=134, HalfTurn=135, Left90=136, Paste=110, Copy=111, CopyAll=118, Switch=900, Crop=120, Clear=122, Fit=141, ZoomIn=142, ZoomOut=143, Eyedropper=806, PaintColorSettings=915, SwapPaintColors=916, ResetPaintColors=917, Pen=805,LinePen=918,Fill=919,BrushOptions=920,Spray=921,UndoPen=922,ThreePointCrop=923,Composite=803,FilterSharpen=402,FilterGaussian=403,FilterAverage=404,FilterMedian=405,FilterNoise=406,FilterInvert=407,FilterMosaic=409,FilterSobel=410,FilterCustom=411,FilterBlur=414,FilterMotion=415,FilterSg=416,FilterSgDetail=417,FilterHampel=418,PixelInfo=175,ImageHistogramWindow=174,ChannelNormal=158,ChannelR=159,ChannelG=160,ChannelB=161,ChannelH=162,ChannelL=163,ChannelS=164,ChannelY=165,ChannelCb=166,ChannelCr=167 };
@@ -296,44 +294,6 @@ INT_PTR CALLBACK historyDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
     }
     return FALSE;
 }
-struct IndexedDialogState { IndexedOptions* options; bool gif; };
-INT_PTR CALLBACK indexedDialog(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
-    if (msg==WM_INITDIALOG) {
-        SetWindowLongPtrW(dlg,DWLP_USER,l);
-        auto& state=*reinterpret_cast<IndexedDialogState*>(l);
-        auto& options=*state.options;
-        if (state.gif) { ShowWindow(GetDlgItem(dlg,105),SW_HIDE); ShowWindow(GetDlgItem(dlg,102),SW_HIDE); }
-        auto format=GetDlgItem(dlg,102);
-        SendMessageW(format,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(L"フルカラー（PNG）"));
-        SendMessageW(format,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(L"256色パレット"));
-        SendMessageW(format,CB_SETCURSEL,options.png8?1:0,0);
-        auto dither=GetDlgItem(dlg,103);
-        for (auto label:{L"なし",L"規則的",L"誤差拡散"})
-            SendMessageW(dither,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(label));
-        SendMessageW(dither,CB_SETCURSEL,options.dither,0);
-        CheckDlgButton(dlg,101,options.interlaced?BST_CHECKED:BST_UNCHECKED);
-        CheckDlgButton(dlg,104,options.transparency?BST_CHECKED:BST_UNCHECKED);
-        return TRUE;
-    }
-    if (msg==WM_COMMAND && LOWORD(w)==IDOK) {
-        auto format=static_cast<int>(SendMessageW(GetDlgItem(dlg,102),CB_GETCURSEL,0,0));
-        auto dither=static_cast<int>(SendMessageW(GetDlgItem(dlg,103),CB_GETCURSEL,0,0));
-        if (format<0 || format>1 || dither<0 || dither>2) {
-            MessageBoxW(dlg,L"保存形式またはディザリングを選択してください。",L"Aldibas",MB_ICONINFORMATION);
-            return TRUE;
-        }
-        auto& state=*reinterpret_cast<IndexedDialogState*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        auto& options=*state.options;
-        options.png8=format==1;
-        options.dither=dither;
-        options.interlaced=IsDlgButtonChecked(dlg,101)==BST_CHECKED;
-        options.transparency=IsDlgButtonChecked(dlg,104)==BST_CHECKED;
-        EndDialog(dlg,IDOK);
-        return TRUE;
-    }
-    if (msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)) { EndDialog(dlg,IDCANCEL); return TRUE; }
-    return FALSE;
-}
 INT_PTR CALLBACK webpDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
     if (msg==WM_INITDIALOG) {
         SetWindowLongPtrW(dlg,DWLP_USER,l);
@@ -414,219 +374,6 @@ INT_PTR CALLBACK webpSaveProgress(HWND dlg,UINT msg,WPARAM w,LPARAM l){
     return FALSE;
 }
 
-struct JpegPreviewResult {
-    PngImage image;
-    std::uintmax_t bytes;
-    unsigned generation;
-    std::unique_ptr<OwnedTemporaryFile> output;
-};
-struct JpegDialogState {
-    const PngImage& image;
-    WicImageIO& io;
-    JpegOptions options;
-    DisplayCorrection correction;
-    COLORREF customColors[16]{};
-    std::filesystem::path temporary;
-    std::unique_ptr<OwnedTemporaryFile> output;
-    std::future<JpegPreviewResult> job;
-    std::stop_source stop;
-    std::optional<PngImage> decoded;
-    unsigned generation{}, ready{};
-    bool pending{}, zoom{}, initializing{true}, closing{};
-    POINT pan{}, drag{};
-    bool previewOnly{};
-    uint64_t sourceId{};
-    std::uintmax_t bytes{};
-    ~JpegDialogState() {
-        stop.request_stop();
-        if (job.valid()) job.wait();
-    }
-};
-
-void requestJpegPreview(HWND dlg,JpegDialogState& state) {
-    state.stop.request_stop();
-    ++state.generation;
-    state.pending=true;
-    state.decoded.reset();
-    EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
-    SetDlgItemTextW(dlg,107,L"圧縮結果を計算中…");
-    InvalidateRect(GetDlgItem(dlg,105),nullptr,FALSE);
-    SetTimer(dlg,1,80,nullptr);
-}
-
-LRESULT CALLBACK jpegPreviewProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR,DWORD_PTR data) {
-    auto& state=*reinterpret_cast<JpegDialogState*>(data);
-    if (msg==WM_LBUTTONDOWN && state.zoom) { state.drag={GET_X_LPARAM(l),GET_Y_LPARAM(l)}; SetCapture(hwnd); }
-    if (msg==WM_MOUSEMOVE && GetCapture()==hwnd) {
-        POINT point{GET_X_LPARAM(l),GET_Y_LPARAM(l)};
-        state.pan.x+=point.x-state.drag.x; state.pan.y+=point.y-state.drag.y; state.drag=point;
-        InvalidateRect(hwnd,nullptr,FALSE);
-    }
-    if (msg==WM_LBUTTONUP && GetCapture()==hwnd) ReleaseCapture();
-    if (msg==WM_NCDESTROY) RemoveWindowSubclass(hwnd,jpegPreviewProc,1);
-    return DefSubclassProc(hwnd,msg,w,l);
-}
-
-INT_PTR CALLBACK jpegDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
-    if (msg==WM_INITDIALOG) {
-        SetWindowLongPtrW(dlg,DWLP_USER,l);
-        auto& state=*reinterpret_cast<JpegDialogState*>(l);
-        SetScrollRange(GetDlgItem(dlg,106),SB_CTL,1,100,TRUE);
-        SetScrollPos(GetDlgItem(dlg,106),SB_CTL,state.options.quality,TRUE);
-        SetDlgItemInt(dlg,101,state.options.quality,FALSE);
-        for (auto label : {L"4:4:4",L"4:2:2",L"4:2:0"})
-            SendDlgItemMessageW(dlg,102,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(label));
-        SendDlgItemMessageW(dlg,102,CB_SETCURSEL,state.options.sampling,0);
-        CheckDlgButton(dlg,103,state.options.progressive ? BST_CHECKED : BST_UNCHECKED);
-        SetWindowSubclass(GetDlgItem(dlg,105),jpegPreviewProc,1,reinterpret_cast<DWORD_PTR>(&state));
-        if(state.previewOnly){SetWindowTextW(dlg,std::format(L"代表タブ [{}] のJPEGプレビュー・共通設定",state.sourceId).c_str());SetDlgItemTextW(dlg,IDOK,L"設定を採用");}
-        state.initializing=false;
-        requestJpegPreview(dlg,state);
-        return TRUE;
-    }
-    auto* state=reinterpret_cast<JpegDialogState*>(GetWindowLongPtrW(dlg,DWLP_USER));
-    if (!state) return FALSE;
-    if (state->initializing) return FALSE;
-    if(state->closing){
-        if(msg==WM_TIMER && w==1 && (!state->job.valid() || state->job.wait_for(std::chrono::seconds(0))==std::future_status::ready)){
-            if(state->job.valid()){try{state->job.get();}catch(...){}}
-            KillTimer(dlg,1);EndDialog(dlg,IDCANCEL);
-        }
-        if(msg==WM_CLOSE || msg==WM_COMMAND || (msg==WM_TIMER && w==1))return TRUE;
-        return FALSE;
-    }
-    screenColorMessage(state->io,dlg,msg,w);
-    if (msg==WM_TIMER && w==1) {
-        try {
-            if (state->job.valid() && state->job.wait_for(std::chrono::seconds(0))==std::future_status::ready) {
-                try {
-                auto result=state->job.get();
-                if (result.generation==state->generation && !state->pending) {
-                    state->decoded.emplace(std::move(result.image));
-                    state->ready=result.generation;state->bytes=result.bytes;
-                    state->output=std::move(result.output);
-                    state->temporary=state->output->path();
-                    auto label=std::format(L"{} bytes ({:.2f} KiB)",result.bytes,result.bytes/1024.0);
-                    SetDlgItemTextW(dlg,107,label.c_str());
-                    EnableWindow(GetDlgItem(dlg,IDOK),TRUE);
-                    InvalidateRect(GetDlgItem(dlg,105),nullptr,FALSE);
-                }
-                } catch (const OperationCancelled&) {}
-            }
-            if (!state->job.valid() && state->pending) {
-                state->pending=false;
-                auto options=state->options;
-                auto folder=std::filesystem::absolute(state->temporary).parent_path();
-                auto image=&state->image;
-                unsigned generation=state->generation;
-                state->stop=std::stop_source{};auto stop=state->stop.get_token();
-                state->job=std::async(std::launch::async,[options,folder,image,generation,stop] {
-                    check(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED),"プレビューを初期化できません。");
-                    struct ComGuard { ~ComGuard(){ CoUninitialize(); } } guard;
-                    GUID id{};check(CoCreateGuid(&id),"プレビュー名を作成できません。");
-                    wchar_t name[40]{};StringFromGUID2(id,name,40);
-                    auto output=std::make_unique<OwnedTemporaryFile>(folder/(std::wstring(name)+L".jpg"),true);
-                    encodeJpegHandle(output->handle(),*image,options,stop);
-                    checkCancellation(stop);
-                    if(!FlushFileBuffers(output->handle()))check(HRESULT_FROM_WIN32(GetLastError()),"プレビューを確定できません。");
-                    WicImageIO io;
-#ifdef ALDIBAS_TEST_JPEG_PREVIEW_WAIT
-                    testJpegPreviewWait();
-#endif
-                    auto decoded=io.loadJpegHandle(output->handle());
-                    checkCancellation(stop);
-                    LARGE_INTEGER size{};if(!GetFileSizeEx(output->handle(),&size))check(HRESULT_FROM_WIN32(GetLastError()),"プレビューのサイズを取得できません。");
-                    return JpegPreviewResult{std::move(decoded),static_cast<std::uintmax_t>(size.QuadPart),generation,std::move(output)};
-                });
-            }
-        } catch (const std::exception& ex) {
-            SetDlgItemTextW(dlg,107,message(ex).c_str());
-            EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
-        }
-        return TRUE;
-    }
-    if (msg==WM_DRAWITEM && w==105) {
-        auto& item=*reinterpret_cast<DRAWITEMSTRUCT*>(l);
-        FillRect(item.hDC,&item.rcItem,GetSysColorBrush(COLOR_3DFACE));
-        if (!state->decoded) return TRUE;
-        try {
-            const auto& image=*state->decoded;
-            const auto& src=image.buffer;
-            int width=item.rcItem.right,height=item.rcItem.bottom;
-            double scale=state->zoom ? 1.0 : std::min(double(width)/src.width,double(height)/src.height);
-            int dw=std::max(1,int(src.width*scale)),dh=std::max(1,int(src.height*scale));
-            int dx=(width-dw)/2,dy=(height-dh)/2;
-            if (state->zoom) {
-                dx=std::clamp(dx+int(state->pan.x),std::min(0,width-dw),std::max(0,width-dw));
-                dy=std::clamp(dy+int(state->pan.y),std::min(0,height-dh),std::max(0,height-dh));
-            }
-            drawScreenImage(state->io,image,item.hwndItem,item.hDC,{dx,dy,dx+dw,dy+dh},item.rcItem,state->correction);
-        } catch (const std::exception& ex) { SetDlgItemTextW(dlg,107,message(ex).c_str()); }
-        return TRUE;
-    }
-    if (msg==WM_HSCROLL && reinterpret_cast<HWND>(l)==GetDlgItem(dlg,106)) {
-        int pos=GetScrollPos(GetDlgItem(dlg,106),SB_CTL);
-        switch (LOWORD(w)) {
-        case SB_LINELEFT: --pos; break; case SB_LINERIGHT: ++pos; break;
-        case SB_PAGELEFT: pos-=10; break; case SB_PAGERIGHT: pos+=10; break;
-        case SB_LEFT: pos=1; break; case SB_RIGHT: pos=100; break;
-        case SB_THUMBTRACK: case SB_THUMBPOSITION: pos=HIWORD(w); break;
-        default: return TRUE;
-        }
-        SetDlgItemInt(dlg,101,std::clamp(pos,1,100),FALSE);
-        return TRUE;
-    }
-    if (msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)) {
-        state->stop.request_stop();state->pending=false;state->closing=true;
-        for(int id:{101,102,103,104,105,106,108,IDOK,IDCANCEL})EnableWindow(GetDlgItem(dlg,id),FALSE);
-        SetDlgItemTextW(dlg,107,L"中止中… 処理の終了を待っています");
-        if(!state->job.valid() || state->job.wait_for(std::chrono::seconds(0))==std::future_status::ready){
-            if(state->job.valid()){try{state->job.get();}catch(...){}}
-            KillTimer(dlg,1);EndDialog(dlg,IDCANCEL);
-        }else if(!SetTimer(dlg,1,20,nullptr))EndDialog(dlg,IDCANCEL);
-        return TRUE;
-    }
-    if (msg!=WM_COMMAND) return FALSE;
-    if (LOWORD(w)==108) {
-        state->zoom=IsDlgButtonChecked(dlg,108)==BST_CHECKED; state->pan={};
-        InvalidateRect(GetDlgItem(dlg,105),nullptr,FALSE); return TRUE;
-    }
-    if (LOWORD(w)==IDOK) {
-        if (IsWindowEnabled(GetDlgItem(dlg,IDOK)) && state->ready==state->generation) EndDialog(dlg,IDOK);
-        return TRUE;
-    }
-    if (LOWORD(w)==104) {
-        auto& bg=state->options.background;
-        CHOOSECOLORW cc{sizeof(cc)};
-        cc.hwndOwner=dlg; cc.rgbResult=RGB(bg[0],bg[1],bg[2]); cc.lpCustColors=state->customColors;
-        cc.Flags=CC_RGBINIT|CC_FULLOPEN;
-        if (ChooseColorW(&cc)) {
-            bg={GetRValue(cc.rgbResult),GetGValue(cc.rgbResult),GetBValue(cc.rgbResult)};
-            requestJpegPreview(dlg,*state);
-        }
-        return TRUE;
-    }
-    if ((LOWORD(w)==101 && HIWORD(w)==EN_CHANGE) ||
-        (LOWORD(w)==102 && HIWORD(w)==CBN_SELCHANGE) || LOWORD(w)==103) {
-        BOOL valid{};
-        UINT quality=GetDlgItemInt(dlg,101,&valid,FALSE);
-        if (!valid || quality<1 || quality>100) {
-            state->stop.request_stop();
-            ++state->generation; state->pending=false; state->decoded.reset();
-            EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
-            SetDlgItemTextW(dlg,107,L"品質は1〜100で入力してください。");
-            InvalidateRect(GetDlgItem(dlg,105),nullptr,FALSE);
-            return TRUE;
-        }
-        state->options.quality=int(quality);
-        state->options.sampling=std::max(0,int(SendDlgItemMessageW(dlg,102,CB_GETCURSEL,0,0)));
-        state->options.progressive=IsDlgButtonChecked(dlg,103)==BST_CHECKED;
-        SetScrollPos(GetDlgItem(dlg,106),SB_CTL,int(quality),TRUE);
-        requestJpegPreview(dlg,*state);
-        return TRUE;
-    }
-    return FALSE;
-}
 
 bool hasTransparency(const PngImage& image) {
     if (!image.hasAlpha) return false;
@@ -764,278 +511,6 @@ INT_PTR CALLBACK curveDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
     return TRUE;
 }
 
-struct ToneResult {Histogram histogram; std::optional<PngImage> patch;};
-struct ToneSettings {
-    int brightness{}, contrast{}, gamma{100};
-    const ImageBuffer& source;
-    const PngImage& sourceImage;
-    SelectionMask mask;
-    int hue{}, saturation{}, focus{101};
-    std::shared_ptr<const Histogram> histogram;
-    Counts current;
-    bool histogramReady{};
-    int hovered{-1};
-    bool selected;
-    Rect region;
-    HWND owner{};
-    bool accepting{},valid{true};
-    size_t budget;
-    std::optional<PngImage> patch;
-    BackgroundJob<ToneResult> job;
-    ToneSettings(const PngImage& image, Rect targetRegion, bool hasSelection,size_t limit,const SelectionMask& selection = {})
-        : source(image.buffer),sourceImage(image), mask(selection), current(size_t(1)<<image.buffer.depth), selected(hasSelection), region(targetRegion),budget(limit) {}
-};
-
-void updateHistogram(HWND dlg, ToneSettings& tone) {
-    if(!tone.histogramReady) {
-        SetDlgItemTextW(dlg,110,L"ヒストグラムを計算中…");
-        SetDlgItemTextW(dlg,109,L"値: —    ピクセル数: —    以下: —    以上: —");
-        InvalidateRect(GetDlgItem(dlg,107),nullptr,FALSE);
-        return;
-    }
-    const int channel = static_cast<int>(SendDlgItemMessageW(dlg,106,CB_GETCURSEL,0,0));
-    tone.current = tone.histogram->channel(channel);
-    const auto stats = statistics(tone.current);
-    auto summary = std::format(L"平均: {:.1f}   標準偏差: {:.1f}   中央値: {}   最頻値: {}",
-                               stats.mean, stats.deviation, stats.median, stats.mode);
-    SetDlgItemTextW(dlg,110,summary.c_str());
-    if (tone.hovered >= 0 && tone.hovered < static_cast<int>(tone.current.size())) {
-        std::uint64_t below = 0, above = 0;
-        for (int i = 0; i <= tone.hovered; ++i) below += tone.current[i];
-        for (size_t i = tone.hovered; i < tone.current.size(); ++i) above += tone.current[i];
-        auto label = std::format(L"値: {}    ピクセル数: {}    以下: {}    以上: {}",
-                                 tone.hovered, tone.current[tone.hovered], below, above);
-        SetDlgItemTextW(dlg,109,label.c_str());
-    } else {
-        SetDlgItemTextW(dlg,109,L"値: —    ピクセル数: —    以下: —    以上: —");
-    }
-    InvalidateRect(GetDlgItem(dlg,107),nullptr,FALSE);
-}
-
-LRESULT CALLBACK histogramProc(HWND hwnd, UINT msg, WPARAM w, LPARAM l, UINT_PTR, DWORD_PTR data) {
-    auto& tone = *reinterpret_cast<ToneSettings*>(data);
-    if (msg == WM_MOUSEMOVE) {
-        RECT rect{};
-        GetClientRect(hwnd,&rect);
-        const int width = rect.right-rect.left;
-        if (width > 0) {
-            tone.hovered = std::clamp(int((int64_t(GET_X_LPARAM(l)) * tone.current.size()) / width),
-                                      0, static_cast<int>(tone.current.size())-1);
-            updateHistogram(GetParent(hwnd),tone);
-        }
-        TRACKMOUSEEVENT tracking{sizeof(tracking),TME_LEAVE,hwnd,0};
-        TrackMouseEvent(&tracking);
-    } else if (msg == WM_MOUSELEAVE) {
-        tone.hovered = -1;
-        updateHistogram(GetParent(hwnd),tone);
-    } else if (msg == WM_NCDESTROY) {
-        RemoveWindowSubclass(hwnd,histogramProc,1);
-    }
-    return DefSubclassProc(hwnd,msg,w,l);
-}
-
-void drawHistogram(const DRAWITEMSTRUCT& item, const ToneSettings& tone) {
-    RECT rect = item.rcItem;
-    FillRect(item.hDC,&rect,static_cast<HBRUSH>(GetStockObject(WHITE_BRUSH)));
-    const int width = rect.right-rect.left, height = rect.bottom-rect.top;
-    if (width <= 0 || height <= 0) return;
-    if(!tone.histogramReady) return;
-    std::vector<std::uint64_t> bars(width);
-    for (size_t i = 0; i < tone.current.size(); ++i)
-        bars[i * width / tone.current.size()] += tone.current[i];
-    const auto maximum = *std::max_element(bars.begin(),bars.end());
-    if (!maximum) return;
-    const int channel = static_cast<int>(SendDlgItemMessageW(item.hwndItem ? GetParent(item.hwndItem) : nullptr,106,CB_GETCURSEL,0,0));
-    const COLORREF colors[]{RGB(80,80,80),RGB(190,45,45),RGB(30,145,60),RGB(40,90,190)};
-    HPEN pen = CreatePen(PS_SOLID,1,colors[std::clamp(channel,0,3)]);
-    if (!pen) return;
-    auto previous = SelectObject(item.hDC,pen);
-    for (int x=0; x<width; ++x) {
-        int bar = bars[x] ? std::max(1,static_cast<int>(double(bars[x]) / maximum * (height-1))) : 0;
-        MoveToEx(item.hDC,rect.left+x,rect.bottom-1,nullptr);
-        LineTo(item.hDC,rect.left+x,rect.bottom-1-bar);
-    }
-    SelectObject(item.hDC,previous);
-    DeleteObject(pen);
-}
-void resetToneFields(HWND dlg) {
-    for (int field : {103,104,115,116}) SetDlgItemInt(dlg,field,0,TRUE);
-    SetDlgItemTextW(dlg,112,L"1.00");
-}
-
-INT_PTR toneDialogImpl(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
-    if (msg == WM_INITDIALOG) {
-        SetWindowLongPtrW(dlg,DWLP_USER,l);
-        auto& tone = *reinterpret_cast<ToneSettings*>(l);
-        tone.owner=GetParent(dlg);
-        SetDlgItemTextW(dlg,105,tone.selected ? (!tone.mask.polygon.empty() ? L"対象: 多角形選択" : tone.mask.ellipse ? L"対象: 楕円選択" : L"対象: 選択範囲") : L"対象: 画像全体");
-        for (const wchar_t* name : {L"RGB合計",L"R（赤）",L"G（緑）",L"B（青）"})
-            SendDlgItemMessageW(dlg,106,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(name));
-        SendDlgItemMessageW(dlg,106,CB_SETCURSEL,0,0);
-        SetDlgItemInt(dlg,108,(1u << tone.source.depth)-1,FALSE);
-        SetWindowSubclass(GetDlgItem(dlg,107),histogramProc,1,reinterpret_cast<DWORD_PTR>(&tone));
-        for (int id : {101,102}) {
-            SetScrollRange(GetDlgItem(dlg,id),SB_CTL,-100,100,FALSE);
-            SetScrollPos(GetDlgItem(dlg,id),SB_CTL,0,TRUE);
-        }
-        SetScrollRange(GetDlgItem(dlg,111),SB_CTL,10,400,FALSE);
-        SetScrollPos(GetDlgItem(dlg,111),SB_CTL,100,TRUE);
-        SetScrollRange(GetDlgItem(dlg,113),SB_CTL,-180,180,TRUE);
-        SetScrollRange(GetDlgItem(dlg,114),SB_CTL,-100,100,TRUE);
-        resetToneFields(dlg);
-        updateHistogram(dlg,tone);
-        SetTimer(dlg,1,25,nullptr);
-        SetFocus(GetDlgItem(dlg,tone.focus));
-        return FALSE;
-    }
-    if (msg == WM_COMMAND && LOWORD(w)==117 && HIWORD(w)==BN_CLICKED) {
-        resetToneFields(dlg);
-        return TRUE;
-    }
-    if (msg == WM_DRAWITEM && w == 107) {
-        drawHistogram(*reinterpret_cast<DRAWITEMSTRUCT*>(l),*reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER)));
-        return TRUE;
-    }
-    if (msg == WM_COMMAND && LOWORD(w)==106 && HIWORD(w)==CBN_SELCHANGE) {
-        updateHistogram(dlg,*reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER)));
-        return TRUE;
-    }
-    if (msg == WM_COMMAND && HIWORD(w)==EN_CHANGE) {
-        auto& tone=*reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        SendMessageW(tone.owner,TonePreviewMessage,0,0);
-        tone.patch.reset(); tone.accepting=false;
-        tone.job.cancel(); tone.histogramReady=false; updateHistogram(dlg,tone);
-        KillTimer(dlg,1);
-        bool valid=true;
-        for (int field : {103,104,112,115,116}) {
-            wchar_t text[16]{};
-            GetDlgItemTextW(dlg,field,text,16);
-            wchar_t* end{};
-            long value{};
-            if (field == 112) {
-                // Gamma is displayed in units of 1.00 and stored in hundredths.
-                double gamma=wcstod(text,&end);
-                const wchar_t* point=wcschr(text,L'.');
-                if (wcsspn(text,L"0123456789.") != wcslen(text) ||
-                    (point && wcslen(point+1)>2) || !(gamma>=0.10 && gamma<=4.00)) {
-                    valid=false;
-                    continue;
-                }
-                value=std::lround(gamma*100);
-            } else value=wcstol(text,&end,10);
-            int limit=field==115 ? 180 : field==112 ? 400 : 100;
-            if (GetWindowTextLengthW(GetDlgItem(dlg,field))>=16 || end==text || *end || value < -limit || value > limit) {
-                valid=false;
-                continue;
-            }
-            SetScrollPos(GetDlgItem(dlg,field==112 ? 111 : field-2),SB_CTL,int(value),TRUE);
-            if (field==115) tone.hue=int(value);
-            if (field==116) tone.saturation=int(value);
-        }
-        EnableWindow(GetDlgItem(dlg,IDOK),valid);
-        tone.valid=valid;
-        if (valid) SetTimer(dlg,1,25,nullptr);
-        return TRUE;
-    }
-    if (msg == WM_TIMER && w==1) {
-        KillTimer(dlg,1);
-        auto& tone=*reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        tone.brightness=GetScrollPos(GetDlgItem(dlg,101),SB_CTL);
-        tone.contrast=GetScrollPos(GetDlgItem(dlg,102),SB_CTL);
-        tone.gamma=GetScrollPos(GetDlgItem(dlg,111),SB_CTL);
-        if(!tone.valid) return TRUE;
-        const bool changes=tone.brightness || tone.contrast || tone.gamma!=100 || tone.hue || tone.saturation;
-        if(changes && size_t(tone.region.width())*tone.source.pixelBytes()>tone.budget/size_t(tone.region.height()))
-            throw std::length_error("補正結果がUndo履歴のメモリ上限を超えます。");
-        tone.histogramReady=false;
-        tone.job.request([&image=tone.sourceImage,region=tone.region,mask=tone.mask,cached=tone.histogram,changes,
-                          b=tone.brightness,c=tone.contrast,g=tone.gamma,h=tone.hue,s=tone.saturation](std::stop_token stop) {
-            checkCancellation(stop);
-            const auto& source=image.buffer;
-            Histogram result=cached?*cached:Histogram(source,region,mask,stop);
-            auto curve=toneCurve(source.depth,b,c,g);
-            if(h || s) result.updateColor(source,region,curve,h,s,mask,stop);
-            else result.update(b,c,g);
-            std::optional<PngImage> patch;
-            if(changes) patch.emplace(toneTile(image,region,curve,h,s,mask,stop));
-            checkCancellation(stop);
-            return ToneResult{std::move(result),std::move(patch)};
-        });
-        SetTimer(dlg,2,15,nullptr);
-        updateHistogram(dlg,tone);
-        return TRUE;
-    }
-    if(msg==WM_TIMER && w==2) {
-        auto& tone=*reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        if(auto result=tone.job.poll()) {
-            tone.histogram=std::make_shared<Histogram>(std::move(result->histogram));
-            tone.patch=std::move(result->patch);
-            tone.histogramReady=true;
-            SendMessageW(tone.owner,TonePreviewMessage,1,reinterpret_cast<LPARAM>(&tone));
-            updateHistogram(dlg,tone);
-            if(tone.accepting) {EndDialog(dlg,IDOK); return TRUE;}
-        }
-        if(!tone.job.busy()) KillTimer(dlg,2);
-        return TRUE;
-    }
-    if (msg == WM_HSCROLL && l) {
-        auto bar = reinterpret_cast<HWND>(l);
-        int pos = GetScrollPos(bar,SB_CTL);
-        int minimum{}, maximum{};
-        GetScrollRange(bar,SB_CTL,&minimum,&maximum);
-        switch (LOWORD(w)) {
-        case SB_LINELEFT: --pos; break;
-        case SB_LINERIGHT: ++pos; break;
-        case SB_PAGELEFT: pos-=10; break;
-        case SB_PAGERIGHT: pos+=10; break;
-        case SB_LEFT: pos=minimum; break;
-        case SB_RIGHT: pos=maximum; break;
-        case SB_THUMBTRACK: case SB_THUMBPOSITION: pos=static_cast<short>(HIWORD(w)); break;
-        default: return TRUE;
-        }
-        const int control=GetDlgCtrlID(bar);
-        pos=std::clamp(pos,minimum,maximum);
-        SetScrollPos(bar,SB_CTL,pos,TRUE);
-        auto& tone = *reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        const int id=control;
-        if (id==111) {
-            tone.gamma=pos;
-            SetDlgItemTextW(dlg,112,std::format(L"{:.2f}",pos/100.0).c_str());
-        } else {
-            SetDlgItemInt(dlg,id+2,pos,TRUE);
-        }
-        SetTimer(dlg,1,25,nullptr);
-        return TRUE;
-    }
-    if (msg == WM_COMMAND && LOWORD(w)==IDOK) {
-        auto& tone = *reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        if (!IsWindowEnabled(GetDlgItem(dlg,IDOK))) return TRUE;
-        tone.brightness=GetScrollPos(GetDlgItem(dlg,101),SB_CTL);
-        tone.contrast=GetScrollPos(GetDlgItem(dlg,102),SB_CTL);
-        tone.gamma=GetScrollPos(GetDlgItem(dlg,111),SB_CTL);
-        if(tone.histogramReady) EndDialog(dlg,IDOK);
-        else {SendMessageW(dlg,WM_TIMER,1,0); tone.accepting=true; SetDlgItemTextW(dlg,110,L"適用結果を計算中… キャンセルできます。");}
-        return TRUE;
-    }
-    if (msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)) {
-        auto* tone=reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        if (tone) SendMessageW(tone->owner,TonePreviewMessage,0,0);
-        EndDialog(dlg,IDCANCEL);
-        return TRUE;
-    }
-    return FALSE;
-}
-INT_PTR CALLBACK toneDialog(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
-    try {return toneDialogImpl(dlg,msg,w,l);}
-    catch(const std::exception&) {
-        auto* tone=reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        if(tone) {tone->job.cancel(); tone->histogramReady=false;}
-        KillTimer(dlg,1); KillTimer(dlg,2);
-        SetDlgItemTextW(dlg,110,L"ヒストグラムを計算できません。設定を変更するかキャンセルしてください。");
-        EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
-        return TRUE;
-    }
-}
 int scaled(HWND hwnd, int value) { return MulDiv(value, GetDpiForWindow(hwnd), 96); }
 void drawTextPanel(HDC dc, RECT area, const wchar_t* text) {
     SetDCBrushColor(dc, RGB(48,52,58));
@@ -1051,7 +526,7 @@ void drawTextPanel(HDC dc, RECT area, const wchar_t* text) {
 int MainFrame::run(HINSTANCE instance, int show, const wchar_t* initialPath) {
     std::wstring settingsWarning;
     if(!settingsPath_.empty()) {
-        try {settings_=loadAppSettings(settingsPath_);}
+        try {settings_=loadAppSettings(settingsPath_);persistedSettings_=settings_;}
         catch(const std::exception& ex){settingsWritable_=false;settingsWarning=message(ex)+L"\n既定値で起動します。この起動中は設定ファイルを上書きしません。\n"+settingsPath_.wstring();}
     }
     UiFontScope fontScope(settings_.font);activeFontPoints_=settings_.font.points-9;
@@ -1389,16 +864,13 @@ bool MainFrame::save(bool as, bool detailed) {
     }
     auto indexed=document_->indexedOptions;
     if (detailed && _wcsicmp(path.extension().c_str(),L".png")==0) {
-        IndexedDialogState state{&indexed,false};
-        auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(106),window_,
-                                   indexedDialog,reinterpret_cast<LPARAM>(&state));
+        auto result=showIndexedSaveDialog(window_,indexed,false,&document_->image(),&io_,displayCorrection_);
         if (result==-1) throw std::runtime_error("PNG保存設定を開けません。");
         if (result!=IDOK) return false;
     }
     if (detailed && gifOutput) {
         indexed.png8=true;
-        IndexedDialogState state{&indexed,true};
-        auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(106),window_,indexedDialog,reinterpret_cast<LPARAM>(&state));
+        auto result=showIndexedSaveDialog(window_,indexed,true,&document_->image(),&io_,displayCorrection_);
         if (result==-1) throw std::runtime_error("GIF保存設定を開けません。");
         if (result!=IDOK) return false;
         indexed.png8=false;
@@ -1412,19 +884,10 @@ bool MainFrame::save(bool as, bool detailed) {
     }
     auto options=document_->jpegOptions;
     if (isJpegPath(path) && (detailed || hasTransparency(document_->image()))) {
-        JpegDialogState state{document_->image(),io_,options,displayCorrection_};
-        GUID id{};
-        check(CoCreateGuid(&id),"プレビュー名を作成できません。");
-        wchar_t name[40]{};
-        StringFromGUID2(id,name,40);
-        state.temporary=path.parent_path()/(std::wstring(name)+L".jpg");
-        auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(206),window_,jpegDialog,
-                                   reinterpret_cast<LPARAM>(&state));
-        if (result<0) throw std::runtime_error("JPEG保存プレビューを表示できません。");
-        if (result!=IDOK) return false;
-        options=state.options;
-        if(!state.output || state.ready!=state.generation)throw std::logic_error("最新のプレビューがありません。");
-        state.output->publish(std::filesystem::absolute(path),FilePublishPolicy::ReplaceExisting);
+        auto result=showJpegDialog(window_,document_->image(),io_,options,displayCorrection_,path);
+        if(!result)return false;
+        options=result->options;
+        result->output->publish(std::filesystem::absolute(path),FilePublishPolicy::ReplaceExisting);
         document_->jpegOptions=options;
         document_->markSaved(std::move(path));
         notifySaved(peers);
@@ -1490,10 +953,12 @@ AppSettings MainFrame::sessionSettings() const {
     result.colors=paintColors_;result.brush=brush_;result.fillTolerance=fillTolerance_;
     result.toolbar=toolbarVisible_;result.status=statusVisible_;return result;
 }
-void MainFrame::writeSettings(const AppSettings& settings) {
+void MainFrame::writeSettings(const AppSettings& settings,const RecentChange& recent,std::span<const std::string> explicitFields) {
     if(settingsPath_.empty())return;
     if(!settingsWritable_)throw std::runtime_error("読み込めなかった設定ファイルを保護しているため、設定を保存できません。");
-    saveAppSettings(settingsPath_,settings);
+    auto result=updateAppSettings(settingsPath_,persistedSettings_,settings,recent,explicitFields);
+    persistedSettings_=std::move(result.settings);
+    settings_=persistedSettings_;
 }
 void MainFrame::setDisplayCorrection(const DisplayCorrection& settings){
     validateDisplayCorrection(settings);displayCorrection_=settings;canvas_.setDisplayCorrection(settings);
@@ -1513,7 +978,7 @@ void MainFrame::rememberFile(const std::filesystem::path& path) {
     if(!settings_.recent.limit||path.empty())return;
     try {
         auto next=settings_.recent;rememberRecentFile(next,path);settings_.recent=std::move(next);syncRecentMenu();
-        if(settingsWritable_)writeSettings(sessionSettings());
+        if(settingsWritable_)writeSettings(sessionSettings(),{RecentChangeKind::Remember,path});
     }catch(const std::exception& ex){SetWindowTextW(status_,(L"画像の処理は完了しました。ファイル履歴の保存に失敗しました: "+message(ex)).c_str());}
 }
 void MainFrame::finishPolygon() {
@@ -1596,9 +1061,8 @@ void MainFrame::command(int id) {
                 auto folder=std::filesystem::temp_directory_path()/(std::wstring(L"aldibas-batch-preview-")+name);
                 if(!std::filesystem::create_directory(folder))throw std::runtime_error("プレビューの一時フォルダーを作成できません。");
                 struct FolderGuard{std::filesystem::path p;~FolderGuard(){RemoveDirectoryW(p.c_str());}}guard{folder};
-                JpegDialogState state{image,io_,options,displayCorrection_};state.temporary=folder/L"preview.jpg";state.previewOnly=true;state.sourceId=id;
-                auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(206),owner,jpegDialog,reinterpret_cast<LPARAM>(&state));
-                if(result==-1)throw std::runtime_error("代表画像のプレビューを開けません。");if(result!=IDOK)return {};return BatchPreviewSummary{state.options,state.bytes};
+                auto result=showJpegDialog(owner,image,io_,options,displayCorrection_,folder/L"preview.jpg",true,id);
+                if(!result)return {};return BatchPreviewSummary{result->options,result->bytes};
             });
         }catch(...){modalPreviewActive_=false;throw;}
         modalPreviewActive_=false;refresh();return;
@@ -1619,14 +1083,16 @@ void MainFrame::command(int id) {
     if(id==FontSettings){
         if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
         auto next=sessionSettings();modalPreviewActive_=true;
-        try{if(editUiFont(window_,next.font)){writeSettings(next);settings_=std::move(next);}}
+        const std::array<std::string,2> explicitFields{"font.family","font.points"};
+        try{if(editUiFont(window_,next.font)){writeSettings(next,{},explicitFields);settings_=persistedSettings_;}}
         catch(...){modalPreviewActive_=false;throw;}
         modalPreviewActive_=false;refresh();return;
     }
     if(id==MonitorCorrection){
         if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
         auto next=sessionSettings();const auto original=displayCorrection_;modalPreviewActive_=true;
-        try{if(editDisplayCorrection(window_,next.display,[&](const auto& s){setDisplayCorrection(s);})){writeSettings(next);settings_=std::move(next);setDisplayCorrection(settings_.display);}else setDisplayCorrection(original);}
+        const std::array<std::string,4> explicitFields{"display.enabled","display.red","display.green","display.blue"};
+        try{if(editDisplayCorrection(window_,next.display,[&](const auto& s){setDisplayCorrection(s);})){writeSettings(next,{},explicitFields);settings_=persistedSettings_;setDisplayCorrection(settings_.display);}else setDisplayCorrection(original);}
         catch(...){setDisplayCorrection(original);modalPreviewActive_=false;throw;}
         modalPreviewActive_=false;refresh();return;
     }
@@ -1638,14 +1104,15 @@ void MainFrame::command(int id) {
     if(id==RecentSettings) {
         if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
         auto next=sessionSettings();modalPreviewActive_=true;
-        try{if(editRecentFiles(window_,next.recent)){writeSettings(next);settings_=std::move(next);syncRecentMenu();}}
+        try{if(editRecentFiles(window_,next.recent)){const auto old=settings_.recent;writeSettings(next,{RecentChangeKind::Configure,{},old.limit!=next.recent.limit,next.recent.paths.empty()&&!old.paths.empty()});settings_=persistedSettings_;syncRecentMenu();}}
         catch(...){modalPreviewActive_=false;throw;}
         modalPreviewActive_=false;refresh();return;
     }
     if(id==CommonSaveSettings) {
         if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
         auto candidate=sessionSettings();modalPreviewActive_=true;
-        try {if(editSaveDefaults(window_,candidate.save)){writeSettings(candidate);settings_=std::move(candidate);}}
+        const std::array<std::string,13> explicitFields{"jpeg.quality","jpeg.sampling","jpeg.progressive","jpeg.red","jpeg.green","jpeg.blue","webp.quality","webp.method","webp.lossless","tiff.compression","png.interlaced","indexed.transparency","indexed.dither"};
+        try {if(editSaveDefaults(window_,candidate.save)){writeSettings(candidate,{},explicitFields);settings_=persistedSettings_;}}
         catch(...){modalPreviewActive_=false;throw;}
         modalPreviewActive_=false;refresh();return;
     }

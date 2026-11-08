@@ -126,7 +126,7 @@ void copyImage(HWND owner,WicImageIO& io,const PngImage& image,Rect r,const Sele
     check(stream->Read(png.data(),stat.cbSize.LowPart,&read),"PNG読み戻し");
     if (read!=png.size()) throw std::runtime_error("PNGが不足しています。");
     ImageBuffer rgb(r.width(),r.height(),8);
-    auto preview=io.displayTile(crop,{0,0,r.width(),r.height()},false);
+    auto preview=io.exportTileSrgb(crop,{0,0,r.width(),r.height()},false);
     check(preview->CopyPixels(nullptr,static_cast<UINT>(rgb.stride()),static_cast<UINT>(rgb.pixels.size()),rgb.pixels.data()),"sRGB変換");
     std::array<UINT,3> formats{pngFormat(),CF_DIBV5,CF_DIB};
     std::array<Block,3> payload{block(png),block(dib(rgb,true,crop.resolution)),block(dib(rgb,false,crop.resolution))};

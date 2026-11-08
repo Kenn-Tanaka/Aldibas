@@ -1,0 +1,19 @@
+Start testing: Nov 07 23:49 東京 (標準時)
+----------------------------------------------------------
+267/354 Testing: settings_transaction
+267/354 Test: settings_transaction
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/settings_transaction_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"settings_transaction" start time: Nov 07 23:49 東京 (標準時)
+Output:
+----------------------------------------------------------
+concurrent updates, history intents, explicit values, invalid/legacy files and lock contention passed
+<end of output>
+Test time =   0.54 sec
+----------------------------------------------------------
+Test Passed.
+"settings_transaction" end time: Nov 07 23:49 東京 (標準時)
+"settings_transaction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 07 23:49 東京 (標準時)

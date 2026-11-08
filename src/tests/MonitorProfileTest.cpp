@@ -45,7 +45,7 @@ int wmain(int argc,wchar_t** argv) {
                 }
                 const auto original=image;
                 selected={};io.invalidateScreenProfiles();
-                const auto srgb=pixels(io.displayTile(image,{0,0,1031,7},false).Get());
+                const auto srgb=pixels(io.exportTileSrgb(image,{0,0,1031,7},false).Get());
                 require(pixels(io.screenTile(image,{0,0,1031,7},window,false).Get())==srgb,"no profile differs from legacy sRGB");
                 selected=b;io.invalidateScreenProfiles();
                 DisplayCorrection gamma{true,{200,50,100}};
@@ -62,7 +62,7 @@ int wmain(int argc,wchar_t** argv) {
                 io.save(root/L"roundtrip.png",image);const auto restored=io.load(root/L"roundtrip.png");
                 require(restored.buffer.pixels==original.buffer.pixels && restored.icc==original.icc && image.buffer.pixels==original.buffer.pixels && image.resolution==original.resolution,"monitor ICC leaked into native PNG");
                 require(restored.resolution && std::abs(restored.resolution->x-300)<.02 && std::abs(restored.resolution->y-150)<.02,"PNG pixels/metre resolution");
-                require(pixels(io.displayTile(image,{0,0,1031,7},false).Get())==srgb,"monitor ICC leaked into export conversion");
+                require(pixels(io.exportTileSrgb(image,{0,0,1031,7},false).Get())==srgb,"monitor ICC leaked into export conversion");
             }
             const auto real=loadMonitorProfile(MonitorFromWindow(window,MONITOR_DEFAULTTONEAREST));
             wprintf(L"Read-only monitor query: status=%d, ICC=%zu bytes, path=%ls\n",int(real.status),real.icc.size(),real.path.c_str());

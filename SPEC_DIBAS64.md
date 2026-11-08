@@ -14,7 +14,7 @@
 * **プラットフォーム**: Windows 10 / 11 (x86-64 / AMD64)
 * **開発言語**: C++20 (`/std:c++20`)
 * **コンパイラ**: Microsoft Visual C++ 2022 (MSVC / Community)
-* **UI**: Raw Win32。`wWinMain` を唯一のエントリポイントとし、`Application` がメインウィンドウとメッセージループを所有する。
+* **UI**: Raw Win32。`wWinMain` を唯一のエントリポイントとし、`MainFrame` がメインウィンドウとメッセージループを所有する。
 * **配布**: C++ランタイムと同梱コードは静的リンク（Releaseは `/MT`、Debugは `/MTd`）。Windows標準のシステムDLLを利用し、実行に必要なファイルは `Aldibas.exe` ひとつとする。配布時にはLICENSE・NOTICE等の文書も同梱し、ライセンス画面の利用に外部ファイルを必須としない。
 * **ビルドシステム**: CMake 3.25+（Visual Studio 2022 ジェネレータ）。AVIF静的デコーダーのビルドにはPython 3.10以降、Ninja、NASMも必要。同梱Meson 1.9.2を使い、ネットワーク取得は行わない。
 * **依存SDK / ライブラリ**:
@@ -27,7 +27,7 @@
 <a id="license-policy"></a>
 ### 1.3 本体Apache-2.0と権利表示（2026-11-06変更）
 
-正式な本体Apache-2.0本文はルート[LICENSE](LICENSE)、帰属表示は[NOTICE](NOTICE)、適用範囲・権利表示・引き継ぎは[LICENSING.md](LICENSING.md)へ置く。権利表示は`Copyright (c) 2026 Aldibas Project (Kenichiro Tanaka)`。第三者の既存許諾を本体の許諾で置き換えない。旧MIT判断は[ADR-0038](ADR.md#adr-0038)へ履歴として残し、現在の判断は[ADR-0039](ADR.md#adr-0039)を優先する。
+正式な本体Apache-2.0本文はルート[LICENSE](LICENSE)、帰属表示は[NOTICE](NOTICE)、適用範囲・権利表示・引き継ぎは[LICENSING.md](LICENSING.md)へ置く。権利表示は`Copyright (c) 2026 Aldibas Project (Kenichiro Tanaka)`。第三者の既存許諾を本体の許諾で置き換えない。設計判断は[ADR-0039](ADR.md#adr-0039)を参照する。
 
 Dibas作者ねたろ氏への帰属・謝辞をNOTICEに含め、日本語の詳しい謝辞を[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)に置く。NOTICEは情報として扱い、新しい利用条件を追加しない。保持範囲・除外・提供方法はApache-2.0第4条(d)に従い、全謝辞の永久保持や広告掲載を一律に要求しない。
 
@@ -47,55 +47,60 @@ Dibas作者ねたろ氏への帰属・謝辞をNOTICEに含め、日本語の詳
 
 16文書の原文・実EXE・同梱資料・画面・長文／Unicodeコピー、コピー失敗と所有権、画像なし／ありの文書保持を自動検証する。実OSのCF_UNICODETEXTは、サンドボックス外で作成した隔離Window Station／Desktopで日本語・7万文字超の長文・終端を独立に読戻して確認した。サンドボックス内では作成が拒否された。外部アプリとの交換、実高DPI・マルチモニター・資源枯渇はV06へ残す。[検証記録](analysis/license-viewer/README.md)参照。製品0.1を維持する。
 
+<a id="module-architecture"></a>
 ## 2. ディレクトリ構成とモジュール設計
 
-```
+以下は現行実装の主要ファイルと責務を示す（全ファイルの一覧ではない）。参考用`dibas/`は利用者がリポジトリ外へ移動済みで、ビルド入力に含めない。
+
+```text
 Aldibas/
-├── dibas/                    # 旧32bitバイナリ・参考パッケージ
-│   ├── DIBAS32.EXE
-│   ├── DBSQUANT.F32
-│   └── README.TXT
-├── REQUIREMENTS_DIBAS64.md   # 要件定義書
-├── SPEC_DIBAS64.md           # 本書（実装仕様書）
-└── src/                      # 新規実装ソースツリー
-    ├── CMakeLists.txt        # ビルド定義
+├── REQUIREMENTS_DIBAS64.md / SPEC_DIBAS64.md / ROADMAP_DIBAS64.md / ADR.md
+├── icons/                       # 製品アイコン
+├── licenses/                    # 配布用ライセンス文書
+├── analysis/                    # 検証・測定記録
+└── src/
+    ├── CMakeLists.txt           # 製品・静的ライブラリ・試験ターゲット
+    ├── cmake/                  # コーデック、ライセンス生成、必須試験の登録監査
+    ├── vendor/                 # 固定コーデックのソースアーカイブ
+    ├── legal/                  # 組込みライセンスの索引
     ├── app/
-    │   ├── main.cpp          # wWinMain
-    │   ├── Application.h/.cpp# アプリケーションライフサイクル管理
-    │   └── Config.h/.cpp     # 設定管理 (INI/JSON)
+    │   ├── main.cpp            # wWinMain、DPI・COM初期化、MainFrame起動
+    │   └── Version.h / Version.rc / Resources.h / AppIcon.rc.in
     ├── core/
-    │   ├── ImageDocument.h   # 編集原本、ICC、保存先・入力形式、文書単位の履歴
-    │   ├── Filter.h/.cpp     # 標準フィルタ・3/5/7角の畳み込み・共通のCPU演算
-    │   ├── PixelAnalysis.h/.cpp # RGB/HLS/YCbCr成分・原本の検査・RGB/Y分割集計
-    │   ├── ImageBuffer.h/.cpp# 8bit/16bit整数の非乗算BGRA
-    │   ├── PixelFormat.h     # 編集画素と演算用浮動小数点型
-    │   ├── UndoManager.h/.cpp# 変更矩形または画像バッファの交換
-    │   └── ColorMath.h       # RGB/HLS/YCbCr色空間相互変換ルーチン
+    │   ├── ImageDocument.h/.cpp # ImageBuffer・PngImage、文書、Undo／Redo
+    │   ├── ImageGeometry.cpp / RotatedCrop.cpp / Composite.cpp
+    │   ├── Filter.cpp / SgFilter.cpp / Hampel.cpp / Neighborhood.cpp
+    │   ├── PaintStroke.cpp / SelectionOperations.cpp
+    │   ├── PixelAnalysis.cpp / Histogram.cpp
+    │   └── BackgroundJob.h / MemoryAdmission.cpp
     ├── io/
-    │   ├── WicImageIO.h/.cpp # PNG・TIFF・JPEG・BMP・GIF・AVIFの読み込みと保存の窓口
-    │   └── WebP.cpp          # libwebpによるWebPの読み書き
+    │   ├── WicImageIO.h/.cpp    # ファイル／メモリI/O、表示変換の入口
+    │   ├── Jpeg.cpp / WebP.cpp / Avif.cpp
+    │   ├── OwnedTemporaryFile.cpp / HandleStream.cpp
+    │   ├── BatchExport.cpp / BatchExportJob.cpp
+    │   └── MonitorProfile.cpp / MonitorProfileChanges.cpp / DisplayCorrection.cpp
     ├── gfx/
-    │   ├── D2DRenderer.h/.cpp# Direct2D描画パイプライン（スワップチェーン・GPUエフェクト）
-    │   ├── Viewport.h/.cpp   # ズーム倍率、スクロール位置、座標変換
-    │   └── Shaders/          # 単一チャンネルプレビュー・色補正用カスタムエフェクト
-    ├── tools/
-    │   ├── ITool.h           # ツール基本インターフェース
-    │   ├── ToolZoom.h/.cpp   # ズームツール
-    │   ├── ToolSelect.h/.cpp # 領域選択（矩形・楕円・多角形・近似色）
-    │   ├── ToolComposite.h/.cpp # 画像合成（セル移動・演算合成）
-    │   ├── ToolCrop.h/.cpp   # トリミング（3点指定・回転角補正）
-    │   ├── ToolPen.h/.cpp    # ペン（四角/丸/直線/スプレー/アンドゥペン）
-    │   └── ToolEyedropper.h/.cpp # スポイト（16bit/8bit値取得）
-    └── ui/
-        ├── MainFrame.h/.cpp  # トップレベルHWND、メニュー、ステータスバー、ツールバー
-        ├── ImageCanvas.h/.cpp# 子HWNDへの入力、DXGIスワップチェーンによる表示
-        ├── AnalysisPanels.cpp # F2ピクセル情報・F3独立ヒストグラムのモデルレスUI
-        ├── Dialogs.h/.cpp    # Win32ダイアログと保存プレビュー
-        ├── FilterDialog.h/.cpp # 標準フィルタ・カスタム係数の共通設定画面
-        ├── CommandCompatibility.h # 旧ID／旧倍率を現行コマンドへ接続（登録元はMainFrame.cppのactions）
-        ├── Resource.h        # アイコン・ダイアログなどのリソースID
-        └── Aldibas.rc        # ダイアログ、アイコン、マニフェスト、バージョン情報
+    │   ├── Canvas.h/.cpp       # タイル・View・GPU資源・描画
+    │   ├── ScreenResolve.cpp / ScreenResolve.hlsl
+    │   └── Grid.cpp / DisplayOverlay.cpp / ScreenQuantization.h
+    ├── ui/
+    │   ├── MainFrame.h/.cpp    # HWND、メニュー、入力・編集・保存操作の調整
+    │   ├── DocumentTabStore.cpp / DocumentTabs.cpp
+    │   ├── JpegDialog.h/.cpp   # JPEG設定・圧縮見本、確定候補の返却
+    │   ├── JpegDialogInternal.h # 画面実装と試験が共有する内部状態
+    │   ├── BatchExportDialog.cpp / FilterDialog.cpp / CompositeDialog.cpp
+    │   ├── GeometryDialog.cpp / SelectionPanel.cpp / RotatedCropPanel.cpp
+    │   ├── AppSettings.cpp / RecentFiles.cpp / UiFont.cpp
+    │   ├── Clipboard.cpp / ScreenCapture.cpp / Wallpaper.cpp
+    │   ├── ScreenImage.cpp / ScreenColor.h / AnalysisPanels.cpp
+    │   ├── LicenseDialog.cpp / LicenseDocuments.cpp / LicenseClipboard.cpp
+    │   └── Resize.rc           # ダイアログ等のリソース
+    └── tests/                  # C++の操作・単体試験、Pythonの独立復号・照合
 ```
+
+製品のリンク構成は`Aldibas → aldibas_ui → aldibas_image → aldibas_algorithms`。`aldibas_image`は画像文書・幾何・色・フィルタ処理とWindows I/O／コーデックをまとめ、`aldibas_algorithms`は近傍統計、Hampel判定、SG係数・演算など純粋なCPU処理を含む。後者はWindows画像API・コーデックへリンクせず、`algorithm_core_test`もそのターゲットだけへリンクする。トップレベルの製品ビルドと構成は引き続きWindows／MSVCを要求し、非Windows上での構成を保証しない。`aldibas_ui`はWin32画面・Canvas・JPEG詳細画面と`IndexedSaveDialog`を含む。JPEG通常保存と一括代表プレビューは`showJpegDialog`で同じ実装を利用し、確定した設定・サイズ・所有一時出力を受け取る。PNG設定画面は`showIndexedSaveDialog`で製品と試験が同じ実装を利用する。出力のpublishと文書の保存状態更新は呼出し側が行う。[ADR-0054](ADR.md#adr-0054)、[ADR-0056](ADR.md#adr-0056)、[ADR-0057](ADR.md#adr-0057)参照。
+
+**将来候補・未実装**: `Application`、独立した`UndoManager`、`tools/ITool`、`D2DRenderer`、`ImageCanvas`等は現在のクラス構成ではない。履歴はImageDocument、ツール操作と子HWND入力は主にMainFrame、表示はCanvasが担う。色調整画面の状態・処理は`ToneDialog.h/.cpp`に置き、MainFrameと応答性試験が製品の同じ実装をリンクする。[ADR-0058](ADR.md#adr-0058)参照。試験からのMainFrame.cpp直接includeは解消した。CMake全体のWindows／MSVC依存を外すクロスプラットフォーム化は本作業に含めない。
 
 ---
 
@@ -298,7 +303,7 @@ private:
 
 設定の915でリソース212の色設定画面を開き、916で色を交換、917で黒／白へ戻す。RGB欄は8bitの0～255または16bitの0～65535で、画像なしでは8bitとする。1刻みの増減に対応し、空欄・範囲外・オーバーフローでは適用を無効にする。ダイアログは作業色のコピーを編集し、適用時にのみ共通状態へ確定する。現在深度での初期表示値と変わっていない成分は元の16bit値を保持する。交換・リセットは全精度の状態に適用する。画像のリビジョンとUndo履歴は変更しない。
 
-色見本は現在深度の1px画像と現在文書のICCを `WicImageIO::displayTile` に渡して表示する。色見本の変換に失敗した場合は「表示不可」とし、RGB数値による指定は継続できる。JPEG保存の背景合成色は `JpegOptions` に独立して保持し、この作業色の変更では自動更新しない。後続のペン・塗りつぶし等は `PaintColors` を参照する。
+色見本は現在深度の1px画像と現在文書のICCを `WicImageIO::exportTileSrgb` に渡して表示する。色見本の変換に失敗した場合は「表示不可」とし、RGB数値による指定は継続できる。JPEG保存の背景合成色は `JpegOptions` に独立して保持し、この作業色の変更では自動更新しない。後続のペン・塗りつぶし等は `PaintColors` を参照する。
 
 ---
 
@@ -365,7 +370,7 @@ private:
 
 ウィンドウ移動では子プレビューも再描画し、異なるモニターのICCへ追従する。`WM_DISPLAYCHANGE`・`WM_SETTINGCHANGE`・`WM_SYSCOLORCHANGE`と`WM_ACTIVATE`のアクティブ化でICCキャッシュを破棄して再取得する。Canvasと3点切り抜き見本はICCバイト列が変わった場合だけ画像キャッシュを無効にする。モーダルなJPEG・合成・描画色見本も、それぞれのプレビューHWNDから表示先を選ぶ。通知がなくアクティブ化も発生しない背景での割当て変更には、次のP02b1の監視を使う。
 
-P02aの8bit表示経路から、P02b2の`screenTile16`へ更新した。入力ICC→出力ICC→16bit非乗算RGBA→手動表示ガンマ→アルファ乗算→16bit合成→最終8bit量子化の順とする。`displayTile`は従来のsRGB出力を維持し、BMP／GIF・DIBクリップボード・壁紙の変換に画面ICCを持ち込まない。原本・保存ICC・解析・履歴・選択・Viewを変更しない。[ADR-0036](ADR.md#adr-0036)と[検証記録](analysis/high-precision-display/README.md)参照。実モニター間の色・ACM／HDR・高DPIの受け入れはV06に残す。
+P02aの8bit表示経路から、P02b2の`screenTile16`へ更新した。入力ICC→出力ICC→16bit非乗算RGBA→手動表示ガンマ→アルファ乗算→16bit合成→最終8bit量子化の順とする。`exportTileSrgb`は従来のsRGB出力を維持し、BMP／GIF・DIBクリップボード・壁紙の変換に画面ICCを持ち込まない。原本・保存ICC・解析・履歴・選択・Viewを変更しない。[ADR-0036](ADR.md#adr-0036)と[検証記録](analysis/high-precision-display/README.md)参照。実モニター間の色・ACM／HDR・高DPIの受け入れはV06に残す。
 
 <a id="monitor-profile-changes"></a>
 #### 背景ICC割当て変更の監視（P02b1）
@@ -381,7 +386,7 @@ ICCの選択・監視・原本と保存の分離はP02b2でも継承する。権
 <a id="high-precision-display"></a>
 #### 16bit表示タイル・合成面と最終ディザリング（P02b2）
 
-`WicImageIO::screenTile16`は`GUID_WICPixelFormat64bppRGBA`でICC変換と表示ガンマを行い、呼出し側が指定した場合だけ`64bppPRGBA`へ変換する。8bit入力も非乗算の16bit RGBAへ展開してから乗算し、入力深度で先に乗算する変換を避ける。入力と出力のICCバイト列が一致する場合はCMMを通さず、同一プロファイルの無用な丸めを防ぐ。`DisplayGamma16`はRGB各65536要素の変換表`round(65535*(v/65535)^(100/gammaPercent))`を有効時だけ生成・再利用する。Aとパディングは変更しない。旧`displayTile`／`screenTile`の8bit APIは互換性のため残す。
+`WicImageIO::screenTile16`は`GUID_WICPixelFormat64bppRGBA`でICC変換と表示ガンマを行い、呼出し側が指定した場合だけ`64bppPRGBA`へ変換する。8bit入力も非乗算の16bit RGBAへ展開してから乗算し、入力深度で先に乗算する変換を避ける。入力と出力のICCバイト列が一致する場合はCMMを通さず、同一プロファイルの無用な丸めを防ぐ。`DisplayGamma16`はRGB各65536要素の変換表`round(65535*(v/65535)^(100/gammaPercent))`を有効時だけ生成・再利用する。Aとパディングは変更しない。旧`exportTileSrgb`／`screenTile`の8bit APIは互換性のため残す。
 
 Canvasは可視タイルを最大1024角のRGBA16としてコピーし、明示的な`DXGI_FORMAT_R16G16B16A16_UNORM`・乗算済みのDirect2D Bitmapへ転送する。描画先は同形式・アルファ無視の表示領域サイズの中間面とし、背景・画像・オーバーレイをそこで合成する。最近傍のサンプリング、共有する整数タイル境界、符号化RGBでのアルファ合成は既存方式を維持する。線形光合成やHDRへの変更ではない。16bit整数SDRに合わせてUNORMを使い、FP16の仮数精度低下とFP32面の追加メモリを避ける。
 
@@ -485,7 +490,9 @@ PNGの非乗算入力は変換途中でもアルファ乗算しない。TIFFが�
 * JPEG出力時にAが最大値未満の画素があれば、背景色（既定は白）を変えて合成結果を確認できるプレビューを開く。確認後、その背景に合成した8bit RGBを出力する。プレビューと保存に同じ合成処理を使う。
 * V01の自動受け入れは`save_acceptance_test`で既知の保存先に対する本番`MainFrame::save(false,true)`と実JPEG／WebP画面、通常保存105を通す。8／16bit原本の24設定でキャンセル・設定確定・次回保存・履歴を検証し、JPEGは表示bytes・復号パッチ・確定ファイルの一致、WebPは採用オプションの符号化結果との一致を確認する。Pillowの独立復号でICC・密度・透過、JPEGの量子化表／サンプリング／progressive、可逆WebPの隠れたRGBを照合する。PNG参照の密度は整数pixels-per-meterへ量子化されるため、元の300／150の理想値ではなく読込み後の実値へ照合する。品質ゲートと適用範囲、共通ファイル選択・自然写真等の残件は[検証記録](analysis/save-acceptance/README.md)に記す。保存方式や設定形式は変更しない。
 * V01b1の`save_file_workflow_test`はメニュー106／107から実共通保存画面を通し、ファイル種別・日本語／空白の保存先、JPEGの実ChooseColorによる背景色の採用／中止、各段階のキャンセルを8／16bit×2形式で確認する。[記録](analysis/save-file-workflow/README.md)参照。任意素材の画質評価用`natural_save_test`は同じWicImageIO保存経路を使い、ICC・寸法・原本不変と可逆一致を検証する。外部写真をCTestの必須依存や製品同梱物にせず、出典・SHA-256・前処理・評価指標・限定条件を[自然画像評価](analysis/natural-save/README.md)へ残す。
-* GIFはICC付き原本を減色前にsRGBの非乗算BGRA8へ変換する。`displayTile(..., false)`の既存WIC ICC変換を、入力画素約4 MiBを目安とする行バンドで再利用する（最低1行）。生成した出力用バッファから最適パレットを作成し、GIFへの入力ICC設定は行わない。ICCなしは従来どおりsRGBとして扱う。変換中に得たアルファは使わず、以下の二値化を原本のネイティブ値で行う。PNG-8は従来の元色空間で減色し、元のICCを保持する。破損ICC等の変換失敗は既存の一時保存経路で中止し、文書と保存先を保護する。[ADR-0019](ADR.md#adr-0019)参照。
+* GIFはICC付き原本を減色前にsRGBの非乗算BGRA8へ変換する。`exportTileSrgb(..., false)`の既存WIC ICC変換を、入力画素約4 MiBを目安とする行バンドで再利用する（最低1行）。生成した出力用バッファから最適パレットを作成し、GIFへの入力ICC設定は行わない。ICCなしは従来どおりsRGBとして扱う。変換中に得たアルファは使わず、以下の二値化を原本のネイティブ値で行う。PNG-8は従来の元色空間で減色し、元のICCを保持する。破損ICC等の変換失敗は既存の一時保存経路で中止し、文書と保存先を保護する。[ADR-0019](ADR.md#adr-0019)参照。
+* GIF／PNG詳細保存画面のプレビューは、選択した形式・透明色・ディザリング等で画像全体を一時フォルダー内へ実際に保存し、復号した画像を画面用ICC変換後に表示する。縮小画像から別のパレットを作らない。PNGフルカラー選択時はその形式で表示する。背景は白、全体表示と1:1・ドラッグ移動を提供する。設定変更の世代で古い結果を捨て、1ワーカーのみで最新要求を待機する。最新結果がない間は保存不可とし、例外は画面へ示す。WIC符号化中は即時中止できないため、閉じると終了待ちを表示し、ワーカー終了後に画面を閉じる。一時出力は作業側で削除し、最終保存は既存の保護された保存経路で別途行う。[ADR-0059](ADR.md#adr-0059)参照。
+* モノクロ2値は黒・白、透明色保持時はさらに透明の最大3項目の固定パレットを使い、8bitインデックスのGIF／PNGを出力する。ICC付き原本は両形式ともsRGBの非乗算8bitへ変換し、ICCなしはsRGBとして扱う。PNGには元の非sRGB ICCを付けない。ICCなし16bit RGBは上位8bitを使い、輝度は符号化sRGBで`(299R+587G+114B)/1000`。単純2値は輝度が閾値以上なら白。規則的は8×8 Bayer中点閾値、誤差拡散は左上から右方向のFloyd–Steinberg重み7／16・3／16・5／16・1／16で、補正輝度を0～255に制限する。透明画素は透明として出力し、その位置の誤差を破棄する。閾値は単純2値のみ使用し初期128、ディザリング時は閾値欄を無効にする。設定は文書単位で保持し、共通設定や入力ファイルからの再現は行わない。誤差拡散の4K／8Kプレビュー・中止の限定的な測定条件は[検証記録](analysis/save-acceptance/monochrome-performance.md)に示す。[ADR-0060](ADR.md#adr-0060)参照。
 * GIF・PNG-8は最大256色のパレットを作成する。`IWICPalette::InitializeFromBitmap` の透明色予約と `IWICFormatConverter` のディザリング（なし／規則的／誤差拡散）を選択値に合わせる。変換用と出力フレームに同じパレットを設定し、GIFでは透明インデックスもフレームに記録する。 出力用バッファに限り、透明色保持が有効かつアルファありの場合、ネイティブのA<128（8bit）／A<32768（16bit）を0、それ以外を255へ二値化する。保持なし／アルファなしは常に255。透明色を予約した変換はWICのアルファ閾値50%、予約しない場合は0%を指定する。規則的ディザリングは`FixedHalftone256`を変換基準として実際の最適パレットへ対応付け、なし／誤差拡散は`Custom`を使う。原本・履歴・ICCは二値化しない。[ADR-0018](ADR.md#adr-0018)に判断を記録する。
 * 保存は同じディレクトリの一時ファイルへ行い、フレーム・エンコーダのコミットとクローズが成功してから対象を置換する。成功時に保存先と次回の出力形式を更新する。失敗またはキャンセル時は既存ファイルと文書の保存先・編集状態を保つ。 WebPの`std::ofstream`はwrite直後、明示的なflush直後、明示的なclose直後の状態を個別に検査し、失敗は例外で保存処理へ返す。デストラクタによるcloseだけで保存成功と判断しない。全段階の成功後だけ`MoveFileExW`へ進み、成功後に文書の保存設定・保存先・保存済みリビジョンを更新する。write／flush／closeの失敗注入は専用試験ターゲットだけに組み込み、配布EXEには含めない。
 
@@ -632,7 +639,7 @@ DIBSectionへ`BitBlt(SRCCOPY|CAPTUREBLT)`し、非乗算BGRA8のAを255へ正規
 
 MainFrameは処理中の編集・ドロップ・切替・終了を既存のモーダルガードで禁止する。成功した画像だけを既存の`addDocument`へ渡す。取り込み失敗・中止では文書・選択・View・履歴を変更しない。追加成功後の文書別選択・View復元の拡張はU10に従う。
 
-114は画像があるときだけリソース221を開く。「壁紙に設定」後、`Wallpaper.cpp`が現在の全画像を既存の`displayTile(...,false)`でバンド単位に8bit sRGBへ変換し、透過を白に合成する。出力用コピーは不透明・ICCなし・dpi未指定で、文書原本を変更しない。LocalAppData/Aldibas/Wallpaperへ`AldibasWallpaper-{GUID}.bmp`を既存の一時保存経路で保存してから、`SPI_SETDESKWALLPAPER`を永続化・変更通知付きで呼ぶ。配置設定は変更しない。
+114は画像があるときだけリソース221を開く。「壁紙に設定」後、`Wallpaper.cpp`が現在の全画像を既存の`exportTileSrgb(...,false)`でバンド単位に8bit sRGBへ変換し、透過を白に合成する。出力用コピーは不透明・ICCなし・dpi未指定で、文書原本を変更しない。LocalAppData/Aldibas/Wallpaperへ`AldibasWallpaper-{GUID}.bmp`を既存の一時保存経路で保存してから、`SPI_SETDESKWALLPAPER`を永続化・変更通知付きで呼ぶ。配置設定は変更しない。
 
 設定先は現在パス取得と適用の関数からなる`WallpaperTarget`で注入できる。失敗時は候補ファイルを削除し、成功時は候補を保持する。直前の壁紙が同じ専用フォルダーにあり、ファイル名が自作のGUID形式である場合だけ旧キャッシュを削除する。ユーザーの任意の壁紙ファイルを削除しない。自動試験ではOS設定先を差し替え、実際の壁紙を変更しない。[ADR-0025](ADR.md#adr-0025)参照。HDR・保護映像・異なるDPIやモニタープロファイル・ロックされたデスクトップの確認はV06／P02に残す。
 
@@ -673,7 +680,7 @@ v2は`recent.limit`、`recent.count`、`recent.0`以降の連番を使う。パ�
 
 188はリソース224の`DisplayCorrectionDialog`を開く。`DisplayCorrection`は有効フラグとRGBのガンマ×100（10～400）を持ち、既定は無効・全100。小数入力は2桁までとし、スライダーと同期する。候補はMainFrameの表示用状態とCanvasへ渡し、元の設定・View・文書を変更しない。無効入力では最後の有効な候補を維持する。キャンセル・保存失敗では元の表示設定へ戻して可視タイルを再生成する。適用は設定保存成功後に確定する。
 
-P02b2では`WicImageIO::screenTile16`へ表示先HWNDと補正設定を明示する。入力ICC→モニターICC（利用できないときはsRGB）の16bit非乗算RGBAへの変換後、`DisplayGamma16`の65536要素のRGB変換表を適用する。Aと行末の余白は変更せず、その後で16bitのアルファ乗算を行う。無効・中立時もモニターICCの選択は有効であり、手動ガンマだけを省略する。設定をIOの可変グローバル状態にはしない。旧`displayTile`のsRGB出力・8bitガンマは互換性のため維持する。
+P02b2では`WicImageIO::screenTile16`へ表示先HWNDと補正設定を明示する。入力ICC→モニターICC（利用できないときはsRGB）の16bit非乗算RGBAへの変換後、`DisplayGamma16`の65536要素のRGB変換表を適用する。Aと行末の余白は変更せず、その後で16bitのアルファ乗算を行う。無効・中立時もモニターICCの選択は有効であり、手動ガンマだけを省略する。設定をIOの可変グローバル状態にはしない。旧`exportTileSrgb`のsRGB出力・8bitガンマは互換性のため維持する。
 
 Canvasの通常・補正候補・合成タイル、JPEGプレビュー、合成サムネイル、描画色見本、3点切り抜き見本から明示的に設定を渡す。マスク・グリッド・UI背景や原本の解析には適用しない。PNG・TIFF・JPEGの符号化、GIF／BMP出力、PNG／DIBクリップボード、壁紙の既存呼出しは補正なしを継続する。設定変更で表示タイルと3点プレビューのキャッシュを無効にし、原本と履歴は変更しない。
 
@@ -855,13 +862,13 @@ Release全ターゲットのビルドと84件の回帰が合格した。dpiの8�
 
 
 <a id="about-version"></a>
-### U09 バージョン0.1の表示・EXEメタデータ
+### U09 バージョン表示・EXEメタデータ
 
 **アプリケーションアイコン（2026-11-06）**: 利用者提供の`icons/aldibas.ico`（16／24／32／48／64／128／256px）を変更せず、グループID `IDI_ALDIBAS=1`としてEXEへ埋め込む。`app/AppIcon.rc.in`から絶対パスを含むRCをビルド時に生成し、共通`ui/Resize.rc`へ接続する。`icons/aldibas_256.png`は対応する元画像として保持する。実行時にiconsフォルダは不要。
 
-メインフレームのクラスアイコンと、`WM_SETICON`の大／小アイコンを設定する。作成時と`WM_DPICHANGED`で、そのDPIのシステム規定サイズに合うICO内の画像を読み込む。ウィンドウ固有のHICONは差し替え時・破棄時に解放し、クラスの共有アイコンは解放しない。製品0.1・画像・履歴・設定形式を維持する。既存の単一EXE・DPI対応の範囲の外観追加として、新規ADRは不要。
+メインフレームのクラスアイコンと、`WM_SETICON`の大／小アイコンを設定する。作成時と`WM_DPICHANGED`で、そのDPIのシステム規定サイズに合うICO内の画像を読み込む。ウィンドウ固有のHICONは差し替え時・破棄時に解放し、クラスの共有アイコンは解放しない。画像・履歴・設定形式を維持する。既存の単一EXE・DPI対応の範囲の外観追加として、新規ADRは不要。
 
-`app/Version.h`の数値定義を、バージョン情報ダイアログとEXEのVERSIONINFOで共有する。利用者向け表記は0.1、固定数値は0.1.0.0。`app/Version.rc`は配布Aldibasターゲットへ追加し、FileVersion／ProductVersion、FileDescription、ProductName、InternalName、OriginalFilenameと日本語Unicodeの翻訳情報を格納する。設定ファイルのversion=4とは独立した製品バージョンであり、既存設定を移行し直さない。
+`app/Version.h`の数値定義を、バージョン情報ダイアログとEXEのVERSIONINFOで共有する。利用者向け表記は0.101、固定数値は0.101.0.0。`app/Version.rc`は配布Aldibasターゲットへ追加し、FileVersion／ProductVersion、FileDescription、ProductName、InternalName、OriginalFilenameと日本語Unicodeの翻訳情報を格納する。設定ファイルのversion=4とは独立した製品バージョンであり、既存設定を移行し直さない。
 
 共通Action表のグループ6へヘルプメニューとコマンド205を追加する。226を共通の`appDialogBox`から遅延生成し、モーダルガードで背面への再入を抑止する。画像なしでも有効にし、描画・ドラッグ・選択ジェスチャー中は開かない。閉じる・Esc・WM_CLOSEは同じ終了経路を使い、戻ったらモーダルガードを解除する。文書の変更や設定保存は行わない。
 
@@ -983,3 +990,17 @@ PSNRはMAX=255／65535を明記したRGBのMSEから計算し、同一画像で�
 ### R15設定更新トランザクションの基盤
 
 `updateAppSettings`は設定ファイルに隣接する持続ロックファイルの1バイトを最長2秒排他取得し、最新の有効なv1～v4を読んで変更項目と明示変更項目を統合する。履歴の追加・件数変更・消去を個別に指定し、最新設定の記録停止中の古い追加は無視する。変更なしはディスクへ触れず基準値を返す。確定は既存の所有一時ファイルを使用する。これは協調する書込みだけを保護するAPIであり、現在のMainFrame保存経路は未接続である。呼出し側の基準値と明示操作の追跡、失敗時のUI、本番2プロセス検証は未実装。[ADR-0053](ADR.md#adr-0053)参照。
+
+### R16a 出荷試験の登録監査
+
+`cmake/RequiredTests.txt`に出荷必須CTest名を固定し、構成時の`TESTS`プロパティと照合する。初回登録は既存351件と監査・自己試験の2件の合計353件。追加・廃止時に意図的に一覧を更新し、構成時の自動生成で必須一覧を上書きしない。未知の追加試験は報告し許容する。必須名の重複・空リストはエラーとする。
+
+`-DALDIBAS_RELEASE_TESTS=ON`では未登録が1件でもあれば構成を失敗させる。既定OFFでは未登録名を警告して開発ビルドを許容するが、CTestの`release_test_inventory`は常に厳密に照合して未登録時は失敗する。`BUILD_TESTING=OFF`も出荷用構成では失敗する。Python本体は既存AVIFビルドの必須依存であり、見つからなければ従来どおり先に構成失敗となる。PillowとそのAVIF機能は実際に使用するPythonで構成時に検査する。
+
+ビルド先`test-inventory/report.txt`へ必須数・登録数・欠落名・追加名・依存検査結果を保存する。構成をやり直すと結果を更新する。登録監査は実行成功やバイナリの新しさを保証しないため、`cmake --build <build> --config Release --target aldibas_test_binaries`で製品とすべての試験用EXEを再ビルドしてから`ctest --test-dir <build> -C Release --output-on-failure`を実行する。性能試験を別枠にする場合は名前の正規表現ではなく、登録済みの`performance`ラベルを使い、対象一覧を確認する。
+
+### R16c sRGB出力と画面変換のAPI境界
+
+`WicImageIO::exportTileSrgb`は保存・クリップボード・壁紙など画面外へ渡す8bitタイルをsRGBへ変換する。モニターICCを参照するのは`screenTile`／`screenTile16`だけとする。ICC変換等の共通内部処理は出力先プロファイルを受け取る`convertTileToOutputProfile`へ集約する。表示ガンマやモニターICCがファイル・クリップボード・壁紙へ混入しないことを既存の色・出力回帰で確認する。API名の変更は画素処理を変えない。[ADR-0055](ADR.md#adr-0055)参照。
+
+既存CMake／CTest方式の補強であり、製品のアーキテクチャ・版番号・配布依存は変更しない。新しいADRは追加しない。

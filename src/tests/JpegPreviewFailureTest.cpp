@@ -1,5 +1,8 @@
 // Exercise asynchronous encoder failures through the production JPEG dialog.
-#include "../ui/MainFrame.cpp"
+#include "ui/JpegDialogInternal.h"
+#include <commctrl.h>
+#include <algorithm>
+#include <format>
 #include <atomic>
 #include <fstream>
 #include <cstdio>

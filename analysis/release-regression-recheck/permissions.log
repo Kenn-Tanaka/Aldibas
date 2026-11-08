@@ -1,0 +1,50 @@
+Start testing: Nov 07 23:50 東京 (標準時)
+----------------------------------------------------------
+106/354 Testing: monitor_profile_changes
+106/354 Test: monitor_profile_changes
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/monitor_profile_changes_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"monitor_profile_changes" start time: Nov 07 23:50 東京 (標準時)
+Output:
+----------------------------------------------------------
+Read-only production watches: user active=1 ancestor=1 error=0; system active=1 ancestor=0 error=0
+Both scopes, repeated/quiet changes, missing/deleted/recreated keys, partial failure, cache rollback and handle cleanup passed.
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"monitor_profile_changes" end time: Nov 07 23:50 東京 (標準時)
+"monitor_profile_changes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+153/354 Testing: save_conflict
+153/354 Test: save_conflict
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/save_conflict_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"save_conflict" start time: Nov 07 23:50 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.79 sec
+----------------------------------------------------------
+Test Passed.
+"save_conflict" end time: Nov 07 23:50 東京 (標準時)
+"save_conflict" time elapsed: 00:00:02
+----------------------------------------------------------
+
+325/354 Testing: clipboard_formats
+325/354 Test: clipboard_formats
+Command: "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/clipboard_test.exe"
+Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+"clipboard_formats" start time: Nov 07 23:50 東京 (標準時)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"clipboard_formats" end time: Nov 07 23:50 東京 (標準時)
+"clipboard_formats" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 07 23:50 東京 (標準時)

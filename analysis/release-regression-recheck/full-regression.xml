@@ -1,0 +1,1197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Win32-MSBuild"
+	tests="217"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="ThinkStation01"
+	time="248"
+	timestamp="2026-11-07T23:57:57"
+	>
+	<testcase name="algorithm_core" classname="algorithm_core" time="0.0541972" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="hampel" classname="hampel" time="0.0454538" status="run">
+		<properties/>
+		<system-out>Hampel: median compatibility, sorted reference, MAD0, RGB, alpha, diagnostics, tiles, history and protection passed
+</system-out>
+	</testcase>
+	<testcase name="hampel_workflow_8_0" classname="hampel_workflow_8_0" time="0.435215" status="run">
+		<properties/>
+		<system-out>Hampel UI: channels, validation, reset, diagnostics, latest preview, apply/cancel and Undo passed
+</system-out>
+	</testcase>
+	<testcase name="hampel_workflow_8_1" classname="hampel_workflow_8_1" time="0.378511" status="run">
+		<properties/>
+		<system-out>Hampel UI: channels, validation, reset, diagnostics, latest preview, apply/cancel and Undo passed
+</system-out>
+	</testcase>
+	<testcase name="hampel_workflow_16_0" classname="hampel_workflow_16_0" time="0.367376" status="run">
+		<properties/>
+		<system-out>Hampel UI: channels, validation, reset, diagnostics, latest preview, apply/cancel and Undo passed
+</system-out>
+	</testcase>
+	<testcase name="hampel_workflow_16_1" classname="hampel_workflow_16_1" time="0.33722" status="run">
+		<properties/>
+		<system-out>Hampel UI: channels, validation, reset, diagnostics, latest preview, apply/cancel and Undo passed
+</system-out>
+	</testcase>
+	<testcase name="sg_filter" classname="sg_filter" time="0.0492743" status="run">
+		<properties/>
+		<system-out>SG maximum double moment error: 3.9968028886505635e-15
+SG coefficients, precision, alpha, tiles, history and safety passed
+</system-out>
+	</testcase>
+	<testcase name="sg_detail" classname="sg_detail" time="0.0470296" status="run">
+		<properties/>
+		<system-out>SG signed derivatives/composition/display/alpha/tiles/history/safety passed
+</system-out>
+	</testcase>
+	<testcase name="sg_coefficients" classname="sg_coefficients" time="0.169852" status="run">
+		<properties/>
+		<system-out>12 rational SG kernels verified against 80-digit QR; all polynomial moments and parity passed.
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_workflow_8_0" classname="sg_detail_workflow_8_0" time="1.07016" status="run">
+		<properties/>
+		<system-out>All 8 SG modes: latest preview, invalid input, defaults, Custom isolation, commit, cancel and Undo passed
+</system-out>
+	</testcase>
+	<testcase name="sg_workflow_8_0" classname="sg_workflow_8_0" time="0.298407" status="run">
+		<properties/>
+		<system-out>SG UI degree/reset/read-only precision/Custom transition/preview/apply/cancel passed
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_workflow_8_1" classname="sg_detail_workflow_8_1" time="1.04877" status="run">
+		<properties/>
+		<system-out>All 8 SG modes: latest preview, invalid input, defaults, Custom isolation, commit, cancel and Undo passed
+</system-out>
+	</testcase>
+	<testcase name="sg_workflow_8_1" classname="sg_workflow_8_1" time="0.236577" status="run">
+		<properties/>
+		<system-out>SG UI degree/reset/read-only precision/Custom transition/preview/apply/cancel passed
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_workflow_16_0" classname="sg_detail_workflow_16_0" time="0.999795" status="run">
+		<properties/>
+		<system-out>All 8 SG modes: latest preview, invalid input, defaults, Custom isolation, commit, cancel and Undo passed
+</system-out>
+	</testcase>
+	<testcase name="sg_workflow_16_0" classname="sg_workflow_16_0" time="0.234369" status="run">
+		<properties/>
+		<system-out>SG UI degree/reset/read-only precision/Custom transition/preview/apply/cancel passed
+</system-out>
+	</testcase>
+	<testcase name="sg_detail_workflow_16_1" classname="sg_detail_workflow_16_1" time="1.01309" status="run">
+		<properties/>
+		<system-out>All 8 SG modes: latest preview, invalid input, defaults, Custom isolation, commit, cancel and Undo passed
+</system-out>
+	</testcase>
+	<testcase name="sg_workflow_16_1" classname="sg_workflow_16_1" time="0.246513" status="run">
+		<properties/>
+		<system-out>SG UI degree/reset/read-only precision/Custom transition/preview/apply/cancel passed
+</system-out>
+	</testcase>
+	<testcase name="license_documents" classname="license_documents" time="1.51475" status="run">
+		<properties/>
+		<system-out>All 16 source resources, Unicode, long texts, attribution and copy composition passed.
+</system-out>
+	</testcase>
+	<testcase name="license_clipboard" classname="license_clipboard" time="0.0133135" status="run">
+		<properties/>
+		<system-out>Unicode payload, NUL, 6 failure stages, clipboard preservation and ownership passed (isolated API fixture).
+</system-out>
+	</testcase>
+	<testcase name="license_generation" classname="license_generation" time="0.111027" status="run">
+		<properties/>
+		<system-out>UTF-8 source preservation, missing/duplicate/escaped inputs and invalid text rejected.
+</system-out>
+	</testcase>
+	<testcase name="license_bundle" classname="license_bundle" time="0.119681" status="run">
+		<properties/>
+		<system-out>[
+  {
+    "id": 309,
+    "title": "Aldibas \u2014 Apache-2.0",
+    "path": "LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "id": 310,
+    "title": "NOTICE\u30fb\u5e30\u5c5e\u8868\u793a",
+    "path": "NOTICE",
+    "bytes": 809,
+    "sha256": "fd3ead98585e1f9a9e0e99066c31683585a363cea6f113b900613c8ab121787d"
+  },
+  {
+    "id": 311,
+    "title": "Dibas\u3078\u306e\u8b1d\u8f9e",
+    "path": "ACKNOWLEDGEMENTS.md",
+    "bytes": 1742,
+    "sha256": "c00971ba76485d4c01e99c5219a38de858e73997c958dc28661f136d1e9fcd08"
+  },
+  {
+    "id": 312,
+    "title": "\u9069\u7528\u7bc4\u56f2\u30fb\u5f15\u304d\u7d99\u304e",
+    "path": "LICENSING.md",
+    "bytes": 5999,
+    "sha256": "ca2233f8e15542ebde2567334c003a2166ce562a993e1a7dce740cbdf9487b61"
+  },
+  {
+    "id": 313,
+    "title": "\u7b2c\u4e09\u8005\u30e9\u30a4\u30bb\u30f3\u30b9\u4e00\u89a7",
+    "path": "THIRD_PARTY_NOTICES.md",
+    "bytes": 6981,
+    "sha256": "edec1a686a4e7469c2a88ba95053c725638c9a...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="license_main_workflow" classname="license_main_workflow" time="0.52679" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="license_dialog_9" classname="license_dialog_9" time="0.280261" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="license_dialog_16" classname="license_dialog_16" time="0.248829" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="high_precision_display" classname="high_precision_display" time="3.58154" status="run">
+		<properties/>
+		<system-out>65536-level precision/gamma, dither mean/identity, GPU alpha, pan/zoom, tile seams, stability and reset/resize passed.
+</system-out>
+	</testcase>
+	<testcase name="monitor_profile_changes" classname="monitor_profile_changes" time="0.0244598" status="run">
+		<properties/>
+		<system-out>Read-only production watches: user active=1 ancestor=1 error=0; system active=1 ancestor=0 error=0
+Both scopes, repeated/quiet changes, missing/deleted/recreated keys, partial failure, cache rollback and handle cleanup passed.
+</system-out>
+	</testcase>
+	<testcase name="geometry_workflow_8_0" classname="geometry_workflow_8_0" time="1.27162" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="geometry_workflow_8_1" classname="geometry_workflow_8_1" time="1.24986" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="geometry_workflow_16_0" classname="geometry_workflow_16_0" time="1.23241" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="geometry_workflow_16_1" classname="geometry_workflow_16_1" time="1.23359" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="image_geometry" classname="image_geometry" time="0.149056" status="run">
+		<properties/>
+		<system-out>Geometry independent 2D kernels, anti-alias, alpha, cardinal/expanded rotation, metadata and history passed
+</system-out>
+	</testcase>
+	<testcase name="command_compatibility_8_0" classname="command_compatibility_8_0" time="0.475028" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="command_compatibility_8_1" classname="command_compatibility_8_1" time="0.438006" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="command_compatibility_16_0" classname="command_compatibility_16_0" time="0.442656" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="command_compatibility_16_1" classname="command_compatibility_16_1" time="0.436941" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_failure_0" classname="batch_export_failure_0" time="0.55225" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_failure_1" classname="batch_export_failure_1" time="0.508362" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_failure_2" classname="batch_export_failure_2" time="0.509747" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_failure_3" classname="batch_export_failure_3" time="0.547126" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_failure_4" classname="batch_export_failure_4" time="0.510992" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_cancel_ui" classname="batch_export_cancel_ui" time="0.572495" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_job" classname="batch_export_job" time="0.58052" status="run">
+		<properties/>
+		<system-out>Sequential export: partial success, frozen identity/options, cancellation, join and validation passed
+</system-out>
+	</testcase>
+	<testcase name="batch_export_mixed_ui" classname="batch_export_mixed_ui" time="2.73527" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_dialog_8_0" classname="batch_export_dialog_8_0" time="2.67243" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_dialog_8_1" classname="batch_export_dialog_8_1" time="2.5771" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_dialog_16_0" classname="batch_export_dialog_16_0" time="2.6068" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_dialog_16_1" classname="batch_export_dialog_16_1" time="2.67093" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="batch_export_core" classname="batch_export_core" time="0.195049" status="run">
+		<properties/>
+		<system-out>Batch export planning, no-replace commit, cancellation, JPEG parity and original protection passed
+</system-out>
+	</testcase>
+	<testcase name="save_conflict" classname="save_conflict" time="2.65971" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="document_tabs_8_0" classname="document_tabs_8_0" time="1.44912" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="document_tabs_initial_8_0" classname="document_tabs_initial_8_0" time="1.3495" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="document_tabs_8_1" classname="document_tabs_8_1" time="1.38314" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="document_tabs_initial_8_1" classname="document_tabs_initial_8_1" time="1.36371" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="document_tabs_16_0" classname="document_tabs_16_0" time="1.38427" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="document_tabs_initial_16_0" classname="document_tabs_initial_16_0" time="1.43493" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="document_tabs_16_1" classname="document_tabs_16_1" time="1.35233" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="document_tabs_initial_16_1" classname="document_tabs_initial_16_1" time="1.37534" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="display_correction" classname="display_correction" time="0.102385" status="run">
+		<properties/>
+		<system-out>Display gamma order, alpha, identity, native pixels, tiles, PNG and v1/v2 migration passed.
+</system-out>
+	</testcase>
+	<testcase name="recent_files_core" classname="recent_files_core" time="0.0973127" status="run">
+		<properties/>
+		<system-out>MRU normalization, Unicode, limits, menu escaping, v1 migration and malformed v2 checks passed.
+</system-out>
+	</testcase>
+	<testcase name="wic_owned_save" classname="wic_owned_save" time="0.252186" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="handle_stream" classname="handle_stream" time="0.0486983" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_owned_save_failure" classname="jpeg_owned_save_failure" time="0.0721199" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_owned_save" classname="jpeg_owned_save" time="0.0600729" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="owned_temporary_file" classname="owned_temporary_file" time="0.083057" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_handle_ownership" classname="settings_save_handle_ownership" time="0.0542724" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_core_0" classname="settings_save_failure_core_0" time="0.0426222" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_ui_0" classname="settings_save_failure_ui_0" time="0.223763" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_core_1" classname="settings_save_failure_core_1" time="0.0316491" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_ui_1" classname="settings_save_failure_ui_1" time="0.222267" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_core_2" classname="settings_save_failure_core_2" time="0.0344666" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_ui_2" classname="settings_save_failure_ui_2" time="0.231156" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_core_3" classname="settings_save_failure_core_3" time="0.0344485" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_ui_3" classname="settings_save_failure_ui_3" time="0.229099" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_core_4" classname="settings_save_failure_core_4" time="0.0340763" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_ui_4" classname="settings_save_failure_ui_4" time="0.232496" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_core_5" classname="settings_save_failure_core_5" time="0.0321132" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_save_failure_ui_5" classname="settings_save_failure_ui_5" time="0.233211" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="app_settings_core" classname="app_settings_core" time="0.144924" status="run">
+		<properties/>
+		<system-out>Settings validation, Unicode path, defaults, roundtrip and atomic failure passed.
+</system-out>
+	</testcase>
+	<testcase name="bulk_documents_8_0" classname="bulk_documents_8_0" time="2.56654" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="bulk_documents_8_1" classname="bulk_documents_8_1" time="2.53728" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="bulk_documents_16_0" classname="bulk_documents_16_0" time="2.43749" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="bulk_documents_16_1" classname="bulk_documents_16_1" time="2.54572" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="desktop_tools" classname="desktop_tools" time="1.55298" status="run">
+		<properties/>
+		<system-out>sample at 113/156: BGR 211/109/37
+owner visible=0 mode=0 captured BGR=211/109/37
+owner visible=0 mode=1 captured BGR=211/109/37
+owner visible=0 mode=2 captured BGR=211/109/37
+visible owner transition query HRESULT: 0x80070057
+owner visible=1 mode=0 captured BGR=211/109/37
+visible owner transition query HRESULT: 0x80070057
+owner visible=1 mode=1 captured BGR=211/109/37
+visible owner transition query HRESULT: 0x80070057
+owner visible=1 mode=2 captured BGR=211/109/37
+Capture modes/cancel/GDI pixels and wallpaper conversion/cache/failure passed; no system wallpaper changes.
+</system-out>
+	</testcase>
+	<testcase name="desktop_workflow_8_0" classname="desktop_workflow_8_0" time="1.065" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="desktop_workflow_8_1" classname="desktop_workflow_8_1" time="1.02144" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="desktop_workflow_16_0" classname="desktop_workflow_16_0" time="1.0317" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="desktop_workflow_16_1" classname="desktop_workflow_16_1" time="1.03776" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="image_resolution" classname="image_resolution" time="0.380211" status="run">
+		<properties/>
+		<system-out>Checking .png 8/0
+Checking .tif 8/0
+Checking .jpg 8/0
+Checking .bmp 8/0
+Checking .webp 8/0
+Checking .png 8/1
+Checking .tif 8/1
+Checking .jpg 8/1
+Checking .bmp 8/1
+Checking .webp 8/1
+Checking .png 16/0
+Checking .tif 16/0
+Checking .jpg 16/0
+Checking .bmp 16/0
+Checking .webp 16/0
+Checking .png 16/1
+Checking .tif 16/1
+Checking .jpg 16/1
+Checking .bmp 16/1
+Checking .webp 16/1
+Resolution IO, document history, crop, information and memory clipboard passed.
+</system-out>
+	</testcase>
+	<testcase name="image_info_8_0" classname="image_info_8_0" time="0.402968" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="image_info_8_1" classname="image_info_8_1" time="0.389965" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="image_info_16_0" classname="image_info_16_0" time="0.371883" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="image_info_16_1" classname="image_info_16_1" time="0.380054" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="window_display_8_0" classname="window_display_8_0" time="0.762238" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="window_display_8_1" classname="window_display_8_1" time="0.714666" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="window_display_16_0" classname="window_display_16_0" time="0.719984" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="window_display_16_1" classname="window_display_16_1" time="0.730915" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="zoom_native_8_0" classname="zoom_native_8_0" time="0.228889" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="zoom_native_8_1" classname="zoom_native_8_1" time="0.184144" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="zoom_native_16_0" classname="zoom_native_16_0" time="0.186315" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="zoom_native_16_1" classname="zoom_native_16_1" time="0.215534" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="zoom_workflow" classname="zoom_workflow" time="0.192466" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="display_overlays" classname="display_overlays" time="0.150572" status="run">
+		<properties/>
+		<system-out>display overlays: editing-mask equivalence and bounded display passed
+</system-out>
+	</testcase>
+	<testcase name="display_overlay_workflow_8_0" classname="display_overlay_workflow_8_0" time="1.27258" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="display_overlay_workflow_8_1" classname="display_overlay_workflow_8_1" time="1.24273" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="display_overlay_workflow_16_0" classname="display_overlay_workflow_16_0" time="1.23371" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="display_overlay_workflow_16_1" classname="display_overlay_workflow_16_1" time="1.2577" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="grid_rendering" classname="grid_rendering" time="0.0698207" status="run">
+		<properties/>
+		<system-out>grid geometry and raster passed
+</system-out>
+	</testcase>
+	<testcase name="grid_workflow_8_0" classname="grid_workflow_8_0" time="1.49755" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="grid_workflow_8_1" classname="grid_workflow_8_1" time="1.46836" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="grid_workflow_16_0" classname="grid_workflow_16_0" time="1.47789" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="grid_workflow_16_1" classname="grid_workflow_16_1" time="1.47741" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="background_processing" classname="background_processing" time="0.0460474" status="run">
+		<properties/>
+		<system-out>Background processing passed
+</system-out>
+	</testcase>
+	<testcase name="avif_native" classname="avif_native" time="0.610125" status="run">
+		<properties/>
+		<system-out>PASS white_1x1.avif native=8 ICC=0 sequence=0
+PASS colors_sdr_srgb.avif native=8 ICC=0 sequence=0
+PASS abc_color_irot_alpha_irot.avif native=8 ICC=0 sequence=0
+PASS abc_color_irot_alpha_NOirot.avif native=8 ICC=0 sequence=0
+PASS clop_irot_imor.avif native=16 ICC=0 sequence=0
+PASS colors-animated-12bpc-keyframes-0-2-3.avif native=16 ICC=0 sequence=1
+PASS weld_sato_12B_8B_q0.avif native=16 ICC=0 sequence=0
+PASS colors-animated-8bpc-alpha-exif-xmp.avif native=8 ICC=0 sequence=1
+PASS colors-animated-8bpc-depth-exif-xmp.avif native=8 ICC=0 sequence=1
+PASS paris_icc_exif_xmp.avif native=8 ICC=596 sequence=0
+PASS color_grid_alpha_nogrid.avif native=8 ICC=0 sequence=0
+PASS sofa_grid1x5_420.avif native=8 ICC=0 sequence=0
+PASS seine_sdr_gainmap_srgb_icc.avif native=8 ICC=3144 sequence=0
+PASS extended_pixi.avif native=8 ICC=0 sequence=0
+PASS transforms=8 unsupported=5 truncated=4 oversize=1
+</system-out>
+	</testcase>
+	<testcase name="avif_workflow" classname="avif_workflow" time="0.726581" status="run">
+		<properties/>
+		<system-out>AVIF initial open, drop, tabs, failed load, Save As cancellation and duplicate passed.
+</system-out>
+	</testcase>
+	<testcase name="webp_save_failure" classname="webp_save_failure" time="1.66724" status="run">
+		<properties/>
+		<system-out>WebP write/flush/close/replacement failure and retry passed
+</system-out>
+	</testcase>
+	<testcase name="pixel_analysis" classname="pixel_analysis" time="0.0711349" status="run">
+		<properties/>
+		<system-out>pixel analysis: HLS/YCbCr, native values, channel tiles, histograms and statistics passed
+</system-out>
+	</testcase>
+	<testcase name="analysis_workflow_8_0" classname="analysis_workflow_8_0" time="1.50626" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="analysis_workflow_8_1" classname="analysis_workflow_8_1" time="1.47327" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="analysis_workflow_16_0" classname="analysis_workflow_16_0" time="1.69775" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="analysis_workflow_16_1" classname="analysis_workflow_16_1" time="1.69614" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="image_filters" classname="image_filters" time="0.101469" status="run">
+		<properties/>
+		<system-out>filters: precision, alpha, kernels, tile halos, history and safety passed
+</system-out>
+	</testcase>
+	<testcase name="filter_workflow_8_0" classname="filter_workflow_8_0" time="5.32371" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="filter_workflow_8_1" classname="filter_workflow_8_1" time="5.32009" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="filter_workflow_16_0" classname="filter_workflow_16_0" time="5.3242" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="filter_workflow_16_1" classname="filter_workflow_16_1" time="5.33534" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="image_composite" classname="image_composite" time="0.0938145" status="run">
+		<properties/>
+		<system-out>composite precision, tiles, history, conversion: passed
+</system-out>
+	</testcase>
+	<testcase name="composite_workflow_8_0" classname="composite_workflow_8_0" time="1.18428" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="composite_workflow_8_1" classname="composite_workflow_8_1" time="1.15146" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="composite_workflow_16_0" classname="composite_workflow_16_0" time="1.16329" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="composite_workflow_16_1" classname="composite_workflow_16_1" time="1.17184" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="rotated_crop" classname="rotated_crop" time="0.0891622" status="run">
+		<properties/>
+		<system-out>rotated crop: exact axes, bicubic/alpha, preview, geometry, PNG/ICC and history protection passed
+</system-out>
+	</testcase>
+	<testcase name="rotated_crop_workflow_8_0" classname="rotated_crop_workflow_8_0" time="0.764826" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="rotated_crop_workflow_8_1" classname="rotated_crop_workflow_8_1" time="0.707702" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="rotated_crop_workflow_16_0" classname="rotated_crop_workflow_16_0" time="0.70878" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="rotated_crop_workflow_16_1" classname="rotated_crop_workflow_16_1" time="0.720297" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="advanced_painting" classname="advanced_painting" time="0.0598587" status="run">
+		<properties/>
+		<system-out>advanced painting: buildup, spray, frozen restoration, alpha, preview, history and PNG passed
+</system-out>
+	</testcase>
+	<testcase name="advanced_painting_workflow_8_0" classname="advanced_painting_workflow_8_0" time="1.63118" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="advanced_painting_workflow_8_1" classname="advanced_painting_workflow_8_1" time="1.59229" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="advanced_painting_workflow_16_0" classname="advanced_painting_workflow_16_0" time="1.58915" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="advanced_painting_workflow_16_1" classname="advanced_painting_workflow_16_1" time="1.59346" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="painting" classname="painting" time="0.0806131" status="run">
+		<properties/>
+		<system-out>painting: stroke coverage, source-over, preview, selection barriers, PNG/ICC, history and failure protection passed
+</system-out>
+	</testcase>
+	<testcase name="painting_workflow_8_0" classname="painting_workflow_8_0" time="0.681547" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="painting_workflow_8_1" classname="painting_workflow_8_1" time="0.671176" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="painting_workflow_16_0" classname="painting_workflow_16_0" time="0.660464" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="painting_workflow_16_1" classname="painting_workflow_16_1" time="0.662223" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="paint_colors" classname="paint_colors" time="0.0515708" status="run">
+		<properties/>
+		<system-out>paint colors: original RGB, transparent pixels, exact 8/16-bit conversion, swap/reset passed
+</system-out>
+	</testcase>
+	<testcase name="eyedropper_8_0" classname="eyedropper_8_0" time="1.72156" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="eyedropper_8_1" classname="eyedropper_8_1" time="1.69011" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="eyedropper_16_0" classname="eyedropper_16_0" time="1.70115" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="eyedropper_16_1" classname="eyedropper_16_1" time="1.6998" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="selection_operations" classname="selection_operations" time="0.103748" status="run">
+		<properties/>
+		<system-out>selection operations: flood/global, 8/16bit alpha, boolean masks, correction and crop history passed
+</system-out>
+	</testcase>
+	<testcase name="similar_selection_8_0" classname="similar_selection_8_0" time="1.01023" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="similar_selection_8_1" classname="similar_selection_8_1" time="0.944247" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="similar_selection_16_0" classname="similar_selection_16_0" time="0.968686" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="similar_selection_16_1" classname="similar_selection_16_1" time="0.961927" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="selection_mask" classname="selection_mask" time="0.169644" status="run">
+		<properties/>
+		<system-out>selection: coverage, copy, histogram, adjustment, crop, PNG and metadata history passed
+</system-out>
+	</testcase>
+	<testcase name="document_tab_store" classname="document_tab_store" time="0.0406613" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="settings_transaction" classname="settings_transaction" time="0.483073" status="run">
+		<properties/>
+		<system-out>concurrent updates, history intents, explicit values, invalid/legacy files and lock contention passed
+</system-out>
+	</testcase>
+	<testcase name="document_workflow" classname="document_workflow" time="1.39974" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="filter_tile_cache" classname="filter_tile_cache" time="4.05435" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="tile_rendering" classname="tile_rendering" time="0.245698" status="run">
+		<properties/>
+		<system-out>tile rendering: 5 scales, opaque and translucent passed
+</system-out>
+	</testcase>
+	<testcase name="jpeg_preview_wait_0" classname="jpeg_preview_wait_0" time="0.556299" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_wait_1" classname="jpeg_preview_wait_1" time="0.527649" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_8_0_0" classname="webp_publish_boundary_8_0_0" time="0.204218" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_8_0_1" classname="webp_publish_boundary_8_0_1" time="0.17315" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_8_0_2" classname="webp_publish_boundary_8_0_2" time="0.172002" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_8_1_0" classname="webp_publish_boundary_8_1_0" time="0.173517" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_8_1_1" classname="webp_publish_boundary_8_1_1" time="0.169479" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_8_1_2" classname="webp_publish_boundary_8_1_2" time="0.194337" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_16_0_0" classname="webp_publish_boundary_16_0_0" time="0.178627" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_16_0_1" classname="webp_publish_boundary_16_0_1" time="0.185553" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_16_0_2" classname="webp_publish_boundary_16_0_2" time="0.175118" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_16_1_0" classname="webp_publish_boundary_16_1_0" time="0.171244" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_16_1_1" classname="webp_publish_boundary_16_1_1" time="0.185735" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="webp_publish_boundary_16_1_2" classname="webp_publish_boundary_16_1_2" time="0.170923" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_supersede_active" classname="jpeg_preview_supersede_active" time="0.733855" status="run">
+		<properties/>
+		<system-out>width=3840 height=2160 depth=8 ui_gap_ms=42.475 cancel_to_dialog_return_ms=15.150 post_dialog_worker_wait_ms=1.288 cancel_to_release_ms=16.439
+</system-out>
+	</testcase>
+	<testcase name="jpeg_preview_failure_8_0" classname="jpeg_preview_failure_8_0" time="0.64739" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_failure_8_1" classname="jpeg_preview_failure_8_1" time="0.673557" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_failure_8_2" classname="jpeg_preview_failure_8_2" time="0.607553" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_failure_8_3" classname="jpeg_preview_failure_8_3" time="0.722175" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_failure_16_0" classname="jpeg_preview_failure_16_0" time="0.683454" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_failure_16_1" classname="jpeg_preview_failure_16_1" time="0.664501" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_failure_16_2" classname="jpeg_preview_failure_16_2" time="0.616023" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview_failure_16_3" classname="jpeg_preview_failure_16_3" time="0.683759" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="jpeg_preview" classname="jpeg_preview" time="0.501818" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="memory_budget" classname="memory_budget" time="0.0579107" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="input_admission" classname="input_admission" time="0.106811" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="clipboard_formats" classname="clipboard_formats" time="0.0243346" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="image_history" classname="image_history" time="0.116813" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="ui_font" classname="ui_font" time="2.34543" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="display_correction_workflow" classname="display_correction_workflow" time="5.1374" status="run">
+		<properties/>
+		<system-out>Display gamma GUI/GPU pixels, source protection, failure and restart passed: 4 depth/alpha cases
+</system-out>
+	</testcase>
+	<testcase name="recent_files_workflow" classname="recent_files_workflow" time="1.95276" status="run">
+		<properties/>
+		<system-out>Recent file menu, success/failure events, controls and restart persistence verified
+</system-out>
+	</testcase>
+	<testcase name="app_settings_workflow" classname="app_settings_workflow" time="1.31152" status="run">
+		<properties/>
+		<system-out>Settings persisted across processes; document defaults and session values verified
+</system-out>
+	</testcase>
+	<testcase name="png_clipboard_decode" classname="png_clipboard_decode" time="1.8652" status="run">
+		<properties/>
+		<system-out>PNG file/memory/paste checks: 52 formats plus malformed inputs passed
+</system-out>
+	</testcase>
+	<testcase name="png_animation_guard" classname="png_animation_guard" time="6.85578" status="run">
+		<properties/>
+		<system-out>APNG rejection and static preservation: 15 pixel formats passed
+</system-out>
+	</testcase>
+	<testcase name="selection_panel" classname="selection_panel" time="8.27095" status="run">
+		<properties/>
+		<system-out>selection panel: 8/16-bit opaque/alpha workflows passed
+</system-out>
+	</testcase>
+	<testcase name="gray_icc" classname="gray_icc" time="0.751156" status="run">
+		<properties/>
+		<system-out>gray ICC: 12 depth/profile/alpha combinations and mismatched ICC passed
+</system-out>
+	</testcase>
+	<testcase name="save_acceptance" classname="save_acceptance" time="11.1405" status="run">
+		<properties/>
+		<system-out>{
+  "conditions": "128x96 synthetic encoded RGB, alpha 0/128/255, ICC sRGB, dpi 300x150; PSNR visible pixels only",
+  "cases": [
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 0,
+      "quality": 91,
+      "method": null,
+      "lossless": false,
+      "bytes": 4728,
+      "psnr_db": 50.92306636722411,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 1,
+      "quality": 37,
+      "method": null,
+      "lossless": false,
+      "bytes": 3983,
+      "psnr_db": 43.81353719272588,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 2,
+      "quality": 91,
+      "method": null,
+      "lossless": false,
+      "bytes": 4594,
+      "psnr_db": 46.409656650731684,
+      "minimum_psnr_db": 25
+    },
+    {
+      "depth": 8,
+      "format": "jpeg",
+      "item": 3,
+      "quality": 37,
+      "method": null,
+      "lossless": false,
+      "bytes": 3931,
+      "psnr_db": 42.59398513276562,
+      "minimum_psnr_db": 25
+ ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="save_file_workflow" classname="save_file_workflow" time="6.95958" status="run">
+		<properties/>
+		<system-out>[
+  {
+    "depth": 8,
+    "format": "jpeg",
+    "bytes": 3889,
+    "unicode_path": true,
+    "file_cancel": true,
+    "settings_cancel": true,
+    "color_accept_and_cancel": true
+  },
+  {
+    "depth": 8,
+    "format": "webp",
+    "bytes": 3312,
+    "unicode_path": true,
+    "file_cancel": true,
+    "settings_cancel": true,
+    "color_accept_and_cancel": false
+  },
+  {
+    "depth": 16,
+    "format": "jpeg",
+    "bytes": 3892,
+    "unicode_path": true,
+    "file_cancel": true,
+    "settings_cancel": true,
+    "color_accept_and_cancel": true
+  },
+  {
+    "depth": 16,
+    "format": "webp",
+    "bytes": 3312,
+    "unicode_path": true,
+    "file_cancel": true,
+    "settings_cancel": true,
+    "color_accept_and_cancel": false
+  }
+]
+</system-out>
+	</testcase>
+	<testcase name="avif_reference" classname="avif_reference" time="0.356542" status="run">
+		<properties/>
+		<system-out>PASS independent orientation=1 dpi=300/150
+PASS independent orientation=2 dpi=300/150
+PASS independent orientation=3 dpi=300/150
+PASS independent orientation=4 dpi=300/150
+PASS independent orientation=5 dpi=150/300
+PASS independent orientation=6 dpi=150/300
+PASS independent orientation=7 dpi=150/300
+PASS independent orientation=8 dpi=150/300
+</system-out>
+	</testcase>
+	<testcase name="high_precision_color" classname="high_precision_color" time="2.25714" status="run">
+		<properties/>
+		<system-out>Native 16-bit ICC and analytic gamma checks passed: 32 conditions; identity codes=65536, nonlinear ICC codes=50911
+</system-out>
+	</testcase>
+	<testcase name="monitor_profile_background" classname="monitor_profile_background" time="7.04361" status="run">
+		<properties/>
+		<system-out>Background registry/UI timer and modal preview passed, maximum observed latency=281 ms.
+Background registry/UI timer and modal preview passed, maximum observed latency=328 ms.
+Background registry/UI timer and modal preview passed, maximum observed latency=297 ms.
+Background registry/UI timer and modal preview passed, maximum observed latency=297 ms.
+Background ICC changes and modal previews passed: 4 native-depth/alpha conditions
+</system-out>
+	</testcase>
+	<testcase name="monitor_profiles" classname="monitor_profiles" time="2.68972" status="run">
+		<properties/>
+		<system-out>Read-only monitor query: status=1, ICC=0 bytes, path=
+Monitor profiles, fallback, cache, alpha, gamma, split tiles and native export protection passed.
+GPU profile replacement, OS notifications, crop cache and document protection passed.
+GPU profile replacement, OS notifications, crop cache and document protection passed.
+GPU profile replacement, OS notifications, crop cache and document protection passed.
+GPU profile replacement, OS notifications, crop cache and document protection passed.
+Independent ICC monitor destination checks passed: 24
+</system-out>
+	</testcase>
+	<testcase name="display_correction_color" classname="display_correction_color" time="0.453981" status="run">
+		<properties/>
+		<system-out>ICC to sRGB then display gamma independently verified: 8 outputs
+</system-out>
+	</testcase>
+	<testcase name="wallpaper_color" classname="wallpaper_color" time="0.432309" status="run">
+		<properties/>
+		<system-out>Wallpaper ICC and alpha independently verified: 8 outputs; system settings untouched
+</system-out>
+	</testcase>
+	<testcase name="resolution_metadata" classname="resolution_metadata" time="1.49538" status="run">
+		<properties/>
+		<system-out>Independent resolution metadata checks passed: 39 cases
+</system-out>
+	</testcase>
+	<testcase name="tiff_roundtrip" classname="tiff_roundtrip" time="0.890016" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="tiff_acceptance" classname="tiff_acceptance" time="6.82567" status="run">
+		<properties/>
+		<system-out>{
+  "size": [
+    257,
+    129
+  ],
+  "cases": [
+    {
+      "depth": 8,
+      "alpha": false,
+      "icc": false,
+      "compression": 1,
+      "predictor": 1,
+      "strips": 9,
+      "bytes": 99736,
+      "lzw_widths": []
+    },
+    {
+      "depth": 8,
+      "alpha": false,
+      "icc": false,
+      "compression": 5,
+      "predictor": 1,
+      "strips": 9,
+      "bytes": 97398,
+      "lzw_widths": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "depth": 8,
+      "alpha": false,
+      "icc": false,
+      "compression": 8,
+      "predictor": 1,
+      "strips": 9,
+      "bytes": 70514,
+      "lzw_widths": []
+    },
+    {
+      "depth": 8,
+      "alpha": false,
+      "icc": true,
+      "compression": 1,
+      "predictor": 1,
+      "strips": 9,
+      "bytes": 102892,
+      "lzw_widths": []
+    },
+    {
+      "depth": 8,
+      "alpha": false,
+      "icc": true,
+      "compression": 5,
+      "predictor": 1,
+      "strips": 9,
+      "bytes": 100554,
+      "lzw_widths": [
+        9,
+    ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="bmp_jpeg" classname="bmp_jpeg" time="0.652431" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="png_indexed_save" classname="png_indexed_save" time="7.15845" status="run">
+		<properties/>
+		<system-out>Indexed defaults, settings, failure and GUI Save: 64 outputs passed
+</system-out>
+	</testcase>
+	<testcase name="gif_color" classname="gif_color" time="3.30505" status="run">
+		<properties/>
+		<system-out>GIF/PNG-8 ICC, color and alpha: 396 outputs passed
+</system-out>
+	</testcase>
+	<testcase name="indexed_transparency" classname="indexed_transparency" time="0.891627" status="run">
+		<properties/>
+		<system-out>Independent indexed transparency checks: 144 exports passed
+</system-out>
+	</testcase>
+	<testcase name="exif_orientation" classname="exif_orientation" time="2.75811" status="run">
+		<properties/>
+		<system-out>C:\Users\kenta\Dropbox\2026[NON-UTF-8-BYTE-0x94]N\[NON-UTF-8-BYTE-0x83]\[NON-UTF-8-BYTE-0x83]t[NON-UTF-8-BYTE-0x83]g[NON-UTF-8-BYTE-0x83]E[NON-UTF-8-BYTE-0x83]F[NON-UTF-8-BYTE-0x83]A[NON-UTF-8-BYTE-0x8A]J[NON-UTF-8-BYTE-0x94][NON-UTF-8-BYTE-0xAD]\Aldibas\src\tests\orientation.py:74: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  assert actual==list(plane.getdata()),(endian,tag,c)
+</system-out>
+	</testcase>
+	<testcase name="png_roundtrip" classname="png_roundtrip" time="1.15105" status="run">
+		<properties/>
+		<system-out>PNGのデータが途切れています。
+一時ファイルを確定できません。 (0x80070005)
+</system-out>
+	</testcase>
+	<testcase name="window_workflow" classname="window_workflow" time="1.66381" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="release_test_inventory" classname="release_test_inventory" time="0.0379376" status="run">
+		<properties/>
+		<system-out>-- Required test inventory complete (354); C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/test-inventory/report.txt
+</system-out>
+	</testcase>
+	<testcase name="test_inventory_selftest" classname="test_inventory_selftest" time="0.307787" status="run">
+		<properties/>
+		<system-out>-- Test inventory positive and negative cases passed
+</system-out>
+	</testcase>
+</testsuite>
