@@ -1,0 +1,12 @@
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 283: image_composite
+ 1/11 Test #283: image_composite ..................   Passed    0.09 sec
+      Start 284: composite_workflow_8_0
+ 2/11 Test #284: composite_workflow_8_0 ...........   Passed    1.16 sec
+      Start 285: composite_workflow_8_1
+ 3/11 Test #285: composite_workflow_8_1 ...........   Passed    1.14 sec
+      Start 286: composite_workflow_16_0
+ 4/11 Test #286: composite_workflow_16_0 ..........   Passed    1.13 sec
+      Start 287: composite_workflow_16_1
+ 5/11 Test #287: composite_workflow_16_1 ..........   Passed    1.16 sec
+      Start 288: composite_file_workflow_8_0

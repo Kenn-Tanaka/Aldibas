@@ -868,7 +868,7 @@ Release全ターゲットのビルドと84件の回帰が合格した。dpiの8�
 
 メインフレームのクラスアイコンと、`WM_SETICON`の大／小アイコンを設定する。作成時と`WM_DPICHANGED`で、そのDPIのシステム規定サイズに合うICO内の画像を読み込む。ウィンドウ固有のHICONは差し替え時・破棄時に解放し、クラスの共有アイコンは解放しない。画像・履歴・設定形式を維持する。既存の単一EXE・DPI対応の範囲の外観追加として、新規ADRは不要。
 
-`app/Version.h`の数値定義を、バージョン情報ダイアログとEXEのVERSIONINFOで共有する。利用者向け表記は0.101、固定数値は0.101.0.0。`app/Version.rc`は配布Aldibasターゲットへ追加し、FileVersion／ProductVersion、FileDescription、ProductName、InternalName、OriginalFilenameと日本語Unicodeの翻訳情報を格納する。設定ファイルのversion=4とは独立した製品バージョンであり、既存設定を移行し直さない。
+`app/Version.h`の数値定義を、バージョン情報ダイアログとEXEのVERSIONINFOで共有する。利用者向け表記は0.102、固定数値は0.102.0.0。`app/Version.rc`は配布Aldibasターゲットへ追加し、FileVersion／ProductVersion、FileDescription、ProductName、InternalName、OriginalFilenameと日本語Unicodeの翻訳情報を格納する。設定ファイルのversion=4とは独立した製品バージョンであり、既存設定を移行し直さない。
 
 共通Action表のグループ6へヘルプメニューとコマンド205を追加する。226を共通の`appDialogBox`から遅延生成し、モーダルガードで背面への再入を抑止する。画像なしでも有効にし、描画・ドラッグ・選択ジェスチャー中は開かない。閉じる・Esc・WM_CLOSEは同じ終了経路を使い、戻ったらモーダルガードを解除する。文書の変更や設定保存は行わない。
 
@@ -1004,3 +1004,9 @@ PSNRはMAX=255／65535を明記したRGBのMSEから計算し、同一画像で�
 `WicImageIO::exportTileSrgb`は保存・クリップボード・壁紙など画面外へ渡す8bitタイルをsRGBへ変換する。モニターICCを参照するのは`screenTile`／`screenTile16`だけとする。ICC変換等の共通内部処理は出力先プロファイルを受け取る`convertTileToOutputProfile`へ集約する。表示ガンマやモニターICCがファイル・クリップボード・壁紙へ混入しないことを既存の色・出力回帰で確認する。API名の変更は画素処理を変えない。[ADR-0055](ADR.md#adr-0055)参照。
 
 既存CMake／CTest方式の補強であり、製品のアーキテクチャ・版番号・配布依存は変更しない。新しいADRは追加しない。
+
+### Oklab知覚減色
+
+`PaletteQuantizer`はストレートRGBA8を入力とし、GIFのA<128またはPNG-8のA=0を透明枠へ分離する。18bit直接ヒストグラムの画素数・成分和は大画像のオーバーフローを避ける64bit、代表値は実入力の平均とする。重み付きk-means++は固定シード、最大20回のLloyd更新、Oklab明度順のパレットを用いる。sRGBと立方根はLUT、最近傍検索は18bitキャッシュと明度による枝刈りを使う。GIFの誤差は線形RGB、PNG-8は乗算済み線形RGBAで拡散し、完全透明の元画素を除外して有効な隣接画素へ重みを再配分する。強度0～100%、蛇行走査を選択できる。
+
+詳細保存の「Oklab知覚減色」は既存WIC減色と独立し、PNG-8では半透明パレットを出力、GIFでは二値透過とする。ICC付き原本はsRGBへ変換後に減色し、出力に元のICCを付けない。編集では同じPNG-8／GIFのプレビュー結果を取得し、元のICCと深度へ戻して全画像を1回のUndoとして確定する。透過方式、色数、強度、走査を変更するとプレビューを再生成する。設定は文書内の保存設定として保持し、共通設定への永続化はしない。知覚減色の演算中は協調中止し、WIC処理・I/O中は終了を待つ。[ADR-0062](ADR.md#adr-0062)。小画像の合成データを対象とした単体・PNG／GIF独立復号・編集Undoの試験と、残る性能・ICC・実機検証は[ロードマップ](ROADMAP_DIBAS64.md)を参照。

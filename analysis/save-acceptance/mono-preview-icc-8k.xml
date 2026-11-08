@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Win32-MSBuild"
+	tests="24"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="ThinkStation01"
+	time="50"
+	timestamp="2026-11-08T14:42:21"
+	>
+	<testcase name="indexed_preview_icc_0_7680_8_0_0" classname="indexed_preview_icc_0_7680_8_0_0" time="1.18933" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"png","method":0,"icc":true,"cancel":false,"wall_ms":785.878,"ui_max_ms":35.521,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333934592}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_1_7680_8_0_0" classname="indexed_preview_icc_1_7680_8_0_0" time="1.24113" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"png","method":1,"icc":true,"cancel":false,"wall_ms":800.658,"ui_max_ms":33.769,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333914112}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_2_7680_8_0_0" classname="indexed_preview_icc_2_7680_8_0_0" time="1.30467" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"png","method":2,"icc":true,"cancel":false,"wall_ms":888.691,"ui_max_ms":45.647,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333914112}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_0_7680_8_0_1" classname="indexed_preview_icc_0_7680_8_0_1" time="1.18349" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"png","method":0,"icc":true,"cancel":true,"wall_ms":769.987,"ui_max_ms":36.834,"cancel_ack_ms":11.244,"cancel_wait_ms":647.054,"extra_peak_bytes":333914112}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_1_7680_8_0_1" classname="indexed_preview_icc_1_7680_8_0_1" time="1.17831" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"png","method":1,"icc":true,"cancel":true,"wall_ms":769.130,"ui_max_ms":34.029,"cancel_ack_ms":15.938,"cancel_wait_ms":675.960,"extra_peak_bytes":333922304}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_2_7680_8_0_1" classname="indexed_preview_icc_2_7680_8_0_1" time="1.26385" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"png","method":2,"icc":true,"cancel":true,"wall_ms":844.525,"ui_max_ms":41.099,"cancel_ack_ms":13.789,"cancel_wait_ms":729.118,"extra_peak_bytes":333922304}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_0_7680_8_1_0" classname="indexed_preview_icc_0_7680_8_1_0" time="1.32484" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"gif","method":0,"icc":true,"cancel":false,"wall_ms":893.614,"ui_max_ms":33.901,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333692928}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_1_7680_8_1_0" classname="indexed_preview_icc_1_7680_8_1_0" time="1.50484" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"gif","method":1,"icc":true,"cancel":false,"wall_ms":1088.775,"ui_max_ms":37.526,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333656064}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_2_7680_8_1_0" classname="indexed_preview_icc_2_7680_8_1_0" time="1.5257" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"gif","method":2,"icc":true,"cancel":false,"wall_ms":1100.895,"ui_max_ms":42.488,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333680640}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_0_7680_8_1_1" classname="indexed_preview_icc_0_7680_8_1_1" time="1.28802" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"gif","method":0,"icc":true,"cancel":true,"wall_ms":860.562,"ui_max_ms":36.783,"cancel_ack_ms":15.122,"cancel_wait_ms":770.322,"extra_peak_bytes":333660160}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_1_7680_8_1_1" classname="indexed_preview_icc_1_7680_8_1_1" time="1.42187" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"gif","method":1,"icc":true,"cancel":true,"wall_ms":1000.241,"ui_max_ms":38.630,"cancel_ack_ms":10.369,"cancel_wait_ms":874.210,"extra_peak_bytes":333701120}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_2_7680_8_1_1" classname="indexed_preview_icc_2_7680_8_1_1" time="1.47631" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":8,"format":"gif","method":2,"icc":true,"cancel":true,"wall_ms":1021.773,"ui_max_ms":44.297,"cancel_ack_ms":8.214,"cancel_wait_ms":924.992,"extra_peak_bytes":333672448}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_0_7680_16_0_0" classname="indexed_preview_icc_0_7680_16_0_0" time="2.87552" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"png","method":0,"icc":true,"cancel":false,"wall_ms":2105.175,"ui_max_ms":45.565,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333910016}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_1_7680_16_0_0" classname="indexed_preview_icc_1_7680_16_0_0" time="2.81064" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"png","method":1,"icc":true,"cancel":false,"wall_ms":2118.135,"ui_max_ms":45.770,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333922304}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_2_7680_16_0_0" classname="indexed_preview_icc_2_7680_16_0_0" time="2.81562" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"png","method":2,"icc":true,"cancel":false,"wall_ms":2119.293,"ui_max_ms":45.289,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333922304}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_0_7680_16_0_1" classname="indexed_preview_icc_0_7680_16_0_1" time="2.74287" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"png","method":0,"icc":true,"cancel":true,"wall_ms":2053.646,"ui_max_ms":43.367,"cancel_ack_ms":12.876,"cancel_wait_ms":1948.842,"extra_peak_bytes":333914112}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_1_7680_16_0_1" classname="indexed_preview_icc_1_7680_16_0_1" time="2.73301" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"png","method":1,"icc":true,"cancel":true,"wall_ms":2046.858,"ui_max_ms":47.947,"cancel_ack_ms":10.622,"cancel_wait_ms":1935.685,"extra_peak_bytes":333918208}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_2_7680_16_0_1" classname="indexed_preview_icc_2_7680_16_0_1" time="2.77443" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"png","method":2,"icc":true,"cancel":true,"wall_ms":2059.758,"ui_max_ms":44.820,"cancel_ack_ms":11.019,"cancel_wait_ms":1948.749,"extra_peak_bytes":333922304}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_0_7680_16_1_0" classname="indexed_preview_icc_0_7680_16_1_0" time="2.90406" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"gif","method":0,"icc":true,"cancel":false,"wall_ms":2217.016,"ui_max_ms":46.428,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333676544}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_1_7680_16_1_0" classname="indexed_preview_icc_1_7680_16_1_0" time="2.90572" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"gif","method":1,"icc":true,"cancel":false,"wall_ms":2201.334,"ui_max_ms":39.633,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333656064}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_2_7680_16_1_0" classname="indexed_preview_icc_2_7680_16_1_0" time="2.98218" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"gif","method":2,"icc":true,"cancel":false,"wall_ms":2302.715,"ui_max_ms":46.781,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":333647872}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_0_7680_16_1_1" classname="indexed_preview_icc_0_7680_16_1_1" time="2.76947" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"gif","method":0,"icc":true,"cancel":true,"wall_ms":2086.984,"ui_max_ms":46.591,"cancel_ack_ms":12.649,"cancel_wait_ms":1976.321,"extra_peak_bytes":333635584}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_1_7680_16_1_1" classname="indexed_preview_icc_1_7680_16_1_1" time="2.86278" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"gif","method":1,"icc":true,"cancel":true,"wall_ms":2172.230,"ui_max_ms":45.964,"cancel_ack_ms":10.914,"cancel_wait_ms":2078.774,"extra_peak_bytes":333676544}
+</system-out>
+	</testcase>
+	<testcase name="indexed_preview_icc_2_7680_16_1_1" classname="indexed_preview_icc_2_7680_16_1_1" time="2.93828" status="run">
+		<properties>
+			<property name="cmake_labels" value="performance"/>
+		</properties>
+		<system-out>ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+METRIC {"width":7680,"height":4320,"depth":16,"format":"gif","method":2,"icc":true,"cancel":true,"wall_ms":2234.409,"ui_max_ms":36.290,"cancel_ack_ms":5.005,"cancel_wait_ms":2113.978,"extra_peak_bytes":333651968}
+</system-out>
+	</testcase>
+</testsuite>

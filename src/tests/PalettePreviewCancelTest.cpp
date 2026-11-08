@@ -1,0 +1,9 @@
+#include "ui/IndexedSaveDialogInternal.h"
+#include <chrono>
+#include <cstdio>
+using namespace aldibas;
+namespace {bool sent{},failed{};int ticks{};std::chrono::steady_clock::time_point cancelAt;
+BOOL CALLBACK find(HWND h,LPARAM p){wchar_t c[32]{};GetClassNameW(h,c,32);if(!wcscmp(c,L"#32770")&&GetDlgItem(h,113)&&IsWindowVisible(h)){*reinterpret_cast<HWND*>(p)=h;return FALSE;}return TRUE;}
+void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){HWND h{};EnumThreadWindows(GetCurrentThreadId(),find,reinterpret_cast<LPARAM>(&h));if(++ticks>1000){failed=true;KillTimer(nullptr,timer);if(h)PostMessageW(h,WM_CLOSE,0,0);return;}if(!h)return;auto s=reinterpret_cast<IndexedDialogState*>(GetWindowLongPtrW(h,DWLP_USER));if(!sent&&s&&s->job.valid()&&s->job.wait_for(std::chrono::seconds(0))!=std::future_status::ready){sent=true;cancelAt=std::chrono::steady_clock::now();SendMessageW(h,WM_CLOSE,0,0);}}
+}
+int wmain(){if(FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED)))return 2;int result=1;try{PngImage image{ImageBuffer(1536,1024,8),true,{}};std::uint32_t state=123456789;for(auto& b:image.buffer.pixels){state=1664525*state+1013904223;b=std::uint8_t(state>>24);}auto original=image.buffer.pixels;IndexedOptions o;o.png8=true;o.perceptual=true;WicImageIO io;auto timer=SetTimer(nullptr,0,10,drive);if(!timer)throw std::runtime_error("timer");int code=showIndexedSaveDialog(nullptr,o,false,&image,&io);KillTimer(nullptr,timer);double elapsed=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-cancelAt).count();if(!sent||failed||code!=IDCANCEL||original!=image.buffer.pixels)throw std::runtime_error("cancel/source");std::printf("cancel completion %.3f ms\n",elapsed);result=0;}catch(const std::exception& e){std::fprintf(stderr,"%s\n",e.what());}CoUninitialize();return result;}

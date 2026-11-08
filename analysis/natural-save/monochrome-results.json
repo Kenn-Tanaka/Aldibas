@@ -1,0 +1,111 @@
+{
+  "source": "F2UvQ-iIqqA.jpg",
+  "source_sha256": "d20c34fc2b210ff64b886c76b02bbd43370daefdba4855152f46eadece560b4a",
+  "reference_sha256": "b89a603c24d22a18ad40199da553d7b1c9e89669a39f62fd114bc7eca2475e8a",
+  "size": [
+    1536,
+    803
+  ],
+  "icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+  "threshold": 160,
+  "crops": [
+    [
+      128,
+      100
+    ],
+    [
+      512,
+      401
+    ],
+    [
+      1250,
+      517
+    ]
+  ],
+  "outputs": [
+    {
+      "method": "Threshold 160",
+      "format": "gif",
+      "keep_transparency": false,
+      "bytes": 24016,
+      "white_fraction": 0.17398379125155666
+    },
+    {
+      "method": "Threshold 160",
+      "format": "png",
+      "keep_transparency": false,
+      "bytes": 33502,
+      "white_fraction": 0.17398379125155666
+    },
+    {
+      "method": "Threshold 160",
+      "format": "gif",
+      "keep_transparency": true,
+      "bytes": 24016,
+      "white_fraction": 0.17398379125155666
+    },
+    {
+      "method": "Threshold 160",
+      "format": "png",
+      "keep_transparency": true,
+      "bytes": 33502,
+      "white_fraction": 0.17398379125155666
+    },
+    {
+      "method": "Ordered 8x8",
+      "format": "gif",
+      "keep_transparency": false,
+      "bytes": 55045,
+      "white_fraction": 0.4098976170091324
+    },
+    {
+      "method": "Ordered 8x8",
+      "format": "png",
+      "keep_transparency": false,
+      "bytes": 59664,
+      "white_fraction": 0.4098976170091324
+    },
+    {
+      "method": "Ordered 8x8",
+      "format": "gif",
+      "keep_transparency": true,
+      "bytes": 55045,
+      "white_fraction": 0.4098976170091324
+    },
+    {
+      "method": "Ordered 8x8",
+      "format": "png",
+      "keep_transparency": true,
+      "bytes": 59664,
+      "white_fraction": 0.4098976170091324
+    },
+    {
+      "method": "Error diffusion",
+      "format": "gif",
+      "keep_transparency": false,
+      "bytes": 131283,
+      "white_fraction": 0.4098449174968867
+    },
+    {
+      "method": "Error diffusion",
+      "format": "png",
+      "keep_transparency": false,
+      "bytes": 155346,
+      "white_fraction": 0.4098449174968867
+    },
+    {
+      "method": "Error diffusion",
+      "format": "gif",
+      "keep_transparency": true,
+      "bytes": 131283,
+      "white_fraction": 0.4098449174968867
+    },
+    {
+      "method": "Error diffusion",
+      "format": "png",
+      "keep_transparency": true,
+      "bytes": 155346,
+      "white_fraction": 0.4098449174968867
+    }
+  ]
+}

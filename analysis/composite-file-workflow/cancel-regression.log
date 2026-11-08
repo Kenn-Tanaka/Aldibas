@@ -1,0 +1,27 @@
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start 283: image_composite
+ 1/11 Test #283: image_composite ..................   Passed    0.03 sec
+      Start 284: composite_workflow_8_0
+ 2/11 Test #284: composite_workflow_8_0 ...........   Passed    1.15 sec
+      Start 285: composite_workflow_8_1
+ 3/11 Test #285: composite_workflow_8_1 ...........   Passed    1.15 sec
+      Start 286: composite_workflow_16_0
+ 4/11 Test #286: composite_workflow_16_0 ..........   Passed    1.16 sec
+      Start 287: composite_workflow_16_1
+ 5/11 Test #287: composite_workflow_16_1 ..........   Passed    1.16 sec
+      Start 288: composite_file_cancel_8_0
+ 6/11 Test #288: composite_file_cancel_8_0 ........   Passed    0.78 sec
+      Start 289: composite_file_cancel_8_1
+ 7/11 Test #289: composite_file_cancel_8_1 ........   Passed    0.72 sec
+      Start 290: composite_file_cancel_16_0
+ 8/11 Test #290: composite_file_cancel_16_0 .......   Passed    0.71 sec
+      Start 291: composite_file_cancel_16_1
+ 9/11 Test #291: composite_file_cancel_16_1 .......   Passed    0.72 sec
+      Start 453: release_test_inventory
+10/11 Test #453: release_test_inventory ...........   Passed    0.04 sec
+      Start 454: test_inventory_selftest
+11/11 Test #454: test_inventory_selftest ..........   Passed    0.27 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   7.92 sec

@@ -52,7 +52,7 @@ private:
     std::map<HMONITOR,std::shared_ptr<const MonitorProfile>> monitorProfiles_;
     void encodeRaster(IStream*, const PngImage&, bool interlaced, bool tiff, int compression);
     void encodeBmp(IStream* stream, const PngImage& image);
-    void encodeIndexed(IStream* stream, const PngImage& image, bool gif, const IndexedOptions& options);
+    void encodeIndexed(IStream* stream, const PngImage& image, bool gif, const IndexedOptions& options,std::stop_token stop={});
     IWICImagingFactory* factory();
     ComPtr<IWICImagingFactory> factory_;
 };

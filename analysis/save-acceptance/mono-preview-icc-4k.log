@@ -1,0 +1,463 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 383
+[HANDLER_OUTPUT] 
+      Start 383: indexed_preview_icc_0_3840_8_0_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+383: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "0" "0" "0"
+
+383: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+383: Test timeout computed to be: 240
+383: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+383: METRIC {"width":3840,"height":2160,"depth":8,"format":"png","method":0,"icc":true,"cancel":false,"wall_ms":316.414,"ui_max_ms":39.632,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84615168}
+[HANDLER_OUTPUT] 
+ 1/24 Test #383: indexed_preview_icc_0_3840_8_0_0 ....
+   Passed    0.54 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 384
+
+[HANDLER_OUTPUT] 
+      Start 384: indexed_preview_icc_1_3840_8_0_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+384: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "0" "0" "1"
+
+384: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+384: Test timeout computed to be: 240
+384: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+384: METRIC {"width":3840,"height":2160,"depth":8,"format":"png","method":1,"icc":true,"cancel":false,"wall_ms":313.474,"ui_max_ms":40.554,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84606976}
+[HANDLER_OUTPUT] 
+ 2/24 Test #384: indexed_preview_icc_1_3840_8_0_0 ....
+   Passed    0.51 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 385
+
+[HANDLER_OUTPUT] 
+      Start 385: indexed_preview_icc_2_3840_8_0_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+385: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "0" "0" "2"
+
+385: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+385: Test timeout computed to be: 240
+385: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+385: METRIC {"width":3840,"height":2160,"depth":8,"format":"png","method":2,"icc":true,"cancel":false,"wall_ms":424.248,"ui_max_ms":40.058,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84590592}
+[HANDLER_OUTPUT] 
+ 3/24 Test #385: indexed_preview_icc_2_3840_8_0_0 ....
+   Passed    0.62 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 386
+
+[HANDLER_OUTPUT] 
+      Start 386: indexed_preview_icc_0_3840_8_0_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+386: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "0" "1" "0"
+
+386: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+386: Test timeout computed to be: 240
+386: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+386: METRIC {"width":3840,"height":2160,"depth":8,"format":"png","method":0,"icc":true,"cancel":true,"wall_ms":282.698,"ui_max_ms":34.084,"cancel_ack_ms":10.462,"cancel_wait_ms":165.357,"extra_peak_bytes":84590592}
+[HANDLER_OUTPUT] 
+ 4/24 Test #386: indexed_preview_icc_0_3840_8_0_1 ....
+   Passed    0.48 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 387
+
+[HANDLER_OUTPUT] 
+      Start 387: indexed_preview_icc_1_3840_8_0_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+387: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "0" "1" "1"
+
+387: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+387: Test timeout computed to be: 240
+387: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+387: METRIC {"width":3840,"height":2160,"depth":8,"format":"png","method":1,"icc":true,"cancel":true,"wall_ms":296.920,"ui_max_ms":36.523,"cancel_ack_ms":10.084,"cancel_wait_ms":205.013,"extra_peak_bytes":84586496}
+[HANDLER_OUTPUT] 
+ 5/24 Test #387: indexed_preview_icc_1_3840_8_0_1 ....
+   Passed    0.49 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 388
+
+[HANDLER_OUTPUT] 
+      Start 388: indexed_preview_icc_2_3840_8_0_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+388: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "0" "1" "2"
+
+388: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+388: Test timeout computed to be: 240
+388: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+388: METRIC {"width":3840,"height":2160,"depth":8,"format":"png","method":2,"icc":true,"cancel":true,"wall_ms":316.122,"ui_max_ms":33.574,"cancel_ack_ms":9.866,"cancel_wait_ms":199.898,"extra_peak_bytes":84586496}
+[HANDLER_OUTPUT] 
+ 6/24 Test #388: indexed_preview_icc_2_3840_8_0_1 ....
+   Passed    0.51 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 389
+
+[HANDLER_OUTPUT] 
+      Start 389: indexed_preview_icc_0_3840_8_1_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+389: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "1" "0" "0"
+
+389: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+389: Test timeout computed to be: 240
+389: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+389: METRIC {"width":3840,"height":2160,"depth":8,"format":"gif","method":0,"icc":true,"cancel":false,"wall_ms":421.058,"ui_max_ms":34.031,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84332544}
+[HANDLER_OUTPUT] 
+ 7/24 Test #389: indexed_preview_icc_0_3840_8_1_0 ....
+   Passed    0.62 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 390
+
+[HANDLER_OUTPUT] 
+      Start 390: indexed_preview_icc_1_3840_8_1_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+390: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "1" "0" "1"
+
+390: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+390: Test timeout computed to be: 240
+390: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+390: METRIC {"width":3840,"height":2160,"depth":8,"format":"gif","method":1,"icc":true,"cancel":false,"wall_ms":403.647,"ui_max_ms":38.320,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84316160}
+[HANDLER_OUTPUT] 
+ 8/24 Test #390: indexed_preview_icc_1_3840_8_1_0 ....
+   Passed    0.60 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 391
+
+[HANDLER_OUTPUT] 
+      Start 391: indexed_preview_icc_2_3840_8_1_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+391: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "1" "0" "2"
+
+391: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+391: Test timeout computed to be: 240
+391: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+391: METRIC {"width":3840,"height":2160,"depth":8,"format":"gif","method":2,"icc":true,"cancel":false,"wall_ms":420.925,"ui_max_ms":34.193,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84328448}
+[HANDLER_OUTPUT] 
+ 9/24 Test #391: indexed_preview_icc_2_3840_8_1_0 ....
+   Passed    0.62 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 392
+
+[HANDLER_OUTPUT] 
+      Start 392: indexed_preview_icc_0_3840_8_1_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+392: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "1" "1" "0"
+
+392: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+392: Test timeout computed to be: 240
+392: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+392: METRIC {"width":3840,"height":2160,"depth":8,"format":"gif","method":0,"icc":true,"cancel":true,"wall_ms":328.651,"ui_max_ms":33.766,"cancel_ack_ms":11.844,"cancel_wait_ms":235.758,"extra_peak_bytes":84324352}
+[HANDLER_OUTPUT] 
+10/24 Test #392: indexed_preview_icc_0_3840_8_1_1 ....
+   Passed    0.52 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 393
+
+[HANDLER_OUTPUT] 
+      Start 393: indexed_preview_icc_1_3840_8_1_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+393: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "1" "1" "1"
+
+393: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+393: Test timeout computed to be: 240
+393: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+393: METRIC {"width":3840,"height":2160,"depth":8,"format":"gif","method":1,"icc":true,"cancel":true,"wall_ms":374.316,"ui_max_ms":32.331,"cancel_ack_ms":10.932,"cancel_wait_ms":259.019,"extra_peak_bytes":84328448}
+[HANDLER_OUTPUT] 
+11/24 Test #393: indexed_preview_icc_1_3840_8_1_1 ....
+   Passed    0.57 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 394
+
+[HANDLER_OUTPUT] 
+      Start 394: indexed_preview_icc_2_3840_8_1_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+394: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "8" "1" "1" "2"
+
+394: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+394: Test timeout computed to be: 240
+394: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+394: METRIC {"width":3840,"height":2160,"depth":8,"format":"gif","method":2,"icc":true,"cancel":true,"wall_ms":357.520,"ui_max_ms":36.902,"cancel_ack_ms":5.125,"cancel_wait_ms":263.944,"extra_peak_bytes":84332544}
+[HANDLER_OUTPUT] 
+12/24 Test #394: indexed_preview_icc_2_3840_8_1_1 ....
+   Passed    0.55 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 395
+
+[HANDLER_OUTPUT] 
+      Start 395: indexed_preview_icc_0_3840_16_0_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+395: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "0" "0" "0"
+
+395: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+395: Test timeout computed to be: 240
+395: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+395: METRIC {"width":3840,"height":2160,"depth":16,"format":"png","method":0,"icc":true,"cancel":false,"wall_ms":713.790,"ui_max_ms":35.951,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84602880}
+[HANDLER_OUTPUT] 
+13/24 Test #395: indexed_preview_icc_0_3840_16_0_0 ...
+   Passed    1.01 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 396
+
+[HANDLER_OUTPUT] 
+      Start 396: indexed_preview_icc_1_3840_16_0_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+396: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "0" "0" "1"
+
+396: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+396: Test timeout computed to be: 240
+396: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+396: METRIC {"width":3840,"height":2160,"depth":16,"format":"png","method":1,"icc":true,"cancel":false,"wall_ms":719.336,"ui_max_ms":34.377,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84594688}
+[HANDLER_OUTPUT] 
+14/24 Test #396: indexed_preview_icc_1_3840_16_0_0 ...
+   Passed    0.98 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 397
+
+[HANDLER_OUTPUT] 
+      Start 397: indexed_preview_icc_2_3840_16_0_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+397: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "0" "0" "2"
+
+397: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+397: Test timeout computed to be: 240
+397: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+397: METRIC {"width":3840,"height":2160,"depth":16,"format":"png","method":2,"icc":true,"cancel":false,"wall_ms":691.932,"ui_max_ms":38.902,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84602880}
+[HANDLER_OUTPUT] 
+15/24 Test #397: indexed_preview_icc_2_3840_16_0_0 ...
+   Passed    0.98 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 398
+
+[HANDLER_OUTPUT] 
+      Start 398: indexed_preview_icc_0_3840_16_0_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+398: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "0" "1" "0"
+
+398: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+398: Test timeout computed to be: 240
+398: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+398: METRIC {"width":3840,"height":2160,"depth":16,"format":"png","method":0,"icc":true,"cancel":true,"wall_ms":637.418,"ui_max_ms":33.902,"cancel_ack_ms":10.914,"cancel_wait_ms":545.177,"extra_peak_bytes":84602880}
+[HANDLER_OUTPUT] 
+16/24 Test #398: indexed_preview_icc_0_3840_16_0_1 ...
+   Passed    0.91 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 399
+
+[HANDLER_OUTPUT] 
+      Start 399: indexed_preview_icc_1_3840_16_0_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+399: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "0" "1" "1"
+
+399: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+399: Test timeout computed to be: 240
+399: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+399: METRIC {"width":3840,"height":2160,"depth":16,"format":"png","method":1,"icc":true,"cancel":true,"wall_ms":635.042,"ui_max_ms":34.635,"cancel_ack_ms":11.576,"cancel_wait_ms":513.305,"extra_peak_bytes":84606976}
+[HANDLER_OUTPUT] 
+17/24 Test #399: indexed_preview_icc_1_3840_16_0_1 ...
+   Passed    0.91 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 400
+
+[HANDLER_OUTPUT] 
+      Start 400: indexed_preview_icc_2_3840_16_0_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+400: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "0" "1" "2"
+
+400: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+400: Test timeout computed to be: 240
+400: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+400: METRIC {"width":3840,"height":2160,"depth":16,"format":"png","method":2,"icc":true,"cancel":true,"wall_ms":674.503,"ui_max_ms":37.473,"cancel_ack_ms":10.935,"cancel_wait_ms":545.599,"extra_peak_bytes":84602880}
+[HANDLER_OUTPUT] 
+18/24 Test #400: indexed_preview_icc_2_3840_16_0_1 ...
+   Passed    0.96 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 401
+
+[HANDLER_OUTPUT] 
+      Start 401: indexed_preview_icc_0_3840_16_1_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+401: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "1" "0" "0"
+
+401: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+401: Test timeout computed to be: 240
+401: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+401: METRIC {"width":3840,"height":2160,"depth":16,"format":"gif","method":0,"icc":true,"cancel":false,"wall_ms":706.629,"ui_max_ms":34.333,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84328448}
+[HANDLER_OUTPUT] 
+19/24 Test #401: indexed_preview_icc_0_3840_16_1_0 ...
+   Passed    0.98 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 402
+
+[HANDLER_OUTPUT] 
+      Start 402: indexed_preview_icc_1_3840_16_1_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+402: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "1" "0" "1"
+
+402: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+402: Test timeout computed to be: 240
+402: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+402: METRIC {"width":3840,"height":2160,"depth":16,"format":"gif","method":1,"icc":true,"cancel":false,"wall_ms":690.173,"ui_max_ms":45.903,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84332544}
+[HANDLER_OUTPUT] 
+20/24 Test #402: indexed_preview_icc_1_3840_16_1_0 ...
+   Passed    0.96 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 403
+
+[HANDLER_OUTPUT] 
+      Start 403: indexed_preview_icc_2_3840_16_1_0
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+403: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "1" "0" "2"
+
+403: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+403: Test timeout computed to be: 240
+403: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+403: METRIC {"width":3840,"height":2160,"depth":16,"format":"gif","method":2,"icc":true,"cancel":false,"wall_ms":709.200,"ui_max_ms":40.748,"cancel_ack_ms":0.000,"cancel_wait_ms":0.000,"extra_peak_bytes":84320256}
+[HANDLER_OUTPUT] 
+21/24 Test #403: indexed_preview_icc_2_3840_16_1_0 ...
+   Passed    0.99 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 404
+
+[HANDLER_OUTPUT] 
+      Start 404: indexed_preview_icc_0_3840_16_1_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+404: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "1" "1" "0"
+
+404: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+404: Test timeout computed to be: 240
+404: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+404: METRIC {"width":3840,"height":2160,"depth":16,"format":"gif","method":0,"icc":true,"cancel":true,"wall_ms":665.377,"ui_max_ms":36.852,"cancel_ack_ms":8.176,"cancel_wait_ms":576.463,"extra_peak_bytes":84324352}
+[HANDLER_OUTPUT] 
+22/24 Test #404: indexed_preview_icc_0_3840_16_1_1 ...
+   Passed    0.97 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 405
+
+[HANDLER_OUTPUT] 
+      Start 405: indexed_preview_icc_1_3840_16_1_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+405: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "1" "1" "1"
+
+405: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+405: Test timeout computed to be: 240
+405: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+405: METRIC {"width":3840,"height":2160,"depth":16,"format":"gif","method":1,"icc":true,"cancel":true,"wall_ms":723.977,"ui_max_ms":36.776,"cancel_ack_ms":8.147,"cancel_wait_ms":607.441,"extra_peak_bytes":84324352}
+[HANDLER_OUTPUT] 
+23/24 Test #405: indexed_preview_icc_1_3840_16_1_1 ...
+   Passed    1.01 sec
+[HANDLER_VERBOSE_OUTPUT] 
+test 406
+
+[HANDLER_OUTPUT] 
+      Start 406: indexed_preview_icc_2_3840_16_1_1
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+406: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/indexed_preview_icc.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/indexed_preview_performance_test.exe" "3840" "2160" "16" "1" "1" "2"
+
+406: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+406: Test timeout computed to be: 240
+406: ICC fixture: linear RGB, bytes=512, sha256=2b783d946fa97e309a4992e7838b41dd3611889467d99d5a2f153e72df95c812
+406: METRIC {"width":3840,"height":2160,"depth":16,"format":"gif","method":2,"icc":true,"cancel":true,"wall_ms":711.308,"ui_max_ms":44.866,"cancel_ack_ms":9.361,"cancel_wait_ms":608.677,"extra_peak_bytes":84393984}
+[HANDLER_OUTPUT] 
+24/24 Test #406: indexed_preview_icc_2_3840_16_1_1 ...
+   Passed    0.99 sec
+[HANDLER_VERBOSE_OUTPUT] 
+
+The following tests passed:
+
+	indexed_preview_icc_0_3840_8_0_0
+	indexed_preview_icc_1_3840_8_0_0
+	indexed_preview_icc_2_3840_8_0_0
+	indexed_preview_icc_0_3840_8_0_1
+	indexed_preview_icc_1_3840_8_0_1
+	indexed_preview_icc_2_3840_8_0_1
+	indexed_preview_icc_0_3840_8_1_0
+	indexed_preview_icc_1_3840_8_1_0
+	indexed_preview_icc_2_3840_8_1_0
+	indexed_preview_icc_0_3840_8_1_1
+	indexed_preview_icc_1_3840_8_1_1
+	indexed_preview_icc_2_3840_8_1_1
+	indexed_preview_icc_0_3840_16_0_0
+	indexed_preview_icc_1_3840_16_0_0
+	indexed_preview_icc_2_3840_16_0_0
+	indexed_preview_icc_0_3840_16_0_1
+	indexed_preview_icc_1_3840_16_0_1
+	indexed_preview_icc_2_3840_16_0_1
+	indexed_preview_icc_0_3840_16_1_0
+	indexed_preview_icc_1_3840_16_1_0
+	indexed_preview_icc_2_3840_16_1_0
+	indexed_preview_icc_0_3840_16_1_1
+	indexed_preview_icc_1_3840_16_1_1
+	indexed_preview_icc_2_3840_16_1_1
+[HANDLER_OUTPUT] 
+
+100% tests passed, 0 tests failed out of 24
+
+
+Label Time Summary:
+performance    =  18.28 sec*proc (24 tests)
+
+Total Test time (real) =  18.32 sec

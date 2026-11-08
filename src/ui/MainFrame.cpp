@@ -40,7 +40,7 @@ namespace aldibas {
 namespace {
 constexpr UINT_PTR SprayTimer=2;
 enum Command : WORD { NoTool=800, ViewportCopy=119, ImageInfo=173, FullScreen=178, ToolbarToggle=180, StatusToggle=181, ZoomTool=801, ZoomQuick=177, Zoom6=145, Zoom13=146, Zoom25=147, Zoom50=148, Zoom75=149, Zoom100=150, Zoom133=151, Zoom150=152, Zoom200=153, Zoom300=154, Zoom400=155, Zoom800=156, Zoom1600=157, MaskOverlay=168, MaskImage=169, SelectionBoundary=171, PixelGrid=172, GridToggle=924, GridOptions=925, SimilarSelect=906, SelectionReplace=910, SelectionAdd=911, SelectionSubtract=912, SelectionIntersect=913, SelectionInvert=914, NumericSelection=905, RectSelect=902, EllipseSelect=903, PolygonSelect=904, New=102, Duplicate=199, ClearHistory=138, HistorySettings=185, CustomCurve=127, Gamma=124, Hue=125, Saturation=126, Open=103, Close=104, Save=105, SaveOptions=106, SaveAs=107, Exit=115, Undo=116, Redo=117,
-                      Brightness=123, FlipH=130, FlipV=131, Resize=132, Right90=134, HalfTurn=135, Left90=136, Paste=110, Copy=111, CopyAll=118, Switch=900, Crop=120, Clear=122, Fit=141, ZoomIn=142, ZoomOut=143, Eyedropper=806, PaintColorSettings=915, SwapPaintColors=916, ResetPaintColors=917, Pen=805,LinePen=918,Fill=919,BrushOptions=920,Spray=921,UndoPen=922,ThreePointCrop=923,Composite=803,FilterSharpen=402,FilterGaussian=403,FilterAverage=404,FilterMedian=405,FilterNoise=406,FilterInvert=407,FilterMosaic=409,FilterSobel=410,FilterCustom=411,FilterBlur=414,FilterMotion=415,FilterSg=416,FilterSgDetail=417,FilterHampel=418,PixelInfo=175,ImageHistogramWindow=174,ChannelNormal=158,ChannelR=159,ChannelG=160,ChannelB=161,ChannelH=162,ChannelL=163,ChannelS=164,ChannelY=165,ChannelCb=166,ChannelCr=167 };
+                      PaletteReduce=926, Brightness=123, FlipH=130, FlipV=131, Resize=132, Right90=134, HalfTurn=135, Left90=136, Paste=110, Copy=111, CopyAll=118, Switch=900, Crop=120, Clear=122, Fit=141, ZoomIn=142, ZoomOut=143, Eyedropper=806, PaintColorSettings=915, SwapPaintColors=916, ResetPaintColors=917, Pen=805,LinePen=918,Fill=919,BrushOptions=920,Spray=921,UndoPen=922,ThreePointCrop=923,Composite=803,FilterSharpen=402,FilterGaussian=403,FilterAverage=404,FilterMedian=405,FilterNoise=406,FilterInvert=407,FilterMosaic=409,FilterSobel=410,FilterCustom=411,FilterBlur=414,FilterMotion=415,FilterSg=416,FilterSgDetail=417,FilterHampel=418,PixelInfo=175,ImageHistogramWindow=174,ChannelNormal=158,ChannelR=159,ChannelG=160,ChannelB=161,ChannelH=162,ChannelL=163,ChannelS=164,ChannelY=165,ChannelCb=166,ChannelCr=167 };
 constexpr Command Capture=static_cast<Command>(109),Wallpaper=static_cast<Command>(114),ArbitraryRotate=static_cast<Command>(133);
 constexpr Command CloseAll=static_cast<Command>(197),MinimizeAll=static_cast<Command>(198);
 constexpr Command CommonSaveSettings=static_cast<Command>(186);
@@ -158,6 +158,7 @@ constexpr Action actions[] = {
     {Clear,1,L"選択を解除\tEsc",0,VK_ESCAPE,nullptr},
     {Brightness,1,L"色調整(&L)…\tCtrl+B",FCONTROL,'B',nullptr},
     {CustomCurve,1,L"カスタムトーンカーブ…",0,0,nullptr},
+    {PaletteReduce,1,L"画像を減色…",0,0,nullptr},
     {HistorySettings,3,L"Undo履歴の設定…",0,0,nullptr},
     {CommonSaveSettings,3,L"共通の保存設定…",0,0,nullptr},
     {RecentSettings,3,L"ファイル履歴の設定…",0,0,nullptr},
@@ -1410,6 +1411,15 @@ void MainFrame::command(int id) {
                 canvas_.clearImage();
                 refresh();
             }
+            break;
+        }
+        case PaletteReduce: {
+            IndexedOptions options;options.png8=true;options.perceptual=true;options.transparency=true;
+            std::optional<PngImage> reduced;modalPreviewActive_=true;
+            int result{};try{result=showIndexedSaveDialog(window_,options,false,&document_->image(),&io_,displayCorrection_,&reduced);}catch(...){modalPreviewActive_=false;throw;}
+            modalPreviewActive_=false;
+            if(result==-1)throw std::runtime_error("減色画面を開けません。");
+            if(result==IDOK&&reduced){auto image=prepareCompositeSource(*reduced,document_->image());image.resolution=document_->image().resolution;if(document_->commitGeometry(std::move(image)))refresh(true);}
             break;
         }
         case CustomCurve: {

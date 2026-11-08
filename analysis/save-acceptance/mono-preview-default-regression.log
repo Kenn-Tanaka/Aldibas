@@ -1,0 +1,17 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+
+    Start 222: indexed_preview_3840_8_0_0
+1/2 Test #222: indexed_preview_3840_8_0_0 .......   Passed    0.43 sec
+    Start 225: indexed_preview_3840_8_0_1
+2/2 Test #225: indexed_preview_3840_8_0_1 .......   Passed    0.34 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+performance    =   0.78 sec*proc (2 tests)
+
+Total Test time (real) =   0.80 sec

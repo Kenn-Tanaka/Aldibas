@@ -1,3 +1,5 @@
+#include "core/PaletteQuantizer.h"
+#include "core/BackgroundJob.h"
 #include "WicImageIO.h"
 #include "ResolutionMetadata.h"
 #include "ProcessMemory.h"
@@ -405,13 +407,16 @@ PngImage WicImageIO::loadRasterStream(IStream* stream,const std::filesystem::pat
     return image;
 }
 
-void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,const IndexedOptions& options) {
+void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,const IndexedOptions& options,std::stop_token stop) {
+    checkCancellation(stop);
     if (options.dither<0 || options.dither>2) throw std::invalid_argument("ディザリング設定が不正です。");
     if (options.threshold<0 || options.threshold>255) throw std::invalid_argument("2値化の閾値が不正です。");
     const auto& src=image.buffer;
     if (src.width<=0 || src.height<=0 || src.width>INT_MAX/4) throw std::invalid_argument("画像サイズが不正です。");
+    if(options.perceptual&&!options.monochrome){const auto count=std::size_t(src.width)*src.height;if(count>(std::numeric_limits<std::size_t>::max()-(64ull<<20))/10)throw std::length_error("減色画像が大きすぎます。");checkProcessInputMemory(count*10+(64ull<<20));}
     std::vector<BYTE> pixels(std::size_t(src.width)*src.height*4);
-    const bool srgbGif=(gif || options.monochrome) && !image.icc.empty();
+    const bool perceptual=options.perceptual && !options.monochrome;
+    const bool srgbGif=(gif || options.monochrome || perceptual) && !image.icc.empty();
     if (srgbGif) {
         // GIF cannot carry the input ICC through this encoder. Convert before
         // palette generation, using straight RGB; alpha is decided below from
@@ -419,6 +424,7 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
         const UINT pitch=UINT(src.width)*4;
         const int bandHeight=std::max(1,int((4u<<20)/src.stride()));
         for (int top=0;top<src.height;) {
+            checkCancellation(stop);
             const int bottom=top+std::min(bandHeight,src.height-top);
             auto band=exportTileSrgb(image,{0,top,src.width,bottom},false);
             check(band->CopyPixels(nullptr,pitch,pitch*UINT(bottom-top),pixels.data()+size_t(top)*pitch),"GIF用のsRGB画素を取得できません。");
@@ -427,6 +433,7 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
     }
     const int unit=src.depth/8;
     for (int y=0;y<src.height;++y) for (int x=0;x<src.width;++x) {
+        if(x==0)checkCancellation(stop);
         const auto* from=src.row(y)+std::size_t(x)*src.pixelBytes();
         auto* to=pixels.data()+(std::size_t(y)*src.width+x)*4;
         if (!srgbGif) {
@@ -436,7 +443,7 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
         // before reducing 16-bit samples so the half-opacity boundary is exact.
         std::uint16_t alpha{};
         std::memcpy(&alpha,from+3*unit,unit);
-        to[3]=options.transparency && image.hasAlpha && alpha<(1u<<(src.depth-1)) ? 0 : 255;
+        to[3]=perceptual && !gif && options.transparency && image.hasAlpha ? (unit==1?BYTE(alpha):BYTE((unsigned(alpha)+128)/257)) : options.transparency && image.hasAlpha && alpha<(1u<<(src.depth-1)) ? 0 : 255;
     }
     ComPtr<IWICBitmap> bitmap;
     check(factory()->CreateBitmapFromMemory(src.width,src.height,GUID_WICPixelFormat32bppBGRA,
@@ -464,6 +471,16 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
         check(palette->InitializeCustom(colors,options.transparency&&image.hasAlpha?3:2),"モノクロパレットを作成できません。");
         check(factory()->CreateBitmapFromMemory(src.width,src.height,GUID_WICPixelFormat8bppIndexed,UINT(src.width),UINT(indices.size()),indices.data(),&monochrome),"モノクロ画像を作成できません。");
         check(monochrome->SetPalette(palette.Get()),"モノクロパレットを設定できません。");
+    }else if(perceptual){
+        std::vector<Rgba8> rgba(size_t(src.width)*src.height);
+        for(size_t i=0;i<rgba.size();++i){if((i&4095)==0)checkCancellation(stop);rgba[i]={pixels[i*4+2],pixels[i*4+1],pixels[i*4],pixels[i*4+3]};}
+        auto quantized=quantizePalette(rgba,src.width,src.height,options.paletteColors,gif?PaletteFormat::Gif:PaletteFormat::Png8,
+                                       options.dither==0?0.f:std::clamp(options.ditherPercent,0,100)/100.f,options.serpentine,stop);
+        indices=std::move(quantized.indices);std::vector<WICColor> colors;colors.reserve(quantized.palette.size());
+        for(auto p:quantized.palette)colors.push_back((UINT(p.a)<<24)|(UINT(p.r)<<16)|(UINT(p.g)<<8)|p.b);
+        check(palette->InitializeCustom(colors.data(),UINT(colors.size())),"知覚減色のパレットを作成できません。");
+        check(factory()->CreateBitmapFromMemory(src.width,src.height,GUID_WICPixelFormat8bppIndexed,UINT(src.width),UINT(indices.size()),indices.data(),&monochrome),"知覚減色の画像を作成できません。");
+        check(monochrome->SetPalette(palette.Get()),"知覚減色のパレットを設定できません。");
     }else check(palette->InitializeFromBitmap(bitmap.Get(),256,options.transparency && image.hasAlpha ? TRUE : FALSE),"256色パレットを作成できません。");
 
     ComPtr<IWICBitmapEncoder> encoder;
@@ -488,12 +505,12 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
     check(frame->SetPixelFormat(&format),"256色形式を設定できません。");
     if (format!=GUID_WICPixelFormat8bppIndexed) throw std::runtime_error("このエンコーダーは8bitインデックスカラーに対応していません。");
     check(frame->SetPalette(palette.Get()),"減色パレットを設定できません。");
-    if (!gif && !options.monochrome && !image.icc.empty()) {
+    if (!gif && !options.monochrome && !perceptual && !image.icc.empty()) {
         auto context=colorContext(factory(),image.icc);
         IWICColorContext* ptr=context.Get();
         check(frame->SetColorContexts(1,&ptr),"ICCを埋め込めません。");
     }
-    if(options.monochrome)check(frame->WriteSource(monochrome.Get(),nullptr),"モノクロ画素を書き込めません。");
+    if(options.monochrome||perceptual)check(frame->WriteSource(monochrome.Get(),nullptr),"モノクロ画素を書き込めません。");
     else{
         ComPtr<IWICFormatConverter> converter;
         check(factory()->CreateFormatConverter(&converter),"減色変換器を作成できません。");
@@ -651,10 +668,10 @@ void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, 
         auto ext=path.extension().wstring();
         if (_wcsicmp(ext.c_str(),L".bmp")==0) encodeBmp(stream.Get(),image);
         else if (isTiffPath(path)) encodeRaster(stream.Get(),image,false,true,tiffCompression);
-        else if (_wcsicmp(ext.c_str(),L".gif")==0) encodeIndexed(stream.Get(),image,true,indexed);
+        else if (_wcsicmp(ext.c_str(),L".gif")==0) encodeIndexed(stream.Get(),image,true,indexed,stop);
         else if (_wcsicmp(ext.c_str(),L".png")==0) {
             auto options=indexed; options.interlaced=interlaced || indexed.interlaced;
-            if (options.png8) encodeIndexed(stream.Get(),image,false,options);
+            if (options.png8) encodeIndexed(stream.Get(),image,false,options,stop);
             else encodePng(stream.Get(),image,options.interlaced);
         }
         else throw std::invalid_argument("保存形式にはPNG・PNG-8・GIF・JPEG・BMP・TIFFを選んでください。");
@@ -662,7 +679,7 @@ void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, 
     } // Release encoder and stream before replacing the destination.
     if(!FlushFileBuffers(temp.handle()))
         check(HRESULT_FROM_WIN32(GetLastError()),"画像をディスクへ反映できません。");
-    temp.publish(destination,FilePublishPolicy::ReplaceExisting);
+    temp.publish(destination,FilePublishPolicy::ReplaceExisting,stop);
 }
 
 ComPtr<IWICBitmapSource> WicImageIO::exportTileSrgb(const PngImage& image, Rect rect, bool premultiply,const DisplayCorrection& correction) {
