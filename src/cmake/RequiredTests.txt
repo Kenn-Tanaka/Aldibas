@@ -71,6 +71,9 @@ desktop_workflow_16_0
 desktop_workflow_16_1
 desktop_workflow_8_0
 desktop_workflow_8_1
+depth_promotion_4k_complete
+depth_promotion_8k_cancel
+depth_promotion_8k_complete
 display_4k_16_0_1920
 display_4k_16_0_3840
 display_4k_16_1_1920
@@ -268,6 +271,8 @@ rotated_crop_workflow_8_0
 rotated_crop_workflow_8_1
 save_acceptance
 save_conflict
+save_depth_workflow
+save_output
 save_file_workflow
 selection_mask
 selection_operations
@@ -460,3 +465,7 @@ palette_edit_8_1
 palette_edit_16_0
 palette_edit_16_1
 palette_preview_cancel
+palette_edit_icc
+palette_transparent_gradient
+palette_icc_transparency
+palette_alpha_diagnosis

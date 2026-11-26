@@ -61,11 +61,11 @@ bool Canvas::drawMessage(HWND hwnd,const wchar_t* text) {
     } catch(...) {reset();throw;}
 }
 
-void Canvas::drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel) {
+void Canvas::drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel,bool frameOnly) {
     try {
         updateScreenProfile(io,hwnd);
         initialize(hwnd);
-        const auto r=compositeBounds(destination,source,options);
+        const auto r=frameOnly?Rect{0,0,destination.buffer.width,destination.buffer.height}:compositeBounds(destination,source,options);
         const auto size=target_->GetPixelSize();
         const int side=int(std::min(1024u,context_->GetMaximumBitmapSize()));
         if(side==0) throw std::runtime_error("表示タイルを確保できません。");
@@ -78,8 +78,9 @@ void Canvas::drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,
         }
         for(int y=y0;overlays_.mask!=MaskView::Image && y<=y1;++y) for(int x=x0;x<=x1;++x) {
             const auto key=std::pair{x,y}; if(tiles_.contains(key)) continue;
-            auto patch=compositeTile(destination,source,options,tile(x,y));
-            if(channel!=DisplayChannel::Normal) patch=channelTile(patch,channel,{0,0,patch.buffer.width,patch.buffer.height});
+            if(frameOnly && channel==DisplayChannel::Normal) { tiles_.emplace(key,uploadScreenTile(io,destination,tile(x,y),hwnd)); continue; }
+            auto patch=frameOnly?channelTile(destination,channel,tile(x,y)):compositeTile(destination,source,options,tile(x,y));
+            if(!frameOnly && channel!=DisplayChannel::Normal) patch=channelTile(patch,channel,{0,0,patch.buffer.width,patch.buffer.height});
             auto bitmap=uploadScreenTile(io,patch,{0,0,patch.buffer.width,patch.buffer.height},hwnd);
             tiles_.emplace(key,std::move(bitmap));
         }

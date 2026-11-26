@@ -33,7 +33,8 @@ public:
     void encodePng(IStream* stream, const PngImage& image, bool interlaced = false);
     PngImage load(const std::filesystem::path& path);
     PngImage loadJpegHandle(HANDLE handle);
-    void save(const std::filesystem::path& path, const PngImage& image, bool interlaced = false, const JpegOptions& jpeg = {}, int tiffCompression = 1, const WebPOptions& webp = {}, const IndexedOptions& indexed = {},std::stop_token stop={});
+    // outputDepth: 0 preserves edit depth; 8/16 override only full-color PNG/TIFF output.
+    void save(const std::filesystem::path& path, const PngImage& image, bool interlaced = false, const JpegOptions& jpeg = {}, int tiffCompression = 1, const WebPOptions& webp = {}, const IndexedOptions& indexed = {},std::stop_token stop={},int outputDepth=0);
     // Convert an editing image for file/clipboard/desktop output using sRGB.
     ComPtr<IWICBitmapSource> exportTileSrgb(const PngImage& image, Rect rect, bool premultiply = true,const DisplayCorrection& correction = {});
     // Screen-only conversion; never use the monitor profile for exported pixels.
@@ -50,7 +51,7 @@ private:
     std::shared_ptr<MonitorProfileChanges> monitorChanges_;
     std::uint64_t monitorGeneration_{};
     std::map<HMONITOR,std::shared_ptr<const MonitorProfile>> monitorProfiles_;
-    void encodeRaster(IStream*, const PngImage&, bool interlaced, bool tiff, int compression);
+    void encodeRaster(IStream*, const PngImage&, bool interlaced, bool tiff, int compression,int outputDepth=0);
     void encodeBmp(IStream* stream, const PngImage& image);
     void encodeIndexed(IStream* stream, const PngImage& image, bool gif, const IndexedOptions& options,std::stop_token stop={});
     IWICImagingFactory* factory();

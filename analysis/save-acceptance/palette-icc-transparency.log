@@ -1,0 +1,52 @@
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 393
+    Start 393: palette_icc_transparency
+
+393: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/palette_icc_transparency.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_photo_save_test.exe"
+393: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+393: Test timeout computed to be: 180
+393: C:\Users\kenta\Dropbox\2026�N\�\�t�g�E�F�A�J��\Aldibas\src\tests\palette_icc_transparency.py:48: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+393:   indices=list(im.getdata());pixels=list(im.convert('RGBA').getdata())
+393: depth=8 gamma=1.0 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01952 white_mae=0.01936
+393: depth=8 gamma=1.0 colors=16 strength=100 alpha_mae=6.236 black_mae=0.01228 white_mae=0.01218
+393: depth=8 gamma=1.0 colors=64 strength=0 alpha_mae=14.008 black_mae=0.02758 white_mae=0.02736
+393: depth=8 gamma=1.0 colors=64 strength=100 alpha_mae=5.877 black_mae=0.01157 white_mae=0.01148
+393: alpha_examples=1:0 2:8 15:8 16:8 31:8 32:24 127:104 128:120 240:232 255:232
+393: depth=8 gamma=1.0 colors=256 strength=0 alpha_mae=14.008 black_mae=0.02758 white_mae=0.02736
+393: depth=8 gamma=1.0 colors=256 strength=100 alpha_mae=5.877 black_mae=0.01157 white_mae=0.01148
+393: depth=8 gamma=1.8 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01176 white_mae=0.02734
+393: depth=8 gamma=1.8 colors=16 strength=100 alpha_mae=6.273 black_mae=0.00815 white_mae=0.01690
+393: depth=8 gamma=1.8 colors=64 strength=0 alpha_mae=14.008 black_mae=0.01617 white_mae=0.03878
+393: depth=8 gamma=1.8 colors=64 strength=100 alpha_mae=5.932 black_mae=0.00771 white_mae=0.01600
+393: depth=8 gamma=1.8 colors=256 strength=0 alpha_mae=14.008 black_mae=0.01617 white_mae=0.03878
+393: depth=8 gamma=1.8 colors=256 strength=100 alpha_mae=5.932 black_mae=0.00771 white_mae=0.01600
+393: depth=16 gamma=1.0 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01828 white_mae=0.02103
+393: depth=16 gamma=1.0 colors=16 strength=100 alpha_mae=6.200 black_mae=0.01257 white_mae=0.01259
+393: depth=16 gamma=1.0 colors=64 strength=0 alpha_mae=14.008 black_mae=0.02511 white_mae=0.02985
+393: depth=16 gamma=1.0 colors=64 strength=100 alpha_mae=5.843 black_mae=0.01186 white_mae=0.01191
+393: depth=16 gamma=1.0 colors=256 strength=0 alpha_mae=14.008 black_mae=0.02511 white_mae=0.02985
+393: depth=16 gamma=1.0 colors=256 strength=100 alpha_mae=5.843 black_mae=0.01186 white_mae=0.01191
+393: depth=16 gamma=1.8 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01164 white_mae=0.02752
+393: depth=16 gamma=1.8 colors=16 strength=100 alpha_mae=6.270 black_mae=0.00823 white_mae=0.01691
+393: depth=16 gamma=1.8 colors=64 strength=0 alpha_mae=14.008 black_mae=0.01588 white_mae=0.03907
+393: depth=16 gamma=1.8 colors=64 strength=100 alpha_mae=5.932 black_mae=0.00779 white_mae=0.01603
+393: depth=16 gamma=1.8 colors=256 strength=0 alpha_mae=14.008 black_mae=0.01588 white_mae=0.03907
+393: depth=16 gamma=1.8 colors=256 strength=100 alpha_mae=5.932 black_mae=0.00779 white_mae=0.01603
+1/1 Test #393: palette_icc_transparency .........   Passed    0.64 sec
+
+The following tests passed:
+	palette_icc_transparency
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.66 sec

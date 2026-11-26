@@ -6,6 +6,7 @@
 #include "ImageGeometry.h"
 #include "InputLimits.h"
 #include "MemoryAdmission.h"
+#include "BackgroundJob.h"
 #include <cstring>
 #include <algorithm>
 #include <cmath>
@@ -42,6 +43,8 @@ ImageDocument ImageDocument::duplicate() const {
     copy.webpOptions=webpOptions;
     copy.indexedOptions=indexedOptions;
     copy.tiffCompression=tiffCompression;
+    copy.pngOutputDepth=pngOutputDepth;
+    copy.tiffOutputDepth=tiffOutputDepth;
     return copy;
 }
 
@@ -121,6 +124,45 @@ bool ImageDocument::commitGeometry(PngImage result) {
     if(result.buffer.depth!=image_.buffer.depth||result.icc!=image_.icc)throw std::invalid_argument("変形結果の深度または色空間が一致しません。");
     checkGeometrySize(result.buffer.width,result.buffer.height);
     return commit(std::move(result.buffer),{},result.hasAlpha,result.resolution);
+}
+
+void ImageDocument::check16BitPromotion() const {
+    const auto& source=image_.buffer;
+    if(source.depth!=8) throw std::invalid_argument("8bit画像を指定してください。");
+    const auto bytes=source.pixels.size();
+    if(bytes>historyLimit_/2)
+        throw std::length_error("16bit変換に必要なUndo履歴がメモリ上限を超えます。");
+    if(bytes>MaxImageBytes/2)
+        throw std::length_error("この画像は展開後の上限（2 GiB）を超えます。");
+}
+ImageBuffer render16BitPromotion(const ImageBuffer& source,std::stop_token stop) {
+    checkCancellation(stop);
+    if(source.depth!=8) throw std::invalid_argument("8bit画像を指定してください。");
+    ImageBuffer result(source.width,source.height,16);
+    for(int y=0;y<source.height;++y) {
+        checkCancellation(stop);
+        const auto* in=source.row(y);
+        auto* out=result.row(y);
+        for(size_t i=0;i<source.stride();++i) {
+            if((i&4095)==0) checkCancellation(stop);
+            const uint16_t value=uint16_t(in[i])*257;
+            std::memcpy(out+i*sizeof(value),&value,sizeof(value));
+        }
+    }
+    checkCancellation(stop);
+    return result;
+}
+bool ImageDocument::commit16BitPromotion(ImageBuffer result) {
+    check16BitPromotion();
+    if(result.depth!=16||result.width!=image_.buffer.width||result.height!=image_.buffer.height)
+        throw std::invalid_argument("16bit変換結果の寸法または深度が一致しません。");
+    return commit(std::move(result));
+}
+bool ImageDocument::promoteTo16Bit(std::stop_token stop) {
+    checkCancellation(stop);
+    if(image_.buffer.depth==16) return false;
+    check16BitPromotion();
+    return commit16BitPromotion(render16BitPromotion(image_.buffer,stop));
 }
 
 void ImageDocument::transform(Transform op) {

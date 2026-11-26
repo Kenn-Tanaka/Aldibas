@@ -1,6 +1,7 @@
 #include "core/PaletteQuantizer.h"
 #include "core/BackgroundJob.h"
 #include "WicImageIO.h"
+#include "SaveOutput.h"
 #include "ResolutionMetadata.h"
 #include "ProcessMemory.h"
 #include "OwnedTemporaryFile.h"
@@ -231,7 +232,7 @@ bool isAvifPath(const std::filesystem::path& path) {
 void WicImageIO::encodePng(IStream* stream, const PngImage& image, bool interlaced) {
     encodeRaster(stream,image,interlaced,false,1);
 }
-void WicImageIO::encodeRaster(IStream* stream, const PngImage& image, bool interlaced, bool tiff, int compression) {
+void WicImageIO::encodeRaster(IStream* stream, const PngImage& image, bool interlaced, bool tiff, int compression,int requestedDepth) {
     auto* f = factory();
     ComPtr<IWICBitmapEncoder> encoder;
     ComPtr<IWICBitmapFrameEncode> frame;
@@ -259,13 +260,17 @@ void WicImageIO::encodeRaster(IStream* stream, const PngImage& image, bool inter
     }
     check(frame->Initialize(options.Get()), "PNGフレームを初期化できません。");
     const auto& src = image.buffer;
+    if (src.depth != 8 && src.depth != 16) throw std::invalid_argument("画像の編集深度が不正です。");
+    if (requestedDepth != 0 && requestedDepth != 8 && requestedDepth != 16)
+        throw std::invalid_argument("保存時のビット深度は8bitまたは16bitを指定してください。");
+    const int outputDepth = requestedDepth ? requestedDepth : src.depth;
     check(frame->SetSize(src.width, src.height), "画像サイズを設定できません。");
     if (!tiff && image.resolution) {
         resolutionInteger(image.resolution->x,1/.0254,UINT32_MAX);
         resolutionInteger(image.resolution->y,1/.0254,UINT32_MAX);
     }
     setResolution(frame.Get(),image);
-    const auto required = src.depth == 16
+    const auto required = outputDepth == 16
         ? (image.hasAlpha ? GUID_WICPixelFormat64bppRGBA : GUID_WICPixelFormat48bppRGB)
         : (image.hasAlpha ? GUID_WICPixelFormat32bppBGRA : GUID_WICPixelFormat24bppBGR);
     auto accepted = required;
@@ -277,25 +282,36 @@ void WicImageIO::encodeRaster(IStream* stream, const PngImage& image, bool inter
         check(frame->SetColorContexts(1, &profile), "ICCを埋め込めません。");
     }
     const int channels = image.hasAlpha ? 4 : 3;
-    const UINT stride = src.width * static_cast<UINT>(channels * (src.depth / 8));
+    const std::uint64_t stride64=std::uint64_t(src.width)*channels*(outputDepth/8);
+    if (stride64>UINT_MAX) throw std::length_error("画像の行データが大きすぎます。");
+    const UINT stride=UINT(stride64);
     std::vector<BYTE> row(stride);
     for (int y = 0; y < src.height; ++y) {
         const BYTE* input = src.row(y);
-        if (src.depth == 16) {
-            for (int x = 0; x < src.width; ++x) {
-                BYTE* out = row.data() + std::size_t(x) * channels * 2;
-                const BYTE* in = input + std::size_t(x) * 8;
-                std::memcpy(out, in + 4, 2);
-                std::memcpy(out + 2, in + 2, 2);
-                std::memcpy(out + 4, in, 2);
-                if (image.hasAlpha) std::memcpy(out + 6, in + 6, 2);
-            }
-        } else if (!image.hasAlpha) {
+        BYTE* output=row.data();
+        if(outputDepth==8&&src.depth==8&&image.hasAlpha) output=const_cast<BYTE*>(input);
+        else if(outputDepth==8&&src.depth==8) {
             for (int x = 0; x < src.width; ++x)
-                std::memcpy(row.data() + std::size_t(x) * 3, input + std::size_t(x) * 4, 3);
+                std::memcpy(row.data()+std::size_t(x)*3,input+std::size_t(x)*4,3);
+        } else {
+            const int sourceUnit=src.depth/8,outputUnit=outputDepth/8;
+            for(int x=0;x<src.width;++x) {
+                const BYTE* in=input+std::size_t(x)*4*sourceUnit;
+                BYTE* out=row.data()+std::size_t(x)*channels*outputUnit;
+                std::uint16_t bgra[4]{};
+                for(int c=0;c<4;++c) {
+                    if(src.depth==8) bgra[c]=std::uint16_t(in[c])*257;
+                    else std::memcpy(&bgra[c],in+2*c,2);
+                }
+                const int order[4]{outputDepth==16?2:0,1,outputDepth==16?0:2,3};
+                for(int c=0;c<channels;++c) {
+                    const auto sample=bgra[order[c]];
+                    if(outputDepth==16) std::memcpy(out+2*c,&sample,2);
+                    else out[c]=BYTE((std::uint32_t(sample)+128)/257);
+                }
+            }
         }
-        auto data = src.depth == 8 && image.hasAlpha ? const_cast<BYTE*>(input) : row.data();
-        check(frame->WritePixels(1, stride, stride, data), "PNG画素を書き込めません。");
+        check(frame->WritePixels(1, stride, stride, output), "PNG画素を書き込めません。");
     }
     check(frame->Commit(), "PNGフレームを確定できません。");
     check(encoder->Commit(), "PNGファイルを確定できません。");
@@ -510,7 +526,7 @@ void WicImageIO::encodeIndexed(IStream* stream,const PngImage& image,bool gif,co
         IWICColorContext* ptr=context.Get();
         check(frame->SetColorContexts(1,&ptr),"ICCを埋め込めません。");
     }
-    if(options.monochrome||perceptual)check(frame->WriteSource(monochrome.Get(),nullptr),"モノクロ画素を書き込めません。");
+    if(options.monochrome||perceptual)check(frame->WriteSource(monochrome.Get(),nullptr),"減色画素を書き込めません。");
     else{
         ComPtr<IWICFormatConverter> converter;
         check(factory()->CreateFormatConverter(&converter),"減色変換器を作成できません。");
@@ -643,15 +659,18 @@ void WicImageIO::encodeBmp(IStream* stream, const PngImage& image) {
     check(stream->Commit(STGC_DEFAULT),"BMPを書き込めません。");
 }
 
-void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, bool interlaced, const JpegOptions& jpeg, int tiffCompression, const WebPOptions& webp, const IndexedOptions& indexed,std::stop_token stop) {
-    if(isJpegPath(path) || isWebPPath(path)){
+void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, bool interlaced, const JpegOptions& jpeg, int tiffCompression, const WebPOptions& webp, const IndexedOptions& indexed,std::stop_token stop,int outputDepth) {
+    const auto output=describeSaveOutput(path,image,indexed,webp,outputDepth);
+    const auto format=output.format;
+    if(format==SaveFormat::Unsupported) throw std::invalid_argument("保存形式にはPNG・PNG-8・GIF・JPEG・BMP・TIFF・WebPを選んでください。");
+    if(format==SaveFormat::Jpeg || format==SaveFormat::WebP){
         const auto destination=std::filesystem::absolute(path);
         GUID id{};
         check(CoCreateGuid(&id),"一時ファイル名を生成できません。");
         wchar_t name[40]{};
         StringFromGUID2(id,name,40);
         OwnedTemporaryFile temp(destination.parent_path()/(std::wstring(name)+L".tmp"));
-        if(isJpegPath(path))encodeJpegHandle(temp.handle(),image,jpeg);
+        if(format==SaveFormat::Jpeg)encodeJpegHandle(temp.handle(),image,jpeg);
         else encodeWebPHandle(temp.handle(),image,webp,stop);
         if(!FlushFileBuffers(temp.handle()))
             check(HRESULT_FROM_WIN32(GetLastError()),"画像をディスクへ反映できません。");
@@ -665,16 +684,15 @@ void WicImageIO::save(const std::filesystem::path& path, const PngImage& image, 
     {
         ComPtr<IStream> stream;
         check(createHandleStream(temp.handle(),&stream),"保存ストリームを作成できません。");
-        auto ext=path.extension().wstring();
-        if (_wcsicmp(ext.c_str(),L".bmp")==0) encodeBmp(stream.Get(),image);
-        else if (isTiffPath(path)) encodeRaster(stream.Get(),image,false,true,tiffCompression);
-        else if (_wcsicmp(ext.c_str(),L".gif")==0) encodeIndexed(stream.Get(),image,true,indexed,stop);
-        else if (_wcsicmp(ext.c_str(),L".png")==0) {
+        if (format==SaveFormat::Bmp) encodeBmp(stream.Get(),image);
+        else if (format==SaveFormat::Tiff) encodeRaster(stream.Get(),image,false,true,tiffCompression,output.bitsPerChannel);
+        else if (format==SaveFormat::Gif) encodeIndexed(stream.Get(),image,true,indexed,stop);
+        else if (format==SaveFormat::Png) {
             auto options=indexed; options.interlaced=interlaced || indexed.interlaced;
             if (options.png8) encodeIndexed(stream.Get(),image,false,options,stop);
-            else encodePng(stream.Get(),image,options.interlaced);
+            else encodeRaster(stream.Get(),image,options.interlaced,false,1,output.bitsPerChannel);
         }
-        else throw std::invalid_argument("保存形式にはPNG・PNG-8・GIF・JPEG・BMP・TIFFを選んでください。");
+        else throw std::invalid_argument("保存形式を判定できません。");
         check(finishHandleStream(stream.Get()),"保存ストリームを完了できません。");
     } // Release encoder and stream before replacing the destination.
     if(!FlushFileBuffers(temp.handle()))

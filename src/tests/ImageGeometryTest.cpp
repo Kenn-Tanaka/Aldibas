@@ -49,7 +49,46 @@ void rotated(const PngImage& im){
     auto solid=im;solid.hasAlpha=true;const int maximum=(1<<im.buffer.depth)-1;for(int y=0;y<5;++y)for(int x=0;x<7;++x){for(int c=0;c<3;++c)put(solid.buffer,x,y,c,uint16_t(maximum/3));put(solid.buffer,x,y,3,uint16_t(maximum));}
     auto edge=renderRotation(solid,{23,Resampling::Bicubic,true,{65535,0,0}});for(int y=0;y<edge.buffer.height;++y)for(int x=0;x<edge.buffer.width;++x)if(get(edge.buffer,x,y,3)>0)for(int c=0;c<3;++c)require(std::abs(int(get(edge.buffer,x,y,c))-maximum/3)<=1,"transparent border contaminated RGB");
 }
+void depthPromotion(const PngImage& im,const std::filesystem::path& folder){
+    PngImage ramp{ImageBuffer(256,1,8),true,{}};
+    for(int x=0;x<256;++x)for(int c=0;c<4;++c)put(ramp.buffer,x,0,c,uint16_t((x+c*31)%256));
+    ImageDocument rampDoc(ramp,{});
+    require(rampDoc.promoteTo16Bit(),"promotion ramp commit");
+    for(int x=0;x<256;++x)for(int c=0;c<4;++c)require(get(rampDoc.image().buffer,x,0,c)==get(ramp.buffer,x,0,c)*257,"promotion ramp sample");
+    ImageDocument d(im,folder/L"source.png");
+    const auto path=d.path();
+    require(d.promoteTo16Bit(),"16bit promotion commit");
+    const auto promoted=d.image();
+    require(promoted.buffer.depth==16&&promoted.hasAlpha==im.hasAlpha&&promoted.icc==im.icc&&promoted.resolution==im.resolution&&d.path()==path&&d.dirty(),"promotion metadata");
+    for(int y=0;y<im.buffer.height;++y)for(int x=0;x<im.buffer.width;++x)for(int c=0;c<4;++c)
+        require(get(promoted.buffer,x,y,c)==get(im.buffer,x,y,c)*257,"promotion sample");
+    const auto revision=d.revision();
+    require(!d.promoteTo16Bit()&&d.revision()==revision,"16bit promotion should be no-op");
+    require(d.undo()&&d.image().buffer.depth==8&&d.image().buffer.pixels==im.buffer.pixels&&!d.dirty(),"promotion undo");
+    require(d.redo()&&d.image().buffer.depth==16&&d.image().buffer.pixels==promoted.buffer.pixels&&d.dirty(),"promotion redo");
+    require(d.undo(),"promotion second undo");
+    std::stop_source preStop;preStop.request_stop();bool preCancelled{};
+    try{d.promoteTo16Bit(preStop.get_token());}catch(const OperationCancelled&){preCancelled=true;}
+    require(preCancelled&&d.canRedo()&&d.image().buffer.pixels==im.buffer.pixels,"cancelled promotion lost redo");
+    d.setHistoryLimit(im.buffer.pixels.size());
+    const auto oldRevision=d.revision();
+    rejects([&]{d.promoteTo16Bit();});
+    require(d.image().buffer.pixels==im.buffer.pixels&&d.revision()==oldRevision&&!d.dirty(),"promotion budget changed image");
+    d.setHistoryLimit(512ull*1024*1024);
+    std::stop_source stop;stop.request_stop();bool cancelled{};
+    try{d.promoteTo16Bit(stop.get_token());}catch(const OperationCancelled&){cancelled=true;}
+    require(cancelled&&d.image().buffer.pixels==im.buffer.pixels&&d.revision()==oldRevision&&!d.dirty(),"promotion cancellation");
+    require(d.adjust({0,0,2,2},10,0),"promotion prior patch");
+    auto adjusted=d.image().buffer.pixels;
+    require(d.promoteTo16Bit()&&d.undo()&&d.image().buffer.pixels==adjusted&&d.undo()&&d.image().buffer.pixels==im.buffer.pixels,"patch undo across depth change");
+    require(d.redo()&&d.image().buffer.pixels==adjusted&&d.redo()&&d.image().buffer.depth==16,"patch redo across depth change");
+    ImageDocument limited(im,folder/L"limited.png",im.buffer.pixels.size()*2-1);
+    require(limited.adjust({0,0,2,2},10,0)&&limited.undo()&&limited.canRedo(),"limited history setup");
+    rejects([&]{limited.promoteTo16Bit();});
+    require(limited.canRedo()&&limited.image().buffer.pixels==im.buffer.pixels&&!limited.dirty(),"budget failure lost redo");
+}
 void history(const PngImage& im,const std::filesystem::path& folder){
+    if(im.buffer.depth==8)depthPromotion(im,folder);
     for(auto method:{Resampling::Nearest,Resampling::Smooth,Resampling::Bilinear,Resampling::Bicubic,Resampling::Lanczos3}){ImageDocument d(im,folder/L"source.png");require(d.resize(4,9,method),"resize commit");auto after=d.image();require(d.undo()&&d.image().buffer.pixels==im.buffer.pixels&&d.image().resolution==im.resolution&&!d.canUndo()&&d.canRedo(),"resize undo");require(d.redo()&&d.image().buffer.pixels==after.buffer.pixels&&!d.canRedo(),"resize redo");}
     ImageDocument d(im,folder/L"source.png");d.transform(Transform::FlipH);d.undo();auto revision=d.revision();require(!d.resize(7,5,Resampling::Lanczos3)&&!d.rotate({360})&&d.revision()==revision&&d.canRedo(),"identity destroyed redo");
     d.setHistoryLimit(im.buffer.pixels.size());rejects([&]{d.rotate({45});});rejects([&]{d.resize(INT_MAX,INT_MAX,Resampling::Lanczos3);});require(d.image().buffer.pixels==im.buffer.pixels&&d.canRedo()&&d.revision()==revision&&!d.dirty(),"budget failure changed document");

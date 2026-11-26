@@ -11,7 +11,7 @@
 namespace aldibas {struct TabTestAccess {static ImageDocument& doc(MainFrame& a){return *a.document_;}};}
 using namespace aldibas;
 namespace {
-MainFrame* app{};HWND frame{},popup{};int phase{},ticks{},depth{};bool webp{},passed{};
+MainFrame* app{};HWND frame{},popup{};int phase{},ticks{},depth{};bool webp{},bmpMode{},passed{};
 std::filesystem::path input,target,folder;std::optional<PngImage> source;std::vector<uint8_t> inputBytes,previewBytes;
 void require(bool v,const char* message){if(!v)throw std::runtime_error(message);}
 std::vector<uint8_t> bytes(const std::filesystem::path& p){std::ifstream f(p,std::ios::binary);require(bool(f),"read file");return {std::istreambuf_iterator<char>(f),{}};}
@@ -38,7 +38,7 @@ void CALLBACK driveBmp(HWND,UINT,UINT_PTR timer,DWORD){popup=nullptr;EnumThreadW
         case 1:require(h!=frame,"BMP save dialog missing");phase=2;SendMessageW(h,WM_COMMAND,IDCANCEL,0);break;
         case 2:protectedState(false);require(!std::filesystem::exists(target),"BMP cancel created output");phase=3;PostMessageW(frame,WM_COMMAND,107,0);break;
         case 3:phase=4;multiFileName(h,target);break;
-        case 4:protectedState(true);require(std::filesystem::exists(target),"BMP save missing output");passed=true;KillTimer(nullptr,timer);DestroyWindow(frame);break;
+        case 4:{wchar_t title[80]{};GetWindowTextW(h,title,80);if(wcscmp(title,L"保存時の出力精度")==0){SendMessageW(h,WM_COMMAND,IDYES,0);break;}protectedState(true);require(std::filesystem::exists(target),"BMP save missing output");passed=true;KillTimer(nullptr,timer);DestroyWindow(frame);break;}
         }
     }catch(const std::exception& e){fprintf(stderr,"BMP workflow phase %d: %s\n",phase,e.what());KillTimer(nullptr,timer);if(popup)PostMessageW(popup,WM_CLOSE,0,0);PostQuitMessage(1);}
 }
@@ -54,7 +54,7 @@ void CALLBACK driveIdentity(HWND,UINT,UINT_PTR timer,DWORD){popup=nullptr;EnumTh
 }
 void CALLBACK driveMulti(HWND,UINT,UINT_PTR timer,DWORD){popup=nullptr;EnumThreadWindows(GetCurrentThreadId(),find,0);if(!frame)return;
     try{require(++ticks<400,"multipage workflow timeout");auto& d=TabTestAccess::doc(*app);const auto h=popup?popup:GetLastActivePopup(frame);
-        if(h==frame&&phase!=0&&phase!=2&&phase!=5&&phase!=7)return;
+        if(h==frame&&phase!=0&&phase!=2&&phase!=5&&phase!=9)return;
         switch(phase){
         case 0:require(d.image().multiplePages,"multipage flag missing");d.transform(Transform::FlipH);d.transform(Transform::FlipV);d.undo();source=d.image();phase=1;PostMessageW(frame,WM_COMMAND,105,0);break;
         case 1:require(h!=frame,"multipage save dialog missing");phase=2;SendMessageW(h,WM_COMMAND,IDCANCEL,0);break;
@@ -62,14 +62,19 @@ void CALLBACK driveMulti(HWND,UINT,UINT_PTR timer,DWORD){popup=nullptr;EnumThrea
         case 3:phase=4;multiFileName(h,target);break;
         case 4:{wchar_t title[80]{};GetWindowTextW(h,title,80);require(!wcscmp(title,L"TIFF保存設定"),"TIFF settings dialog missing");require(SendDlgItemMessageW(h,101,CB_SETCURSEL,2,0)==2,"TIFF compression selection failed");phase=5;SendMessageW(h,WM_COMMAND,IDCANCEL,0);break;}
         case 5:protectedState(false);require(d.image().multiplePages&&!std::filesystem::exists(target)&&d.tiffCompression==1,"TIFF settings cancel changed state");phase=6;PostMessageW(frame,WM_COMMAND,105,0);break;
-        case 6:phase=7;multiFileName(h,target);break;
-        case 7:protectedState(true);require(!d.image().multiplePages&&std::filesystem::exists(target),"multipage alternate save failed");passed=true;KillTimer(nullptr,timer);DestroyWindow(frame);break;
+        case 6:phase=8;multiFileName(h,target);break;
+        case 8:{wchar_t title[80]{};GetWindowTextW(h,title,80);require(!wcscmp(title,L"TIFF出力設定"),"TIFF output depth dialog missing");CheckRadioButton(h,101,103,depth==8?101:103);phase=9;SendMessageW(h,WM_COMMAND,IDOK,0);break;}
+        case 9:protectedState(true);require(!d.image().multiplePages&&std::filesystem::exists(target),"multipage alternate save failed");passed=true;KillTimer(nullptr,timer);DestroyWindow(frame);break;
         }
     }catch(const std::exception& e){fprintf(stderr,"multipage workflow phase %d: %s\n",phase,e.what());KillTimer(nullptr,timer);if(popup)PostMessageW(popup,WM_CLOSE,0,0);PostQuitMessage(1);}
 }
 void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){popup=nullptr;EnumThreadWindows(GetCurrentThreadId(),find,0);if(!frame)return;
     try{require(++ticks<400,"save file workflow timeout");auto& d=TabTestAccess::doc(*app);const auto h=popup?popup:GetLastActivePopup(frame);
         wchar_t title[80]{};GetWindowTextW(h,title,80);if(wcscmp(title,L"WebPを保存")==0)return;
+        if(wcscmp(title,L"保存時の出力精度")==0){
+            if(phase==4){phase=7;SendMessageW(h,WM_COMMAND,IDNO,0);return;}
+            if(phase==9||phase==12){SendMessageW(h,WM_COMMAND,IDYES,0);return;}
+        }
         if(h==frame&&phase!=0&&phase!=2&&phase!=7&&phase!=12&&phase!=14)return;
         switch(phase){
         case 0:d.transform(Transform::FlipH);d.transform(Transform::FlipV);d.undo();source=d.image();phase=1;PostMessageW(frame,WM_COMMAND,106,0);break;
@@ -97,7 +102,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){popup=nullptr;EnumThreadWind
 int wmain(int argc,wchar_t** argv){if(argc!=4||FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED)))return 2;try{
     if(wcscmp(argv[1],L"identity")==0){const int mode=_wtoi(argv[2]);depth=mode>=16?16:8;webp=(mode%2)!=0;folder=argv[3];input=folder/L"input.tif";target=folder/L"alternate.tif";inputBytes=bytes(input);MainFrame main(folder/L"settings.ini");app=&main;require(SetTimer(nullptr,0,70,driveIdentity)!=0,"timer");main.run(GetModuleHandleW(nullptr),SW_HIDE,input.c_str());CoUninitialize();return passed?0:1;}
     if(wcscmp(argv[1],L"multi")==0){depth=_wtoi(argv[2])==16?16:8;folder=argv[3];input=folder/L"input.tif";target=folder/L"alternate.tif";inputBytes=bytes(input);MainFrame main(folder/L"settings.ini");app=&main;require(SetTimer(nullptr,0,70,driveMulti)!=0,"timer");main.run(GetModuleHandleW(nullptr),SW_HIDE,input.c_str());CoUninitialize();return passed?0:1;}
-    depth=_wtoi(argv[1]);const int mode=_wtoi(argv[2]);const bool bmpMode=mode>=2&&mode<=5;const bool opaque=mode==3||mode==5;webp=!bmpMode&&mode!=0;folder=argv[3];std::filesystem::create_directories(folder);input=folder/L"input.png";target=folder/(bmpMode?L"保存テスト 空白.bmp":webp?L"保存テスト 空白.webp":L"保存テスト 空白.jpg");
+    depth=_wtoi(argv[1]);const int mode=_wtoi(argv[2]);bmpMode=mode>=2&&mode<=5;const bool opaque=mode==3||mode==5;webp=!bmpMode&&mode!=0;folder=argv[3];std::filesystem::create_directories(folder);input=folder/L"input.png";target=folder/(bmpMode?L"保存テスト 空白.bmp":webp?L"保存テスト 空白.webp":L"保存テスト 空白.jpg");
     PngImage im{ImageBuffer(64,48,depth),!opaque,{}};im.resolution=ImageResolution{300,150};for(int y=0;y<48;++y)for(int x=0;x<64;++x)for(int c=0;c<4;++c){unsigned v=c==3?(opaque?255:x<16?0:x<32?128:255):unsigned(40+c*40+x+y);uint16_t sample=uint16_t(depth==8?v:c==3?v*257:v*256+(x*13+y*7+c*31)%256);memcpy(im.buffer.row(y)+size_t(x)*im.buffer.pixelBytes()+c*(depth/8),&sample,depth/8);}
     wchar_t root[MAX_PATH]{};GetWindowsDirectoryW(root,MAX_PATH);if(mode==4||mode==5)im.icc=bytes(folder/L"input.icc");else if(!bmpMode)im.icc=bytes(std::filesystem::path(root)/L"System32/spool/drivers/color/sRGB Color Space Profile.icm");if(!im.icc.empty())require(im.icc.size()>128,"ICC fixture");WicImageIO{}.save(input,im);inputBytes=bytes(input);MainFrame main(folder/L"settings.ini");app=&main;require(SetTimer(nullptr,0,70,bmpMode?driveBmp:drive)!=0,"timer");main.run(GetModuleHandleW(nullptr),SW_HIDE,input.c_str());CoUninitialize();return passed?0:1;
 }catch(const std::exception& e){fprintf(stderr,"%s\n",e.what());CoUninitialize();return 1;}}

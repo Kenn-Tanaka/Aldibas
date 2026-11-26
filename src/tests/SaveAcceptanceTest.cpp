@@ -29,6 +29,10 @@ void configure(HWND h){
 void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrentThreadId(),find,0);if(!frame)return;
     try{require(++ticks<1800,"save workflow timeout");auto& d=TabTestAccess::doc(*app);const auto popup=GetLastActivePopup(frame);
         wchar_t title[80]{};GetWindowTextW(popup,title,80);if(wcscmp(title,L"WebPを保存")==0)return;
+        if(wcscmp(title,L"保存時の出力精度")==0){
+            if(phase==1){SendMessageW(popup,WM_COMMAND,IDNO,0);return;}
+            if(phase==3||phase==12){SendMessageW(popup,WM_COMMAND,IDYES,0);return;}
+        }
         if(phase==0){
             target=folder/(std::to_wstring(item)+(webp?L".webp":L".jpg"));
             wantedJpeg={item%2?37:91,item/2,item%2!=0,{23,75,131}};

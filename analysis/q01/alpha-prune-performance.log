@@ -1,0 +1,16 @@
+round=1
+mode=3 width=3840 height=2160 seconds=3.8752 baseline_private=33988608 peak_commit=63029248 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467 output_hash=3344773095115527768
+round=1
+mode=8 width=3840 height=2160 seconds=4.1223 baseline_private=33984512 peak_commit=63021056 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467 output_hash=3344773095115527768
+round=2
+mode=8 width=3840 height=2160 seconds=4.1264 baseline_private=33988608 peak_commit=63008768 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467 output_hash=3344773095115527768
+round=2
+mode=3 width=3840 height=2160 seconds=3.8610 baseline_private=33988608 peak_commit=63004672 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467 output_hash=3344773095115527768
+round=1
+mode=3 width=7680 height=4320 seconds=10.2073 baseline_private=133726208 peak_commit=187699200 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=9082521660474602764
+round=1
+mode=8 width=7680 height=4320 seconds=11.0814 baseline_private=133718016 peak_commit=187686912 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=9082521660474602764
+round=2
+mode=8 width=7680 height=4320 seconds=11.1914 baseline_private=133722112 peak_commit=187703296 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=9082521660474602764
+round=2
+mode=3 width=7680 height=4320 seconds=10.0355 baseline_private=133722112 peak_commit=187703296 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=9082521660474602764

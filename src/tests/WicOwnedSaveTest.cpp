@@ -49,7 +49,22 @@ int wmain(){
             require(lock!=INVALID_HANDLE_VALUE,"lock");
             bool failed{};try{io.save(path,doc.image());}catch(const std::exception&){failed=true;}
             CloseHandle(lock);require(failed && bytes(path)==originalFile,"locked target changed");
+            require(doc.image().buffer.pixels==originalPixels && doc.path()==path && doc.canUndo() && doc.canRedo() && doc.dirty(),"locked save changed document");
+            for(const auto& e:std::filesystem::directory_iterator(folder))require(e.path().extension()!=L".tmp","locked save leaked temporary");
             io.save(path,doc.image());require(bytes(path)==originalFile,"retry differs");
+            if(alpha && (std::wstring_view(extension)==L".png" || std::wstring_view(extension)==L".gif")){
+                IndexedOptions options;options.png8=true;options.perceptual=true;options.paletteColors=16;options.ditherPercent=50;
+                lock=CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr);
+                require(lock!=INVALID_HANDLE_VALUE,"indexed lock");
+                failed=false;try{io.save(path,doc.image(),false,{},1,{},options);}catch(const std::exception&){failed=true;}
+                CloseHandle(lock);
+                require(failed && bytes(path)==originalFile,"locked indexed save changed output");
+                require(doc.image().buffer.pixels==originalPixels && doc.image().resolution==originalResolution && doc.path()==path && doc.canUndo() && doc.canRedo() && doc.dirty(),"locked indexed save changed document");
+                for(const auto& e:std::filesystem::directory_iterator(folder))require(e.path().extension()!=L".tmp","locked indexed save leaked temporary");
+                io.save(path,doc.image(),false,{},1,{},options);
+                const auto reopened=io.load(path);
+                require(reopened.buffer.width==doc.image().buffer.width && reopened.buffer.height==doc.image().buffer.height,"indexed retry could not be decoded");
+            }
         }
         return 0;
     }catch(const std::exception& e){fprintf(stderr,"%s\n",e.what());return 1;}

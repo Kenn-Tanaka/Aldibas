@@ -35,6 +35,7 @@ private:
     friend struct MonitorProfileTestAccess;
     friend struct AvifWorkflowTestAccess;
     friend struct LicenseWorkflowAccess;
+    friend struct SaveDepthWorkflowTestAccess;
     static LRESULT CALLBACK windowProc(HWND, UINT, WPARAM, LPARAM);
     static LRESULT CALLBACK canvasProc(HWND, UINT, WPARAM, LPARAM);
     static INT_PTR CALLBACK selectionPanelProc(HWND,UINT,WPARAM,LPARAM);
@@ -51,7 +52,7 @@ private:
     void drawImageHistogram(const DRAWITEMSTRUCT&);
     LRESULT handle(HWND, UINT, WPARAM, LPARAM);
     LRESULT handleCanvas(HWND, UINT, WPARAM, LPARAM);
-    void open(const std::filesystem::path&);
+    void open(const std::filesystem::path&,bool promote16 = false);
     void addDocument(ImageDocument next,bool inheritSaveSettings = false);
     AppSettings sessionSettings() const;
     void writeSettings(const AppSettings& settings,const RecentChange& recent = {},std::span<const std::string> explicitFields = {});
@@ -154,6 +155,7 @@ private:
     OverlaySettings overlays_;
     bool modalPreviewActive_{};
     const PngImage* compositeSource_{};
+    bool compositeFrameOnly_{};
     CompositeOptions compositeOptions_;
     const PngImage* filterPreview_{};
     Rect filterPreviewRegion_{};

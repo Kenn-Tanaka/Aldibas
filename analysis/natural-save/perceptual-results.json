@@ -1,0 +1,208 @@
+{
+  "source": "F2UvQ-iIqqA.jpg",
+  "source_sha256": "d20c34fc2b210ff64b886c76b02bbd43370daefdba4855152f46eadece560b4a",
+  "reference_sha256": "b89a603c24d22a18ad40199da553d7b1c9e89669a39f62fd114bc7eca2475e8a",
+  "size": [
+    1536,
+    803
+  ],
+  "icc_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+  "crops": [
+    [
+      128,
+      100
+    ],
+    [
+      512,
+      401
+    ],
+    [
+      1250,
+      517
+    ]
+  ],
+  "save_seconds_log": [
+    "16 0 png 0.098",
+    "16 0 gif 0.125",
+    "16 100 png 0.142",
+    "16 100 gif 0.162",
+    "64 0 png 0.101",
+    "64 0 gif 0.185",
+    "64 100 png 0.145",
+    "64 100 gif 0.232",
+    "256 0 png 0.116",
+    "256 0 gif 0.369",
+    "256 100 png 0.162",
+    "256 100 gif 0.425"
+  ],
+  "outputs": [
+    {
+      "colors": 16,
+      "strength": 0,
+      "format": "png",
+      "bytes": 218608,
+      "psnr_db": 24.882249323219312,
+      "ssim": 0.7455226533365737,
+      "mean_rgb_bias": [
+        0.0020352027018761334,
+        0.000831014872739935,
+        0.0078097370512101505
+      ],
+      "different_from_other_format_fraction": 0.919266779524699
+    },
+    {
+      "colors": 16,
+      "strength": 0,
+      "format": "gif",
+      "bytes": 196773,
+      "psnr_db": 24.964699154121256,
+      "ssim": 0.7450494416028559,
+      "mean_rgb_bias": [
+        0.0024414451983563786,
+        0.000781113283316464,
+        0.006835958166471613
+      ],
+      "different_from_other_format_fraction": 0.919266779524699
+    },
+    {
+      "colors": 16,
+      "strength": 100,
+      "format": "png",
+      "bytes": 304905,
+      "psnr_db": 22.69950325264375,
+      "ssim": 0.5589543049540545,
+      "mean_rgb_bias": [
+        0.013968025592342857,
+        0.004896225042527774,
+        0.005986499259310791
+      ],
+      "different_from_other_format_fraction": 0.9369081439393939
+    },
+    {
+      "colors": 16,
+      "strength": 100,
+      "format": "gif",
+      "bytes": 294342,
+      "psnr_db": 22.413513771667738,
+      "ssim": 0.5455233799922792,
+      "mean_rgb_bias": [
+        0.010531273400807721,
+        0.004552010587339033,
+        0.011587463830483218
+      ],
+      "different_from_other_format_fraction": 0.9369081439393939
+    },
+    {
+      "colors": 64,
+      "strength": 0,
+      "format": "png",
+      "bytes": 378230,
+      "psnr_db": 28.669729182828544,
+      "ssim": 0.8376157648800774,
+      "mean_rgb_bias": [
+        0.00046250936032361226,
+        0.0005977444163634369,
+        0.005942206233362921
+      ],
+      "different_from_other_format_fraction": 1.0
+    },
+    {
+      "colors": 64,
+      "strength": 0,
+      "format": "gif",
+      "bytes": 388943,
+      "psnr_db": 28.92913381137436,
+      "ssim": 0.8518514629971986,
+      "mean_rgb_bias": [
+        0.001333963756216402,
+        0.00042316357063796044,
+        0.004741865548106342
+      ],
+      "different_from_other_format_fraction": 1.0
+    },
+    {
+      "colors": 64,
+      "strength": 100,
+      "format": "png",
+      "bytes": 488711,
+      "psnr_db": 25.542896372115145,
+      "ssim": 0.7025941164776673,
+      "mean_rgb_bias": [
+        0.005482075107439713,
+        0.0017060429791468834,
+        0.004427614302775545
+      ],
+      "different_from_other_format_fraction": 1.0
+    },
+    {
+      "colors": 64,
+      "strength": 100,
+      "format": "gif",
+      "bytes": 520177,
+      "psnr_db": 25.717438806735483,
+      "ssim": 0.7133018531811028,
+      "mean_rgb_bias": [
+        0.005832305096695744,
+        0.0013921796276626785,
+        0.005024659238433456
+      ],
+      "different_from_other_format_fraction": 1.0
+    },
+    {
+      "colors": 256,
+      "strength": 0,
+      "format": "png",
+      "bytes": 577728,
+      "psnr_db": 31.447661977991004,
+      "ssim": 0.8811634373537767,
+      "mean_rgb_bias": [
+        -0.00024130494611706297,
+        0.000263554791468279,
+        0.004557689098884743
+      ],
+      "different_from_other_format_fraction": 1.0
+    },
+    {
+      "colors": 256,
+      "strength": 0,
+      "format": "gif",
+      "bytes": 675217,
+      "psnr_db": 32.76313379752062,
+      "ssim": 0.9042590657104361,
+      "mean_rgb_bias": [
+        0.0005863079068281512,
+        0.0005297644301597935,
+        0.002143218420099028
+      ],
+      "different_from_other_format_fraction": 1.0
+    },
+    {
+      "colors": 256,
+      "strength": 100,
+      "format": "png",
+      "bytes": 707340,
+      "psnr_db": 29.13434729679252,
+      "ssim": 0.7725757298433611,
+      "mean_rgb_bias": [
+        0.001225025995246634,
+        -8.510136620026729e-05,
+        0.0031381248016009804
+      ],
+      "different_from_other_format_fraction": 1.0
+    },
+    {
+      "colors": 256,
+      "strength": 100,
+      "format": "gif",
+      "bytes": 809793,
+      "psnr_db": 29.85948831573363,
+      "ssim": 0.8082059432478339,
+      "mean_rgb_bias": [
+        0.0017352685548067165,
+        7.19924618872056e-05,
+        0.003099163726303438
+      ],
+      "different_from_other_format_fraction": 1.0
+    }
+  ]
+}

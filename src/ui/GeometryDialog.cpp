@@ -1,6 +1,8 @@
 #include "GeometryDialog.h"
 #include "UiFont.h"
 #include "core/BackgroundJob.h"
+#include "core/MemoryAdmission.h"
+#include "io/ProcessMemory.h"
 #include <commctrl.h>
 #include <cwchar>
 #include <cmath>
@@ -58,5 +60,53 @@ INT_PTR CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){auto* s=reinterpret_cast<
 }
 std::optional<PngImage> editGeometry(HWND owner,const ImageDocument& document,bool rotation,std::array<uint16_t,3> background){
     const auto& b=document.image().buffer;State state{document,rotation,RotationOptions{0,Resampling::Bicubic,true,background},b.width,b.height};const auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(rotation?133:132),owner,proc,reinterpret_cast<LPARAM>(&state));state.job.shutdown();if(result==-1)throw std::runtime_error("変形の画面を開けません。");return result==IDOK?std::move(state.result):std::nullopt;
+}
+
+namespace {
+struct PromotionState {
+    const ImageBuffer& source;
+    BackgroundJob<ImageBuffer> job;
+    std::optional<ImageBuffer> result;
+    std::exception_ptr error;
+    bool closing{};
+};
+INT_PTR CALLBACK promotionProc(HWND h,UINT m,WPARAM w,LPARAM l) {
+    auto* s=reinterpret_cast<PromotionState*>(GetWindowLongPtrW(h,DWLP_USER));
+    if(m==WM_INITDIALOG) {
+        s=reinterpret_cast<PromotionState*>(l);SetWindowLongPtrW(h,DWLP_USER,l);
+        try {
+            const auto& source=s->source;
+            s->job.request([&source](std::stop_token stop){InputMemoryScope memory(checkProcessInputMemory);return render16BitPromotion(source,stop);});
+            if(!SetTimer(h,1,20,nullptr))throw std::runtime_error("変換の完了を監視できません。");
+        } catch(...) {s->error=std::current_exception();s->job.shutdown();EndDialog(h,IDCANCEL);}
+        return TRUE;
+    }
+    if(!s)return FALSE;
+    if(m==WM_CLOSE||(m==WM_COMMAND&&LOWORD(w)==IDCANCEL)) {
+        if(!s->closing){s->closing=true;s->job.cancel();EnableWindow(GetDlgItem(h,IDCANCEL),FALSE);SetDlgItemTextW(h,100,L"中止しています… 元画像は変更しません。");}
+        return TRUE;
+    }
+    if(m==WM_TIMER&&w==1) {
+        try {
+            if(auto result=s->job.poll()){s->result.emplace(std::move(*result));KillTimer(h,1);EndDialog(h,IDOK);}
+            else if(s->closing&&!s->job.busy()){KillTimer(h,1);EndDialog(h,IDCANCEL);}
+        } catch(...) {s->error=std::current_exception();KillTimer(h,1);s->job.shutdown();EndDialog(h,IDCANCEL);}
+        return TRUE;
+    }
+    return FALSE;
+}
+}
+std::optional<ImageBuffer> prepare16BitPromotion(HWND owner,const ImageDocument& document) {
+    document.check16BitPromotion();
+    return prepare16BitPromotionForOpen(owner,document.image().buffer);
+}
+std::optional<ImageBuffer> prepare16BitPromotionForOpen(HWND owner,const ImageBuffer& source) {
+    if(source.depth!=8)throw std::invalid_argument("8bit画像を指定してください。");
+    PromotionState state{source};
+    const auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(232),owner,promotionProc,reinterpret_cast<LPARAM>(&state));
+    state.job.shutdown();
+    if(state.error)std::rethrow_exception(state.error);
+    if(result==-1)throw std::runtime_error("16bit変換の画面を開けません。");
+    return result==IDOK?std::move(state.result):std::nullopt;
 }
 }

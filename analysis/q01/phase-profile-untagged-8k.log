@@ -1,0 +1,7 @@
+phase_0=0.191307
+phase_1=1.625809
+phase_2=0.102246
+phase_3=0.000214
+phase_4=3.803255
+opaque=8298087 hits=22979456 misses=209822 low=5004
+mode=7 width=7680 height=4320 seconds=5.7231 baseline_private=133693440 peak_commit=187658240 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=5494847130688174457

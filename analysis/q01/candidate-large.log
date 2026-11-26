@@ -1,0 +1,6 @@
+mode=0 large=1 colors=256 strength=100 reverse=0 sec=2.2933 palette=256 alpha_mae=8.6143 black_mae=0.05120 white_mae=0.05806 opaque_bad=131600/131600 transparent_bad=0 peak_commit_bytes=41926656 baseline_private_bytes=9101312
+mode=1 large=1 colors=256 strength=100 reverse=0 sec=2.3131 palette=256 alpha_mae=8.2806 black_mae=0.06997 white_mae=0.07600 opaque_bad=0/131600 transparent_bad=0 peak_commit_bytes=41885696 baseline_private_bytes=9097216
+mode=2 large=1 colors=256 strength=100 reverse=0 sec=3.1044 palette=256 alpha_mae=7.2065 black_mae=0.06919 white_mae=0.07400 opaque_bad=0/131600 transparent_bad=0 peak_commit_bytes=41897984 baseline_private_bytes=9101312
+mode=3 large=1 colors=256 strength=100 reverse=0 sec=2.3177 palette=256 alpha_mae=8.3741 black_mae=0.05377 white_mae=0.06042 opaque_bad=0/131600 transparent_bad=0 peak_commit_bytes=41897984 baseline_private_bytes=9097216
+mode=4 large=1 colors=256 strength=100 reverse=0 sec=3.1326 palette=256 alpha_mae=7.2925 black_mae=0.05299 white_mae=0.05835 opaque_bad=0/131600 transparent_bad=0 peak_commit_bytes=41893888 baseline_private_bytes=9101312
+mode=5 large=1 colors=256 strength=100 reverse=0 sec=2.6412 palette=256 alpha_mae=7.2894 black_mae=0.05301 white_mae=0.05838 opaque_bad=0/131600 transparent_bad=0 peak_commit_bytes=41914368 baseline_private_bytes=9097216

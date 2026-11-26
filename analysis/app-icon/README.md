@@ -1,8 +1,8 @@
 # Aldibasのアプリケーションアイコン
 
-2026-11-06。製品0.1。利用者が`icons/`へ提供した[aldibas.ico](../../icons/aldibas.ico)を、変更せずにアプリケーションのアイコンとして使用する。[要件](../../REQUIREMENTS_DIBAS64.md)・[仕様](../../SPEC_DIBAS64.md#about-version)・[ロードマップ](../../ROADMAP_DIBAS64.md#app-icon)に対応する。
+2026-11-06の製品0.1の検証記録。当時は利用者提供の`icons/aldibas.ico`をアプリケーションアイコンとして使用した。現行の図案は[要件](../../REQUIREMENTS_DIBAS64.md)・[仕様](../../SPEC_DIBAS64.md#about-version)・[ロードマップ](../../ROADMAP_DIBAS64.md#app-icon)を参照。
 
-- ICOには16／24／32／48／64／128／256pxの7画像があり、256pxは[aldibas_256.png](../../icons/aldibas_256.png)のRGBA画素と一致する。原本のSHA-256は`57BFB4BFB3149624390A5C343EB5876FB77464481B88ACFFD194F69DC7BCAAA4`。
+- 当時のICOには16／24／32／48／64／128／256pxの7画像があり、256pxは当時の`aldibas_256.png`のRGBA画素と一致した。旧ICOのSHA-256は`57BFB4BFB3149624390A5C343EB5876FB77464481B88ACFFD194F69DC7BCAAA4`。
 - RCをビルド時に生成し、共通リソースへグループID1として埋め込む。EXEのファイルアイコンと、メインフレームのクラス／大／小アイコンを同じ素材へ接続した。実行時のiconsフォルダや新規ライブラリは不要。
 - ウィンドウ作成・DPI変更時には、そのDPIのシステム規定サイズで画像を読み込む。ウィンドウ所有HICONは交換・破棄時に解放し、クラスの共有アイコンは解放しない。
 

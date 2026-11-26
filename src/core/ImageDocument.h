@@ -9,6 +9,7 @@
 #include <list>
 #include <memory>
 #include <optional>
+#include <stop_token>
 #include <vector>
 
 namespace aldibas {
@@ -110,6 +111,7 @@ struct PngImage {
     bool sourcePngIndexed{}; // Import hint; output is controlled by document save settings.
     std::optional<ImageResolution> resolution;
 };
+ImageBuffer render16BitPromotion(const ImageBuffer& source, std::stop_token stop = {});
 PngImage copySelection(const PngImage& image,Rect region,const SelectionMask& mask = {});
 
 enum class Transform { FlipH, FlipV, Right90, Left90, HalfTurn };
@@ -147,6 +149,10 @@ public:
     bool rotate(const RotationOptions& options);
     void checkGeometrySize(int width,int height) const;
     bool commitGeometry(PngImage result);
+    // Converts the whole document while preserving metadata; one full-image Undo record.
+    bool promoteTo16Bit(std::stop_token stop = {});
+    void check16BitPromotion() const;
+    bool commit16BitPromotion(ImageBuffer result);
     void transform(Transform operation);
     bool adjust(Rect region, int brightness, int contrast, int gammaPercent = 100, int hue = 0, int saturation = 0, const SelectionMask& mask = {});
     bool applyCurves(Rect region, const std::array<std::span<const std::uint16_t>,3>& curves, int hue = 0, int saturation = 0, const SelectionMask& mask = {});
@@ -161,6 +167,10 @@ public:
     WebPOptions webpOptions;
     IndexedOptions indexedOptions;
     int tiffCompression{1};
+    // Last successfully selected full-color output depth, scoped by format.
+    // Zero means to follow the current edit depth until a choice is made.
+    int pngOutputDepth{};
+    int tiffOutputDepth{};
     bool undo();
     bool redo();
 private:

@@ -1,0 +1,16 @@
+mode=0 width=7680 height=4320 seconds=4.5340 baseline_private=133685248 peak_commit=187670528 palette=256 opaque=8298087 opaque_bad=3 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=10783791319602316750
+phase_0=0.177218
+phase_1=1.641184
+phase_2=0.000005
+phase_3=0.000064
+phase_4=2.690187
+opaque=0 hits=31246578 misses=238578 low=7213
+mode=5 width=7680 height=4320 seconds=4.5090 baseline_private=133672960 peak_commit=187654144 palette=256 opaque=8298087 opaque_bad=3 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=10783791319602316750
+mode=3 width=7680 height=4320 seconds=10.1444 baseline_private=133681152 peak_commit=187650048 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=9082521660474602764
+phase_0=0.197723
+phase_1=1.649987
+phase_2=0.113752
+phase_3=0.000267
+phase_4=8.061103
+opaque=8298087 hits=1498887 misses=21693917 low=1478
+mode=6 width=7680 height=4320 seconds=10.0232 baseline_private=133677056 peak_commit=187650048 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975 output_hash=9082521660474602764

@@ -2,10 +2,11 @@
 #include "gfx/Canvas.h"
 #include <memory>
 #include <optional>
+#include <string>
 #include <vector>
 
 namespace aldibas {
-struct DocumentTabState {uint64_t id{};View view;SelectionMask selection;bool fit{true};bool savedElsewhere{};};
+struct DocumentTabState {uint64_t id{};View view;SelectionMask selection;bool fit{true};bool savedElsewhere{};std::string lastSaveOutputKey;};
 // Each record owns one document and its state at a stable address. References
 // survive append and selection; closing that record ends its lifetime.
 class DocumentTabStore {

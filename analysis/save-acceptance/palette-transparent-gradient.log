@@ -1,0 +1,41 @@
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Parse Config file:C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/DartConfiguration.tcl
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 393
+    Start 393: palette_transparent_gradient
+
+393: Test command: C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\python.exe "C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/src/tests/palette_transparent_gradient.py" "C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_photo_save_test.exe"
+393: Working Directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+393: Test timeout computed to be: 180
+393: C:\Users\kenta\Dropbox\2026�N\�\�t�g�E�F�A�J��\Aldibas\src\tests\palette_transparent_gradient.py:49: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+393:   assert len(set(im.getdata()))<=colors
+393: C:\Users\kenta\Dropbox\2026�N\�\�t�g�E�F�A�J��\Aldibas\src\tests\palette_transparent_gradient.py:50: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+393:   images.append(list(im.convert('RGBA').getdata()))
+393: depth=8 colors=16 strength=0 png_alpha_mae=12.996 linear_black_mae=0.05785
+393: depth=8 colors=16 strength=100 png_alpha_mae=16.959 linear_black_mae=0.06891
+393: depth=8 colors=64 strength=0 png_alpha_mae=5.688 linear_black_mae=0.02533
+393: depth=8 colors=64 strength=100 png_alpha_mae=7.596 linear_black_mae=0.03338
+393: depth=8 colors=256 strength=0 png_alpha_mae=2.841 linear_black_mae=0.01206
+393: depth=8 colors=256 strength=100 png_alpha_mae=3.651 linear_black_mae=0.01511
+393: depth=16 colors=16 strength=0 png_alpha_mae=12.996 linear_black_mae=0.05785
+393: depth=16 colors=16 strength=100 png_alpha_mae=16.959 linear_black_mae=0.06891
+393: depth=16 colors=64 strength=0 png_alpha_mae=6.042 linear_black_mae=0.02513
+393: depth=16 colors=64 strength=100 png_alpha_mae=8.206 linear_black_mae=0.03381
+393: depth=16 colors=256 strength=0 png_alpha_mae=2.887 linear_black_mae=0.01216
+393: depth=16 colors=256 strength=100 png_alpha_mae=3.720 linear_black_mae=0.01532
+1/1 Test #393: palette_transparent_gradient .....   Passed    2.07 sec
+
+The following tests passed:
+	palette_transparent_gradient
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.09 sec

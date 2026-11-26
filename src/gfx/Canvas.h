@@ -33,7 +33,7 @@ public:
     void invalidateFilterPreview() { filterTiles_.clear(); }
     void resize();
     bool drawMessage(HWND hwnd,const wchar_t* text);
-    void drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel=DisplayChannel::Normal);
+    void drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel=DisplayChannel::Normal,bool frameOnly=false);
     void draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& view, Rect selection,
               Rect previewRegion = {}, const std::array<std::span<const std::uint16_t>,3>& previewCurves = {}, int hue = 0, int saturation = 0, const SelectionMask& mask = {}, std::span<const SelectionPoint> draft = {}, SelectionPoint hover = {}, bool corners = false, int highlightedVertex = -1,const PaintStroke* stroke = nullptr,std::span<const CropPoint> cropOutline={},std::span<const CropPoint> cropHandles={},int cropHighlight=-1,const PngImage* filter=nullptr,DisplayChannel channel=DisplayChannel::Normal,Rect filterRegion={});
 private:

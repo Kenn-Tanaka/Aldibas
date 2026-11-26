@@ -16,12 +16,14 @@
 #include "ImageInfoDialog.h"
 #include "ScreenCapture.h"
 #include "io/ProcessMemory.h"
+#include "io/SaveOutput.h"
 #include "io/OwnedTemporaryFile.h"
 #include "Wallpaper.h"
 #include "SaveDefaultsDialog.h"
 #include "RecentFilesDialog.h"
 #include "DisplayCorrectionDialog.h"
 #include "IndexedSaveDialog.h"
+#include "SaveOutputDialog.h"
 #include "ToneDialog.h"
 #include "core/Histogram.h"
 #include <windowsx.h>
@@ -51,6 +53,8 @@ constexpr Command About=static_cast<Command>(205);
 constexpr Command LicenseInfo=static_cast<Command>(206);
 constexpr Command FontSettings=static_cast<Command>(191);
 constexpr Command MonitorCorrection=static_cast<Command>(188);
+constexpr Command Promote16=static_cast<Command>(927);
+constexpr Command Open16=static_cast<Command>(928);
 constexpr int RecentFirst=940;
 struct Action { Command id; int group; const wchar_t* label; BYTE mods; WORD key; const wchar_t* button; };
 constexpr Action actions[] = {
@@ -126,6 +130,7 @@ constexpr Action actions[] = {
     {SelectionInvert,1,L"選択範囲を反転",0,0,nullptr},
     {New,0,L"新規画像(&N)…\tCtrl+N",FCONTROL,'N',nullptr},
     {Open,0,L"開く(&O)…\tCtrl+O",FCONTROL,'O',L"開く"},
+    {Open16,0,L"16bit深度で開く…",0,0,nullptr},
     {Save,0,L"上書き保存(&S)\tCtrl+S",FCONTROL,'S',L"保存"},
     {SaveAs,0,L"名前を付けて保存(&A)…",0,0,nullptr},
     {SaveOptions,0,L"パラメータを変更して保存…",0,0,nullptr},
@@ -148,6 +153,7 @@ constexpr Action actions[] = {
     {MinimizeAll,4,L"すべてアイコン化(&I)",0,0,nullptr},
     {Duplicate,4,L"画像を複製(&D)\tCtrl+W",FCONTROL,'W',nullptr},
     {Resize,1,L"サイズ変更…",0,0,nullptr},
+    {Promote16,1,L"16bit深度に変換",0,0,nullptr},
     {ArbitraryRotate,1,L"角度を指定して回転…",0,0,nullptr},
     {FlipH,1,L"左右反転",0,0,nullptr},
     {FlipV,1,L"上下反転",0,0,nullptr},
@@ -760,7 +766,7 @@ void MainFrame::refresh(bool changed) {
     CheckMenuItem(GetMenu(window_),ZoomTool,MF_BYCOMMAND|(zoomTool_?MF_CHECKED:MF_UNCHECKED));
     CheckMenuRadioItem(GetMenu(window_),SelectionReplace,SelectionIntersect,SelectionReplace+int(selectionOperation_),MF_BYCOMMAND);
     for (const auto& a : actions) {
-        bool enabled = document_!=nullptr || a.id == Capture || a.id == Paste || a.id == Open || a.id == New || a.id == Exit || a.id == HistorySettings;
+        bool enabled = document_!=nullptr || a.id == Capture || a.id == Paste || a.id == Open || a.id == Open16 || a.id == New || a.id == Exit || a.id == HistorySettings;
         if(a.id>=Zoom6&&a.id<=Zoom1600)CheckMenuItem(GetMenu(window_),a.id,MF_BYCOMMAND|((document_&&std::abs(view_.scale-commandZooms[size_t(a.id-Zoom6)])<.00001f)?MF_CHECKED:MF_UNCHECKED));
         if(a.id==ViewportCopy&&document_){RECT area{};GetClientRect(canvasWindow_,&area);const auto visible=view_.visibleRect(document_->image().buffer,area.right,area.bottom);enabled=visible.width()>0&&visible.height()>0;}
         if(a.id==PixelInfo || a.id==ImageHistogramWindow || a.id==GridToggle || a.id==GridOptions) enabled=true;
@@ -778,6 +784,7 @@ void MainFrame::refresh(bool changed) {
         if (a.id == MinimizeAll) enabled=true;
         if (a.id == Undo) enabled = document_ && document_->canUndo();
         if (a.id == Redo) enabled = document_ && document_->canRedo();
+        if (a.id == Promote16) enabled = document_ && document_->image().buffer.depth==8;
         if(a.id==UndoPen) enabled=document_ && (document_->canUndoPaint() || (paintTool_==PaintTool::Restore && undoPaintSource_));
         if (a.id == NumericSelection) enabled=document_ && polygonDraft_.empty() && (!polygonMode_ || selection_.width()>0);
         if(a.id==NumericSelection && rotatedCropMode_) enabled=true;
@@ -805,6 +812,13 @@ void MainFrame::refresh(bool changed) {
     syncAnalysisPanels();
     syncTabs();
     InvalidateRect(canvasWindow_, nullptr, FALSE);
+    if (canvasWindow_ && GetActiveWindow()==window_ && IsWindowEnabled(window_)) {
+        POINT cursorPosition{};
+        if (GetCursorPos(&cursorPosition) && WindowFromPoint(cursorPosition)==canvasWindow_) {
+            SendMessageW(canvasWindow_,WM_SETCURSOR,reinterpret_cast<WPARAM>(canvasWindow_),
+                         MAKELPARAM(HTCLIENT,WM_MOUSEMOVE));
+        }
+    }
 }
 
 std::filesystem::path MainFrame::chooseFile(bool saving) {
@@ -852,19 +866,20 @@ bool MainFrame::save(bool as, bool detailed) {
     }
     if (path.empty()) return false;
     const auto peers=savingPeers(path);
-    bool gifOutput=_wcsicmp(path.extension().c_str(),L".gif")==0;
+    auto format=saveFormatForPath(path);
+    bool gifOutput=format==SaveFormat::Gif;
     if (document_->image().multiplePages && std::filesystem::exists(path) &&
         std::filesystem::equivalent(path,document_->path()))
         throw std::invalid_argument("複数ページ・フレームの原本を保護するため、別の保存先を選んでください。");
     int compression=document_->tiffCompression;
-    if (detailed && isTiffPath(path)) {
+    if (detailed && format==SaveFormat::Tiff) {
         auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(207),window_,tiffDialog,
                                    reinterpret_cast<LPARAM>(&compression));
         if (result<0) throw std::runtime_error("TIFF設定を開けません。");
         if (result!=IDOK) return false;
     }
     auto indexed=document_->indexedOptions;
-    if (detailed && _wcsicmp(path.extension().c_str(),L".png")==0) {
+    if (detailed && format==SaveFormat::Png) {
         auto result=showIndexedSaveDialog(window_,indexed,false,&document_->image(),&io_,displayCorrection_);
         if (result==-1) throw std::runtime_error("PNG保存設定を開けません。");
         if (result!=IDOK) return false;
@@ -877,26 +892,63 @@ bool MainFrame::save(bool as, bool detailed) {
         indexed.png8=false;
     }
     auto webp=document_->webpOptions;
-    if (isWebPPath(path) && detailed) {
+    if (format==SaveFormat::WebP && detailed) {
         auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(208),window_,webpDialog,
                                     reinterpret_cast<LPARAM>(&webp));
         if (result<0) throw std::runtime_error("WebP保存設定を表示できません。");
         if (result!=IDOK) return false;
     }
     auto options=document_->jpegOptions;
-    if (isJpegPath(path) && (detailed || hasTransparency(document_->image()))) {
+    int outputDepth{};
+    bool outputDepthChosen{};
+    if(format==SaveFormat::Png&&!indexed.png8){
+        outputDepth=document_->pngOutputDepth?document_->pngOutputDepth:document_->image().buffer.depth;
+        if(as||detailed){
+            const auto result=showSaveOutputDialog(window_,document_->image(),false,outputDepth);
+            if(result==-1)throw std::runtime_error("PNG出力深度の画面を開けません。");
+            if(result!=IDOK)return false;
+            outputDepthChosen=true;
+        }
+    }else if(format==SaveFormat::Tiff){
+        outputDepth=document_->tiffOutputDepth?document_->tiffOutputDepth:document_->image().buffer.depth;
+        if(as||detailed){
+            const auto result=showSaveOutputDialog(window_,document_->image(),true,outputDepth);
+            if(result==-1)throw std::runtime_error("TIFF出力深度の画面を開けません。");
+            if(result!=IDOK)return false;
+            outputDepthChosen=true;
+        }
+    }
+    const auto output=describeSaveOutput(path,document_->image(),indexed,webp,outputDepth);
+    const auto outputKey=std::format("{}:{}:{}:{}:{}:{}:{}",static_cast<int>(output.format),
+        static_cast<int>(output.pixels),output.bitsPerChannel,output.channelCount,
+        output.maximumPaletteEntries,static_cast<int>(output.alpha),document_->image().buffer.depth);
+    auto nextOutputKey=outputKey;
+    auto& tabState=tabStore_.state(tabStore_.activeIndex());
+    if(output.reducesChannelDepth&&tabState.lastSaveOutputKey!=outputKey){
+        const auto formatName=[&]{switch(output.format){case SaveFormat::Png:return L"PNG";case SaveFormat::Tiff:return L"TIFF";case SaveFormat::Gif:return L"GIF";case SaveFormat::Jpeg:return L"JPEG";case SaveFormat::Bmp:return L"BMP";case SaveFormat::WebP:return L"WebP";default:return L"画像形式";}}();
+        const auto representation=output.pixels==SavePixelModel::Indexed
+            ?std::format(L"パレット形式（最大{}色）",output.maximumPaletteEntries)
+            :std::format(L"{}bit/チャンネル・{}チャンネル",output.bitsPerChannel,output.channelCount);
+        const auto alpha=output.alpha==SaveAlphaModel::Composited?L"\n透明部分は背景色へ合成されます。":L"";
+        const auto warning=std::format(L"編集画像: {}bit/チャンネル\n保存形式: {}\n出力: {}{}\n\n出力では編集画像より少ない階調になります。編集画像とUndo履歴は{}bitのままです。\nこの画像で同じ形式・出力条件の保存に、次回から確認を表示しません。",
+            document_->image().buffer.depth,formatName,representation,alpha,document_->image().buffer.depth);
+        if(MessageBoxW(window_,warning.c_str(),L"保存時の出力精度",MB_YESNO|MB_ICONWARNING|MB_DEFBUTTON2)!=IDYES)return false;
+    }
+    if (format==SaveFormat::Jpeg && (detailed || hasTransparency(document_->image()))) {
         auto result=showJpegDialog(window_,document_->image(),io_,options,displayCorrection_,path);
         if(!result)return false;
         options=result->options;
         result->output->publish(std::filesystem::absolute(path),FilePublishPolicy::ReplaceExisting);
         document_->jpegOptions=options;
         document_->markSaved(std::move(path));
+        tabState.lastSaveOutputKey.swap(nextOutputKey);
         notifySaved(peers);
         refresh();
         rememberFile(document_->path());
         return true;
     }
-    if(isWebPPath(path)){
+    format=output.format;
+    if(format==SaveFormat::WebP){
         WebPSaveProgress progress{document_->image(),path,webp};
         const bool previous=modalPreviewActive_;modalPreviewActive_=true;
         struct Guard{bool& value;bool previous;~Guard(){value=previous;}} guard{modalPreviewActive_,previous};
@@ -904,12 +956,15 @@ bool MainFrame::save(bool as, bool detailed) {
         if(progress.error)std::rethrow_exception(progress.error);
         if(result==-1)throw std::runtime_error("WebP保存画面を表示できません。");
         if(result!=IDOK)return false;
-    }else io_.save(path,document_->image(),indexed.interlaced,options,compression,webp,indexed);
-    if (isTiffPath(path)) document_->tiffCompression=compression;
-    if (isJpegPath(path)) document_->jpegOptions=options;
-    if (isWebPPath(path)) document_->webpOptions=webp;
-    if (_wcsicmp(path.extension().c_str(),L".png")==0 || gifOutput) document_->indexedOptions=indexed;
+    }else io_.save(path,document_->image(),indexed.interlaced,options,compression,webp,indexed,{},outputDepth);
+    if (format==SaveFormat::Tiff) document_->tiffCompression=compression;
+    if(format==SaveFormat::Png&&!indexed.png8&&outputDepthChosen)document_->pngOutputDepth=outputDepth;
+    if(format==SaveFormat::Tiff&&outputDepthChosen)document_->tiffOutputDepth=outputDepth;
+    if (format==SaveFormat::Jpeg) document_->jpegOptions=options;
+    if (format==SaveFormat::WebP) document_->webpOptions=webp;
+    if (format==SaveFormat::Png || gifOutput) document_->indexedOptions=indexed;
     document_->markSaved(std::move(path));
+    tabState.lastSaveOutputKey.swap(nextOutputKey);
     notifySaved(peers);
     refresh();
     rememberFile(document_->path());
@@ -938,9 +993,21 @@ bool MainFrame::closeAll() {
     while(document_)if(!closeCurrent())return false;
     return true;
 }
-void MainFrame::open(const std::filesystem::path& path) {
-    ImageDocument next(io_.load(path),path,size_t(historyMiB_)<<20);
-    addDocument(std::move(next));rememberFile(document_->path());
+void MainFrame::open(const std::filesystem::path& path,bool promote16) {
+    auto image=io_.load(path);
+    if(promote16 && image.buffer.depth==8) {
+        const bool previous=modalPreviewActive_;modalPreviewActive_=true;
+        struct Guard{bool& flag;bool previous;~Guard(){flag=previous;}} guard{modalPreviewActive_,previous};
+        auto result=prepare16BitPromotionForOpen(window_,image.buffer);
+        if(!result)return;
+        image.buffer=std::move(*result);
+    }
+    // Multi-page originals retain their path so the existing save-as guard can protect them.
+    // The explicit high-precision copy defaults to full-color output, even for indexed PNG input.
+    if(promote16)image.sourcePngIndexed=false;
+    const auto documentPath=promote16&&!image.multiplePages?std::filesystem::path{}:path;
+    ImageDocument next(std::move(image),documentPath,size_t(historyMiB_)<<20);
+    addDocument(std::move(next));rememberFile(path);
 }
 void MainFrame::addDocument(ImageDocument next,bool inheritSaveSettings) {
     if(!inheritSaveSettings)applySaveDefaults(next,settings_.save);
@@ -1223,9 +1290,10 @@ void MainFrame::command(int id) {
         const auto originalView=view_;
         modalPreviewActive_=true;
         bool accepted=false;
-        auto preview=[&](const PngImage* source,const CompositeOptions& next,const View& view) {
+        auto preview=[&](const PngImage* source,const CompositeOptions& next,const View& view,bool frameOnly) {
+            if(!frameOnly || !compositeFrameOnly_ || source!=compositeSource_) canvas_.clearImage();
             compositeSource_=source; compositeOptions_=next; view_=view;
-            canvas_.clearImage(); InvalidateRect(canvasWindow_,nullptr,FALSE); UpdateWindow(canvasWindow_);
+            compositeFrameOnly_=frameOnly; InvalidateRect(canvasWindow_,nullptr,FALSE);
         };
         try {
             std::vector<std::wstring> sourceLabels;for(size_t i=0;i<tabStore_.size();++i)if(i!=tabStore_.activeIndex())sourceLabels.push_back(tabName(i));
@@ -1352,9 +1420,9 @@ void MainFrame::command(int id) {
             InputMemoryScope memory(checkProcessInputMemory);
             addDocument(ImageDocument::create(options.width,options.height,options.depth,options.transparent,size_t(historyMiB_)<<20));
         }
-    } else if (id == Open) {
+    } else if (id == Open || id == Open16) {
         auto path = chooseFile(false);
-        if (!path.empty()) open(path);
+        if (!path.empty()) open(path,id==Open16);
     } else if (id == Paste) {
         try {
             addDocument(ImageDocument(pasteImage(window_, io_), {}, size_t(historyMiB_) << 20));
@@ -1442,6 +1510,19 @@ void MainFrame::command(int id) {
             }
             break;
         }
+        case Promote16: {
+            if(document_->image().buffer.depth!=8)break;
+            modalPreviewActive_=true;
+            std::optional<ImageBuffer> result;
+            try{result=prepare16BitPromotion(window_,*document_);}
+            catch(...){modalPreviewActive_=false;throw;}
+            modalPreviewActive_=false;
+            if(result&&document_->commit16BitPromotion(std::move(*result))){
+                undoPaintSource_.reset();if(paintTool_==PaintTool::Restore)paintTool_=PaintTool::None;
+                canvas_.clearImage();refresh();
+            } else refresh();
+            break;
+        }
         case Resize: case ArbitraryRotate: {
             modalPreviewActive_=true;
             std::optional<PngImage> result;
@@ -1464,8 +1545,14 @@ void MainFrame::command(int id) {
         case Crop:
             if (selection_.width()>0 && selection_.height()>0 && document_->crop(selection_,selectionMask())) refresh(true);
             break;
-        case Undo: if (document_->undo()) refresh(true); break;
-        case Redo: if (document_->redo()) refresh(true); break;
+        case Undo: case Redo: {
+            const int depth=document_->image().buffer.depth;
+            if(id==Undo?document_->undo():document_->redo()) {
+                if(depth!=document_->image().buffer.depth){undoPaintSource_.reset();if(paintTool_==PaintTool::Restore)paintTool_=PaintTool::None;canvas_.clearImage();refresh();}
+                else refresh(true);
+            }
+            break;
+        }
         case Clear:
             if (selectionGesture_) cancelSelectionGesture();
             else setSelection({});
@@ -1621,9 +1708,25 @@ LRESULT MainFrame::handleCanvas(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
         if(!trackingInspector_) {TRACKMOUSEEVENT track{sizeof(track),TME_LEAVE,hwnd,0}; trackingInspector_=TrackMouseEvent(&track)!=FALSE;}
         syncPixelInfo();
     } else if(m==WM_MOUSELEAVE) {trackingInspector_=false; inspectedClient_.reset(); syncPixelInfo();}
-    if(m==WM_SETCURSOR&&noTool_&&LOWORD(l)==HTCLIENT){SetCursor(LoadCursorW(nullptr,IDC_ARROW));return TRUE;}
-    if(m==WM_SETCURSOR && (eyedropper_ || paintTool_!=PaintTool::None || rotatedCropMode_) && document_ && LOWORD(l)==HTCLIENT) {
-        SetCursor(LoadCursorW(nullptr,IDC_CROSS)); return TRUE;
+    if (m==WM_SETCURSOR && LOWORD(l)==HTCLIENT) {
+        if (noTool_) {
+            SetCursor(LoadCursorW(nullptr,IDC_ARROW));
+            return TRUE;
+        }
+        if (document_ && (paintTool_!=PaintTool::None || eyedropper_ || rotatedCropMode_)) {
+            int cursorId{};
+            switch (paintTool_) {
+                case PaintTool::Freehand: cursorId=IDC_PAINT_PEN; break;
+                case PaintTool::Line: cursorId=IDC_PAINT_LINE; break;
+                case PaintTool::Fill: cursorId=IDC_PAINT_FILL; break;
+                case PaintTool::Spray: cursorId=IDC_PAINT_SPRAY; break;
+                case PaintTool::Restore: cursorId=IDC_PAINT_UNDO; break;
+                case PaintTool::None: break;
+            }
+            const auto cursor=cursorId ? LoadCursorW(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(cursorId)) : nullptr;
+            SetCursor(cursor ? cursor : LoadCursorW(nullptr,IDC_CROSS));
+            return TRUE;
+        }
     }
     if (m == WM_ERASEBKGND) return 1;
     if (m == WM_PAINT) {
@@ -1632,7 +1735,7 @@ LRESULT MainFrame::handleCanvas(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
         RECT r{};
         GetClientRect(hwnd,&r);
         try {
-            if (document_ && compositeSource_) canvas_.drawComposite(hwnd,io_,document_->image(),*compositeSource_,compositeOptions_,view_,displayChannel_);
+            if (document_ && compositeSource_) canvas_.drawComposite(hwnd,io_,document_->image(),*compositeSource_,compositeOptions_,view_,displayChannel_,compositeFrameOnly_);
             else if (document_) {
                 bool custom=!customPreview_[0].empty();
                 std::array<std::span<const std::uint16_t>,3> curves;
@@ -1773,10 +1876,13 @@ LRESULT MainFrame::handleCanvas(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
         const SelectionPoint q{int(std::floor(x)),int(std::floor(y))};
         const auto color=m==WM_RBUTTONDOWN?paintColors_.background:paintColors_.foreground;
         if(paintTool_==PaintTool::Fill) {
-            auto previous=SetCursor(LoadCursorW(nullptr,IDC_WAIT));
-            struct Guard { HCURSOR cursor; ~Guard(){SetCursor(cursor);} } guard{previous};
-            if(document_->fill(q.x,q.y,color,brush_.opacity,fillTolerance_,selectionMask())) canvas_.clearImage();
-            refresh(); return 0;
+            {
+                auto previous=SetCursor(LoadCursorW(nullptr,IDC_WAIT));
+                struct Guard { HCURSOR cursor; ~Guard(){SetCursor(cursor);} } guard{previous};
+                if(document_->fill(q.x,q.y,color,brush_.opacity,fillTolerance_,selectionMask())) canvas_.clearImage();
+            }
+            refresh();
+            return 0;
         }
         paintRight_=m==WM_RBUTTONDOWN; paintAnchor_=q; lastPaintPoint_=q;
         paintStroke_.emplace(b.width,b.height,color,brush_,selectionMask(),document_->historyLimit()/b.pixelBytes(),paintTool_==PaintTool::Restore?undoPaintSource_:nullptr);

@@ -1,0 +1,16 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/aldibas-depth-build
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/aldibas-depth-build
+    Start 128: geometry_workflow_8_0
+1/5 Test #128: geometry_workflow_8_0 ............   Passed    1.64 sec
+    Start 129: geometry_workflow_8_1
+2/5 Test #129: geometry_workflow_8_1 ............   Passed    1.60 sec
+    Start 130: geometry_workflow_16_0
+3/5 Test #130: geometry_workflow_16_0 ...........   Passed    1.53 sec
+    Start 131: geometry_workflow_16_1
+4/5 Test #131: geometry_workflow_16_1 ...........   Passed    1.51 sec
+    Start 132: image_geometry
+5/5 Test #132: image_geometry ...................   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   6.38 sec

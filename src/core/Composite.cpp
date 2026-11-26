@@ -27,6 +27,30 @@ PngImage compositeTile(const PngImage& d,const PngImage& s,const CompositeOption
     const bool expanded=bounds.left!=0 || bounds.top!=0 || bounds.right!=d.buffer.width || bounds.bottom!=d.buffer.height;
     PngImage result{ImageBuffer(r.width(),r.height(),d.buffer.depth),d.hasAlpha || expanded,d.icc};
     const int unit=d.buffer.depth/8,pixelBytes=d.buffer.pixelBytes();
+    // Fully opaque normal composition is a row copy. Preserve the same
+    // straight-alpha semantics even when an opaque input's alpha bytes are unset.
+    if(o.mode==BlendMode::Normal && o.opacity==100 && !s.hasAlpha && !o.mask.active() && !o.mask.raster){
+        auto setOpaque=[&](uint8_t* start,int count){
+            for(int i=0;i<count;++i)std::memset(start+size_t(i)*pixelBytes+3*unit,0xff,unit);
+        };
+        const int dl=std::max(r.left,0),dr=std::min(r.right,d.buffer.width);
+        const auto sl=std::max<int64_t>(r.left,o.x),sr=std::min<int64_t>(r.right,int64_t(o.x)+s.buffer.width);
+        for(int y=r.top;y<r.bottom;++y){
+            auto* row=result.buffer.row(y-r.top);
+            if(y>=0 && y<d.buffer.height && dr>dl){
+                auto* out=row+size_t(dl-r.left)*pixelBytes;
+                std::memcpy(out,d.buffer.row(y)+size_t(dl)*pixelBytes,size_t(dr-dl)*pixelBytes);
+                if(!d.hasAlpha)setOpaque(out,dr-dl);
+            }
+            const auto sy=int64_t(y)-o.y;
+            if(sy>=0 && sy<s.buffer.height && sr>sl){
+                auto* out=row+size_t(sl-r.left)*pixelBytes;
+                std::memcpy(out,s.buffer.row(int(sy))+size_t(sl-o.x)*pixelBytes,size_t(sr-sl)*pixelBytes);
+                setOpaque(out,int(sr-sl));
+            }
+        }
+        return result;
+    }
     const double max=d.buffer.depth==16?65535:255;
     auto read=[&](const uint8_t* p,int c){ uint16_t v{}; std::memcpy(&v,p+c*unit,unit); return double(v)/max; };
     auto write=[&](uint8_t* p,int c,double v){ auto n=uint16_t(std::clamp(std::lround(v*max),0l,long(max))); std::memcpy(p+c*unit,&n,unit); };

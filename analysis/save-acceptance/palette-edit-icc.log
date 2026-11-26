@@ -1,0 +1,25 @@
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+      Start   1: palette_quantizer
+ 1/10 Test   #1: palette_quantizer ................   Passed    0.04 sec
+      Start 293: palette_preview_cancel
+ 2/10 Test #293: palette_preview_cancel ...........   Passed    0.19 sec
+      Start 294: palette_edit_8_0
+ 3/10 Test #294: palette_edit_8_0 .................   Passed    0.71 sec
+      Start 295: palette_edit_8_1
+ 4/10 Test #295: palette_edit_8_1 .................   Passed    0.70 sec
+      Start 296: palette_edit_16_0
+ 5/10 Test #296: palette_edit_16_0 ................   Passed    0.70 sec
+      Start 297: palette_edit_16_1
+ 6/10 Test #297: palette_edit_16_1 ................   Passed    0.69 sec
+      Start 393: palette_edit_icc
+ 7/10 Test #393: palette_edit_icc .................   Passed    2.81 sec
+      Start 394: palette_save
+ 8/10 Test #394: palette_save .....................   Passed    0.32 sec
+      Start 461: release_test_inventory
+ 9/10 Test #461: release_test_inventory ...........   Passed    0.03 sec
+      Start 462: test_inventory_selftest
+10/10 Test #462: test_inventory_selftest ..........   Passed    0.24 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   6.46 sec

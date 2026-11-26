@@ -64,6 +64,25 @@ void matrix(int depth,bool da,bool sa) {
     }
     require(s.buffer.pixels==original,"source mutated");
 }
+void opaqueFastPath() {
+    for(int depth:{8,16})for(bool destinationAlpha:{false,true})for(bool expand:{false,true})
+    for(int x:{-6,-1,0,3,9})for(int y:{-4,0,4,8}){
+        auto d=fixture(depth,destinationAlpha,7,5,17),source=fixture(depth,false,4,3,123);
+        const unsigned max=depth==16?65535:255;
+        // Opaque buffers may carry arbitrary, non-authoritative alpha bytes.
+        for(int py=0;py<source.buffer.height;++py)for(int px=0;px<source.buffer.width;++px)set(source,px,py,3,(px+py)%3);
+        if(!destinationAlpha)for(int py=0;py<d.buffer.height;++py)for(int px=0;px<d.buffer.width;++px)set(d,px,py,3,(px+py)%3);
+        auto reference=source;reference.hasAlpha=true;
+        for(int py=0;py<reference.buffer.height;++py)for(int px=0;px<reference.buffer.width;++px)set(reference,px,py,3,max);
+        CompositeOptions options{x,y,100,BlendMode::Normal,expand};
+        const auto bounds=compositeBounds(d,source,options);
+        for(int top=bounds.top;top<bounds.bottom;top+=3)for(int left=bounds.left;left<bounds.right;left+=3){
+            Rect region{left,top,std::min(left+3,bounds.right),std::min(top+3,bounds.bottom)};
+            const auto fast=compositeTile(d,source,options,region),slow=compositeTile(d,reference,options,region);
+            require(fast.buffer.pixels==slow.buffer.pixels && fast.hasAlpha==slow.hasAlpha,"opaque fast path differs from generic composition");
+        }
+    }
+}
 void safety() {
     auto d=fixture(16,true,7,5,17),s=fixture(16,true,4,3,123);
     ImageDocument doc(d,{},d.buffer.pixels.size()); doc.transform(Transform::FlipH); doc.undo();
@@ -141,7 +160,7 @@ void conversion() {
 }
 int wmain() {
     CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);
-    try { for(int depth:{8,16}) for(bool da:{false,true}) for(bool sa:{false,true}) matrix(depth,da,sa); safety(); conversion(); std::cout<<"composite precision, tiles, history, conversion: passed\n"; }
+    try { for(int depth:{8,16}) for(bool da:{false,true}) for(bool sa:{false,true}) matrix(depth,da,sa); opaqueFastPath(); safety(); conversion(); std::cout<<"composite precision, tiles, history, conversion: passed\n"; }
     catch(const std::exception& ex) { std::cerr<<ex.what()<<'\n'; return 1; }
     CoUninitialize(); return 0;
 }

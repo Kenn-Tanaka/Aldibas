@@ -1,0 +1,24 @@
+round=1
+mode=3 width=3840 height=2160 seconds=3.8417 baseline_private=33918976 peak_commit=62935040 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467
+round=1
+mode=4 width=3840 height=2160 seconds=3.9020 baseline_private=33914880 peak_commit=62951424 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467
+round=2
+mode=4 width=3840 height=2160 seconds=3.8461 baseline_private=33914880 peak_commit=62939136 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467
+round=2
+mode=3 width=3840 height=2160 seconds=3.8813 baseline_private=33918976 peak_commit=62935040 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467
+round=3
+mode=3 width=3840 height=2160 seconds=3.8575 baseline_private=33918976 peak_commit=62971904 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467
+round=3
+mode=4 width=3840 height=2160 seconds=3.8541 baseline_private=33923072 peak_commit=62963712 palette=256 opaque=2075422 opaque_bad=0 transparent_bad=0 invalid=0 hash=14161625699433442467
+round=1
+mode=3 width=7680 height=4320 seconds=10.2580 baseline_private=133640192 peak_commit=187629568 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975
+round=1
+mode=4 width=7680 height=4320 seconds=9.8479 baseline_private=133640192 peak_commit=187613184 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975
+round=2
+mode=4 width=7680 height=4320 seconds=9.8864 baseline_private=133648384 peak_commit=187637760 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975
+round=2
+mode=3 width=7680 height=4320 seconds=10.2206 baseline_private=133636096 peak_commit=187600896 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975
+round=3
+mode=3 width=7680 height=4320 seconds=10.1471 baseline_private=133640192 peak_commit=187596800 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975
+round=3
+mode=4 width=7680 height=4320 seconds=9.9858 baseline_private=133636096 peak_commit=187596800 palette=256 opaque=8298087 opaque_bad=0 transparent_bad=0 invalid=0 hash=10902238600121150975

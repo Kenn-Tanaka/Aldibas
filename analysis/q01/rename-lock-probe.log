@@ -1,0 +1,14 @@
+location C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\analysis\q01
+handle rename existing= False result= ('ok', 0) src= False destination= b'new'
+handle rename existing= True result= ('ok', 0) src= False destination= b'new'
+os.replace existing= False result= ok src= False destination= b'new'
+os.replace existing= True result= ok src= False destination= b'new'
+handle rename locked destination result= ('rename_error', 5) src= True destination= b'old'
+handle rename after unlock result= ('ok', 0) destination= b'new'
+location C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8
+handle rename existing= False result= ('ok', 0) src= False destination= b'new'
+handle rename existing= True result= ('ok', 0) src= False destination= b'new'
+os.replace existing= False result= ok src= False destination= b'new'
+os.replace existing= True result= ok src= False destination= b'new'
+handle rename locked destination result= ('rename_error', 5) src= True destination= b'old'
+handle rename after unlock result= ('ok', 0) destination= b'new'

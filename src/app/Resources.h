@@ -1,2 +1,8 @@
 #pragma once
 #define IDI_ALDIBAS 1
+
+#define IDC_PAINT_PEN 401
+#define IDC_PAINT_LINE 402
+#define IDC_PAINT_FILL 403
+#define IDC_PAINT_SPRAY 404
+#define IDC_PAINT_UNDO 405

@@ -76,3 +76,27 @@ NumPy／Pillowは評価用だけに使用する。再実行はローカルの素
 ```powershell
 python analysis/natural-save/evaluate_monochrome.py "$buildDir/Release/gif_color_test.exe" analysis/natural-save/input/F2UvQ-iIqqA.jpg
 ```
+
+## Oklab知覚減色の自然写真予備評価（2026-11-08）
+
+上記のJerry Kavan撮影の写真を向き正規化して1,536×803へ縮小した不透明8bit・sRGB ICC付き参照PNGを使い、16／64／256色、誤差拡散の強度0／100%、PNG-8／GIFの12出力を比較した。蛇行走査は有効。本番の[保存経路を呼ぶ評価用CLI](../../src/tests/PalettePhotoSaveTest.cpp)で保存し、Pillowで独立復号して寸法・パレット・色数上限・ICCの扱いを確認した。元写真と参照ファイルのSHA-256、メモリ上の原本画素・ICCも不変だった。写真の出典と前処理は上記「素材と出典」「前処理と比較条件」を参照する。
+
+| 形式・色数 | 強度0 PSNR / SSIM | 強度100% PSNR / SSIM | 強度100%の容量 |
+| --- | --- | --- | --- |
+| PNG-8・16色 | 24.88 dB / 0.75 | 22.70 dB / 0.56 | 304,905 B |
+| PNG-8・64色 | 28.67 dB / 0.84 | 25.54 dB / 0.70 | 488,711 B |
+| PNG-8・256色 | 31.45 dB / 0.88 | 29.13 dB / 0.77 | 707,340 B |
+| GIF・16色 | 24.96 dB / 0.74 | 22.41 dB / 0.55 | 294,342 B |
+| GIF・64色 | 28.93 dB / 0.85 | 25.72 dB / 0.71 | 520,177 B |
+| GIF・256色 | 32.76 dB / 0.90 | 29.86 dB / 0.81 | 809,793 B |
+
+PSNR／SSIMは上記JPEG／WebP比較と同じ方法で全RGBを参照PNGと比較した。誤差拡散による粒状性はこれらの画素単位の指標を下げるため、値だけで見た目の優劣や合否を決めない。[比較画像](perceptual-comparison.png)はPNG-8の強度100%で雲・草地／湖・ぼけた前景を1:1で示す。16色では草地に強い粒状性と色のまとまり、256色では細部がより保たれるが粒状性も見える。GIFとPNG-8は不透明画像でもヒストグラムのビット配分が異なるため、同じ色数・強度でも出力画素は一致しない。初回の評価スクリプトは形式間の完全一致を誤って仮定して失敗したため、仕様を確認して各形式を別々に測定した。
+
+[全数値・切出し座標・保存時間](perceptual-results.json)を保存した。保存時間は読込み済み画像から出力確定までの各1回で約0.10～0.43秒。当該環境での参考値であり、起動・読み込み・指標算出を含まない。関連5試験は合格した（[ログ](perceptual-regression.log)）。この結果は圧縮済みJPEG由来の自然写真1枚・不透明・sRGB・縮小画像による予備評価であり、肌・細線・半透明・非sRGB・16bitの画質や実機の出荷判定は残る。
+
+```powershell
+cmake --build $buildDir --config Release --target palette_photo_save_test
+python analysis/natural-save/evaluate_perceptual.py "$buildDir/Release/palette_photo_save_test.exe" analysis/natural-save/input/F2UvQ-iIqqA.jpg
+```
+
+[評価スクリプト](evaluate_perceptual.py)はローカル素材のみを読み、外部写真を必須回帰・製品へ同梱しない。写真と切出しには素材の条件が適用される。

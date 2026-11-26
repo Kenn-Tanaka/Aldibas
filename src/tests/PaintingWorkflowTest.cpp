@@ -1,3 +1,4 @@
+#include "app/Resources.h"
 #include "ui/MainFrame.h"
 #include <commctrl.h>
 #include <cmath>
@@ -39,6 +40,18 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
     auto [frame,panel]=windows; if(!frame) return;
     auto canvas=FindWindowExW(frame,nullptr,L"Aldibas.Canvas",nullptr);
     auto command=[&](int id){SendMessageW(frame,WM_COMMAND,id,0);};
+    auto expectCursor=[&](LPCWSTR resource,HINSTANCE module=nullptr){
+        const auto expected=LoadCursorW(module,resource);
+        const auto previous=GetCursor();
+        SendMessageW(canvas,WM_SETCURSOR,reinterpret_cast<WPARAM>(canvas),MAKELPARAM(HTCLIENT,WM_MOUSEMOVE));
+        const auto actual=GetCursor();
+        SetCursor(previous);
+        demand(expected && actual==expected,"unexpected canvas cursor");
+    };
+    auto selectPaintTool=[&](int id,int cursorResource){
+        command(id);
+        expectCursor(MAKEINTRESOURCEW(cursorResource),GetModuleHandleW(nullptr));
+    };
     auto enabled=[&](int id){return (GetMenuState(GetMenu(frame),id,MF_BYCOMMAND)&MF_GRAYED)==0;};
     auto clean=[&](){demand(!enabled(116),"more than one Undo for a stroke");};
     RECT r{}; GetClientRect(canvas,&r); const int ox=(r.right-9)/2,oy=(r.bottom-9)/2;
@@ -58,7 +71,8 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             SetDlgItemInt(dialog,101,3,FALSE); SetDlgItemInt(dialog,102,50,FALSE); SendDlgItemMessageW(dialog,103,CB_SETCURSEL,1,0);
             capture(dialog); SendMessageW(dialog,WM_COMMAND,IDOK,0); break;
         case 2: {
-            command(805); mouse(WM_LBUTTONDOWN,2,4,MK_LBUTTON); mouse(WM_MOUSEMOVE,6,4,MK_LBUTTON); mouse(WM_MOUSEMOVE,2,4,MK_LBUTTON);
+            selectPaintTool(805,IDC_PAINT_PEN);
+            mouse(WM_LBUTTONDOWN,2,4,MK_LBUTTON); mouse(WM_MOUSEMOVE,6,4,MK_LBUTTON); mouse(WM_MOUSEMOVE,2,4,MK_LBUTTON);
             demand(!IsWindowEnabled(panel) && !enabled(105) && enabled(122),"stroke commands not isolated");
             command(105); WicImageIO io; demand(io.load(sourcePath).buffer.pixels==original->buffer.pixels,"preview changed file");
             InvalidateRect(canvas,nullptr,FALSE); SendMessageW(canvas,WM_PAINT,0,0);
@@ -85,13 +99,15 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             SetDlgItemInt(dialog,101,1,FALSE); SetDlgItemInt(dialog,102,100,FALSE); SetDlgItemInt(dialog,104,100,FALSE);
             SendMessageW(dialog,WM_COMMAND,IDOK,0); break;
         case 4: {
-            command(918); mouse(WM_LBUTTONDOWN,0,0,MK_LBUTTON); mouse(WM_MOUSEMOVE,8,0,MK_LBUTTON); mouse(WM_MOUSEMOVE,8,8,MK_LBUTTON); mouse(WM_LBUTTONUP,8,8);
+            selectPaintTool(918,IDC_PAINT_LINE);
+            mouse(WM_LBUTTONDOWN,0,0,MK_LBUTTON); mouse(WM_MOUSEMOVE,8,0,MK_LBUTTON); mouse(WM_MOUSEMOVE,8,8,MK_LBUTTON); mouse(WM_LBUTTONUP,8,8);
             auto result=saved();
             for(int y=0;y<9;++y) for(int x=0;x<9;++x) for(int c=0;c<4;++c) {
                 const bool inside=x==y && x>=2 && x<=6;
                 demand(sample(result,x,y,c)==(inside?(c==3?maximum:0):sample(*original,x,y,c)),"straight line preview left previous path");
             }
-            command(116); clean(); selectEllipse(); command(919); mouse(WM_LBUTTONDOWN,4,4,MK_LBUTTON); mouse(WM_LBUTTONUP,4,4);
+            command(116); clean(); selectEllipse(); selectPaintTool(919,IDC_PAINT_FILL);
+            mouse(WM_LBUTTONDOWN,4,4,MK_LBUTTON); mouse(WM_LBUTTONUP,4,4);
             mouse(WM_LBUTTONDBLCLK,4,4); auto filled=saved();
             SelectionMask ellipse{{1,1,8,8},true};
             for(int y=0;y<9;++y) for(int x=0;x<9;++x) for(int c=0;c<4;++c)
@@ -117,6 +133,12 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             for(int y=0;y<9;++y) for(int x=0;x<9;++x) for(int c=0;c<4;++c)
                 demand(sample(zoomed,x,y,c)==(x==4 && y==4?(c==3?maximum:0):sample(*original,x,y,c)),"zoom/pan pen coordinates");
             command(122); selection();
+            selectPaintTool(921,IDC_PAINT_SPRAY);
+            selectPaintTool(922,IDC_PAINT_UNDO);
+            command(122);
+            expectCursor(IDC_CROSS);
+            command(800);
+            expectCursor(IDC_ARROW);
             success=true; KillTimer(nullptr,timer); DestroyWindow(frame); break;
         }
         default: throw std::runtime_error("painting workflow timeout");

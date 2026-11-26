@@ -1,0 +1,291 @@
+location=C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\analysis\q01 iteration=1
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 394: palette_icc_transparency
+1/3 Test #394: palette_icc_transparency .........***Failed    0.46 sec
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_icc_transparency.py:48: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  indices=list(im.getdata());pixels=list(im.convert('RGBA').getdata())
+depth=8 gamma=1.0 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01952 white_mae=0.01936
+depth=8 gamma=1.0 colors=16 strength=100 alpha_mae=6.236 black_mae=0.01228 white_mae=0.01218
+depth=8 gamma=1.0 colors=64 strength=0 alpha_mae=14.008 black_mae=0.02758 white_mae=0.02736
+depth=8 gamma=1.0 colors=64 strength=100 alpha_mae=5.877 black_mae=0.01157 white_mae=0.01148
+alpha_examples=1:0 2:8 15:8 16:8 31:8 32:24 127:104 128:120 240:232 255:232
+depth=8 gamma=1.0 colors=256 strength=0 alpha_mae=14.008 black_mae=0.02758 white_mae=0.02736
+depth=8 gamma=1.0 colors=256 strength=100 alpha_mae=5.877 black_mae=0.01157 white_mae=0.01148
+depth=8 gamma=1.8 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01176 white_mae=0.02734
+depth=8 gamma=1.8 colors=16 strength=100 alpha_mae=6.273 black_mae=0.00815 white_mae=0.01690
+depth=8 gamma=1.8 colors=64 strength=0 alpha_mae=14.008 black_mae=0.01617 white_mae=0.03878
+depth=8 gamma=1.8 colors=64 strength=100 alpha_mae=5.932 black_mae=0.00771 white_mae=0.01600
+depth=8 gamma=1.8 colors=256 strength=0 alpha_mae=14.008 black_mae=0.01617 white_mae=0.03878
+depth=8 gamma=1.8 colors=256 strength=100 alpha_mae=5.932 black_mae=0.00771 white_mae=0.01600
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_icc_transparency.py", line 41, in <module>
+    subprocess.run([sys.argv[1],str(source),str(root)],check=True,capture_output=True,text=True,timeout=120)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_photo_save_test.exe', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpweeuno13\\source.png', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpweeuno13']' returned non-zero exit status 1.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 617, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] プロセスはファイルにアクセスできません。別のプロセスが使用中です。: 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpweeuno13\\64-0.png'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 843, in onerror
+    _os.unlink(path)
+PermissionError: [WinError 32] プロセスはファイルにアクセスできません。別のプロセスが使用中です。: 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpweeuno13\\64-0.png'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_icc_transparency.py", line 33, in <module>
+    with tempfile.TemporaryDirectory() as temp:
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 869, in __exit__
+    self.cleanup()
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 873, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 855, in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 749, in rmtree
+    return _rmtree_unsafe(path, onerror)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 619, in _rmtree_unsafe
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 846, in onerror
+    cls._rmtree(path, ignore_errors=ignore_errors)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 855, in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 749, in rmtree
+    return _rmtree_unsafe(path, onerror)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 600, in _rmtree_unsafe
+    onerror(os.scandir, path, sys.exc_info())
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 597, in _rmtree_unsafe
+    with os.scandir(path) as scandir_it:
+NotADirectoryError: [WinError 267] ディレクトリ名が無効です。: 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpweeuno13\\64-0.png'
+
+    Start 396: palette_edit_icc
+2/3 Test #396: palette_edit_icc .................***Failed    1.29 sec
+palette edit phase 2: 一時ファイルを確定できません。 (0x80070005)
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_edit_icc.py", line 31, in <module>
+    subprocess.run([sys.argv[1],str(depth),'1',str(src),str(root),str(gif)],check=True,timeout=30)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_edit_test.exe', '8', '1', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpfsax01ff\\source.png', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpfsax01ff', '1']' returned non-zero exit status 1.
+
+    Start 397: palette_save
+3/3 Test #397: palette_save .....................***Failed    0.36 sec
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py:15: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  rgba=list(im.convert('RGBA').getdata())
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py:32: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  rgba=list(im.convert('RGBA').getdata())
+Traceback (most recent call last):
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 617, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] プロセスはファイルにアクセスできません。別のプロセスが使用中です。: 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpzb1lru0h\\perceptual.gif'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 843, in onerror
+    _os.unlink(path)
+PermissionError: [WinError 32] プロセスはファイルにアクセスできません。別のプロセスが使用中です。: 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpzb1lru0h\\perceptual.gif'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py", line 9, in <module>
+    with tempfile.TemporaryDirectory() as d:
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 869, in __exit__
+    self.cleanup()
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 873, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 855, in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 749, in rmtree
+    return _rmtree_unsafe(path, onerror)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 619, in _rmtree_unsafe
+    onerror(os.unlink, fullname, sys.exc_info())
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 846, in onerror
+    cls._rmtree(path, ignore_errors=ignore_errors)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\tempfile.py", line 855, in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 749, in rmtree
+    return _rmtree_unsafe(path, onerror)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 600, in _rmtree_unsafe
+    onerror(os.scandir, path, sys.exc_info())
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\shutil.py", line 597, in _rmtree_unsafe
+    with os.scandir(path) as scandir_it:
+NotADirectoryError: [WinError 267] ディレクトリ名が無効です。: 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpzb1lru0h\\perceptual.gif'
+
+
+0% tests passed, 3 tests failed out of 3
+
+Total Test time (real) =   2.14 sec
+
+The following tests FAILED:
+	394 - palette_icc_transparency (Failed)
+	396 - palette_edit_icc (Failed)
+	397 - palette_save (Failed)
+Errors while running CTest
+exit=8
+location=C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\analysis\q01 iteration=2
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 394: palette_icc_transparency
+1/3 Test #394: palette_icc_transparency .........***Failed    0.42 sec
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_icc_transparency.py:48: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  indices=list(im.getdata());pixels=list(im.convert('RGBA').getdata())
+depth=8 gamma=1.0 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01952 white_mae=0.01936
+depth=8 gamma=1.0 colors=16 strength=100 alpha_mae=6.236 black_mae=0.01228 white_mae=0.01218
+depth=8 gamma=1.0 colors=64 strength=0 alpha_mae=14.008 black_mae=0.02758 white_mae=0.02736
+depth=8 gamma=1.0 colors=64 strength=100 alpha_mae=5.877 black_mae=0.01157 white_mae=0.01148
+alpha_examples=1:0 2:8 15:8 16:8 31:8 32:24 127:104 128:120 240:232 255:232
+depth=8 gamma=1.0 colors=256 strength=0 alpha_mae=14.008 black_mae=0.02758 white_mae=0.02736
+depth=8 gamma=1.0 colors=256 strength=100 alpha_mae=5.877 black_mae=0.01157 white_mae=0.01148
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_icc_transparency.py", line 41, in <module>
+    subprocess.run([sys.argv[1],str(source),str(root)],check=True,capture_output=True,text=True,timeout=120)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_photo_save_test.exe', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmp5kogis79\\source.png', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmp5kogis79']' returned non-zero exit status 1.
+
+    Start 396: palette_edit_icc
+2/3 Test #396: palette_edit_icc .................***Failed    2.23 sec
+palette edit phase 3: 一時ファイルを確定できません。 (0x80070005)
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_edit_icc.py", line 31, in <module>
+    subprocess.run([sys.argv[1],str(depth),'1',str(src),str(root),str(gif)],check=True,timeout=30)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_edit_test.exe', '16', '1', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpb_qq7_9d\\source.png', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpb_qq7_9d', '0']' returned non-zero exit status 1.
+
+    Start 397: palette_save
+3/3 Test #397: palette_save .....................***Failed    0.35 sec
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py:15: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  rgba=list(im.convert('RGBA').getdata())
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py:32: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  rgba=list(im.convert('RGBA').getdata())
+一時ファイルを確定できません。 (0x80070005)
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py", line 25, in <module>
+    subprocess.run([sys.argv[1],d,source],check=True,timeout=30)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_save_test.exe', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpfuhcd_27', WindowsPath('C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/analysis/q01/tmpfuhcd_27/source.png')]' returned non-zero exit status 1.
+
+
+0% tests passed, 3 tests failed out of 3
+
+Total Test time (real) =   3.04 sec
+
+The following tests FAILED:
+	394 - palette_icc_transparency (Failed)
+	396 - palette_edit_icc (Failed)
+	397 - palette_save (Failed)
+Errors while running CTest
+exit=8
+location=C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\analysis\q01 iteration=3
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 394: palette_icc_transparency
+1/3 Test #394: palette_icc_transparency .........***Failed    0.64 sec
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_icc_transparency.py:48: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  indices=list(im.getdata());pixels=list(im.convert('RGBA').getdata())
+depth=8 gamma=1.0 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01952 white_mae=0.01936
+depth=8 gamma=1.0 colors=16 strength=100 alpha_mae=6.236 black_mae=0.01228 white_mae=0.01218
+depth=8 gamma=1.0 colors=64 strength=0 alpha_mae=14.008 black_mae=0.02758 white_mae=0.02736
+depth=8 gamma=1.0 colors=64 strength=100 alpha_mae=5.877 black_mae=0.01157 white_mae=0.01148
+alpha_examples=1:0 2:8 15:8 16:8 31:8 32:24 127:104 128:120 240:232 255:232
+depth=8 gamma=1.0 colors=256 strength=0 alpha_mae=14.008 black_mae=0.02758 white_mae=0.02736
+depth=8 gamma=1.0 colors=256 strength=100 alpha_mae=5.877 black_mae=0.01157 white_mae=0.01148
+depth=8 gamma=1.8 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01176 white_mae=0.02734
+depth=8 gamma=1.8 colors=16 strength=100 alpha_mae=6.273 black_mae=0.00815 white_mae=0.01690
+depth=8 gamma=1.8 colors=64 strength=0 alpha_mae=14.008 black_mae=0.01617 white_mae=0.03878
+depth=8 gamma=1.8 colors=64 strength=100 alpha_mae=5.932 black_mae=0.00771 white_mae=0.01600
+depth=8 gamma=1.8 colors=256 strength=0 alpha_mae=14.008 black_mae=0.01617 white_mae=0.03878
+depth=8 gamma=1.8 colors=256 strength=100 alpha_mae=5.932 black_mae=0.00771 white_mae=0.01600
+depth=16 gamma=1.0 colors=16 strength=0 alpha_mae=9.914 black_mae=0.01828 white_mae=0.02103
+depth=16 gamma=1.0 colors=16 strength=100 alpha_mae=6.200 black_mae=0.01257 white_mae=0.01259
+depth=16 gamma=1.0 colors=64 strength=0 alpha_mae=14.008 black_mae=0.02511 white_mae=0.02985
+depth=16 gamma=1.0 colors=64 strength=100 alpha_mae=5.843 black_mae=0.01186 white_mae=0.01191
+depth=16 gamma=1.0 colors=256 strength=0 alpha_mae=14.008 black_mae=0.02511 white_mae=0.02985
+depth=16 gamma=1.0 colors=256 strength=100 alpha_mae=5.843 black_mae=0.01186 white_mae=0.01191
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_icc_transparency.py", line 41, in <module>
+    subprocess.run([sys.argv[1],str(source),str(root)],check=True,capture_output=True,text=True,timeout=120)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_photo_save_test.exe', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpv3o5_3_g\\source.png', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmpv3o5_3_g']' returned non-zero exit status 1.
+
+    Start 396: palette_edit_icc
+2/3 Test #396: palette_edit_icc .................   Passed    2.69 sec
+    Start 397: palette_save
+3/3 Test #397: palette_save .....................***Failed    0.27 sec
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py:15: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  rgba=list(im.convert('RGBA').getdata())
+C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py:32: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  rgba=list(im.convert('RGBA').getdata())
+一時ファイルを確定できません。 (0x80070005)
+Traceback (most recent call last):
+  File "C:\Users\kenta\Dropbox\2026年\ソフトウェア開発\Aldibas\src\tests\palette_save.py", line 25, in <module>
+    subprocess.run([sys.argv[1],d,source],check=True,timeout=30)
+  File "C:\Users\kenta\.pyenv\pyenv-win\versions\3.10.6\lib\subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif/Release/palette_save_test.exe', 'C:\\Users\\kenta\\Dropbox\\2026年\\ソフトウェア開発\\Aldibas\\analysis\\q01\\tmp2afbcv7o', WindowsPath('C:/Users/kenta/Dropbox/2026年/ソフトウェア開発/Aldibas/analysis/q01/tmp2afbcv7o/source.png')]' returned non-zero exit status 1.
+
+
+33% tests passed, 2 tests failed out of 3
+
+Total Test time (real) =   3.63 sec
+
+The following tests FAILED:
+	394 - palette_icc_transparency (Failed)
+	397 - palette_save (Failed)
+Errors while running CTest
+exit=8
+location=C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8 iteration=1
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 394: palette_icc_transparency
+1/3 Test #394: palette_icc_transparency .........   Passed    0.71 sec
+    Start 396: palette_edit_icc
+2/3 Test #396: palette_edit_icc .................   Passed    2.92 sec
+    Start 397: palette_save
+3/3 Test #397: palette_save .....................   Passed    0.33 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   3.98 sec
+exit=0
+location=C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8 iteration=2
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 394: palette_icc_transparency
+1/3 Test #394: palette_icc_transparency .........   Passed    0.66 sec
+    Start 396: palette_edit_icc
+2/3 Test #396: palette_edit_icc .................   Passed    2.82 sec
+    Start 397: palette_save
+3/3 Test #397: palette_save .....................   Passed    0.34 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   3.85 sec
+exit=0
+location=C:\Users\kenta\.codex\visualizations\2026\11\03\01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8 iteration=3
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start 394: palette_icc_transparency
+1/3 Test #394: palette_icc_transparency .........   Passed    0.70 sec
+    Start 396: palette_edit_icc
+2/3 Test #396: palette_edit_icc .................   Passed    2.68 sec
+    Start 397: palette_save
+3/3 Test #397: palette_save .....................   Passed    0.33 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   3.73 sec
+exit=0

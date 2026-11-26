@@ -1,0 +1,5 @@
+#include "io/WicImageIO.h"
+#include <chrono>
+#include <cstdio>
+using namespace aldibas;
+int wmain(int argc,wchar_t** argv){if(argc!=3||FAILED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED)))return 2;try{WicImageIO io;auto im=io.load(argv[1]);auto original=im.buffer.pixels;auto icc=im.icc;for(int colors:{16,64,256})for(int strength:{0,100})for(bool gif:{false,true}){IndexedOptions o;o.png8=true;o.perceptual=true;o.paletteColors=colors;o.ditherPercent=strength;o.dither=2;o.transparency=true;auto path=std::filesystem::path(argv[2])/(std::to_wstring(colors)+L"-"+std::to_wstring(strength)+(gif?L".gif":L".png"));auto start=std::chrono::steady_clock::now();io.save(path,im,false,{},1,{},o);double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();std::printf("%d %d %s %.3f\n",colors,strength,gif?"gif":"png",seconds);if(im.buffer.pixels!=original||im.icc!=icc)throw std::runtime_error("source changed");}CoUninitialize();return 0;}catch(const std::exception& e){std::fprintf(stderr,"%s\n",e.what());CoUninitialize();return 1;}}

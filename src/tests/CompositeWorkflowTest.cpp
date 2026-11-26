@@ -25,8 +25,13 @@ void capture(HWND dlg) {
     if(printed) { std::ofstream out(std::filesystem::path(name),std::ios::binary); written=bool(out.write(reinterpret_cast<char*>(&header),sizeof(header)).write(reinterpret_cast<char*>(&info.bmiHeader),sizeof(BITMAPINFOHEADER)).write(static_cast<char*>(pixels),std::streamsize(width)*height*4)); }
     SelectObject(dc,old); DeleteObject(bitmap); DeleteDC(dc); ReleaseDC(nullptr,screen); demand(printed && written,"dialog capture");
 }
-HWND frame{};
+HWND frame{},inputWindow{};
 BOOL CALLBACK find(HWND hwnd,LPARAM) { wchar_t name[64]{}; GetClassNameW(hwnd,name,64); if(wcscmp(name,L"Aldibas.Frame")==0) frame=hwnd; return TRUE; }
+BOOL CALLBACK findInput(HWND hwnd,LPARAM param) {
+    auto dialog=reinterpret_cast<HWND>(param);
+    if(GetWindow(hwnd,GW_OWNER)==dialog && (GetWindowLongPtrW(hwnd,GWL_EXSTYLE)&WS_EX_NOREDIRECTIONBITMAP)) inputWindow=hwnd;
+    return TRUE;
+}
 void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
     EnumThreadWindows(GetCurrentThreadId(),find,0); if(!frame) return;
     auto canvas=FindWindowExW(frame,nullptr,L"Aldibas.Canvas",nullptr),dlg=GetLastActivePopup(frame);
@@ -69,12 +74,53 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             break;
         case 3:
             demand(IsWindow(dlg) && !IsWindowEnabled(frame),"Enter applied from numeric edit");
+            inputWindow=nullptr; EnumThreadWindows(GetCurrentThreadId(),findInput,reinterpret_cast<LPARAM>(dlg));
+            demand(inputWindow && IsWindow(inputWindow),"composite input window missing");
             capture(dlg);
             drag(2,1,false); demand(GetDlgItemInt(dlg,102,nullptr,TRUE)==2 && GetDlgItemInt(dlg,103,nullptr,TRUE)==1,"drag/image coordinates");
             ReleaseCapture(); demand(int(GetDlgItemInt(dlg,102,nullptr,TRUE))==-2 && GetDlgItemInt(dlg,103,nullptr,TRUE)==3,"capture loss did not restore position");
             drag(1,-1,true); demand(GetCapture()!=dlg && GetDlgItemInt(dlg,102,nullptr,TRUE)==1 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==-1,"drag placement");
+            {
+                CheckDlgButton(dlg,112,BST_CHECKED);
+                RECT r{}; GetClientRect(canvas,&r); const int ox=(r.right-9)/2,oy=(r.bottom-9)/2;
+                SendMessageW(canvas,WM_LBUTTONDOWN,MK_LBUTTON,MAKELPARAM(ox+3,oy+1));
+                demand(GetCapture()==dlg,"placed source did not capture drag");
+                demand(!IsWindowEnabled(GetDlgItem(dlg,112)),"frame mode changed during drag");
+                POINT p{ox+6,oy+4}; MapWindowPoints(canvas,dlg,&p,1);
+                SendMessageW(dlg,WM_MOUSEMOVE,MK_LBUTTON,MAKELPARAM(p.x,p.y));
+                SendMessageW(dlg,WM_LBUTTONUP,0,MAKELPARAM(p.x,p.y));
+                demand(IsWindowEnabled(GetDlgItem(dlg,112)),"frame mode remained disabled");
+                demand(int(GetDlgItemInt(dlg,102,nullptr,TRUE))==4 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==2,"placed source offset changed");
+                SendMessageW(canvas,WM_LBUTTONDOWN,MK_LBUTTON,MAKELPARAM(ox+5,oy+3));
+                demand(GetCapture()==dlg,"placed source could not be dragged again");
+                p={ox+7,oy+4}; MapWindowPoints(canvas,dlg,&p,1);
+                SendMessageW(dlg,WM_MOUSEMOVE,MK_LBUTTON,MAKELPARAM(p.x,p.y));
+                ReleaseCapture();
+                demand(int(GetDlgItemInt(dlg,102,nullptr,TRUE))==4 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==2,"placed source capture loss did not restore position");
+                drag(2,1,false);
+                SendMessageW(dlg,WM_COMMAND,IDCANCEL,0);
+                demand(IsWindow(dlg) && GetCapture()!=dlg && IsWindowEnabled(GetDlgItem(dlg,112)),"frame drag cancel closed dialog or kept capture");
+                demand(int(GetDlgItemInt(dlg,102,nullptr,TRUE))==4 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==2,"frame drag cancel did not restore position");
+                drag(2,1,false);
+                POINT outside{-1,-1}; MapWindowPoints(canvas,dlg,&outside,1);
+                SendMessageW(dlg,WM_LBUTTONUP,0,MAKELPARAM(outside.x,outside.y));
+                demand(GetCapture()!=dlg && int(GetDlgItemInt(dlg,102,nullptr,TRUE))==4 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==2,"outside drop did not restore position");
+                drag(0,0,true);
+                demand(int(GetDlgItemInt(dlg,102,nullptr,TRUE))==0 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==0,"frame thumbnail placement failed after cancellation");
+                SendMessageW(GetDlgItem(dlg,106),WM_LBUTTONDBLCLK,MK_LBUTTON,MAKELPARAM(2,2));
+                demand(GetCapture()==dlg,"thumbnail double-click did not start drag");
+                p={ox+2,oy+1}; MapWindowPoints(canvas,dlg,&p,1);
+                SendMessageW(dlg,WM_MOUSEMOVE,MK_LBUTTON,MAKELPARAM(p.x,p.y));
+                SendMessageW(dlg,WM_LBUTTONUP,0,MAKELPARAM(p.x,p.y));
+                demand(int(GetDlgItemInt(dlg,102,nullptr,TRUE))==2 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==1,"thumbnail double-click drag position");
+                SendMessageW(canvas,WM_LBUTTONDBLCLK,MK_LBUTTON,MAKELPARAM(ox+3,oy+2));
+                demand(GetCapture()==dlg,"canvas double-click did not start drag");
+                SendMessageW(dlg,WM_COMMAND,IDCANCEL,0);
+                demand(GetCapture()!=dlg && int(GetDlgItemInt(dlg,102,nullptr,TRUE))==2 && int(GetDlgItemInt(dlg,103,nullptr,TRUE))==1,"double-click drag cancel did not restore position");
+            }
             SendMessageW(dlg,WM_COMMAND,IDCANCEL,0); break;
         case 4:
+            demand(inputWindow && !IsWindow(inputWindow),"composite input window survived dialog");
             demand(saved().buffer.pixels==original->buffer.pixels && !enabled(116) && enabled(117),"preview/cancel changed original/Redo");
             PostMessageW(frame,WM_COMMAND,803,0); break;
         case 5:

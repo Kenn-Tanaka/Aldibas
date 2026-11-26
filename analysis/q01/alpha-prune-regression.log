@@ -1,0 +1,22 @@
+Internal ctest changing into directory: C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+Test project C:/Users/kenta/.codex/visualizations/2026/11/03/01a1a0a4-78cd-73a0-8ac8-37a57c96e8e8/Aldibas-build-avif
+    Start   1: palette_alpha_diagnosis
+1/8 Test   #1: palette_alpha_diagnosis ..........   Passed    0.29 sec
+    Start   2: palette_quantizer
+2/8 Test   #2: palette_quantizer ................   Passed    0.03 sec
+    Start 394: palette_icc_transparency
+3/8 Test #394: palette_icc_transparency .........   Passed    0.66 sec
+    Start 395: palette_transparent_gradient
+4/8 Test #395: palette_transparent_gradient .....   Passed    2.07 sec
+    Start 396: palette_edit_icc
+5/8 Test #396: palette_edit_icc .................   Passed    2.92 sec
+    Start 397: palette_save
+6/8 Test #397: palette_save .....................   Passed    0.33 sec
+    Start 464: release_test_inventory
+7/8 Test #464: release_test_inventory ...........   Passed    0.04 sec
+    Start 465: test_inventory_selftest
+8/8 Test #465: test_inventory_selftest ..........   Passed    0.32 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   6.69 sec

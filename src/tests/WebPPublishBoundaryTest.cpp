@@ -16,7 +16,7 @@ namespace {
 HANDLE reachedEvent{},releaseEvent{};std::atomic<int> hook{-1};
 MainFrame* app{};HWND frame{};std::optional<ImageDocument> input;
 std::filesystem::path directory,target;std::vector<BYTE> pixels,icc,expected;std::vector<char> original;
-int stage{},ticks{},boundary{},depth{};bool existing{},passed{},failed{};
+int stage{},ticks{},boundary{},depth{};bool existing{},passed{},failed{},precisionAccepted{};
 void require(bool ok,const char* message){if(!ok)throw std::runtime_error(message);}
 std::vector<char> bytes(const std::filesystem::path& p){
     auto h=CreateFileW(p.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,0,nullptr);
@@ -33,7 +33,18 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){
         if(!frame){EnumThreadWindows(GetCurrentThreadId(),findFrame,0);if(!frame)return;}
         if(stage==0){TabTestAccess::seed(*app,std::move(*input));input.reset();stage=1;PostMessageW(frame,WM_COMMAND,105,0);}
         else if(stage==1){
+            if(depth==16 && !precisionAccepted) {
+                const auto warning=GetLastActivePopup(frame);
+                wchar_t title[80]{};
+                GetWindowTextW(warning,title,80);
+                if(warning!=frame && wcscmp(title,L"保存時の出力精度")==0 && GetDlgItem(warning,IDYES)) {
+                    precisionAccepted=true;
+                    SendMessageW(warning,WM_COMMAND,IDYES,0);
+                    return;
+                }
+            }
             if(WaitForSingleObject(reachedEvent,0)!=WAIT_OBJECT_0)return;
+            require(depth!=16 || precisionAccepted,"16-bit precision warning was not accepted");
             HWND progress{};EnumThreadWindows(GetCurrentThreadId(),findProgress,reinterpret_cast<LPARAM>(&progress));require(progress && !IsWindowEnabled(frame),"modal progress missing");
             checkDocument(false);if(existing)SendMessageW(progress,WM_COMMAND,IDCANCEL,0);else SendMessageW(progress,WM_CLOSE,0,0);
             wchar_t text[128]{};GetDlgItemTextW(progress,100,text,128);require(std::wstring(text).find(L"終了を待っています")!=std::wstring::npos && !IsWindowEnabled(GetDlgItem(progress,IDCANCEL)),"cancel wait not shown");

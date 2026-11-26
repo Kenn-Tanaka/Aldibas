@@ -36,6 +36,17 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){
             if(!SetWindowSubclass(frame,subclass,1,0))throw std::runtime_error("subclass");
             gap=0;lastTick=Clock::now();phase=1;PostMessageW(frame,WM_COMMAND,105,0);
         }else if(phase==1){
+            if(expectedDepth==16 && !lockChecked) {
+                const auto warning=GetLastActivePopup(frame);
+                wchar_t title[80]{};
+                GetWindowTextW(warning,title,80);
+                if(warning!=frame && wcscmp(title,L"保存時の出力精度")==0 && GetDlgItem(warning,IDYES)) {
+                    SendMessageW(warning,WM_COMMAND,IDYES,0);
+                    saveStart=lastTick=Clock::now();
+                    gap=0;
+                    return;
+                }
+            }
             HWND progress{};EnumThreadWindows(GetCurrentThreadId(),findProgress,reinterpret_cast<LPARAM>(&progress));
             if(progress && !lockChecked){if(IsWindowEnabled(frame))throw std::runtime_error("source window enabled while saving");SendMessageW(frame,WM_COMMAND,130,0);lockChecked=true;}
             if(progress && cancelMode && !cancelSent && ms(now-saveStart)>=cancelDelay){cancelSent=true;cancelStart=Clock::now();SendMessageW(progress,WM_COMMAND,IDCANCEL,0);}
