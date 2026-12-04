@@ -9,6 +9,11 @@ void require(bool value,const char* message){if(!value)throw std::runtime_error(
 std::string read(const std::filesystem::path& p){std::ifstream in(p,std::ios::binary);return {std::istreambuf_iterator<char>(in),{}};}
 void write(const std::filesystem::path& p,const std::string& s){std::ofstream out(p,std::ios::binary|std::ios::trunc);out<<s;require(bool(out),"fixture write");}
 std::wstring eventName(const std::wstring& prefix,const wchar_t* type,int index){return prefix+type+std::to_wstring(index);}
+std::vector<std::wstring> favorites() {
+    std::vector<std::wstring> values;
+    for(size_t i=0;i<MaxFavoriteTextFonts;++i) values.push_back(L"フォント "+std::to_wstring(i+1));
+    return values;
+}
 struct Handle{HANDLE h{};~Handle(){if(h && h!=INVALID_HANDLE_VALUE)CloseHandle(h);}Handle()=default;explicit Handle(HANDLE value):h(value){} Handle(const Handle&)=delete;Handle& operator=(const Handle&)=delete;};
 int worker(const std::filesystem::path& folder,const std::wstring& prefix,int index,const std::wstring& action){
     try{
@@ -18,6 +23,7 @@ int worker(const std::filesystem::path& folder,const std::wstring& prefix,int in
         else if(action==L"remember")history={RecentChangeKind::Remember,folder/L"new image.png"};
         else if(action==L"clear")history={RecentChangeKind::Configure,{},false,true};
         else if(action==L"disable"){next.recent.limit=0;next.recent.paths.clear();history={RecentChangeKind::Configure,{},true,false};}
+        else if(action==L"fonts")next.textFonts=favorites();
         else if(action!=L"noop")throw std::runtime_error("unknown worker action");
         Handle ready(OpenEventW(EVENT_MODIFY_STATE,FALSE,eventName(prefix,L"ready",index).c_str()));
         Handle go(OpenEventW(SYNCHRONIZE,FALSE,eventName(prefix,L"go",index).c_str()));require(ready.h && go.h,"worker events");SetEvent(ready.h);require(WaitForSingleObject(go.h,10000)==WAIT_OBJECT_0,"worker start timeout");
@@ -52,6 +58,11 @@ int wmain(int argc,wchar_t** argv){
         struct Cleanup{std::filesystem::path p;~Cleanup(){std::error_code e;std::filesystem::remove_all(p,e);}}cleanup{folder};auto path=folder/L"settings.ini";
         AppSettings initial;rememberRecentFile(initial.recent,folder/L"old.png");saveAppSettings(path,initial);
         {Pair pair(folder,L"q37",L"remember");pair.both();auto result=loadAppSettings(path);require(result.save.jpeg.quality==37 && result.recent.paths.size()==2 && result.recent.paths.front()==folder/L"new image.png","concurrent changes lost");}
+        saveAppSettings(path,initial);
+        {Pair pair(folder,L"fonts",L"q37");pair.ordered();auto result=loadAppSettings(path);
+            require(result.save.jpeg.quality==37 && result.textFonts==favorites(),"Unicode font favorites or concurrent scalar update lost");
+            auto cleared=result;cleared.textFonts.clear();updateAppSettings(path,result,cleared);
+            require(loadAppSettings(path).textFonts.empty() && read(path).starts_with("version=4\n"),"clearing favorites failed");}
         saveAppSettings(path,initial);
         {Pair pair(folder,L"clear",L"noop");SetEvent(pair.go0.h);pair.wait(pair.process0);auto cleared=read(path);SetEvent(pair.go1.h);pair.wait(pair.process1);require(loadAppSettings(path).recent.paths.empty()&&read(path)==cleared,"stale no-op resurrected history");}
         saveAppSettings(path,initial);

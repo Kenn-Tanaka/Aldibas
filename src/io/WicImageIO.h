@@ -17,7 +17,7 @@ bool isJpegPath(const std::filesystem::path& path);
 bool isWebPPath(const std::filesystem::path& path);
 bool isAvifPath(const std::filesystem::path& path);
 void convertGrayToRgb(PngImage& image);
-PngImage prepareCompositeSource(const PngImage& source,const PngImage& destination);
+PngImage prepareCompositeSource(const PngImage& source,const PngImage& destination,std::stop_token stop={});
 std::array<BYTE,3> jpegPixel(const BYTE* pixel, int depth, const JpegOptions& options);
 void encodeJpeg(const std::filesystem::path& path,const PngImage& image,const JpegOptions& options);
 // Borrows an empty writable handle; closes only its duplicate, after checked flush/close.

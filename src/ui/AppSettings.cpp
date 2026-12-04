@@ -2,6 +2,7 @@
 #include "io/WicImageIO.h"
 #include "io/OwnedTemporaryFile.h"
 #include <shlobj.h>
+#include <algorithm>
 #include <charconv>
 #include <fstream>
 #include <map>
@@ -35,6 +36,23 @@ template<class F>void fields(AppSettings& s,F f,bool display=true,bool font=true
     f("brush.accumulate",s.brush.accumulate,0,1);f("brush.density",s.brush.density,1,100);f("fill.tolerance",s.fillTolerance,0,100);
 }
 [[noreturn]]void invalid(){throw std::runtime_error("設定ファイルの形式・バージョン・値が不正です。");}
+std::string encodeFontName(const std::wstring& name) {
+    if(name.empty() || name.size()>512 || std::any_of(name.begin(),name.end(),[](wchar_t c){return c<32;})) invalid();
+    const int bytes=WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,name.data(),int(name.size()),nullptr,0,nullptr,nullptr);
+    if(!bytes) invalid();
+    std::string encoded(bytes,'\0');
+    if(!WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,name.data(),int(name.size()),encoded.data(),bytes,nullptr,nullptr)) invalid();
+    return encoded;
+}
+std::wstring decodeFontName(const std::string& encoded) {
+    if(encoded.empty() || encoded.size()>2048) invalid();
+    const int chars=MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,encoded.data(),int(encoded.size()),nullptr,0);
+    if(!chars || chars>512) invalid();
+    std::wstring name(chars,L'\0');
+    if(!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,encoded.data(),int(encoded.size()),name.data(),chars) ||
+       std::any_of(name.begin(),name.end(),[](wchar_t c){return c<32;})) invalid();
+    return name;
+}
 }
 std::filesystem::path appSettingsPath() {
     wchar_t folder[MAX_PATH]{};
@@ -59,7 +77,7 @@ AppSettings loadAppSettings(const std::filesystem::path& path) {
     }
     auto integer=[](const std::string& text){int value{};auto parsed=std::from_chars(text.data(),text.data()+text.size(),value);if(parsed.ec!=std::errc{}||parsed.ptr!=text.data()+text.size())invalid();return value;};
     auto version=values.find("version");if(version==values.end())invalid();const int format=integer(version->second);
-    if((format!=1&&format!=2&&format!=3&&format!=4)||(format==1&&length>65536))invalid();values.erase(version);
+    if(format<1||format>5||(format==1&&length>65536))invalid();values.erase(version);
     fields(result,[&](const char* name,auto& value,int low,int high){
         auto it=values.find(name);if(it==values.end())return;
         const auto number=integer(it->second);if(number<low||number>high)invalid();
@@ -74,11 +92,27 @@ AppSettings loadAppSettings(const std::filesystem::path& path) {
         for(auto it=paths.rbegin();it!=paths.rend();++it)rememberRecentFile(result.recent,*it);
         if(result.recent.paths.size()!=size_t(count))invalid();
     }
+    if(format==5) {
+        auto count=values.find("text.fonts");
+        if(count==values.end()) invalid();
+        const int total=integer(count->second);
+        if(total<0 || total>int(MaxFavoriteTextFonts)) invalid();
+        values.erase(count);
+        for(int i=0;i<total;++i) {
+            auto entry=values.find("text.font."+std::to_string(i));
+            if(entry==values.end()) invalid();
+            auto name=decodeFontName(entry->second);
+            if(std::find(result.textFonts.begin(),result.textFonts.end(),name)!=result.textFonts.end()) invalid();
+            result.textFonts.push_back(std::move(name));
+            values.erase(entry);
+        }
+    }
     if(!values.empty())invalid();
     return result;
 }
 void saveAppSettings(const std::filesystem::path& destination,const AppSettings& settings) {
-    auto copy=settings;std::string data="version=4\n";
+    auto copy=settings;
+    std::string data=copy.textFonts.empty()?"version=4\n":"version=5\n";
     fields(copy,[&](const char* name,auto& value,int low,int high){
         const auto number=static_cast<long long>(value);if(number<low||number>high)invalid();
         data+=name;data+='=';data+=std::to_string(number);data+='\n';
@@ -89,6 +123,13 @@ void saveAppSettings(const std::filesystem::path& destination,const AppSettings&
     for(auto it=copy.recent.paths.rbegin();it!=copy.recent.paths.rend();++it){if(!it->is_absolute())invalid();rememberRecentFile(normalized,*it);}
     if(normalized.paths.size()!=copy.recent.paths.size())invalid();
     for(size_t i=0;i<normalized.paths.size();++i)data+="recent."+std::to_string(i)+"="+encodeRecentPath(normalized.paths[i])+"\n";
+    if(!copy.textFonts.empty()) {
+        if(copy.textFonts.size()>MaxFavoriteTextFonts ||
+           std::set<std::wstring>(copy.textFonts.begin(),copy.textFonts.end()).size()!=copy.textFonts.size()) invalid();
+        data+="text.fonts="+std::to_string(copy.textFonts.size())+"\n";
+        for(size_t i=0;i<copy.textFonts.size();++i)
+            data+="text.font."+std::to_string(i)+"="+encodeFontName(copy.textFonts[i])+"\n";
+    }
     if(data.size()>262144)invalid();
     const auto path=std::filesystem::absolute(destination);
     std::filesystem::create_directories(path.parent_path());
@@ -150,7 +191,8 @@ SettingsTransactionResult updateAppSettings(const std::filesystem::path& destina
     if(recent.kind==RecentChangeKind::Configure && desired.recent.limit>MaxRecentFiles)invalid();
     const bool historyAction=recent.kind==RecentChangeKind::Remember ||
         (recent.kind==RecentChangeKind::Configure && (recent.changeLimit || recent.clear));
-    if(changed.empty() && !historyAction)return {baseline,false};
+    const bool fontsChanged=baseline.textFonts!=desired.textFonts;
+    if(changed.empty() && !historyAction && !fontsChanged)return {baseline,false};
 
     const auto path=std::filesystem::absolute(destination).lexically_normal();
     if(path.filename().empty())throw std::invalid_argument("設定の保存先が不正です。");
@@ -175,9 +217,10 @@ SettingsTransactionResult updateAppSettings(const std::filesystem::path& destina
     fields(merged,[&](const char* name,auto& value,int,int){
         if(changed.contains(name))value=static_cast<std::remove_reference_t<decltype(value)>>(after.at(name));
     });
+    if(fontsChanged) merged.textFonts=desired.textFonts;
     if(recent.kind==RecentChangeKind::Remember){
         if(merged.recent.limit)rememberRecentFile(merged.recent,recent.path);
-        else if(changed.empty())return {std::move(merged),false};
+        else if(changed.empty() && !fontsChanged)return {std::move(merged),false};
     } else if(recent.kind==RecentChangeKind::Configure){
         if(recent.changeLimit)resizeRecentFiles(merged.recent,desired.recent.limit);
         if(recent.clear)merged.recent.paths.clear();

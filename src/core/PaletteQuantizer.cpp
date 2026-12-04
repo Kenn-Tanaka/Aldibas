@@ -23,13 +23,12 @@ struct Bin {std::uint64_t count{},r{},g{},b{},a{};};
 struct Sample {V value;std::uint64_t weight;Rgba8 color;};
 bool transparent(Rgba8 p,bool png){return png?p.a==0:p.a<128;}
 }
-PaletteResult quantizePalette(std::span<const Rgba8> pixels,int width,int height,int colors,PaletteFormat format,float strength,bool serpentine,std::stop_token stop){
+static std::vector<Rgba8> buildPaletteImpl(std::span<const Rgba8> pixels,int colors,PaletteFormat format,std::stop_token stop){
  checkCancellation(stop);
- if(width<=0||height<=0||size_t(width)>std::numeric_limits<size_t>::max()/size_t(height)||pixels.size()!=size_t(width)*size_t(height))throw std::invalid_argument("invalid palette image dimensions");
- if(!std::isfinite(strength))throw std::invalid_argument("invalid dither strength");strength=std::clamp(strength,0.f,1.f);colors=std::clamp(colors,2,256);bool png=format==PaletteFormat::Png8;
+ colors=std::clamp(colors,2,256);bool png=format==PaletteFormat::Png8;
  std::vector<Bin> bins(1u<<18);std::vector<std::uint32_t> active;bool hasTransparent=false;
  size_t scanned=0;for(auto p:pixels){if((scanned++ & 4095)==0)checkCancellation(stop);if(transparent(p,png)){hasTransparent=true;continue;}auto k=key(p,png);auto& b=bins[k];if(!b.count)active.push_back(k);++b.count;b.r+=p.r;b.g+=p.g;b.b+=p.b;b.a+=p.a;}
- PaletteResult result;if(hasTransparent)result.palette.push_back({0,0,0,0});result.indices.resize(pixels.size());if(active.empty())return result;
+ std::vector<Rgba8> result;if(hasTransparent)result.push_back({0,0,0,0});if(active.empty())return result;
  std::vector<Sample> samples;samples.reserve(active.size());for(auto k:active){auto& b=bins[k];auto avg=[&](std::uint64_t n){return std::uint8_t((n+b.count/2)/b.count);};Rgba8 p{avg(b.r),avg(b.g),avg(b.b),png?avg(b.a):std::uint8_t(255)};samples.push_back({toLab(p,png),b.count,p});}
  bins.clear();bins.shrink_to_fit();int k=std::min<int>(colors-int(hasTransparent),int(samples.size()));std::vector<Rgba8> palette;
  if(int(samples.size())<=k){for(auto& s:samples)palette.push_back(s.color);}else{
@@ -38,12 +37,38 @@ PaletteResult quantizePalette(std::span<const Rgba8> pixels,int width,int height
   std::vector<int> assignment(samples.size(),-1);for(int iter=0;iter<20;++iter){checkCancellation(stop);std::vector<std::array<double,4>> sums(centers.size());std::vector<std::uint64_t> counts(centers.size());bool changed=false;for(size_t i=0;i<samples.size();++i){if((i&4095)==0)checkCancellation(stop);int best=0;float d=distance(samples[i].value,centers[0],png);for(int j=1;j<int(centers.size());++j){float v=distance(samples[i].value,centers[j],png);if(v<d){d=v;best=j;}}changed|=assignment[i]!=best;assignment[i]=best;counts[best]+=samples[i].weight;for(int n=0;n<4;++n)sums[best][n]+=double(samples[i].value[n])*samples[i].weight;}for(size_t j=0;j<centers.size();++j)if(counts[j])for(int n=0;n<4;++n)centers[j][n]=float(sums[j][n]/counts[j]);if(!changed)break;}
   for(auto& c:centers)palette.push_back(fromLab(c,png));
  }
- std::stable_sort(palette.begin(),palette.end(),[&](auto a,auto b){return toLab(a,png)[0]<toLab(b,png)[0];});result.palette.insert(result.palette.end(),palette.begin(),palette.end());
+ std::stable_sort(palette.begin(),palette.end(),[&](auto a,auto b){return toLab(a,png)[0]<toLab(b,png)[0];});
+ result.insert(result.end(),palette.begin(),palette.end());
+ return result;
+}
+static std::vector<std::uint8_t> mapPaletteImpl(std::span<const Rgba8> pixels,int width,int height,
+    std::span<const Rgba8> palette,PaletteFormat format,float strength,bool serpentine,std::stop_token stop){
+ checkCancellation(stop);
+ if(width<=0||height<=0||size_t(width)>std::numeric_limits<size_t>::max()/size_t(height)||pixels.size()!=size_t(width)*size_t(height))throw std::invalid_argument("invalid palette image dimensions");
+ if(!std::isfinite(strength)||palette.empty()||palette.size()>256)throw std::invalid_argument("invalid palette or dither strength");
+ strength=std::clamp(strength,0.f,1.f);
+ const bool png=format==PaletteFormat::Png8,hasTransparent=palette.front().a==0;
+ PaletteResult result{{palette.begin(),palette.end()},std::vector<std::uint8_t>(pixels.size())};
+ if(hasTransparent && palette.size()==1)return result.indices;
  std::vector<V> labs,linear;for(auto p:result.palette){labs.push_back(toLab(p,png));float a=p.a/255.f;auto& t=srgbLut();linear.push_back({t[p.r]*(png?a:1),t[p.g]*(png?a:1),t[p.b]*(png?a:1),a});}
  std::vector<std::int16_t> cache(1u<<18,-1);std::vector<V> current(size_t(width)+2),next(size_t(width)+2);int first=hasTransparent?1:0;
- for(int y=0;y<height;++y){checkCancellation(stop);int dir=serpentine&&(y&1)?-1:1;for(int x=dir==1?0:width-1;x>=0&&x<width;x+=dir){size_t pos=size_t(y)*width+x;auto p=pixels[pos];if(transparent(p,png)){result.indices[pos]=0;continue;}float a=png?p.a/255.f:1;auto& t=srgbLut();V v{t[p.r]*(png?a:1),t[p.g]*(png?a:1),t[p.b]*(png?a:1),a};for(int c=0;c<(png?4:3);++c)v[c]+=current[size_t(x)+1][c];v[3]=png?std::clamp(v[3],0.f,1.f):1.f;for(int c=0;c<3;++c)v[c]=std::clamp(v[c],0.f,png?v[3]:1.f);
+ for(int y=0;y<height;++y){checkCancellation(stop);int dir=serpentine&&(y&1)?-1:1;for(int x=dir==1?0:width-1;x>=0&&x<width;x+=dir){size_t pos=size_t(y)*width+x;auto p=pixels[pos];if(hasTransparent&&transparent(p,png)){result.indices[pos]=0;continue;}float a=png?p.a/255.f:1;auto& t=srgbLut();V v{t[p.r]*(png?a:1),t[p.g]*(png?a:1),t[p.b]*(png?a:1),a};for(int c=0;c<(png?4:3);++c)v[c]+=current[size_t(x)+1][c];v[3]=png?std::clamp(v[3],0.f,1.f):1.f;for(int c=0;c<3;++c)v[c]=std::clamp(v[c],0.f,png?v[3]:1.f);
   int chosen=first;if(png&&v[3]<=1.f/255.f){if(hasTransparent)chosen=0;else for(int j=1;j<int(result.palette.size());++j)if(result.palette[j].a<result.palette[chosen].a)chosen=j;}else{float divisor=png?v[3]:1.f;float r=v[0]/divisor,g=v[1]/divisor,b=v[2]/divisor;Rgba8 ck{byte(linearToSrgb(r)),byte(linearToSrgb(g)),byte(linearToSrgb(b)),byte(v[3])};unsigned id=key(ck,png);if(cache[id]>=0)chosen=cache[id];else{auto q=lab(r,g,b,v[3]);auto begin=labs.begin()+first;int mid=int(std::lower_bound(begin,labs.end(),q[0],[](const V& c,float l){return c[0]<l;})-labs.begin());float best=std::numeric_limits<float>::infinity();for(int d:{-1,1})for(int j=d<0?mid-1:mid;j>=first&&j<int(labs.size());j+=d){float dl=labs[j][0]-q[0];if(dl*dl>=best)break;float dist=distance(q,labs[j],png);if(dist<best){best=dist;chosen=j;}}cache[id]=std::int16_t(chosen);}}
   result.indices[pos]=std::uint8_t(chosen);if(strength==0)continue;struct Neighbor{int x,y,w;};Neighbor neighbors[]{{x+dir,y,7},{x-dir,y+1,3},{x,y+1,5},{x+dir,y+1,1}};int total=0;for(auto n:neighbors)if(n.x>=0&&n.x<width&&n.y<height&&!transparent(pixels[size_t(n.y)*width+n.x],png))total+=n.w;if(!total)continue;for(auto n:neighbors)if(n.x>=0&&n.x<width&&n.y<height&&!transparent(pixels[size_t(n.y)*width+n.x],png)){auto& dst=(n.y==y?current:next)[size_t(n.x)+1];for(int c=0;c<(png?4:3);++c)dst[c]+=(v[c]-linear[chosen][c])*strength*float(n.w)/total;}
- }current.swap(next);std::fill(next.begin(),next.end(),V{});}return result;
+ }current.swap(next);std::fill(next.begin(),next.end(),V{});}return result.indices;
+}
+#ifndef quantizePalette
+std::vector<Rgba8> buildPalette(std::span<const Rgba8> pixels,int colors,PaletteFormat format,std::stop_token stop) {
+    return buildPaletteImpl(pixels,colors,format,stop);
+}
+std::vector<std::uint8_t> mapPalette(std::span<const Rgba8> pixels,int width,int height,
+    std::span<const Rgba8> palette,PaletteFormat format,float strength,bool serpentine,std::stop_token stop) {
+    return mapPaletteImpl(pixels,width,height,palette,format,strength,serpentine,stop);
+}
+#endif
+PaletteResult quantizePalette(std::span<const Rgba8> pixels,int width,int height,int colors,PaletteFormat format,float strength,bool serpentine,std::stop_token stop){
+ auto palette=buildPaletteImpl(pixels,colors,format,stop);
+ auto indices=mapPaletteImpl(pixels,width,height,palette,format,strength,serpentine,stop);
+ return {std::move(palette),std::move(indices)};
 }
 }

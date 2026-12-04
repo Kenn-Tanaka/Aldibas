@@ -1,6 +1,8 @@
 #include "ui/MainFrame.h"
 #include "ui/UiFont.h"
 #include "ui/ScreenCapture.h"
+#include "app/Resources.h"
+#include "app/Version.h"
 #include <commctrl.h>
 #include <dwmapi.h>
 #include <fstream>
@@ -16,21 +18,47 @@ void core(const std::filesystem::path& path){
  for(int family=0;family<4;++family)for(int points:{8,16}){
     UiFontSettings chosen{family,points};AppSettings s;s.font=chosen;saveAppSettings(path,s);require(loadAppSettings(path).font==chosen,"font persistence");UiFontScope scope(chosen);
     for(unsigned dpi:{96u,144u,192u}){auto f=createUiFont(dpi);LOGFONTW lf{};GetObjectW(f,sizeof(lf),&lf);DeleteObject(f);require(lf.lfHeight==-MulDiv(points,int(dpi),72),"dpi font height");}
-    for(int id:{210,102,123,127,132,133,185,106,206,207,208,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230}){
+    for(int id:{210,102,123,127,132,133,185,106,206,207,208,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,234,IDD_USER_HELP}){
         auto h=appCreateDialog(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(id),nullptr,dummy,0);require(h!=nullptr,"resource template creation");auto lf=font(h);require(lf.lfHeight>=-MulDiv(points,int(GetDpiForWindow(h)),72)&&lf.lfHeight<=-MulDiv(8,int(GetDpiForWindow(h)),72),"dialog point size");require(std::wstring(lf.lfFaceName)==uiFontFace(family),"dialog family");DestroyWindow(h);
     }
  }
  for(auto text:{"version=4\nfont.family=4\n","version=4\nfont.points=7\n","version=4\nfont.points=17\n","version=3\nfont.points=12\n"}){std::ofstream(path)<<text;bool rejected{};try{loadAppSettings(path);}catch(...){rejected=true;}require(rejected,"invalid font accepted");}
 }
-MainFrame* app{};HWND frame{};int stage{};bool passed{},reading{};std::filesystem::path config,qa;HANDLE locked=INVALID_HANDLE_VALUE;
+MainFrame* app{};HWND frame{};int stage=-2;bool passed{},reading{};std::filesystem::path config,qa;HANDLE locked=INVALID_HANDLE_VALUE;
 BOOL CALLBACK find(HWND h,LPARAM){wchar_t name[64]{};GetClassNameW(h,name,64);if(std::wstring(name)==L"Aldibas.Frame")frame=h;return TRUE;}
 void set(HWND h){SendDlgItemMessageW(h,100,CB_SETCURSEL,1,0);SendMessageW(h,WM_COMMAND,MAKEWPARAM(100,CBN_SELCHANGE),0);SetDlgItemInt(h,101,16,FALSE);}
+std::wstring helpTopic(HWND dialog,const wchar_t* title) {
+    const auto found=SendDlgItemMessageW(dialog,IDC_USER_HELP_TOPICS,LB_FINDSTRINGEXACT,WPARAM(-1),reinterpret_cast<LPARAM>(title));
+    require(found>=0,"help topic missing");
+    SendDlgItemMessageW(dialog,IDC_USER_HELP_TOPICS,LB_SETCURSEL,found,0);
+    SendMessageW(dialog,WM_COMMAND,MAKEWPARAM(IDC_USER_HELP_TOPICS,LBN_SELCHANGE),0);
+    const auto body=GetDlgItem(dialog,IDC_USER_HELP_BODY);
+    std::wstring text(size_t(GetWindowTextLengthW(body))+1,L'\0');
+    text.resize(GetWindowTextW(body,text.data(),int(text.size())));
+    return text;
+}
 void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrentThreadId(),find,0);if(!frame)return;auto popup=GetLastActivePopup(frame);auto cmd=[&]{SendMessageW(frame,WM_COMMAND,191,0);};
  try{
  if(reading){auto lf=font(FontTestAccess::status(*app));require(FontTestAccess::settings(*app).font==UiFontSettings{1,16}&&std::wstring(lf.lfFaceName)==L"Meiryo"&&lf.lfHeight==-MulDiv(16,int(GetDpiForWindow(frame)),72),"restart font");passed=true;KillTimer(nullptr,timer);DestroyWindow(frame);return;}
  switch(stage++){
+ case -2:
+    require((GetMenuState(GetMenu(frame),963,MF_BYCOMMAND)&(MF_DISABLED|MF_GRAYED))==0,"help menu disabled");
+    SendMessageW(frame,WM_COMMAND,963,0);
+    break;
+ case -1:
+    require(popup!=frame&&!IsWindowEnabled(frame),"help modal missing");
+    require((GetWindowLongPtrW(GetDlgItem(popup,IDC_USER_HELP_BODY),GWL_STYLE)&ES_READONLY)!=0,"help is editable");
+    require(helpTopic(popup,L"基本操作").find(L"Ctrl+O")!=std::wstring::npos,"basic help missing");
+    require(helpTopic(popup,L"背景を透明にする").find(L"選択範囲を反転")!=std::wstring::npos,"background help missing");
+    require(helpTopic(popup,L"透明色付きGIF").find(L"最大255色")!=std::wstring::npos,"GIF transparency help missing");
+    require(helpTopic(popup,L"半透明PNG").find(L"Oklab知覚減色")!=std::wstring::npos,"PNG transparency help missing");
+    require(helpTopic(popup,L"動画とアニメーションGIF").find(L"このコマを新しい画像へ")!=std::wstring::npos,"video help missing");
+    SendMessageW(frame,WM_COMMAND,102,0);
+    require(!FontTestAccess::document(*app),"help reentry changed document");
+    SendMessageW(popup,WM_COMMAND,IDCANCEL,0);
+    break;
  case 0:require((GetMenuState(GetMenu(frame),205,MF_BYCOMMAND)&(MF_DISABLED|MF_GRAYED))==0,"about menu disabled");SendMessageW(frame,WM_COMMAND,205,0);break;
- case 1:{require(popup!=frame&&!IsWindowEnabled(frame),"about modal missing");wchar_t text[64]{};GetDlgItemTextW(popup,100,text,64);require(std::wstring(text)==L"Aldibas  0.102","about version");SendMessageW(frame,WM_COMMAND,102,0);require(!FontTestAccess::document(*app),"about reentry changed document");
+ case 1:{require(popup!=frame&&!IsWindowEnabled(frame),"about modal missing");wchar_t text[64]{};GetDlgItemTextW(popup,100,text,64);require(std::wstring(text)==L"Aldibas  " ALDIBAS_VERSION_WIDE,"about version");SendMessageW(frame,WM_COMMAND,102,0);require(!FontTestAccess::document(*app),"about reentry changed document");
  if(!qa.empty()){SetWindowPos(popup,HWND_TOPMOST,250,150,0,0,SWP_NOSIZE|SWP_SHOWWINDOW);RedrawWindow(popup,nullptr,nullptr,RDW_INVALIDATE|RDW_UPDATENOW|RDW_ALLCHILDREN);DwmFlush();WicImageIO io;io.save(qa/L"about.bmp",captureScreen(captureBounds(popup,CaptureMode::Window)));}
  SendMessageW(popup,WM_COMMAND,IDCANCEL,0);break;}
 

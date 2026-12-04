@@ -1,4 +1,5 @@
 #include "WicImageIO.h"
+#include "core/BackgroundJob.h"
 #include <icm.h>
 #include <cstring>
 #include <format>
@@ -19,7 +20,8 @@ void requireColor(bool success,const char* message) {
 }
 }
 
-PngImage prepareCompositeSource(const PngImage& source,const PngImage& destination) {
+PngImage prepareCompositeSource(const PngImage& source,const PngImage& destination,std::stop_token stop) {
+    checkCancellation(stop);
     PngImage result{ImageBuffer(source.buffer.width,source.buffer.height,destination.buffer.depth),source.hasAlpha,destination.icc};
     ProfileHandle input,output;
     TransformHandle transform;
@@ -59,6 +61,7 @@ PngImage prepareCompositeSource(const PngImage& source,const PngImage& destinati
     const int inputUnit=source.buffer.depth/8,outputUnit=result.buffer.depth/8;
     const size_t count=size_t(source.buffer.width)*source.buffer.height;
     for(size_t first=0;first<count;first+=batch) {
+        checkCancellation(stop);
         const auto n=std::min(batch,count-first);
         for(size_t i=0;i<n;++i) {
             const auto* p=source.buffer.pixels.data()+(first+i)*source.buffer.pixelBytes();
@@ -81,6 +84,7 @@ PngImage prepareCompositeSource(const PngImage& source,const PngImage& destinati
             }
         }
     }
+    checkCancellation(stop);
     return result;
 }
 

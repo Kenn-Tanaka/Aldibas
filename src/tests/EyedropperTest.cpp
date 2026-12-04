@@ -1,5 +1,8 @@
+#include "app/Resources.h"
 #include "ui/MainFrame.h"
 #include <commctrl.h>
+#include <dlgs.h>
+#include <ColorDlg.h>
 #include <cmath>
 #include <cstdio>
 #include <format>
@@ -50,6 +53,13 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
     auto [frame,panel]=windows; if(!frame) return;
     auto canvas=FindWindowExW(frame,nullptr,L"Aldibas.Canvas",nullptr);
     auto command=[&](int id){SendMessageW(frame,WM_COMMAND,id,0);};
+    auto expectCursor=[&](HCURSOR expected){
+        const auto previous=GetCursor();
+        SendMessageW(canvas,WM_SETCURSOR,reinterpret_cast<WPARAM>(canvas),MAKELPARAM(HTCLIENT,WM_MOUSEMOVE));
+        const auto actual=GetCursor();
+        SetCursor(previous);
+        demand(expected && actual==expected,"unexpected eyedropper canvas cursor");
+    };
     auto clean=[&](){demand((GetMenuState(GetMenu(frame),116,MF_BYCOMMAND)&MF_GRAYED)!=0,"colour operation changed Undo history");};
     auto fields=[&](HWND dialog,Samples fg,Samples bg){
         for(int i=0;i<6;++i) demand(GetDlgItemInt(dialog,101+i,nullptr,FALSE)==(i<3?fg[i]:bg[i-3]),"RGB colour fields");
@@ -65,6 +75,10 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
     };
     try {
         auto dialog=GetLastActivePopup(frame);
+        if(step>=15 && step<=19) {
+            const auto popup=GetLastActivePopup(dialog);
+            if(popup!=dialog && IsWindowVisible(popup)) dialog=popup;
+        }
         switch(step++) {
         case 0: {
             command(905);
@@ -73,6 +87,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             SendMessageW(canvas,WM_MOUSEMOVE,MK_LBUTTON,MAKELPARAM(x+6,y+7));
             SendMessageW(canvas,WM_LBUTTONUP,0,MAKELPARAM(x+6,y+7));
             command(806); pick(2,3,false); pick(7,6,true); pick(-1,0,false);
+            expectCursor(LoadCursorW(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(IDC_EYEDROPPER)));
             SendMessageW(canvas,WM_LBUTTONDBLCLK,0,MAKELPARAM(x+2,y+3));
             PostMessageW(frame,WM_COMMAND,915,0); break;
         }
@@ -89,6 +104,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
         case 2:
             clean(); selection(); demand(IsWindowEnabled(panel),"selection panel not restored");
             command(122); selection(); demand((GetMenuState(GetMenu(frame),806,MF_BYCOMMAND)&MF_CHECKED)==0,"Esc did not leave eyedropper");
+            expectCursor(LoadCursorW(nullptr,IDC_CROSS));
             command(806); PostMessageW(frame,WM_COMMAND,915,0); break;
         case 3:
             fields(dialog,fixture(2,3),fixture(7,6));
@@ -149,6 +165,30 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             fields(dialog,fixture(2,3),fixture(7,6));
             SendMessageW(dialog,WM_COMMAND,IDCANCEL,0); break;
         case 14:
+            clean(); PostMessageW(frame,WM_COMMAND,915,0); break;
+        case 15:
+            SetDlgItemInt(dialog,101,depth==16?12345:43,FALSE);
+            PostMessageW(dialog,WM_COMMAND,107,0); break;
+        case 16:
+            demand(GetDlgItem(dialog,COLOR_RED)!=nullptr,"foreground swatch did not open the common picker");
+            SendMessageW(dialog,WM_COMMAND,IDOK,0); break;
+        case 17:
+            demand(GetDlgItemInt(dialog,101,nullptr,FALSE)==unsigned(depth==16?12345:43),
+                "choosing the current RGB rounded the document color");
+            PostMessageW(dialog,WM_COMMAND,108,0); break;
+        case 18:
+            demand(GetDlgItem(dialog,COLOR_RED)!=nullptr,"background swatch did not open the common picker");
+            SetDlgItemInt(dialog,COLOR_RED,220,FALSE);
+            SetDlgItemInt(dialog,COLOR_GREEN,33,FALSE);
+            SetDlgItemInt(dialog,COLOR_BLUE,90,FALSE);
+            SendMessageW(dialog,WM_COMMAND,IDOK,0); break;
+        case 19: {
+            const unsigned scale=depth==16?257:1;
+            fields(dialog,{unsigned(depth==16?12345:43),fixture(2,3)[1],fixture(2,3)[2]},
+                {220*scale,33*scale,90*scale});
+            SendMessageW(dialog,WM_COMMAND,IDOK,0); break;
+        }
+        case 20:
             clean(); success=true; KillTimer(nullptr,timer); DestroyWindow(frame); break;
         default: throw std::runtime_error("eyedropper workflow timeout");
         }

@@ -9,5 +9,8 @@ struct RotationOptions {
     bool transparent{true};
     std::array<std::uint16_t,3> background{65535,65535,65535}; // Normalized RGB16.
 };
-struct GeometrySize {int width{},height{};};
+struct GeometrySize {
+    int width{},height{};
+    bool operator==(const GeometrySize&) const = default;
+};
 }

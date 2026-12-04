@@ -1,4 +1,5 @@
 #include "ui/MainFrame.h"
+#include "core/ImageGeometry.h"
 #include <commctrl.h>
 #include <commdlg.h>
 #include <cstdio>
@@ -7,6 +8,13 @@
 #include <fstream>
 
 using namespace aldibas;
+namespace aldibas {
+struct TabTestAccess {
+    static const PngImage& source(const MainFrame& frame) { return frame.tabStore_.document(1).image(); }
+    static auto resizePreview(const MainFrame& frame) { return frame.compositeResizePreview_; }
+    static bool previewBitmapReady(const MainFrame& frame) { return frame.canvas_.resizeCompositeBitmap_!=nullptr; }
+};
+}
 namespace {
 int step{-1},depth{}; bool alpha{},success{};
 std::filesystem::path path;
@@ -26,6 +34,7 @@ void capture(HWND dlg) {
     SelectObject(dc,old); DeleteObject(bitmap); DeleteDC(dc); ReleaseDC(nullptr,screen); demand(printed && written,"dialog capture");
 }
 HWND frame{},inputWindow{};
+MainFrame* app{};
 BOOL CALLBACK find(HWND hwnd,LPARAM) { wchar_t name[64]{}; GetClassNameW(hwnd,name,64); if(wcscmp(name,L"Aldibas.Frame")==0) frame=hwnd; return TRUE; }
 BOOL CALLBACK findInput(HWND hwnd,LPARAM param) {
     auto dialog=reinterpret_cast<HWND>(param);
@@ -40,6 +49,12 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
     auto enabled=[&](int id){return (GetMenuState(GetMenu(frame),id,MF_BYCOMMAND)&MF_GRAYED)==0;};
     auto saved=[&](){command(105); WicImageIO io; return io.load(path);};
     auto tick=[&](){SendMessageW(dlg,WM_TIMER,1,0);};
+    auto slide=[&](int id,int value) {
+        auto slider=GetDlgItem(dlg,id);
+        demand(slider!=nullptr,"source size slider missing");
+        SendMessageW(slider,TBM_SETPOS,TRUE,value);
+        SendMessageW(dlg,WM_HSCROLL,TB_THUMBTRACK,reinterpret_cast<LPARAM>(slider));
+    };
     auto drag=[&](int x,int y,bool finish) {
         RECT r{}; GetClientRect(canvas,&r); POINT p{(r.right-9)/2+x,(r.bottom-9)/2+y}; MapWindowPoints(canvas,dlg,&p,1);
         SendMessageW(GetDlgItem(dlg,106),WM_LBUTTONDOWN,MK_LBUTTON,MAKELPARAM(2,2));
@@ -54,6 +69,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             PostMessageW(frame,WM_COMMAND,803,0); break;
         case 0:
             demand(dlg!=frame && GetDlgItem(dlg,111) && !IsWindowEnabled(GetDlgItem(dlg,IDOK)),"empty source dialog");
+            demand(!IsWindowEnabled(GetDlgItem(dlg,113)),"resize available without a source");
             SendMessageW(dlg,WM_COMMAND,IDCANCEL,0); break;
         case 1:
             // The duplicate is an independent source document, while the saved original is the destination.
@@ -126,10 +142,53 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
         case 5:
             SetDlgItemInt(dlg,102,UINT(-2),TRUE); SetDlgItemInt(dlg,103,3,TRUE); SetDlgItemInt(dlg,104,37,FALSE);
             SendDlgItemMessageW(dlg,105,CB_SETCURSEL,3,0); CheckDlgButton(dlg,107,BST_CHECKED); tick();
+            demand(GetDlgItemInt(dlg,113,nullptr,FALSE)==9 && GetDlgItemInt(dlg,115,nullptr,FALSE)==9,
+                "original dimensions missing from the composite dialog");
+            demand(SendDlgItemMessageW(dlg,117,CB_GETCOUNT,0,0)==5,"source resampling choices");
+            slide(118,13);
+            demand(GetDlgItemInt(dlg,113,nullptr,FALSE)==13 && GetDlgItemInt(dlg,115,nullptr,FALSE)==13,
+                "width slider did not preserve aspect ratio");
+            tick();
+            demand(TabTestAccess::resizePreview(*app)==GeometrySize{13,13},"width slider did not update the canvas");
+            SendMessageW(canvas,WM_PAINT,0,0);
+            demand(TabTestAccess::previewBitmapReady(*app),"live composite preview did not render");
+            demand(int(GetDlgItemInt(dlg,102,nullptr,TRUE))==-2 && GetDlgItemInt(dlg,103,nullptr,TRUE)==3,
+                "source resize moved the anchor");
+            CheckDlgButton(dlg,116,BST_UNCHECKED);
+            SetDlgItemInt(dlg,115,0,FALSE); tick();
+            demand(!IsWindowEnabled(GetDlgItem(dlg,IDOK)) &&
+                TabTestAccess::resizePreview(*app)==GeometrySize{13,13},"invalid dimensions replaced the preview");
+            SetDlgItemInt(dlg,115,1000000000,FALSE); tick();
+            demand(!IsWindowEnabled(GetDlgItem(dlg,IDOK)),"oversized source accepted");
+            slide(119,7); tick();
+            demand(IsWindowEnabled(GetDlgItem(dlg,IDOK)) &&
+                TabTestAccess::resizePreview(*app)==GeometrySize{13,7},"height slider did not resize independently");
+            SetDlgItemInt(dlg,113,14,FALSE); tick();
+            demand(SendDlgItemMessageW(dlg,118,TBM_GETPOS,0,0)==14 &&
+                TabTestAccess::resizePreview(*app)==GeometrySize{14,7},"numeric width did not update slider and preview");
+            SendMessageW(dlg,WM_COMMAND,IDOK,0);
+            demand(!IsWindowEnabled(GetDlgItem(dlg,113)),"resize controls remained enabled during rendering");
+            SendMessageW(dlg,WM_COMMAND,IDCANCEL,0); break;
+        case 6:
+            if(dlg!=frame) { --step; break; }
+            demand(!TabTestAccess::resizePreview(*app) && saved().buffer.pixels==original->buffer.pixels &&
+                !enabled(116) && enabled(117),"cancelled resize changed document or Redo");
+            PostMessageW(frame,WM_COMMAND,803,0); break;
+        case 7:
+            demand(dlg!=frame && GetDlgItemInt(dlg,113,nullptr,FALSE)==9,"reopened composite kept cancelled size");
+            SetDlgItemInt(dlg,102,UINT(-2),TRUE); SetDlgItemInt(dlg,103,3,TRUE); SetDlgItemInt(dlg,104,37,FALSE);
+            SendDlgItemMessageW(dlg,105,CB_SETCURSEL,3,0); CheckDlgButton(dlg,107,BST_CHECKED);
+            CheckDlgButton(dlg,116,BST_UNCHECKED);
+            SetDlgItemInt(dlg,113,13,FALSE); SetDlgItemInt(dlg,115,7,FALSE); tick();
+            SendDlgItemMessageW(dlg,117,CB_SETCURSEL,4,0);
             SendMessageW(dlg,WM_COMMAND,109,0); RedrawWindow(canvas,nullptr,nullptr,RDW_INVALIDATE|RDW_UPDATENOW);
             SendMessageW(dlg,WM_COMMAND,IDOK,0); break;
-        case 6: {
-            auto result=saved(); demand(result.buffer.width==11 && result.buffer.height==12 && result.hasAlpha && result.buffer.pixels==expected->buffer.pixels,"composite result/expanded alpha");
+        case 8: {
+            if(dlg!=frame) { --step; break; }
+            auto result=saved(); demand(result.buffer.width==13 && result.buffer.height==10 && result.hasAlpha && result.buffer.pixels==expected->buffer.pixels,"resized composite result/expanded alpha");
+            const auto& sourceTab=TabTestAccess::source(*app);
+            demand(sourceTab.buffer.width==9 && sourceTab.buffer.height==9 && sourceTab.buffer.pixels==source->buffer.pixels,
+                "resizing the composite source modified its tab");
             demand(enabled(116) && !enabled(117),"composite Undo/Redo availability");
             command(116); demand(!enabled(116) && saved().buffer.pixels==original->buffer.pixels,"composite must be one undo");
             command(117); demand(saved().buffer.pixels==expected->buffer.pixels,"composite redo");
@@ -139,10 +198,10 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             SendMessageW(canvas,WM_LBUTTONDOWN,MK_LBUTTON,MAKELPARAM(ox+2,oy+2)); SendMessageW(canvas,WM_MOUSEMOVE,MK_LBUTTON,MAKELPARAM(ox+7,oy+7)); SendMessageW(canvas,WM_LBUTTONUP,0,MAKELPARAM(ox+7,oy+7));
             PostMessageW(frame,WM_COMMAND,803,0); break;
         }
-        case 7:
+        case 9:
             demand(!IsWindowEnabled(GetDlgItem(dlg,107)),"selection did not fix canvas size");
             SendMessageW(dlg,WM_COMMAND,IDOK,0); break;
-        case 8: {
+        case 10: {
             auto result=saved(); CompositeOptions o; o.mask={{2,2,7,7}};
             auto masked=compositeTile(*original,*source,o,{0,0,9,9});
             demand(result.buffer.pixels==masked.buffer.pixels,"selection mask not applied");
@@ -167,9 +226,10 @@ int wmain(int argc,wchar_t** argv) {
             std::memcpy(original->buffer.row(y)+size_t(x)*original->buffer.pixelBytes()+c*depth/8,&value,depth/8);
         }
         ImageDocument flipped(*original,{}); flipped.transform(Transform::FlipH); source.emplace(flipped.image());
-        expected.emplace(compositeTile(*original,*source,{-2,3,37,BlendMode::Multiply,true},{-2,0,9,12}));
+        const auto resized=renderResize(*source,13,7,Resampling::Lanczos3);
+        expected.emplace(compositeTile(*original,resized,{-2,3,37,BlendMode::Multiply,true},{-2,0,11,10}));
         WicImageIO io; io.save(path,*original); demand(SetTimer(nullptr,0,100,drive)!=0,"UI timer");
-        { MainFrame frameInstance; result=frameInstance.run(GetModuleHandleW(nullptr),SW_HIDE,path.c_str()); }
+        { MainFrame frameInstance; app=&frameInstance; result=frameInstance.run(GetModuleHandleW(nullptr),SW_HIDE,path.c_str()); }
     } catch(const std::exception& ex) { std::fprintf(stderr,"%s\n",ex.what()); success=false; }
     CoUninitialize(); return success?result:1;
 }

@@ -2,6 +2,7 @@
 #include "ScreenColor.h"
 #include "ScreenImage.h"
 #include "PaintColorsDialog.h"
+#include "ColorPicker.h"
 #include <commctrl.h>
 #include <format>
 
@@ -47,6 +48,10 @@ void write(HWND dlg,Settings& settings) {
 }
 void draw(const DRAWITEMSTRUCT& item,Settings& settings) {
     const auto& color=item.CtlID==107?settings.current.foreground:settings.current.background;
+    auto rect=item.rcItem;
+    FillRect(item.hDC,&rect,GetSysColorBrush(COLOR_BTNFACE));
+    DrawEdge(item.hDC,&rect,EDGE_RAISED,BF_RECT|BF_ADJUST);
+    InflateRect(&rect,-4,-2);
     try {
         PngImage image{ImageBuffer(1,1,settings.depth),false,settings.icc};
         const int unit=settings.depth/8;
@@ -54,13 +59,29 @@ void draw(const DRAWITEMSTRUCT& item,Settings& settings) {
             const auto value=std::uint16_t(c==3?(settings.depth==16?65535:255):color.sample(2-c,settings.depth));
             std::memcpy(image.buffer.pixels.data()+c*unit,&value,unit);
         }
-        drawScreenImage(settings.io,image,item.hwndItem,item.hDC,item.rcItem,item.rcItem,settings.correction);
+        drawScreenImage(settings.io,image,item.hwndItem,item.hDC,rect,rect,settings.correction);
     } catch(const std::exception&) {
         FillRect(item.hDC,&item.rcItem,GetSysColorBrush(COLOR_BTNFACE));
-        auto rect=item.rcItem;
         DrawTextW(item.hDC,L"表示不可",-1,&rect,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
     }
-    FrameRect(item.hDC,&item.rcItem,GetSysColorBrush(COLOR_WINDOWFRAME));
+    if(item.itemState&ODS_FOCUS) DrawFocusRect(item.hDC,&rect);
+}
+void pick(HWND dlg,Settings& settings,bool foreground) {
+    if(!read(dlg,settings)) return;
+    auto& color=foreground?settings.current.foreground:settings.current.background;
+    PngImage document{ImageBuffer(1,1,16),false,settings.icc};
+    const std::uint16_t bgra[]{color.rgb[2],color.rgb[1],color.rgb[0],65535};
+    std::memcpy(document.buffer.pixels.data(),bgra,sizeof(bgra));
+    PngImage srgb{ImageBuffer(1,1,8),false,{}};
+    srgb=prepareCompositeSource(document,srgb);
+    auto& pixel=srgb.buffer.pixels;
+    const PickerRgb initial{pixel[2],pixel[1],pixel[0]};
+    const auto chosen=chooseRgbColor(dlg,initial);
+    if(!chosen || *chosen==initial) return;
+    for(int c=0;c<3;++c) pixel[2-c]=(*chosen)[c];
+    const auto converted=prepareCompositeSource(srgb,document);
+    for(int c=0;c<3;++c) std::memcpy(&color.rgb[c],converted.buffer.pixels.data()+2*(2-c),2);
+    write(dlg,settings);
 }
 INT_PTR CALLBACK procedure(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     if(msg==WM_INITDIALOG) {
@@ -77,10 +98,12 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     screenColorMessage(settings->io,dlg,msg,w);
     try {
         if(msg==WM_DRAWITEM && (w==107 || w==108)) { draw(*reinterpret_cast<DRAWITEMSTRUCT*>(l),*settings); return TRUE; }
+        if(!IsWindowEnabled(dlg)) return FALSE;
         if(msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)) { EndDialog(dlg,IDCANCEL); return TRUE; }
         if(msg!=WM_COMMAND || settings->updating) return FALSE;
         const int id=LOWORD(w);
         if(id>=101 && id<=106 && HIWORD(w)==EN_CHANGE) { read(dlg,*settings); return TRUE; }
+        if((id==107 || id==108) && HIWORD(w)==BN_CLICKED) { pick(dlg,*settings,id==107); return TRUE; }
         if(id==110 || id==111) {
             if(id==110) settings->current.swap(); else settings->current.reset();
             write(dlg,*settings); return TRUE;

@@ -11,10 +11,13 @@
 #include "Clipboard.h"
 #include "PaintColorsDialog.h"
 #include "CompositeDialog.h"
+#include "TextDialog.h"
 #include "FilterDialog.h"
 #include "GridDialog.h"
 #include "ImageInfoDialog.h"
 #include "ScreenCapture.h"
+#include "VideoDialog.h"
+#include "UserHelp.h"
 #include "io/ProcessMemory.h"
 #include "io/SaveOutput.h"
 #include "io/OwnedTemporaryFile.h"
@@ -44,6 +47,8 @@ constexpr UINT_PTR SprayTimer=2;
 enum Command : WORD { NoTool=800, ViewportCopy=119, ImageInfo=173, FullScreen=178, ToolbarToggle=180, StatusToggle=181, ZoomTool=801, ZoomQuick=177, Zoom6=145, Zoom13=146, Zoom25=147, Zoom50=148, Zoom75=149, Zoom100=150, Zoom133=151, Zoom150=152, Zoom200=153, Zoom300=154, Zoom400=155, Zoom800=156, Zoom1600=157, MaskOverlay=168, MaskImage=169, SelectionBoundary=171, PixelGrid=172, GridToggle=924, GridOptions=925, SimilarSelect=906, SelectionReplace=910, SelectionAdd=911, SelectionSubtract=912, SelectionIntersect=913, SelectionInvert=914, NumericSelection=905, RectSelect=902, EllipseSelect=903, PolygonSelect=904, New=102, Duplicate=199, ClearHistory=138, HistorySettings=185, CustomCurve=127, Gamma=124, Hue=125, Saturation=126, Open=103, Close=104, Save=105, SaveOptions=106, SaveAs=107, Exit=115, Undo=116, Redo=117,
                       PaletteReduce=926, Brightness=123, FlipH=130, FlipV=131, Resize=132, Right90=134, HalfTurn=135, Left90=136, Paste=110, Copy=111, CopyAll=118, Switch=900, Crop=120, Clear=122, Fit=141, ZoomIn=142, ZoomOut=143, Eyedropper=806, PaintColorSettings=915, SwapPaintColors=916, ResetPaintColors=917, Pen=805,LinePen=918,Fill=919,BrushOptions=920,Spray=921,UndoPen=922,ThreePointCrop=923,Composite=803,FilterSharpen=402,FilterGaussian=403,FilterAverage=404,FilterMedian=405,FilterNoise=406,FilterInvert=407,FilterMosaic=409,FilterSobel=410,FilterCustom=411,FilterBlur=414,FilterMotion=415,FilterSg=416,FilterSgDetail=417,FilterHampel=418,PixelInfo=175,ImageHistogramWindow=174,ChannelNormal=158,ChannelR=159,ChannelG=160,ChannelB=161,ChannelH=162,ChannelL=163,ChannelS=164,ChannelY=165,ChannelCb=166,ChannelCr=167 };
 constexpr Command Capture=static_cast<Command>(109),Wallpaper=static_cast<Command>(114),ArbitraryRotate=static_cast<Command>(133);
+constexpr Command VideoImport=static_cast<Command>(939);
+static_assert(canonicalCommand(VideoImport)==VideoImport && !commandZoom(VideoImport));
 constexpr Command CloseAll=static_cast<Command>(197),MinimizeAll=static_cast<Command>(198);
 constexpr Command CommonSaveSettings=static_cast<Command>(186);
 constexpr Command RecentSettings=static_cast<Command>(187);
@@ -51,9 +56,12 @@ constexpr Command PreviousTab=static_cast<Command>(901),TabList=static_cast<Comm
 constexpr Command BatchPrepare=static_cast<Command>(962);
 constexpr Command About=static_cast<Command>(205);
 constexpr Command LicenseInfo=static_cast<Command>(206);
+constexpr Command UserHelp=static_cast<Command>(963);
+static_assert(canonicalCommand(UserHelp)==UserHelp && !commandZoom(UserHelp));
 constexpr Command FontSettings=static_cast<Command>(191);
 constexpr Command MonitorCorrection=static_cast<Command>(188);
 constexpr Command Promote16=static_cast<Command>(927);
+constexpr Command InsertText=static_cast<Command>(929);
 constexpr Command Open16=static_cast<Command>(928);
 constexpr int RecentFirst=940;
 struct Action { Command id; int group; const wchar_t* label; BYTE mods; WORD key; const wchar_t* button; };
@@ -122,6 +130,7 @@ constexpr Action actions[] = {
     {UndoPen,1,L"アンドゥペン（直前編集の前へ）",0,0,nullptr},
     {ThreePointCrop,1,L"3点で傾きを補正して切り抜く…",0,0,L"3点切抜き"},
     {Composite,1,L"別の画像を合成…",0,0,nullptr},
+    {InsertText,1,L"文字入れ…",0,0,nullptr},
     {NumericSelection,1,L"選択範囲を数値指定…",0,0,nullptr},
     {SelectionReplace,1,L"新しい範囲に置換",0,0,nullptr},
     {SelectionAdd,1,L"範囲を追加",0,0,nullptr},
@@ -135,6 +144,7 @@ constexpr Action actions[] = {
     {SaveAs,0,L"名前を付けて保存(&A)…",0,0,nullptr},
     {SaveOptions,0,L"パラメータを変更して保存…",0,0,nullptr},
     {Capture,0,L"スクリーンキャプチャー…",0,0,nullptr},
+    {VideoImport,0,L"動画から画像を取り込む…",0,0,nullptr},
     {Wallpaper,0,L"壁紙にする…",0,0,nullptr},
     {Close,0,L"画像を閉じる(&C)\tCtrl+F4",FCONTROL,VK_F4,nullptr},
     {BatchPrepare,0,L"タブの画像を一括書き出し…",0,0,nullptr},
@@ -168,6 +178,7 @@ constexpr Action actions[] = {
     {HistorySettings,3,L"Undo履歴の設定…",0,0,nullptr},
     {CommonSaveSettings,3,L"共通の保存設定…",0,0,nullptr},
     {RecentSettings,3,L"ファイル履歴の設定…",0,0,nullptr},
+    {UserHelp,6,L"使い方(&U)…",0,0,nullptr},
     {About,6,L"バージョン情報(&A)…",0,0,nullptr},
     {LicenseInfo,6,L"ライセンス・謝辞(&L)…",0,0,nullptr},
     {FontSettings,3,L"フォント設定…",0,0,nullptr},
@@ -766,7 +777,7 @@ void MainFrame::refresh(bool changed) {
     CheckMenuItem(GetMenu(window_),ZoomTool,MF_BYCOMMAND|(zoomTool_?MF_CHECKED:MF_UNCHECKED));
     CheckMenuRadioItem(GetMenu(window_),SelectionReplace,SelectionIntersect,SelectionReplace+int(selectionOperation_),MF_BYCOMMAND);
     for (const auto& a : actions) {
-        bool enabled = document_!=nullptr || a.id == Capture || a.id == Paste || a.id == Open || a.id == Open16 || a.id == New || a.id == Exit || a.id == HistorySettings;
+        bool enabled = document_!=nullptr || a.id == Capture || a.id == VideoImport || a.id == Paste || a.id == Open || a.id == Open16 || a.id == New || a.id == Exit || a.id == HistorySettings;
         if(a.id>=Zoom6&&a.id<=Zoom1600)CheckMenuItem(GetMenu(window_),a.id,MF_BYCOMMAND|((document_&&std::abs(view_.scale-commandZooms[size_t(a.id-Zoom6)])<.00001f)?MF_CHECKED:MF_UNCHECKED));
         if(a.id==ViewportCopy&&document_){RECT area{};GetClientRect(canvasWindow_,&area);const auto visible=view_.visibleRect(document_->image().buffer,area.right,area.bottom);enabled=visible.width()>0&&visible.height()>0;}
         if(a.id==PixelInfo || a.id==ImageHistogramWindow || a.id==GridToggle || a.id==GridOptions) enabled=true;
@@ -778,7 +789,7 @@ void MainFrame::refresh(bool changed) {
             CheckMenuItem(GetMenu(window_),a.id,MF_BYCOMMAND|(checked?MF_CHECKED:MF_UNCHECKED));
         }
         if(a.id>=ChannelNormal && a.id<=ChannelCr) CheckMenuItem(GetMenu(window_),a.id,MF_BYCOMMAND|(overlays_.mask==MaskView::None && int(displayChannel_)==a.id-ChannelNormal?MF_CHECKED:MF_UNCHECKED));
-        if(a.id==PaintColorSettings || a.id==SwapPaintColors || a.id==ResetPaintColors || a.id==BrushOptions || a.id==CommonSaveSettings || a.id==RecentSettings || a.id==MonitorCorrection || a.id==FontSettings || a.id==About || a.id==LicenseInfo) enabled=true;
+        if(a.id==PaintColorSettings || a.id==SwapPaintColors || a.id==ResetPaintColors || a.id==BrushOptions || a.id==CommonSaveSettings || a.id==RecentSettings || a.id==MonitorCorrection || a.id==FontSettings || a.id==About || a.id==LicenseInfo || a.id==UserHelp) enabled=true;
         if (a.id == Switch || a.id==PreviousTab) enabled = tabStore_.size()>1;
         if(a.id==TabList||a.id==BatchPrepare)enabled=document_!=nullptr;
         if (a.id == MinimizeAll) enabled=true;
@@ -1148,6 +1159,13 @@ void MainFrame::command(int id) {
         struct Guard {bool& value;bool previous;~Guard(){value=previous;}} guard{modalPreviewActive_,previous};
         showLicenseDialog(window_);return;
     }
+    if(id==UserHelp) {
+        if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
+        modalPreviewActive_=true;
+        struct Guard {bool& value;~Guard(){value=false;}} guard{modalPreviewActive_};
+        showUserHelp(window_);
+        return;
+    }
     if(id==FontSettings){
         if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
         auto next=sessionSettings();modalPreviewActive_=true;
@@ -1187,6 +1205,38 @@ void MainFrame::command(int id) {
     if(id==MinimizeAll) {
         if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
         ShowWindow(window_,SW_MINIMIZE);return;
+    }
+    if(id==VideoImport) {
+        if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
+        const auto path=chooseVideoFile(window_);
+        if(path.empty()) return;
+        modalPreviewActive_=true;
+        videoActive_=true;
+        canvas_.setOverlays({});
+        canvas_.setGrid({});
+        canvas_.clearImage();
+        InvalidateRect(canvasWindow_,nullptr,FALSE);
+        auto restore=[&] {
+            videoPreview_=nullptr;
+            videoActive_=false;
+            modalPreviewActive_=false;
+            canvas_.setOverlays(overlays_);
+            canvas_.setGrid(grid_);
+            canvas_.clearImage();
+            InvalidateRect(canvasWindow_,nullptr,FALSE);
+        };
+        std::optional<PngImage> result;
+        try {
+            result=editVideo(window_,canvasWindow_,path,[&](const PngImage* image) {
+                videoPreview_=image;
+                canvas_.clearImage();
+                InvalidateRect(canvasWindow_,nullptr,FALSE);
+            });
+        } catch(...) { restore(); throw; }
+        restore();
+        if(result) addDocument(ImageDocument(std::move(*result),{},size_t(historyMiB_)<<20));
+        refresh();
+        return;
     }
     if(id==Capture || id==Wallpaper) {
         if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_||(id==Wallpaper&&!document_))return;
@@ -1284,16 +1334,63 @@ void MainFrame::command(int id) {
         refresh();
         return;
     }
+    if(id==InsertText && document_ && !paintStroke_ && !rotatedCropMode_ && polygonDraft_.empty()) {
+        stopTabGesture();
+        auto favorites=settings_.textFonts;
+        const auto& image=document_->image();
+        RECT area{};
+        GetClientRect(canvasWindow_,&area);
+        auto visible=view_.visibleRect(image.buffer,area.right,area.bottom);
+        if(visible.width()<=0 || visible.height()<=0) visible={0,0,image.buffer.width,image.buffer.height};
+        CompositeOptions options;
+        options.mask=selectionMask();
+        compositeOptions_=options;
+        compositeResizePreview_.reset();
+        compositeFrameOnly_=false;
+        compositeOutline_=false;
+        modalPreviewActive_=true;
+        auto clearPreview=[&] {
+            compositeSource_=nullptr;
+            modalPreviewActive_=false;
+            compositeOutline_=true;
+            canvas_.setTextBox(std::nullopt);
+            canvas_.clearImage();
+            InvalidateRect(canvasWindow_,nullptr,FALSE);
+        };
+        std::optional<TextOverlay> overlay;
+        try {
+            overlay=editTextOverlay(window_,canvasWindow_,image,view_,visible,favorites,[&](const PngImage* pixels,Rect box,int x,int y,std::optional<Rect> sample) {
+                if(compositeSource_!=pixels || (pixels && (compositeOptions_.x!=x || compositeOptions_.y!=y))) canvas_.clearImage();
+                compositeSource_=pixels;
+                compositeOptions_.x=x;
+                compositeOptions_.y=y;
+                canvas_.setTextBox(box,sample);
+                InvalidateRect(canvasWindow_,nullptr,FALSE);
+            });
+        } catch(...) { clearPreview(); throw; }
+        clearPreview();
+        if(overlay) { options.x=overlay->x; options.y=overlay->y; }
+        const bool changed=overlay && document_->composite(overlay->image,options);
+        refresh(changed);
+        if(favorites!=settings_.textFonts) {
+            settings_.textFonts=std::move(favorites);
+            try { if(settingsWritable_) writeSettings(sessionSettings()); }
+            catch(const std::exception& error) {
+                SetWindowTextW(status_,(L"お気に入りフォントの保存に失敗しました。 "+message(error)).c_str());
+            }
+        }
+        return;
+    }
     if(id==Composite && document_ && !paintStroke_ && !rotatedCropMode_ && polygonDraft_.empty()) {
         CompositeOptions options; options.mask=selectionMask();
         std::optional<PngImage> prepared;
         const auto originalView=view_;
         modalPreviewActive_=true;
         bool accepted=false;
-        auto preview=[&](const PngImage* source,const CompositeOptions& next,const View& view,bool frameOnly) {
+        auto preview=[&](const PngImage* source,const CompositeOptions& next,const View& view,bool frameOnly,std::optional<GeometrySize> resizePreview) {
             if(!frameOnly || !compositeFrameOnly_ || source!=compositeSource_) canvas_.clearImage();
             compositeSource_=source; compositeOptions_=next; view_=view;
-            compositeFrameOnly_=frameOnly; InvalidateRect(canvasWindow_,nullptr,FALSE);
+            compositeFrameOnly_=frameOnly; compositeResizePreview_=resizePreview; InvalidateRect(canvasWindow_,nullptr,FALSE);
         };
         try {
             std::vector<std::wstring> sourceLabels;for(size_t i=0;i<tabStore_.size();++i)if(i!=tabStore_.activeIndex())sourceLabels.push_back(tabName(i));
@@ -1641,6 +1738,7 @@ LRESULT MainFrame::handle(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
         auto nextFont=createUiFont(HIWORD(w));auto oldFont=uiFont_;uiFont_=nextFont;
         for(const auto& a:actions)if(a.button)SendDlgItemMessageW(hwnd,a.id,WM_SETFONT,reinterpret_cast<WPARAM>(uiFont_),TRUE);
         for(auto control:{tabsWindow_,tabClose_,tabList_,status_})SendMessageW(control,WM_SETFONT,reinterpret_cast<WPARAM>(uiFont_),TRUE);if(oldFont)DeleteObject(oldFont);
+        syncTabs();
         auto r = reinterpret_cast<RECT*>(l);
         MONITORINFO monitor{sizeof(monitor)};
         if(fullScreen_ && GetMonitorInfoW(MonitorFromRect(r,MONITOR_DEFAULTTONEAREST),&monitor)) r=&monitor.rcMonitor;
@@ -1721,7 +1819,7 @@ LRESULT MainFrame::handleCanvas(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
                 case PaintTool::Fill: cursorId=IDC_PAINT_FILL; break;
                 case PaintTool::Spray: cursorId=IDC_PAINT_SPRAY; break;
                 case PaintTool::Restore: cursorId=IDC_PAINT_UNDO; break;
-                case PaintTool::None: break;
+                case PaintTool::None: if (eyedropper_) cursorId=IDC_EYEDROPPER; break;
             }
             const auto cursor=cursorId ? LoadCursorW(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(cursorId)) : nullptr;
             SetCursor(cursor ? cursor : LoadCursorW(nullptr,IDC_CROSS));
@@ -1735,7 +1833,13 @@ LRESULT MainFrame::handleCanvas(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
         RECT r{};
         GetClientRect(hwnd,&r);
         try {
-            if (document_ && compositeSource_) canvas_.drawComposite(hwnd,io_,document_->image(),*compositeSource_,compositeOptions_,view_,displayChannel_,compositeFrameOnly_);
+            if(videoActive_) {
+                if(videoPreview_) {
+                    View videoView;
+                    videoView.fit(videoPreview_->buffer,r.right,r.bottom);
+                    canvas_.draw(hwnd,io_,*videoPreview_,videoView,{});
+                } else if(!canvas_.drawMessage(hwnd,L"動画を読み込んでいます…")) drawTextPanel(dc,r,L"動画を読み込んでいます…");
+            } else if (document_ && compositeSource_) canvas_.drawComposite(hwnd,io_,document_->image(),*compositeSource_,compositeOptions_,view_,displayChannel_,compositeFrameOnly_,compositeResizePreview_,compositeOutline_);
             else if (document_) {
                 bool custom=!customPreview_[0].empty();
                 std::array<std::span<const std::uint16_t>,3> curves;

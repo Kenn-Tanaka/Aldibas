@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <fstream>
 #include <format>
+#include <string_view>
 namespace aldibas {struct TabTestAccess {
  static void add(MainFrame& a,ImageDocument d){a.addDocument(std::move(d));}
  static void open(MainFrame& a,const std::filesystem::path& p){a.open(p);}
@@ -74,10 +75,48 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrent
  case 1:require(popup!=frame,"close confirmation absent");SendMessageW(popup,WM_COMMAND,IDCANCEL,0);break;
  case 2:require(TabTestAccess::count(*app)==3&&TabTestAccess::id(*app)==4,"cancel closed tab");cmd(104);break;
  case 3:SendMessageW(popup,WM_COMMAND,IDNO,0);break;
- case 4:{require(TabTestAccess::count(*app)==2&&TabTestAccess::id(*app)==3,"close left neighbor");WicImageIO io;io.save(folder/L"opened.png",source);TabTestAccess::open(*app,folder/L"opened.png");require(TabTestAccess::count(*app)==3&&TabTestAccess::id(*app)==5,"open replaced document");bool failed{};try{TabTestAccess::open(*app,folder/L"missing.png");}catch(...){failed=true;}require(failed&&TabTestAccess::count(*app)==3&&TabTestAccess::id(*app)==5,"failed open changed tabs");
+ case 4:{require(TabTestAccess::count(*app)==2&&TabTestAccess::id(*app)==3,"close left neighbor");
+    const auto longPath = folder / (L"長い名前-" + std::wstring(72, L'W') + L".png");
+    WicImageIO io;
+    io.save(longPath, source);
+    TabTestAccess::open(*app, longPath);
+    require(TabTestAccess::count(*app)==3&&TabTestAccess::id(*app)==5,"open replaced document");
+    const HWND tabs = TabTestAccess::tabs(*app);
+    RECT shortTab{}, longTab{};
+    require(TabCtrl_GetItemRect(tabs, 0, &shortTab) && TabCtrl_GetItemRect(tabs, 2, &longTab),
+            "tab rectangles");
+    require(longTab.right - longTab.left <= MulDiv(240, GetDpiForWindow(frame), 96),
+            "long filename made the tab too wide");
+    require(shortTab.right - shortTab.left < longTab.right - longTab.left,
+            "short filename tab lost its compact width");
+    wchar_t label[256]{};
+    TCITEMW item{};
+    item.mask = TCIF_TEXT;
+    item.pszText = label;
+    item.cchTextMax = _countof(label);
+    require(TabCtrl_GetItem(tabs, 0, &item) && std::wstring_view(label) == L"image.png [1]",
+            "short filename was shortened");
+    require(TabCtrl_GetItem(tabs, 2, &item) && std::wstring_view(label).ends_with(L"… [5]"),
+            "long filename was not shortened with its ID intact");
+    cmd(130);
+    require(TabCtrl_GetItem(tabs, 2, &item) && std::wstring_view(label).ends_with(L"… [5] *"),
+            "long filename tab lost the unsaved marker");
+    cmd(116);
+    NMTTDISPINFOW tooltip{};
+    tooltip.hdr.hwndFrom = TabCtrl_GetToolTips(tabs);
+    tooltip.hdr.code = TTN_GETDISPINFOW;
+    tooltip.hdr.idFrom = 2;
+    SendMessageW(frame, WM_NOTIFY, 0, reinterpret_cast<LPARAM>(&tooltip));
+    require(tooltip.lpszText && std::wstring_view(tooltip.lpszText) == longPath.native(),
+            "shortened tab tooltip lost the full path");
+    tooltip.hdr.idFrom = 0;
+    SendMessageW(frame, WM_NOTIFY, 0, reinterpret_cast<LPARAM>(&tooltip));
+    require(tooltip.lpszText && std::wstring_view(tooltip.lpszText) == (folder / L"A/image.png").native(),
+            "short tab tooltip lost the full path");
+    io.save(folder/L"opened.png",source);
+    bool failed{};try{TabTestAccess::open(*app,folder/L"missing.png");}catch(...){failed=true;}require(failed&&TabTestAccess::count(*app)==3&&TabTestAccess::id(*app)==5,"failed open changed tabs");
     auto dropPaths=(folder/L"opened.png").wstring()+L'\0'+(folder/L"opened.png").wstring()+L'\0'+L'\0';
     auto drop=GlobalAlloc(GMEM_MOVEABLE|GMEM_ZEROINIT,sizeof(DROPFILES)+dropPaths.size()*sizeof(wchar_t));require(drop!=nullptr,"drop allocation");auto* data=static_cast<DROPFILES*>(GlobalLock(drop));data->pFiles=sizeof(DROPFILES);data->fWide=TRUE;memcpy(reinterpret_cast<BYTE*>(data)+sizeof(DROPFILES),dropPaths.data(),dropPaths.size()*sizeof(wchar_t));GlobalUnlock(drop);SendMessageW(frame,WM_DROPFILES,reinterpret_cast<WPARAM>(drop),0);require(TabTestAccess::count(*app)==5&&TabTestAccess::id(*app)==7,"multiple drop order");
-    NMTTDISPINFOW tooltip{};tooltip.hdr.hwndFrom=TabCtrl_GetToolTips(TabTestAccess::tabs(*app));tooltip.hdr.code=TTN_GETDISPINFOW;tooltip.hdr.idFrom=0;SendMessageW(frame,WM_NOTIFY,0,reinterpret_cast<LPARAM>(&tooltip));require(tooltip.lpszText&&std::wstring(tooltip.lpszText)==(folder/L"A/image.png").wstring(),"tab tooltip path");
     for(int i=0;i<20;++i)TabTestAccess::add(*app,ImageDocument(source,folder/std::format(L"image-{}.png",i)));
     require(TabTestAccess::at(*app,0)==firstAddress,"adding or switching relocated the first document");
     require(TabCtrl_GetItemCount(TabTestAccess::tabs(*app))==25,"overflow tabs lost");screenshot();

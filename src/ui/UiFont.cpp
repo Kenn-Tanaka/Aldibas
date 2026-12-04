@@ -1,4 +1,5 @@
 #include "UiFont.h"
+#include <algorithm>
 #include <vector>
 #include <cstring>
 #include <stdexcept>
@@ -54,6 +55,18 @@ INT_PTR CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){auto* s=reinterpret_cast<
         if(HIWORD(w)==EN_CHANGE||HIWORD(w)==CBN_SELCHANGE){preview(h,*s);return TRUE;}}
     if(m==WM_CLOSE){EndDialog(h,IDCANCEL);return TRUE;}return FALSE;
 }
+}
+void placeImageDialog(HWND dlg,HWND canvas) {
+    RECT area{},window{};
+    MONITORINFO monitor{sizeof(monitor)};
+    if(!GetWindowRect(GetAncestor(canvas,GA_ROOT),&area) || !GetWindowRect(dlg,&window) ||
+       !GetMonitorInfoW(MonitorFromWindow(canvas,MONITOR_DEFAULTTONEAREST),&monitor)) return;
+    const auto width=window.right-window.left,height=window.bottom-window.top;
+    auto x=monitor.rcWork.right-width;
+    if(area.right+width<=monitor.rcWork.right) x=area.right;
+    else if(area.left-width>=monitor.rcWork.left) x=area.left-width;
+    const auto y=std::clamp(area.top,monitor.rcWork.top,std::max(monitor.rcWork.top,monitor.rcWork.bottom-height));
+    SetWindowPos(dlg,nullptr,std::max(x,monitor.rcWork.left),y,0,0,SWP_NOZORDER|SWP_NOACTIVATE|SWP_NOSIZE);
 }
 INT_PTR appDialogBox(HINSTANCE i,LPCWSTR n,HWND o,DLGPROC p,LPARAM d){auto t=dialogTemplate(i,n,o);return DialogBoxIndirectParamW(i,reinterpret_cast<const DLGTEMPLATE*>(t.data()),o,p,d);}
 HWND appCreateDialog(HINSTANCE i,LPCWSTR n,HWND o,DLGPROC p,LPARAM d){auto t=dialogTemplate(i,n,o);return CreateDialogIndirectParamW(i,reinterpret_cast<const DLGTEMPLATE*>(t.data()),o,p,d);}

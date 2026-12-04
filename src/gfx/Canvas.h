@@ -15,6 +15,7 @@
 #include <vector>
 
 namespace aldibas {
+inline constexpr int TextBoxHandleRadiusDip=4;
 struct View {
     float x{}, y{}, scale{1};
     void fit(const ImageBuffer& image, int width, int height);
@@ -27,16 +28,20 @@ class Canvas {
 public:
     void setGrid(const GridSettings& settings) { grid_=settings; }
     void setOverlays(const OverlaySettings& settings) { overlays_=settings; }
+    void setTextBox(std::optional<Rect> box,std::optional<Rect> sample={}) { textBox_=box; textSample_=sample; }
     void setDisplayCorrection(const DisplayCorrection& settings){validateDisplayCorrection(settings);if(correction_!=settings){correction_=settings;clearImage();}}
-    void clearImage() { tiles_.clear(); filterTiles_.clear(); selectionOverlay_.Reset(); overlayMask_.reset(); maskDisplay_.Reset(); maskDisplayValid_=false; maskDisplaySelection_={}; }
+    void clearImage() { tiles_.clear(); resizeCompositeBitmap_.Reset(); filterTiles_.clear(); selectionOverlay_.Reset(); overlayMask_.reset(); maskDisplay_.Reset(); maskDisplayValid_=false; maskDisplaySelection_={}; }
     // Call whenever the preview pixels or their image-space region change.
     void invalidateFilterPreview() { filterTiles_.clear(); }
     void resize();
     bool drawMessage(HWND hwnd,const wchar_t* text);
-    void drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel=DisplayChannel::Normal,bool frameOnly=false);
+    void drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel=DisplayChannel::Normal,bool frameOnly=false,std::optional<GeometrySize> resizePreview={},bool outline=true);
     void draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& view, Rect selection,
               Rect previewRegion = {}, const std::array<std::span<const std::uint16_t>,3>& previewCurves = {}, int hue = 0, int saturation = 0, const SelectionMask& mask = {}, std::span<const SelectionPoint> draft = {}, SelectionPoint hover = {}, bool corners = false, int highlightedVertex = -1,const PaintStroke* stroke = nullptr,std::span<const CropPoint> cropOutline={},std::span<const CropPoint> cropHandles={},int cropHighlight=-1,const PngImage* filter=nullptr,DisplayChannel channel=DisplayChannel::Normal,Rect filterRegion={});
 private:
+    void drawTextBox(const View& view,UINT dpi);
+    std::optional<Rect> textBox_,textSample_;
+    ComPtr<ID2D1Bitmap1> resizeCompositeBitmap_;
     friend struct DisplayCorrectionTestAccess;
     friend struct TabTestAccess;
     friend struct MonitorProfileTestAccess;

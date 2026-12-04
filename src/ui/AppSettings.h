@@ -6,8 +6,10 @@
 #include "io/DisplayCorrection.h"
 #include <span>
 #include <string>
+#include <vector>
 
 namespace aldibas {
+inline constexpr size_t MaxFavoriteTextFonts=10;
 struct SaveDefaults {
     JpegOptions jpeg;
     WebPOptions webp;
@@ -23,6 +25,7 @@ struct AppSettings {
     OverlaySettings overlays;
     PaintColors colors;
     BrushSettings brush;
+    std::vector<std::wstring> textFonts;
     unsigned historyMiB{512};
     int fillTolerance{};
     bool toolbar{true},status{true};

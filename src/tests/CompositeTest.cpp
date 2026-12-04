@@ -1,4 +1,5 @@
 #include "core/Composite.h"
+#include "core/ImageGeometry.h"
 #include "io/WicImageIO.h"
 #include <icm.h>
 #include <cmath>
@@ -83,6 +84,30 @@ void opaqueFastPath() {
         }
     }
 }
+void resizePreview() {
+    for(int depth:{8,16}) for(bool alpha:{false,true}) {
+        const auto destination=fixture(depth,true,7,5,17);
+        const auto source=fixture(depth,alpha,4,3,123);
+        const GeometrySize proposed{9,2};
+        const auto resized=renderResize(source,proposed.width,proposed.height,Resampling::Nearest);
+        for(int mode=0;mode<7;++mode) for(bool selected:{false,true}) {
+            CompositeOptions options{-2,4,37,BlendMode(mode),true};
+            if(selected) options.mask={{1,1,6,5},true};
+            const auto bounds=compositeBounds(destination,resized,options);
+            const auto reference=compositeTile(destination,resized,options,bounds);
+            const auto full=compositeResizePreview(destination,source,proposed,options,bounds,{bounds.width(),bounds.height()});
+            require(full.buffer.pixels==reference.buffer.pixels && full.hasAlpha==reference.hasAlpha,
+                "live resize preview differs from nearest-neighbor composite");
+            const Rect region{bounds.left+1,bounds.top+1,bounds.right,bounds.bottom};
+            const auto reduced=compositeResizePreview(destination,source,proposed,options,region,{2,2});
+            for(int y=0;y<2;++y) for(int x=0;x<2;++x) for(int c=0;c<4;++c) {
+                const int sx=region.left-bounds.left+(2*x+1)*region.width()/4;
+                const int sy=region.top-bounds.top+(2*y+1)*region.height()/4;
+                require(get(reduced,x,y,c)==get(reference,sx,sy,c),"bounded preview sampled the wrong region");
+            }
+        }
+    }
+}
 void safety() {
     auto d=fixture(16,true,7,5,17),s=fixture(16,true,4,3,123);
     ImageDocument doc(d,{},d.buffer.pixels.size()); doc.transform(Transform::FlipH); doc.undo();
@@ -160,7 +185,7 @@ void conversion() {
 }
 int wmain() {
     CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);
-    try { for(int depth:{8,16}) for(bool da:{false,true}) for(bool sa:{false,true}) matrix(depth,da,sa); opaqueFastPath(); safety(); conversion(); std::cout<<"composite precision, tiles, history, conversion: passed\n"; }
+    try { for(int depth:{8,16}) for(bool da:{false,true}) for(bool sa:{false,true}) matrix(depth,da,sa); opaqueFastPath(); resizePreview(); safety(); conversion(); std::cout<<"composite precision, tiles, history, conversion: passed\n"; }
     catch(const std::exception& ex) { std::cerr<<ex.what()<<'\n'; return 1; }
     CoUninitialize(); return 0;
 }

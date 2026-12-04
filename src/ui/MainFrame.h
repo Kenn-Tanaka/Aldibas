@@ -105,7 +105,7 @@ private:
     bool tabsVisible_{};
     std::wstring tabTooltip_;
     const ImageDocument& tabDocument(size_t index) const;
-    std::wstring tabName(size_t index) const;
+    std::wstring tabName(size_t index, HDC tabDc = nullptr, int maxWidth = 0) const;
     void syncTabs();
     void switchTab(size_t index);
     void rememberTab();
@@ -155,7 +155,11 @@ private:
     OverlaySettings overlays_;
     bool modalPreviewActive_{};
     const PngImage* compositeSource_{};
+    const PngImage* videoPreview_{};
+    bool videoActive_{};
     bool compositeFrameOnly_{};
+    bool compositeOutline_{true};
+    std::optional<GeometrySize> compositeResizePreview_;
     CompositeOptions compositeOptions_;
     const PngImage* filterPreview_{};
     Rect filterPreviewRegion_{};

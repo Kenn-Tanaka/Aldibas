@@ -61,11 +61,14 @@ bool Canvas::drawMessage(HWND hwnd,const wchar_t* text) {
     } catch(...) {reset();throw;}
 }
 
-void Canvas::drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel,bool frameOnly) {
+void Canvas::drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,const PngImage& source,const CompositeOptions& options,const View& view,DisplayChannel channel,bool frameOnly,std::optional<GeometrySize> resizePreview,bool outline) {
     try {
         updateScreenProfile(io,hwnd);
         initialize(hwnd);
-        const auto r=frameOnly?Rect{0,0,destination.buffer.width,destination.buffer.height}:compositeBounds(destination,source,options);
+        const bool resizePixels=resizePreview.has_value() && !frameOnly;
+        const auto sourceSize=resizePreview.value_or(GeometrySize{source.buffer.width,source.buffer.height});
+        const auto r=frameOnly?Rect{0,0,destination.buffer.width,destination.buffer.height}:
+            resizePreview?compositeBounds(destination,sourceSize,options):compositeBounds(destination,source,options);
         const auto size=target_->GetPixelSize();
         const int side=int(std::min(1024u,context_->GetMaximumBitmapSize()));
         if(side==0) throw std::runtime_error("表示タイルを確保できません。");
@@ -73,16 +76,41 @@ void Canvas::drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,
         const int x0=index(-view.x/view.scale,r.left,r.width()),y0=index(-view.y/view.scale,r.top,r.height());
         const int x1=index((size.width-view.x)/view.scale,r.left,r.width()),y1=index((size.height-view.y)/view.scale,r.top,r.height());
         auto tile=[&](int x,int y){return Rect{r.left+x*side,r.top+y*side,int(std::min<int64_t>(r.right,int64_t(r.left)+(int64_t(x)+1)*side)),int(std::min<int64_t>(r.bottom,int64_t(r.top)+(int64_t(y)+1)*side))};};
-        for(auto it=tiles_.begin();it!=tiles_.end();) {
-            if(it->first.first<x0 || it->first.first>x1 || it->first.second<y0 || it->first.second>y1) it=tiles_.erase(it); else ++it;
-        }
-        for(int y=y0;overlays_.mask!=MaskView::Image && y<=y1;++y) for(int x=x0;x<=x1;++x) {
-            const auto key=std::pair{x,y}; if(tiles_.contains(key)) continue;
-            if(frameOnly && channel==DisplayChannel::Normal) { tiles_.emplace(key,uploadScreenTile(io,destination,tile(x,y),hwnd)); continue; }
-            auto patch=frameOnly?channelTile(destination,channel,tile(x,y)):compositeTile(destination,source,options,tile(x,y));
-            if(!frameOnly && channel!=DisplayChannel::Normal) patch=channelTile(patch,channel,{0,0,patch.buffer.width,patch.buffer.height});
-            auto bitmap=uploadScreenTile(io,patch,{0,0,patch.buffer.width,patch.buffer.height},hwnd);
-            tiles_.emplace(key,std::move(bitmap));
+        D2D1_RECT_F previewBounds{};
+        if(resizePixels) {
+            auto visible=[](double edge,int low,int high) { return int(std::clamp(edge,double(low),double(high))); };
+            const Rect visibleRegion{
+                visible(std::floor(-double(view.x)/view.scale),r.left,r.right),
+                visible(std::floor(-double(view.y)/view.scale),r.top,r.bottom),
+                visible(std::ceil((size.width-double(view.x))/view.scale),r.left,r.right),
+                visible(std::ceil((size.height-double(view.y))/view.scale),r.top,r.bottom)};
+            previewBounds=view.tileBounds(visibleRegion);
+            if(!resizeCompositeBitmap_ && overlays_.mask!=MaskView::Image &&
+               previewBounds.right>previewBounds.left && previewBounds.bottom>previewBounds.top &&
+               visibleRegion.width()>0 && visibleRegion.height()>0) {
+                const auto width=previewBounds.right-previewBounds.left;
+                const auto height=previewBounds.bottom-previewBounds.top;
+                const auto scale=std::min(1.f,std::min(640.f,float(side))/std::max(width,height));
+                const GeometrySize rasterSize{
+                    std::min(visibleRegion.width(),std::max(1,int(std::lround(width*scale)))),
+                    std::min(visibleRegion.height(),std::max(1,int(std::lround(height*scale))))};
+                auto patch=compositeResizePreview(destination,source,sourceSize,options,visibleRegion,rasterSize);
+                const Rect patchBounds{0,0,rasterSize.width,rasterSize.height};
+                if(channel!=DisplayChannel::Normal) patch=channelTile(patch,channel,patchBounds);
+                resizeCompositeBitmap_=uploadScreenTile(io,patch,patchBounds,hwnd);
+            }
+        } else {
+            for(auto it=tiles_.begin();it!=tiles_.end();) {
+                if(it->first.first<x0 || it->first.first>x1 || it->first.second<y0 || it->first.second>y1) it=tiles_.erase(it); else ++it;
+            }
+            for(int y=y0;overlays_.mask!=MaskView::Image && y<=y1;++y) for(int x=x0;x<=x1;++x) {
+                const auto key=std::pair{x,y}; if(tiles_.contains(key)) continue;
+                if(frameOnly && channel==DisplayChannel::Normal) { tiles_.emplace(key,uploadScreenTile(io,destination,tile(x,y),hwnd)); continue; }
+                auto patch=frameOnly?channelTile(destination,channel,tile(x,y)):compositeTile(destination,source,options,tile(x,y));
+                if(!frameOnly && channel!=DisplayChannel::Normal) patch=channelTile(patch,channel,{0,0,patch.buffer.width,patch.buffer.height});
+                auto bitmap=uploadScreenTile(io,patch,{0,0,patch.buffer.width,patch.buffer.height},hwnd);
+                tiles_.emplace(key,std::move(bitmap));
+            }
         }
         const auto grid=gridLayout(grid_,r,view.x,view.y,view.scale,size.width,size.height);
         const auto pixels=pixelGridLayout(overlays_.pixelGrid,r,view.x,view.y,view.scale,size.width,size.height);
@@ -90,19 +118,52 @@ void Canvas::drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,
         context_->BeginDraw();
         context_->Clear(D2D1::ColorF(0x30343a));
         brush_->SetColor(D2D1::ColorF(0xffffff)); context_->FillRectangle(view.tileBounds(r),brush_.Get());
-        if(overlays_.mask!=MaskView::Image) for(const auto& [key,bitmap]:tiles_) context_->DrawBitmap(bitmap.Get(),view.tileBounds(tile(key.first,key.second)),1.f,D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
+        if(overlays_.mask!=MaskView::Image) {
+            if(resizePixels) {
+                if(resizeCompositeBitmap_) context_->DrawBitmap(resizeCompositeBitmap_.Get(),previewBounds,1.f,D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
+            } else for(const auto& [key,bitmap]:tiles_) context_->DrawBitmap(bitmap.Get(),view.tileBounds(tile(key.first,key.second)),1.f,D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
+        }
         drawMaskDisplay();
         GridSettings pixelLines; pixelLines.color={0,0,0};
         drawGrid(*context_.Get(),*brush_.Get(),pixelLines,pixels);
         drawGrid(*context_.Get(),*brush_.Get(),grid_,grid);
-        const auto left=view.x+options.x*view.scale,top=view.y+options.y*view.scale;
-        auto cell=D2D1::RectF(left,top,left+source.buffer.width*view.scale,top+source.buffer.height*view.scale);
-        brush_->SetColor(D2D1::ColorF(0x162c42)); context_->DrawRectangle(cell,brush_.Get(),3.f);
-        brush_->SetColor(D2D1::ColorF(0x75d7ff)); context_->DrawRectangle(cell,brush_.Get(),1.f);
+        if(outline) {
+            const auto left=view.x+options.x*view.scale,top=view.y+options.y*view.scale;
+            auto cell=D2D1::RectF(left,top,left+sourceSize.width*view.scale,top+sourceSize.height*view.scale);
+            brush_->SetColor(D2D1::ColorF(0x162c42)); context_->DrawRectangle(cell,brush_.Get(),3.f);
+            brush_->SetColor(D2D1::ColorF(0x75d7ff)); context_->DrawRectangle(cell,brush_.Get(),1.f);
+        }
+        drawTextBox(view,GetDpiForWindow(hwnd));
         auto hr=endFrame();
         if(hr==D2DERR_RECREATE_TARGET || hr==DXGI_ERROR_DEVICE_REMOVED || hr==DXGI_ERROR_DEVICE_RESET) { reset(); InvalidateRect(hwnd,nullptr,FALSE); return; }
         check(hr,"合成プレビューを表示できません。");
     } catch(...) { reset(); throw; }
+}
+void Canvas::drawTextBox(const View& view,UINT dpi) {
+    if(textSample_) {
+        const auto bounds=view.tileBounds(*textSample_);
+        brush_->SetColor(D2D1::ColorF(0x162c42));
+        context_->DrawRectangle(bounds,brush_.Get(),3.f);
+        brush_->SetColor(D2D1::ColorF(0xffdb70));
+        context_->DrawRectangle(bounds,brush_.Get(),1.f);
+    }
+    if(!textBox_) return;
+    const auto bounds=view.tileBounds(*textBox_);
+    const float radius=float(std::max(2,MulDiv(TextBoxHandleRadiusDip,dpi,96)));
+    const auto size=target_->GetPixelSize();
+    if(bounds.right< -radius || bounds.bottom< -radius || bounds.left>size.width+radius ||
+       bounds.top>size.height+radius) return;
+    brush_->SetColor(D2D1::ColorF(0x162c42));
+    context_->DrawRectangle(bounds,brush_.Get(),3.f);
+    brush_->SetColor(D2D1::ColorF(0x75d7ff));
+    context_->DrawRectangle(bounds,brush_.Get(),1.f);
+    for(float y:{bounds.top,bounds.bottom}) for(float x:{bounds.left,bounds.right}) {
+        const auto handle=D2D1::RectF(x-radius,y-radius,x+radius,y+radius);
+        brush_->SetColor(D2D1::ColorF(0x75d7ff));
+        context_->FillRectangle(handle,brush_.Get());
+        brush_->SetColor(D2D1::ColorF(0x162c42));
+        context_->DrawRectangle(handle,brush_.Get(),1.f);
+    }
 }
 
 void Canvas::updateMaskDisplay(const SelectionMask& mask,Rect image,const View& view,D2D1_SIZE_U size) {
@@ -170,6 +231,7 @@ void Canvas::reset() {
     swap_.Reset();
 }
 void Canvas::resize() {
+    resizeCompositeBitmap_.Reset();
     if (!swap_) return;
     context_->SetTarget(nullptr);
     target_.Reset();
@@ -474,6 +536,7 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
                 region.right-1,region.top,region.left,region.bottom-1,region.right-1,region.bottom-1);
             context_->DrawText(label.c_str(),UINT(label.size()),cornerFormat_.Get(),D2D1::RectF(x+4*cornerScale,y+2*cornerScale,x+width-4*cornerScale,y+height-2*cornerScale),brush_.Get(),D2D1_DRAW_TEXT_OPTIONS_CLIP);
         }
+        drawTextBox(view,GetDpiForWindow(hwnd));
         HRESULT hr = endFrame();
         if (hr == D2DERR_RECREATE_TARGET || hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) {
             reset();
