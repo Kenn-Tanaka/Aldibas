@@ -17,7 +17,11 @@ void catalog(const std::filesystem::path& root){
         {314,L"src/vendor/IJG-README.txt"},{301,L"src/vendor/LIBWEBP-COPYING.txt"},{302,L"src/vendor/LIBWEBP-PATENTS.txt"},
         {303,L"src/vendor/LIBAVIF-LICENSE.txt"},{304,L"src/vendor/DAV1D-COPYING.txt"},{305,L"src/vendor/DAV1D-X86INC-LICENSE.txt"},
         {315,L"src/vendor/DAV1D-PATENTS.txt"},{306,L"src/vendor/LIBYUV-LICENSE.txt"},{307,L"src/vendor/LIBYUV-PATENTS.txt"},
-        {308,L"src/vendor/LIBYUV-AUTHORS.txt"},{316,L"src/vendor/SOURCE-COPYRIGHTS.txt"}};
+        {308,L"src/vendor/LIBYUV-AUTHORS.txt"},{316,L"src/vendor/SOURCE-COPYRIGHTS.txt"},
+#ifdef ALDIBAS_RESVG_TRIAL
+        {317,L"src/vendor/RESVG-NOTICES.txt"},{318,L"src/vendor/RUST-STD-NOTICES.txt"},
+#endif
+    };
     require(docs.size()==std::size(files),"license document count");std::set<int> ids;
     for(size_t i=0;i<docs.size();++i){
         const auto& doc=docs[i];require(doc.resource==files[i].first && ids.insert(doc.resource).second && !doc.title.empty(),"license order/id/title");
@@ -36,10 +40,10 @@ void catalog(const std::filesystem::path& root){
     require(docs[1].text.find(L"ねたろ")!=docs[1].text.npos,"Dibas Unicode attribution");
     require(docs[5].text.find(L"this software is based in part on the work of")!=docs[5].text.npos,"IJG acknowledgement source");
     require(docs[11].text.find(L"Alliance for Open Media Patent License 1.0")!=docs[11].text.npos,"AV1 patent license");
-    for(const auto* owner:{L"Two Orioles",L"Niklas Haas",L"Brad Hards"})require(docs.back().text.find(owner)!=docs.back().text.npos,"individual copyright omitted");
-    require(docs.back().text.size()>65536,"long license fixture");
+    for(const auto* owner:{L"Two Orioles",L"Niklas Haas",L"Brad Hards"})require(docs[15].text.find(owner)!=docs[15].text.npos,"individual copyright omitted");
+    require(docs[15].text.size()>65536,"long license fixture");
     bool failed=false;try{loadLicenseDocuments(GetModuleHandleW(L"kernel32.dll"));}catch(...){failed=true;}require(failed,"missing resources hidden");
-    puts("All 16 source resources, Unicode, long texts, attribution and copy composition passed.");
+    printf("All %zu source resources, Unicode, long texts, attribution and copy composition passed.\n",docs.size());
 }
 void clipboard(){
     using Fixture=test::TextClipboardFixture;const auto owner=reinterpret_cast<HWND>(123);

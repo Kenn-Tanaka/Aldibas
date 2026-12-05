@@ -1,0 +1,166 @@
+--- a/crates/c-api/lib.rs
++++ b/crates/c-api/lib.rs
+@@ -10,6 +10,8 @@
+ use std::ffi::CStr;
+ use std::os::raw::c_char;
+ use std::slice;
++use std::sync::atomic::{AtomicBool, Ordering};
++use std::sync::Mutex;
+ 
+ use resvg::tiny_skia;
+ use resvg::usvg;
+@@ -107,6 +109,89 @@
+     }
+ }
+ 
++/// Installs the strict diagnostic logger for a clean Aldibas SVG worker process.
++#[unsafe(no_mangle)]
++pub extern "C" fn resvg_init_strict_diagnostics() -> bool {
++    if log::set_logger(&STRICT_LOGGER).is_err() {
++        return false;
++    }
++    log::set_max_level(log::LevelFilter::Warn);
++    true
++}
++
++/// Returns whether a warning or error that can indicate incomplete output occurred.
++#[unsafe(no_mangle)]
++pub extern "C" fn resvg_strict_diagnostics_failed() -> bool {
++    STRICT_FAILURE.load(Ordering::Relaxed)
++}
++
++/// Copies the diagnostic messages as UTF-8, without a trailing NUL.
++/// The caller supplies a writable buffer of at least `capacity` bytes.
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn resvg_copy_diagnostics(output: *mut c_char, capacity: usize) -> usize {
++    if output.is_null() {
++        return 0;
++    }
++    let Ok(log) = MESSAGES.lock() else {
++        return 0;
++    };
++    let mut length = log.text.len().min(capacity);
++    while !log.text.is_char_boundary(length) {
++        length -= 1;
++    }
++    unsafe { std::ptr::copy_nonoverlapping(log.text.as_ptr(), output.cast(), length) };
++    length
++}
++
++static STRICT_FAILURE: AtomicBool = AtomicBool::new(false);
++static STRICT_LOGGER: StrictLogger = StrictLogger;
++const REPORT_LIMIT: usize = 30 * 1024;
++struct DiagnosticMessages {
++    text: String,
++    truncated: bool,
++}
++static MESSAGES: Mutex<DiagnosticMessages> = Mutex::new(DiagnosticMessages {
++    text: String::new(),
++    truncated: false,
++});
++struct StrictLogger;
++
++impl log::Log for StrictLogger {
++    fn enabled(&self, metadata: &log::Metadata) -> bool {
++        metadata.level() <= log::Level::Warn
++    }
++
++    fn log(&self, record: &log::Record) {
++        if !self.enabled(record.metadata()) {
++            return;
++        }
++        let message = record.args().to_string();
++        // Successful glyph replacement preserves the glyph. Other warnings can
++        // indicate that an element, effect, or glyph was omitted.
++        let font_fallback = record.level() == log::Level::Warn
++            && record.target() == "usvg::text"
++            && message.starts_with("Fallback from ");
++        if !font_fallback {
++            STRICT_FAILURE.store(true, Ordering::Relaxed);
++        }
++        if let Ok(mut log) = MESSAGES.lock() {
++            let entry = format!("{} [{}] {}", record.level(), record.target(), message);
++            if log.text.lines().any(|saved| saved == entry) {
++                return;
++            }
++            if log.text.len() + entry.len() < REPORT_LIMIT {
++                log.text.push_str(&entry);
++                log.text.push('\n');
++            } else if !log.truncated {
++                log.truncated = true;
++                log.text.push_str("[Additional diagnostics omitted]\n");
++            }
++        }
++    }
++
++    fn flush(&self) {}
++}
++
+ /// @brief An SVG to #resvg_render_tree conversion options.
+ ///
+ /// Also, contains a fonts database used during text to path conversion.
+--- a/crates/c-api/resvg.h
++++ b/crates/c-api/resvg.h
+@@ -10,6 +10,7 @@
+ #ifndef RESVG_H
+ #define RESVG_H
+ 
++#include <stddef.h>
+ #include <stdbool.h>
+ #include <stdint.h>
+ 
+@@ -148,6 +149,15 @@
+  * All warnings will be printed to the `stderr`.
+  */
+ void resvg_init_log(void);
++
++/** Install the strict diagnostic logger in a fresh worker process. */
++bool resvg_init_strict_diagnostics(void);
++
++/** True after a diagnostic that can indicate incomplete output. */
++bool resvg_strict_diagnostics_failed(void);
++
++/** Copy UTF-8 diagnostics into the supplied buffer, with no trailing NUL. */
++size_t resvg_copy_diagnostics(char *output, size_t capacity);
+ 
+ /**
+  * @brief Creates a new #resvg_options object.
+--- a/crates/usvg/src/parser/shapes.rs
++++ b/crates/usvg/src/parser/shapes.rs
+@@ -25,16 +25,20 @@
+ 
+ pub(crate) fn convert_path(node: SvgNode) -> Option<Arc<Path>> {
+     let value: &str = node.attribute(AId::D)?;
+-    convert_path_data(value)
+-}
+-
+-pub(crate) fn convert_path_data(value: &str) -> Option<Arc<Path>> {
++    convert_path_data(value, Some(node.element_id()))
++}
++
++pub(crate) fn convert_path_data(value: &str, path_id: Option<&str>) -> Option<Arc<Path>> {
+     let mut builder = tiny_skia_path::PathBuilder::new();
+     for segment in svgtypes::SimplifyingPathParser::from(value) {
+         let segment = match segment {
+             Ok(v) => v,
+             Err(e) => {
+-                log::warn!("Error during path parsing: {e}");
++                match path_id {
++                    Some("") => log::warn!("Error during path parsing (<path>): {e}"),
++                    Some(id) => log::warn!("Error during path parsing (<path> ID={id:?}): {e}"),
++                    None => log::warn!("Error during path parsing: {e}"),
++                }
+                 break;
+             }
+         };
+--- a/crates/usvg/src/parser/text.rs
++++ b/crates/usvg/src/parser/text.rs
+@@ -393,7 +393,7 @@
+ ) -> Option<(NonEmptyString, Arc<tiny_skia_path::Path>)> {
+     // `path` takes precedence over `href`, unless it yields no path data.
+     if let Some(path_data) = node.attribute::<&str>(AId::Path) {
+-        if let Some(path) = super::shapes::convert_path_data(path_data) {
++        if let Some(path) = super::shapes::convert_path_data(path_data, None) {
+             // The writer references text paths by ID, so an inline path needs one too.
+             let id = NonEmptyString::new(node.element_id().to_string())
+                 .unwrap_or_else(|| cache.gen_text_path_id());

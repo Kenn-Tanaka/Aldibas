@@ -1,0 +1,4 @@
+[
+  {"id":317,"title":"resvg・依存クレートの許諾と帰属表示","path":"src/vendor/RESVG-NOTICES.txt"},
+  {"id":318,"title":"Rust標準ライブラリ — 配布時の許諾と著作権表示","path":"src/vendor/RUST-STD-NOTICES.txt"}
+]

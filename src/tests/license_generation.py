@@ -16,6 +16,16 @@ with tempfile.TemporaryDirectory(prefix="aldibas-license-build-") as temporary:
     manifest.write_text(json.dumps(valid),encoding="utf-8")
     module.generate(root,manifest,root/"out")
     assert (root/"out/documents/文書.txt").read_bytes()==(root/"文書.txt").read_bytes()
+    extra=root/"extra.json"
+    (root/"extra.txt").write_text("Development dependency notice",encoding="utf-8")
+    extra.write_text(json.dumps([dict(id=310,title="開発用",path="extra.txt")]),encoding="utf-8")
+    assert not (root/"out/documents/extra.txt").exists()
+    module.generate(root,manifest,root/"extended",extra)
+    assert (root/"extended/documents/extra.txt").read_bytes()==(root/"extra.txt").read_bytes()
+    extra.write_text(json.dumps([dict(id=309,title="Duplicate",path="extra.txt")]),encoding="utf-8")
+    try:module.generate(root,manifest,root/"extended",extra)
+    except ValueError:pass
+    else:raise AssertionError("duplicate id across manifests accepted")
     for entries in ([],valid*2,[dict(id=0,title="x",path="文書.txt")],
                     [dict(id=309,title="x",path="missing")],[dict(id=309,title="x",path="../escape")]):
         manifest.write_text(json.dumps(entries),encoding="utf-8")

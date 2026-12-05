@@ -38,9 +38,15 @@ The complete `doc/PATENTS` supplied with dav1d 1.5.4 (Alliance for Open Media Pa
 
 This collection conservatively includes CPU variants and core files that may not be linked in this x64 build. File provenance does not imply that all listed code or optional external codecs are used. The collection supplements, and does not replace, the upstream licenses or the individual notices retained in source distributions.
 
+## resvg 0.50.0 and Rust standard library 1.85.1 (extended SVG configuration)
+
+The extended SVG configuration statically links resvg 0.50.0 and builds the C API for `x86_64-pc-windows-msvc` with `text,system-fonts` and default features disabled. It applies Aldibas patches for drop-shadow processing and worker diagnostics. The dependency notice includes license texts, authorship, and source-file notices for the locked dependency graph, including build-only crates conservatively. Apache-2.0 is used where offered as an alternative. Additional Unicode-3.0 terms are retained. Windows fonts are used from the local system. No font files from the resvg test suite are included.
+
+The executable built with extended SVG support embeds `src/vendor/RESVG-NOTICES.txt` and `src/vendor/RUST-STD-NOTICES.txt` as resources 317 and 318, with identical companion copies under `licenses`. These notices apply to this configuration. [resvg release archive](https://github.com/linebender/resvg/releases/tag/v0.50.0) · [Rust 1.85.1 copyright and notices](https://github.com/rust-lang/rust/blob/1.85.1/COPYRIGHT).
+
 ## Access to notices
 
-The Help menu's **ライセンス・謝辞…** dialog provides the full text of the 16 documents in `src/legal/documents.json`. **この文書をコピー** copies the current document with its title; **全てコピー** copies all documents with headings in manifest order, as Unicode text. Copies of the same source documents are included in the `licenses` companion directory. The executable reads embedded resources and does not require that directory or a network connection to display the notices. Historical MIT material is not part of the current document catalog.
+The Help menu's **ライセンス・謝辞…** dialog provides the full text of the 16 documents listed in `src/legal/documents.json`, plus the two documents in `src/legal/documents-resvg.json` when resvg is linked. **この文書をコピー** copies the current document with its title. **全てコピー** copies all documents with headings in manifest order, as Unicode text. Copies of the same source documents are included in the `licenses` companion directory. The executable reads embedded resources and does not require that directory or a network connection to display the notices. Historical MIT material is not part of the current document catalog.
 
 ## Build-only Meson 1.9.2
 

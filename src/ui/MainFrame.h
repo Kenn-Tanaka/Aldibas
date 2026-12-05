@@ -53,6 +53,7 @@ private:
     LRESULT handle(HWND, UINT, WPARAM, LPARAM);
     LRESULT handleCanvas(HWND, UINT, WPARAM, LPARAM);
     void open(const std::filesystem::path&,bool promote16 = false);
+    void openVideo(const std::filesystem::path&);
     void addDocument(ImageDocument next,bool inheritSaveSettings = false);
     AppSettings sessionSettings() const;
     void writeSettings(const AppSettings& settings,const RecentChange& recent = {},std::span<const std::string> explicitFields = {});

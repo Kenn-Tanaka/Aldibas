@@ -17,6 +17,7 @@
 #include "ImageInfoDialog.h"
 #include "ScreenCapture.h"
 #include "VideoDialog.h"
+#include "SvgImportDialog.h"
 #include "UserHelp.h"
 #include "io/ProcessMemory.h"
 #include "io/SaveOutput.h"
@@ -848,7 +849,7 @@ std::filesystem::path MainFrame::chooseFile(bool saving) {
     OPENFILENAMEW ofn{sizeof(ofn)};
     ofn.hwndOwner = window_;
     ofn.lpstrFilter = saving ? L"PNG 画像 (*.png)\0*.png\0BMP 画像 (*.bmp)\0*.bmp\0JPEG 画像 (*.jpg;*.jpeg)\0*.jpg;*.jpeg\0TIFF 画像 (*.tif;*.tiff)\0*.tif;*.tiff\0WebP 画像 (*.webp)\0*.webp\0GIF 画像 (*.gif)\0*.gif\0\0"
-                             : L"画像 (*.png;*.bmp;*.jpg;*.jpeg;*.tif;*.tiff;*.webp;*.gif;*.avif)\0*.png;*.bmp;*.jpg;*.jpeg;*.tif;*.tiff;*.webp;*.gif;*.avif\0\0";
+                             : L"画像 (*.png;*.bmp;*.jpg;*.jpeg;*.tif;*.tiff;*.webp;*.gif;*.avif;*.svg)\0*.png;*.bmp;*.jpg;*.jpeg;*.tif;*.tiff;*.webp;*.gif;*.avif;*.svg\0\0";
     ofn.nFilterIndex=bmp ? 2 : jpeg ? 3 : tiff ? 4 : webp ? 5 : gif ? 6 : 1;
     ofn.lpstrFile = name.data();
     ofn.nMaxFile = static_cast<DWORD>(name.size());
@@ -1005,7 +1006,16 @@ bool MainFrame::closeAll() {
     return true;
 }
 void MainFrame::open(const std::filesystem::path& path,bool promote16) {
-    auto image=io_.load(path);
+    const bool svg=_wcsicmp(path.extension().c_str(),L".svg")==0;
+    std::optional<PngImage> loaded;
+    if(svg) {
+        const bool previous=modalPreviewActive_;
+        modalPreviewActive_=true;
+        struct Guard {bool& flag;bool previous;~Guard(){flag=previous;}} guard{modalPreviewActive_,previous};
+        loaded=importSvg(window_,path);
+        if(!loaded) return;
+    } else loaded=io_.load(path);
+    auto& image=*loaded;
     if(promote16 && image.buffer.depth==8) {
         const bool previous=modalPreviewActive_;modalPreviewActive_=true;
         struct Guard{bool& flag;bool previous;~Guard(){flag=previous;}} guard{modalPreviewActive_,previous};
@@ -1016,9 +1026,37 @@ void MainFrame::open(const std::filesystem::path& path,bool promote16) {
     // Multi-page originals retain their path so the existing save-as guard can protect them.
     // The explicit high-precision copy defaults to full-color output, even for indexed PNG input.
     if(promote16)image.sourcePngIndexed=false;
-    const auto documentPath=promote16&&!image.multiplePages?std::filesystem::path{}:path;
+    const auto documentPath=svg||(promote16&&!image.multiplePages)?std::filesystem::path{}:path;
     ImageDocument next(std::move(image),documentPath,size_t(historyMiB_)<<20);
     addDocument(std::move(next));rememberFile(path);
+}
+void MainFrame::openVideo(const std::filesystem::path& path) {
+    modalPreviewActive_=true;
+    videoActive_=true;
+    canvas_.setOverlays({});
+    canvas_.setGrid({});
+    canvas_.clearImage();
+    InvalidateRect(canvasWindow_,nullptr,FALSE);
+    auto restore=[&] {
+        videoPreview_=nullptr;
+        videoActive_=false;
+        modalPreviewActive_=false;
+        canvas_.setOverlays(overlays_);
+        canvas_.setGrid(grid_);
+        canvas_.clearImage();
+        InvalidateRect(canvasWindow_,nullptr,FALSE);
+    };
+    std::optional<PngImage> result;
+    try {
+        result=editVideo(window_,canvasWindow_,path,[&](const PngImage* image) {
+            videoPreview_=image;
+            canvas_.clearImage();
+            InvalidateRect(canvasWindow_,nullptr,FALSE);
+        });
+    } catch(...) { restore(); throw; }
+    restore();
+    if(result) addDocument(ImageDocument(std::move(*result),{},size_t(historyMiB_)<<20));
+    refresh();
 }
 void MainFrame::addDocument(ImageDocument next,bool inheritSaveSettings) {
     if(!inheritSaveSettings)applySaveDefaults(next,settings_.save);
@@ -1210,32 +1248,7 @@ void MainFrame::command(int id) {
         if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_)return;
         const auto path=chooseVideoFile(window_);
         if(path.empty()) return;
-        modalPreviewActive_=true;
-        videoActive_=true;
-        canvas_.setOverlays({});
-        canvas_.setGrid({});
-        canvas_.clearImage();
-        InvalidateRect(canvasWindow_,nullptr,FALSE);
-        auto restore=[&] {
-            videoPreview_=nullptr;
-            videoActive_=false;
-            modalPreviewActive_=false;
-            canvas_.setOverlays(overlays_);
-            canvas_.setGrid(grid_);
-            canvas_.clearImage();
-            InvalidateRect(canvasWindow_,nullptr,FALSE);
-        };
-        std::optional<PngImage> result;
-        try {
-            result=editVideo(window_,canvasWindow_,path,[&](const PngImage* image) {
-                videoPreview_=image;
-                canvas_.clearImage();
-                InvalidateRect(canvasWindow_,nullptr,FALSE);
-            });
-        } catch(...) { restore(); throw; }
-        restore();
-        if(result) addDocument(ImageDocument(std::move(*result),{},size_t(historyMiB_)<<20));
-        refresh();
+        openVideo(path);
         return;
     }
     if(id==Capture || id==Wallpaper) {
@@ -1773,7 +1786,16 @@ LRESULT MainFrame::handle(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
             std::wstring path(length+1,L'\0');
             DragQueryFileW(drop,i,path.data(),length+1);
             path.resize(length);
-            try{open(path);}catch(const std::exception& ex){MessageBoxW(hwnd,message(ex).c_str(),L"画像の読み込み",MB_OK|MB_ICONERROR);}
+            try {
+                const auto extension=std::filesystem::path(path).extension().wstring();
+                if(_wcsicmp(extension.c_str(),L".mp4")==0) {
+                    if(paintStroke_||cropDragging_||zoomDragging_||selectionGesture_||panning_) continue;
+                    openVideo(path);
+                } else open(path);
+            } catch(const std::exception& ex) {
+                MessageBoxW(hwnd,(std::filesystem::path(path).filename().wstring()+L"\n"+message(ex)).c_str(),
+                    L"ファイルの読み込み",MB_OK|MB_ICONERROR);
+            }
         }}
         return 0;
     }

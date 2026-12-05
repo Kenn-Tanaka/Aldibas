@@ -1,4 +1,7 @@
 #include "ui/MainFrame.h"
+#ifdef ALDIBAS_RESVG_TRIAL
+#include "io/SvgImport.h"
+#endif
 #include <shellapi.h>
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
@@ -7,6 +10,13 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
     if (FAILED(hr)) return 1;
     int argc{};
     auto argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+#ifdef ALDIBAS_RESVG_TRIAL
+    if(const auto worker=aldibas::runSvgWorker(argc,argv)) {
+        if(argv) LocalFree(argv);
+        CoUninitialize();
+        return *worker;
+    }
+#endif
     int result{};
     {
         std::filesystem::path settings;

@@ -18,7 +18,7 @@
 namespace aldibas {
 namespace {
 enum Control { Play=101, Step=102, Position=103, Clock=104, SetStart=105, SetEnd=106, Range=107,
-    Width=108, Fps=109, Colors=110, Dither=111, Loop=112, Export=113, Status=114 };
+    Width=108, Fps=109, Colors=110, Dither=111, Loop=112, Export=113, Status=114, ExportFormat=115 };
 constexpr int SliderMax=10000;
 constexpr UINT_PTR Tick=1;
 enum class Work { Idle, Seek, Play, Export };
@@ -74,21 +74,23 @@ void controls(HWND dlg,const State& s) {
     const bool configurable=bool(s.visible)&&s.work!=Work::Export;
     EnableWindow(GetDlgItem(dlg,Play),s.work==Work::Play || ready);
     for(int id:std::array<int,5>{Step,IDOK,SetStart,SetEnd,Export}) EnableWindow(GetDlgItem(dlg,id),ready);
-    for(int id:{Position,Width,Fps,Colors,Dither,Loop}) EnableWindow(GetDlgItem(dlg,id),configurable);
+    for(int id:{Position,Width,Fps,Loop,ExportFormat}) EnableWindow(GetDlgItem(dlg,id),configurable);
+    const bool gif=SendDlgItemMessageW(dlg,ExportFormat,CB_GETCURSEL,0,0)==0;
+    for(int id:{Colors,Dither}) EnableWindow(GetDlgItem(dlg,id),configurable && gif);
     SetDlgItemTextW(dlg,Play,s.work==Work::Play?L"一時停止":L"再生");
     SetDlgItemTextW(dlg,IDCANCEL,s.work==Work::Export?L"書き出し中止":L"閉じる");
 }
-std::filesystem::path choose(HWND owner,bool save) {
+std::filesystem::path choose(HWND owner,bool save,bool apng=false) {
     std::array<wchar_t,32768> name{};
     OPENFILENAMEW options{sizeof(options)};
     options.hwndOwner=owner;
     options.lpstrFile=name.data();
     options.nMaxFile=DWORD(name.size());
-    options.lpstrFilter=save?L"アニメーションGIF (*.gif)\0*.gif\0":
+    options.lpstrFilter=apng?L"アニメーションPNG (*.png)\0*.png\0":save?L"アニメーションGIF (*.gif)\0*.gif\0":
         L"動画・アニメーションGIF (*.mp4;*.gif)\0*.mp4;*.gif\0";
     options.nFilterIndex=1;
-    options.lpstrTitle=save?L"アニメーションGIFの保存先":L"動画ファイルを開く";
-    options.lpstrDefExt=save?L"gif":nullptr;
+    options.lpstrTitle=apng?L"アニメーションPNGの保存先":save?L"アニメーションGIFの保存先":L"動画ファイルを開く";
+    options.lpstrDefExt=apng?L"png":save?L"gif":nullptr;
     options.Flags=OFN_EXPLORER|OFN_NOCHANGEDIR|OFN_PATHMUSTEXIST|(save?OFN_OVERWRITEPROMPT:OFN_FILEMUSTEXIST);
     if(save?GetSaveFileNameW(&options):GetOpenFileNameW(&options)) return name.data();
     if(CommDlgExtendedError()) throw std::runtime_error("動画のファイル選択ダイアログを開けません。");
@@ -153,15 +155,16 @@ void play(HWND dlg,State& s) {
         return true;
     });
 }
-void exportGif(HWND dlg,State& s) {
+void exportAnimation(HWND dlg,State& s) {
     if(s.end<=s.start) throw std::invalid_argument("終了位置を開始位置より後に設定してください。");
+    const bool apng=SendDlgItemMessageW(dlg,ExportFormat,CB_GETCURSEL,0,0)==1;
     const AnimatedGifOptions options{s.start,s.end,
         readNumber(dlg,Width,1,4096,"幅は1～4096 pxで指定してください。"),
         readNumber(dlg,Fps,1,30,"フレームレートは1～30 fpsで指定してください。"),
-        readNumber(dlg,Colors,2,256,"色数は2～256で指定してください。"),
-        readNumber(dlg,Dither,0,100,"ディザリングは0～100%で指定してください。"),
+        apng?0:readNumber(dlg,Colors,2,256,"色数は2～256で指定してください。"),
+        apng?0:readNumber(dlg,Dither,0,100,"ディザリングは0～100%で指定してください。"),
         IsDlgButtonChecked(dlg,Loop)==BST_CHECKED};
-    auto path=choose(dlg,true);
+    auto path=choose(dlg,true,apng);
     if(path.empty()) return;
     s.cancel();
     s.progress=0;
@@ -169,13 +172,16 @@ void exportGif(HWND dlg,State& s) {
     s.exportStop=std::stop_source{};
     s.work=Work::Export;
     controls(dlg,s);
-    SetDlgItemTextW(dlg,Status,L"GIFを書き出しています…");
-    s.job.request([&s,options,path=std::move(path),stop=s.exportStop.get_token()](std::stop_token) {
+    SetDlgItemTextW(dlg,Status,L"書き出しています…");
+    s.job.request([&s,options,apng,path=std::move(path),stop=s.exportStop.get_token()](std::stop_token) {
         Apartment apartment;
-        exportAnimatedGif(s.path,path,options,[&](int done,int total) {
+        const auto progress=[&](int done,int total) {
             s.total=total;
             s.progress=done;
-        },stop);
+        };
+        if(apng)
+            exportAnimatedPng(s.path,path,{options.start,options.end,options.width,options.fps,options.loop},progress,stop);
+        else exportAnimatedGif(s.path,path,options,progress,stop);
         return true;
     });
 }
@@ -194,11 +200,15 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
     if(!s) return FALSE;
     try {
         if(message==WM_INITDIALOG) {
+            SetWindowTextW(dlg,(L"動画から画像を取り込む — "+s->path.filename().wstring()).c_str());
             placeImageDialog(dlg,s->canvas);
             SendDlgItemMessageW(dlg,Position,TBM_SETRANGE,TRUE,MAKELPARAM(0,SliderMax));
             SetDlgItemInt(dlg,Fps,12,FALSE);
             SetDlgItemInt(dlg,Colors,128,FALSE);
             SetDlgItemInt(dlg,Dither,60,FALSE);
+            SendDlgItemMessageW(dlg,ExportFormat,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(L"アニメーションGIF"));
+            SendDlgItemMessageW(dlg,ExportFormat,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(L"アニメーションPNG"));
+            SendDlgItemMessageW(dlg,ExportFormat,CB_SETCURSEL,0,0);
             CheckDlgButton(dlg,Loop,BST_CHECKED);
             if(!SetTimer(dlg,Tick,15,nullptr)) throw std::runtime_error("動画の画面更新を開始できません。");
             readAt(dlg,*s,0);
@@ -220,11 +230,11 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
                 controls(dlg,*s);
             }
             if(completed) {
-                SetDlgItemTextW(dlg,Status,s->work==Work::Export?L"GIFを書き出しました。":L"一時停止");
+                SetDlgItemTextW(dlg,Status,s->work==Work::Export?L"書き出しました。":L"一時停止");
                 s->work=Work::Idle;
                 controls(dlg,*s);
             } else if(s->work==Work::Export && s->total>0 && !s->exportStop.stop_requested()) {
-                SetDlgItemTextW(dlg,Status,std::format(L"GIFを書き出しています… {}%",100*s->progress.load()/s->total.load()).c_str());
+                SetDlgItemTextW(dlg,Status,std::format(L"書き出しています… {}%",100*s->progress.load()/s->total.load()).c_str());
             }
             return TRUE;
         }
@@ -249,6 +259,10 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
             SetDlgItemTextW(dlg,Status,L"一時停止");
             return TRUE;
         }
+        if(message==WM_COMMAND && LOWORD(w)==ExportFormat && HIWORD(w)==CBN_SELCHANGE) {
+            controls(dlg,*s);
+            return TRUE;
+        }
         if(message==WM_COMMAND && s->visible && s->work==Work::Idle) {
             switch(LOWORD(w)) {
             case Play: play(dlg,*s); return TRUE;
@@ -258,7 +272,7 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
                 s->end=std::min(s->length,s->visible->time+std::max<int64_t>(1,s->visible->duration));
                 showRange(dlg,*s);
                 return TRUE;
-            case Export: exportGif(dlg,*s); return TRUE;
+            case Export: exportAnimation(dlg,*s); return TRUE;
             case IDOK: s->result=s->visible->image; EndDialog(dlg,IDOK); return TRUE;
             }
         }

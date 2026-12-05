@@ -8,6 +8,8 @@ import sys
 
 root, executable = map(Path, sys.argv[1:3])
 entries=json.loads((root/"src/legal/documents.json").read_text(encoding="utf-8"))
+if len(sys.argv) > 3:
+    entries.extend(json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")))
 kernel=C.WinDLL("kernel32",use_last_error=True)
 kernel.LoadLibraryExW.argtypes=[W.LPCWSTR,W.HANDLE,W.DWORD]
 kernel.LoadLibraryExW.restype=W.HMODULE
@@ -23,6 +25,8 @@ module=kernel.LoadLibraryExW(str(executable.resolve()),None,0x22)
 if not module:raise C.WinError(C.get_last_error())
 receipt=[]
 try:
+    expected = {Path(entry["path"]).name for entry in entries}
+    assert {p.name for p in (executable.parent/"licenses").iterdir() if p.is_file()} == expected
     for entry in entries:
         data=(root/entry["path"]).read_bytes()
         resource=kernel.FindResourceW(module,entry["id"],10)

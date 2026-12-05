@@ -8,8 +8,10 @@ def write_bytes(path, data):
     if not path.exists() or path.read_bytes() != data:
         path.write_bytes(data)
 
-def generate(root, manifest, output):
+def generate(root, manifest, output, additional_manifest=None):
     entries = json.loads(manifest.read_text(encoding="utf-8"))
+    if additional_manifest is not None:
+        entries.extend(json.loads(additional_manifest.read_text(encoding="utf-8")))
     ids, names = set(), set()
     header = ["#pragma once", "namespace aldibas {", "struct LicenseEntry {int id; const wchar_t* title;};",
               "inline constexpr LicenseEntry LicenseEntries[]{"]
@@ -49,5 +51,6 @@ if __name__ == "__main__":
     parser.add_argument("root",type=Path)
     parser.add_argument("manifest",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("additional_manifest", nargs="?", type=Path)
     args=parser.parse_args()
-    print(";".join(generate(args.root,args.manifest,args.output)),end="")
+    print(";".join(generate(args.root,args.manifest,args.output,args.additional_manifest)),end="")
