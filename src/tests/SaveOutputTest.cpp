@@ -185,7 +185,7 @@ void verifyRequestedDepths() {
         }
 
         ImageDocument document(image,L"source.png");
-        require(document.adjust({0,0,1,1},1,0)&&document.undo()&&document.canRedo(),"history fixture");
+        require(document.adjust({2,0,3,1},1,0)&&document.undo()&&document.canRedo(),"history fixture");
         const auto revision=document.revision();const auto savedPath=document.path();const auto dirty=document.dirty();
         const auto before=document.image().buffer.pixels;
         io.save(folder/(L"document-copy-"+name),document.image(),false,{},1,{},indexed,{},outputDepth);

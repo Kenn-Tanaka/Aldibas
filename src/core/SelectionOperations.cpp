@@ -54,7 +54,7 @@ SelectionMask similarColorSelection(const PngImage& image,int x,int y,int percen
         if(percent==100) return true;
         const auto value=samples(px,py);
         if (std::abs(int(value[3])-int(reference[3]))>threshold) return false;
-        if (value[3]==0 && reference[3]==0) return true; // Hidden RGB does not distinguish transparent pixels.
+        if (value[3]==0 || reference[3]==0) return true; // Hidden RGB of transparent pixels never participates in color distance.
         for (int c=0;c<3;++c) if (std::abs(int(value[c])-int(reference[c]))>threshold) return false;
         return true;
     };

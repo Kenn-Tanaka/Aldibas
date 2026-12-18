@@ -89,7 +89,8 @@
 | [ADR-0079](#adr-0079) | 製品バージョンにカレンダーバージョニングを採用 | 採用済み |
 | [ADR-0080](#adr-0080) | WICのPNG圧縮を使ってAPNGを逐次書き出す | 採用済み |
 | [ADR-0081](#adr-0081) | Direct2Dの対応範囲を検査して透過付きSVGを取り込む | 採用済み |
-| [ADR-0082](#adr-0082) | 拡張SVGを静的リンクしたresvgの子プロセスで描画する | 採用済み |
+| [ADR-0082](#adr-0082) | 拡張SVGを静的リンクしたresvgの子プロセスで描画する | 採用済み（構成の位置付けは[ADR-0083](#adr-0083)で更新） |
+| [ADR-0083](#adr-0083) | resvg有効版を正式リリース構成とし出荷検査と実行時保護を強制する | 採用済み |
 
 ## 記録の運用
 
@@ -114,6 +115,8 @@
 
 追記の製品バージョン番号の方針は、2026-12-04に[ADR-0079](#adr-0079)で置換済み。
 
+追記（2026-12-18）: 製品ターゲット（`aldibas_algorithms`・`aldibas_image`・`aldibas_ui`・`Aldibas`）にMSVCのControl Flow Guard（`/guard:cf`）、CET Shadow Stack互換（`/CETCOMPAT`）、警告エラー化（`/WX`）を適用する。単一EXE配布・`/DELAYLOAD`・`x86_64-pc-windows-msvc`版resvgとのABI整合および追加ランタイム許諾の回避を確認し、MinGW/g++へは移行せずMSVC構成を継続する。[ADR-0083](#adr-0083)参照。
+
 <a id="adr-0002"></a>
 ## ADR-0002: 非乗算BGRAの8／16bit編集原本を保持
 
@@ -124,6 +127,8 @@
 - 代替案と理由: 全画像の8bit化は精度を失う。常時浮動小数点・アルファ乗算の原本はメモリ負荷と完全透明画素のRGB保持の扱いを増やす。必要な中間演算だけで高精度表現を使う。
 - 影響: コーデックのチャンネル順・深度・アルファ表現を境界で変換する必要がある。8bit出力しかない形式では保存時に変換する。
 - 実装状況・根拠: [画像と文書の型](src/core/ImageDocument.h)、[WIC I/O](src/io/WicImageIO.cpp)、[グレーICC変換](src/io/GrayICC.cpp)。モニター別の色管理は未完了。
+
+追記（2026-12-18）: アルファ付き画像の完全透過画素（A=0）について、色調整・カスタムカーブ・色調整用ヒストグラムもフィルタと同様に隠れたRGBを変更・集計しない実装へ統一し、全透明領域への色調整では履歴を作らない。近似色選択・塗りつぶしも基準または対象のいずれかがA=0の場合は隠れたRGB差を参照せずアルファ差のみで判定する。F2の画素検査とF3の原本ヒストグラムは原本RGBA全体の参照を維持する。
 
 <a id="adr-0003"></a>
 ## ADR-0003: 編集原本から独立したSDRタイル描画
@@ -1343,3 +1348,17 @@
 - 実装状況・根拠: [開発用の描画処理](src/io/SvgRenderWorker.cpp)・[仕様](SPEC_DIBAS64.md#svgの取り込み)・[ロードマップ](ROADMAP_DIBAS64.md#svg-resvg-evaluation)。
 
 補足（2026-12-05）: 開発構成は、アーカイブとRustの版を固定し、リポジトリ内のパッチからオフラインで静的ライブラリを生成する。依存グラフが同梱許諾表示と一致した場合にリンクする。[ビルド定義](src/cmake/Resvg.cmake)。
+
+追記（2026-12-18）: 子プロセスによるresvg描画方式を維持したまま、ビルド構成の位置付け（正式リリース構成とローカルC++開発用Direct2Dフォールバックの分離）および子プロセスの実行時間上限・終了コード分離を[ADR-0083](#adr-0083)で更新した。
+
+<a id="adr-0083"></a>
+## ADR-0083: resvg有効版を正式リリース構成とし出荷検査と実行時保護を強制する
+
+- 記録日: 2026-12-18
+- 状態: 採用済み
+- 関連ADR: [ADR-0001](#adr-0001)のMSVC単一EXE配布、[ADR-0079](#adr-0079)のカレンダーバージョニング、[ADR-0081](#adr-0081)のDirect2D SVG取り込みを継承し、[ADR-0082](#adr-0082)におけるresvg構成の「開発構成」という位置付けを更新する。
+- 背景: 配布パッケージ `2026.12.5.2` ではresvg同梱版を出荷している一方、文書上は「開発構成（通常ビルドはDirect2D）」のままで、`ALDIBAS_RESVG_ARCHIVE` 未指定でも構成エラーにならず機能差のある別EXEが生成され得る状態だった。一方、公式resvg 0.50.0アーカイブには未コンパイルの `tests/fonts/` 配下に第三者フォントが含まれるためGit追跡対象には入れずローカル保管としつつ、Rust未導入端末でのC++単体開発・回帰試験も維持する必要がある。あわせて外部入力を扱うネイティブEXEとしてバイナリ保護とコールバック境界の強化、およびリポジトリ内に散在していた複数の `Aldibas.exe` の `dist/` への一本化が必要となった。
+- 決定: 製品リリースはresvg静的リンク構成（コンパイル定義 `ALDIBAS_RESVG`）を正式標準とする。CMakeに `-DALDIBAS_RELEASE=ON` を設け、有効時は `ALDIBAS_RESVG_ARCHIVE`（未指定時はローカル保管の `src/vendor/resvg-0.50.0-offline.tar.xz` を自動検出）、`BUILD_TESTING=ON`、および全必須CTest登録（`RequiredTests.txt` 厳密照合）を必須とし、欠落時は構成を即時失敗させる。`ALDIBAS_RELEASE=OFF` かつアーカイブ未指定のローカル開発ビルドではDirect2Dフォールバックを維持し、到達不能な「検査結果…」ボタンと該当ヘルプ文言を非表示にする。SVG子プロセスには実行時間上限（120秒）とCRT `abort()` と衝突しない終了コード（103／104）を設定し、製品ターゲットに `/WX`・`/guard:cf`・`/CETCOMPAT` を適用する。出荷用の単体実行ファイルと同梱許諾文書・配布用ZIPは最新の1式のみを `dist/`（`dist/Aldibas.exe`・`dist/licenses/`・`dist/Aldibas-<version>-windows-x64.zip`）へ集約し、リポジトリ直下や一時フォルダに重複バイナリを置かない。
+- 代替案と理由: 第三者の試験用フォントを含む上流アーカイブをそのままGit追跡対象へ追加する案は、[LICENSING.md](LICENSING.md)の再配布監査方針に反するため、ローカルの `src/vendor/resvg-0.50.0-offline.tar.xz` を `.gitignore` で非追跡保管とする。全ビルドでRust 1.85.1を必須にする案は、Rust未導入環境でのC++本体の開発・試験を阻害するため採用しない。MinGW/g++への移行は、`x86_64-pc-windows-msvc` 版resvg・`/DELAYLOAD`・`fxc`・`/guard:cf` との不整合および `libwinpthread` 等の追加許諾監査が生じるため採用せず、MSVCを継続する。
+- 影響: 出荷ビルドでは `-DALDIBAS_RELEASE=ON` により `resvg` と全477件の必須試験が強制され、機能欠落バイナリでの誤上書き出荷を防止できる。成果物は `dist/` に一本化され、リポジトリ直下はソースと文書のみに保たれる。
+- 実装状況・根拠: 2026-12-18の総合レビューと利用者の承認に基づく。[Resvgビルド定義](src/cmake/Resvg.cmake)、[試験登録監査](src/cmake/TestInventory.cmake)、[SVG子プロセス](src/io/SvgRenderWorker.cpp)、[取り込み画面](src/ui/SvgImportDialog.cpp)、[ヘルプ](src/ui/UserHelp.cpp)、[仕様](SPEC_DIBAS64.md#svgの取り込み)、[ロードマップ](ROADMAP_DIBAS64.md#現在地)参照。Windows x64 Releaseでの全477件CTest合格、および `-DALDIBAS_RELEASE=ON` による製品バージョン `2026.12.18`（resvg同梱・18許諾文書埋め込み・PE保護フラグ有効）のビルド・検証と `dist/` への配置を確認済み。

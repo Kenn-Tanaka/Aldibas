@@ -50,6 +50,7 @@ int wmain(){
             require(failed,"nested scope replaced operation budget");
         }
         auto image=ImageDocument::create(7,5,16,true).image();
+        {const std::uint16_t a=65535;std::memcpy(image.buffer.row(0)+6,&a,2);}
         std::ifstream profile(L"C:/Windows/System32/spool/drivers/color/sRGB Color Space Profile.icm",std::ios::binary);
         image.icc.assign(std::istreambuf_iterator<char>(profile),{});
         require(image.icc.size()>128,"ICC fixture missing");
@@ -81,7 +82,9 @@ int wmain(){
         const auto path=folder/L"source.png";
         io.save(path,document.image());
         MainFrame frame;
-        auto other=ImageDocument::create(3,3,8,true);
+        auto otherImage=ImageDocument::create(3,3,8,true).image();
+        otherImage.buffer.pixels[3]=255;
+        ImageDocument other(std::move(otherImage),{});
         other.adjust({0,0,3,3},10,0);other.adjust({0,0,3,3},20,0);
         require(other.undo(),"other tab redo");
         const auto otherPixels=other.image().buffer.pixels;

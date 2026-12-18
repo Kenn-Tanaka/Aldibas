@@ -45,11 +45,11 @@ void exercise(int depth,bool alpha,bool polygon) {
             demand(sample(copied,3,depth)==(inside?sample(original,3,depth):0),"edited vertex copy alpha");
         }
         demand(count==25,"edited triangle pixel count");
-        Histogram predicted(source.buffer,moved->region,*moved);
-        predicted.updateColor(source.buffer,moved->region,toneCurve(depth,20,-10),19,31,*moved);
+        Histogram predicted(source,moved->region,*moved);
+        predicted.updateColor(source,moved->region,toneCurve(depth,20,-10),19,31,*moved);
         ImageDocument adjusted(source,L"source.png");
         demand(adjusted.adjust(moved->region,20,-10,100,19,31,*moved),"edited vertex adjustment");
-        Histogram observed(adjusted.image().buffer,moved->region,*moved);
+        Histogram observed(adjusted.image(),moved->region,*moved);
         for (int c=0;c<4;++c) demand(predicted.channel(c)==observed.channel(c),"edited vertex histogram mismatch");
         auto resized=movePolygonVertex(*moved,0,2,1,9,9);
         demand(resized && resized->region.left==2 && resized->region.width()==6,"vertex edit did not update bounding box");
@@ -68,13 +68,14 @@ void exercise(int depth,bool alpha,bool polygon) {
     const auto copied=copySelection(source,bounds,mask);
     demand(copied.buffer.width==7 && copied.buffer.height==7 && copied.buffer.depth==depth && copied.hasAlpha,"copy dimensions/depth/alpha");
     demand(copied.icc==source.icc,"copy changed ICC");
-    unsigned selected{};
+    unsigned selected{},visibleSelected{};
     for (int y=1;y<8;++y) for (int x=1;x<8;++x) {
         // Independent integer circle/triangle equations for the pixel centres.
         const bool inside=polygon ? x+y<=8 : 4*((x-4)*(x-4)+(y-4)*(y-4))<=49;
         demand(mask.contains(x,y)==inside,"selection coverage");
         selected+=inside;
         const auto* original=source.buffer.row(y)+x*source.buffer.pixelBytes();
+        if (inside && (!alpha || sample(original,3,depth)!=0)) ++visibleSelected;
         const auto* pixel=copied.buffer.row(y-1)+(x-1)*copied.buffer.pixelBytes();
         demand(std::memcmp(original,pixel,3*(depth/8))==0,"copy changed hidden RGB");
         demand(sample(pixel,3,depth)==(inside ? sample(original,3,depth) : 0),"copy alpha coverage");
@@ -83,16 +84,17 @@ void exercise(int depth,bool alpha,bool polygon) {
     auto full=copySelection(source,{});
     demand(full.buffer.pixels==source.buffer.pixels && full.hasAlpha==alpha,"full copy changed source");
     ImageDocument corrected(source,L"source.png");
-    Histogram prediction(source.buffer,bounds,mask);
-    prediction.updateColor(source.buffer,bounds,toneCurve(depth,23,-12,135),38,27,mask);
-    demand(statistics(prediction.channel(0)).total==selected*3,"histogram includes outside pixels");
+    Histogram prediction(source,bounds,mask);
+    prediction.updateColor(source,bounds,toneCurve(depth,23,-12,135),38,27,mask);
+    demand(statistics(prediction.channel(0)).total==visibleSelected*3,"histogram includes outside or alpha==0 pixels");
     demand(corrected.adjust(bounds,23,-12,135,38,27,mask),"masked adjustment");
-    Histogram actual(corrected.image().buffer,bounds,mask);
+    Histogram actual(corrected.image(),bounds,mask);
     for (int c=0;c<4;++c) demand(actual.channel(c)==prediction.channel(c),"histogram preview differs from commit");
     for (int y=0;y<9;++y) for (int x=0;x<9;++x) {
         const auto* before=source.buffer.row(y)+x*source.buffer.pixelBytes();
         const auto* after=corrected.image().buffer.row(y)+x*source.buffer.pixelBytes();
-        if (!mask.contains(x,y)) demand(std::memcmp(before,after,source.buffer.pixelBytes())==0,"adjustment changed outside pixels");
+        if (!mask.contains(x,y) || (alpha && sample(before,3,depth)==0))
+            demand(std::memcmp(before,after,source.buffer.pixelBytes())==0,"adjustment changed outside or alpha==0 pixels");
         demand(sample(before,3,depth)==sample(after,3,depth),"adjustment changed alpha");
     }
     demand(corrected.undo() && corrected.image().buffer.pixels==source.buffer.pixels && corrected.redo(),"masked adjustment history");

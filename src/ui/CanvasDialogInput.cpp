@@ -19,6 +19,7 @@ bool CanvasDialogInput::open(HWND dialog,HWND canvas,SUBCLASSPROC procedure,DWOR
     return true;
 }
 void CanvasDialogInput::close() {
+    if(window_ && procedure_) RemoveWindowSubclass(window_,procedure_,reinterpret_cast<UINT_PTR>(this));
     if(window_) DestroyWindow(window_);
     if(canvas_ && procedure_) RemoveWindowSubclass(canvas_,procedure_,reinterpret_cast<UINT_PTR>(this));
     window_=nullptr;

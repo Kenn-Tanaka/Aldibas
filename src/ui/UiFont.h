@@ -1,6 +1,10 @@
 #pragma once
+#include <exception>
 #include <windows.h>
 namespace aldibas {
+const wchar_t* formatExceptionText(const std::exception& error,wchar_t (&buffer)[512],
+    const wchar_t* badAllocText=L"メモリを確保できません。",
+    const wchar_t* fallbackText=L"操作を完了できません。") noexcept;
 struct UiFontSettings { int family{}, points{9}; bool operator==(const UiFontSettings&) const = default; };
 const wchar_t* uiFontFace(int family);
 void validateUiFont(const UiFontSettings& settings);

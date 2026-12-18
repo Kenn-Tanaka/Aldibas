@@ -7,6 +7,12 @@
 #include <stdexcept>
 
 namespace aldibas {
+namespace {
+bool isDeviceLoss(HRESULT hr) noexcept {
+    return hr==D2DERR_RECREATE_TARGET || hr==DXGI_ERROR_DEVICE_REMOVED ||
+           hr==DXGI_ERROR_DEVICE_RESET || hr==DXGI_ERROR_DEVICE_HUNG;
+}
+}
 ComPtr<ID2D1Bitmap1> Canvas::uploadScreenTile(WicImageIO& io,const PngImage& image,Rect rect,HWND window) {
     auto source=io.screenTile16(image,rect,window,true,correction_);
     const UINT stride=UINT(rect.width())*8;
@@ -55,9 +61,14 @@ bool Canvas::drawMessage(HWND hwnd,const wchar_t* text) {
         brush_->SetColor(D2D1::ColorF(0xeceff1));
         context_->DrawTextW(text,lstrlenW(text),messageFormat_.Get(),D2D1::RectF(0,0,float(size.width),float(size.height)),brush_.Get(),D2D1_DRAW_TEXT_OPTIONS_CLIP);
         auto hr=endFrame();
-        if(hr==D2DERR_RECREATE_TARGET || hr==DXGI_ERROR_DEVICE_REMOVED || hr==DXGI_ERROR_DEVICE_RESET) {reset();InvalidateRect(hwnd,nullptr,FALSE);return true;}
+        if(isDeviceLoss(hr)) {reset();InvalidateRect(hwnd,nullptr,FALSE);return true;}
         check(hr,"案内文を表示できません。");
         return true;
+    } catch(const HResultError& e) {
+        const bool hadDevice=swap_!=nullptr;
+        reset();
+        if(hadDevice && isDeviceLoss(e.code())) {InvalidateRect(hwnd,nullptr,FALSE);return true;}
+        throw;
     } catch(...) {reset();throw;}
 }
 
@@ -135,8 +146,13 @@ void Canvas::drawComposite(HWND hwnd,WicImageIO& io,const PngImage& destination,
         }
         drawTextBox(view,GetDpiForWindow(hwnd));
         auto hr=endFrame();
-        if(hr==D2DERR_RECREATE_TARGET || hr==DXGI_ERROR_DEVICE_REMOVED || hr==DXGI_ERROR_DEVICE_RESET) { reset(); InvalidateRect(hwnd,nullptr,FALSE); return; }
+        if(isDeviceLoss(hr)) { reset(); InvalidateRect(hwnd,nullptr,FALSE); return; }
         check(hr,"合成プレビューを表示できません。");
+    } catch(const HResultError& e) {
+        const bool hadDevice=swap_!=nullptr;
+        reset();
+        if(hadDevice && isDeviceLoss(e.code())) { InvalidateRect(hwnd,nullptr,FALSE); return; }
+        throw;
     } catch(...) { reset(); throw; }
 }
 void Canvas::drawTextBox(const View& view,UINT dpi) {
@@ -335,16 +351,20 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
         const auto size = target_->GetPixelSize();
         const int side = std::min(1024u, context_->GetMaximumBitmapSize());
         if (side == 0) throw std::runtime_error("表示タイルを確保できません。");
-        const auto first = view.imagePoint({0, 0}, src);
-        const auto last = view.imagePoint({static_cast<LONG>(size.width), static_cast<LONG>(size.height)}, src);
+        const auto visible = view.visibleRect(src, static_cast<int>(size.width), static_cast<int>(size.height));
+        const bool hasVisible = visible.width() > 0 && visible.height() > 0;
+        const int x0 = hasVisible ? visible.left / side : 1;
+        const int y0 = hasVisible ? visible.top / side : 1;
+        const int x1 = hasVisible ? (visible.right - 1) / side : 0;
+        const int y1 = hasVisible ? (visible.bottom - 1) / side : 0;
         auto bounds = [&](Rect r) {
             return D2D1::RectF(view.x + r.left * view.scale, view.y + r.top * view.scale,
                                view.x + r.right * view.scale, view.y + r.bottom * view.scale);
         };
         std::map<std::pair<int,int>, ComPtr<ID2D1Bitmap1>> previewTiles;
         // Upload before BeginDraw so a decoding failure never leaves an open draw batch.
-        for (int y = first.y / side; overlays_.mask!=MaskView::Image && y <= last.y / side && y * side < src.height; ++y) {
-            for (int x = first.x / side; x <= last.x / side && x * side < src.width; ++x) {
+        for (int y = y0; overlays_.mask!=MaskView::Image && y <= y1 && y * side < src.height; ++y) {
+            for (int x = x0; x <= x1 && x * side < src.width; ++x) {
                 const auto key = std::pair{x,y};
                 Rect r{x * side, y * side, std::min((x+1)*side, src.width), std::min((y+1)*side, src.height)};
                 const bool preview = !previewCurves[0].empty() && r.left < previewRegion.right && r.right > previewRegion.left &&
@@ -384,6 +404,11 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
                             auto pixel=patch.row(py-r.top)+size_t(clipped.left-r.left)*src.pixelBytes();
                             for (int px=clipped.left;px<clipped.right;++px,pixel+=src.pixelBytes()) {
                                 if (!mask.contains(px,py)) continue;
+                                if (image.hasAlpha) {
+                                    std::uint16_t alpha{};
+                                    std::memcpy(&alpha,pixel+3*unit,unit);
+                                    if (alpha==0) continue;
+                                }
                                 std::uint16_t rgb[3]{};
                                 for (int c=0;c<3;++c) {
                                     std::uint16_t value{};
@@ -459,7 +484,7 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
         context_->FillRectangle(view.tileBounds({0,0,src.width,src.height}), brush_.Get());
         for (auto it = tiles_.begin(); it != tiles_.end();) {
             auto [x,y] = it->first;
-            if (x < first.x/side || y < first.y/side || x > last.x/side || y > last.y/side) {
+            if (x < x0 || y < y0 || x > x1 || y > y1) {
                 it = tiles_.erase(it);
                 continue;
             }
@@ -469,7 +494,7 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
         }
         for(auto it=filterTiles_.begin();it!=filterTiles_.end();){
             const auto [x,y]=it->first;
-            if(x<first.x/side || y<first.y/side || x>last.x/side || y>last.y/side){it=filterTiles_.erase(it);continue;}
+            if(x<x0 || y<y0 || x>x1 || y>y1){it=filterTiles_.erase(it);continue;}
             Rect r{x*side,y*side,std::min((x+1)*side,src.width),std::min((y+1)*side,src.height)};
             if(filter && overlays_.mask!=MaskView::Image && !previewTiles.contains(it->first) && r.left<filterRegion.right && r.right>filterRegion.left && r.top<filterRegion.bottom && r.bottom>filterRegion.top)
                 context_->DrawBitmap(it->second.Get(),view.tileBounds(r),1.f,D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
@@ -538,12 +563,20 @@ void Canvas::draw(HWND hwnd, WicImageIO& io, const PngImage& image, const View& 
         }
         drawTextBox(view,GetDpiForWindow(hwnd));
         HRESULT hr = endFrame();
-        if (hr == D2DERR_RECREATE_TARGET || hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) {
+        if (isDeviceLoss(hr)) {
             reset();
             InvalidateRect(hwnd, nullptr, FALSE);
             return;
         }
         check(hr, "画像を表示できません。");
+    } catch (const HResultError& e) {
+        const bool hadDevice = swap_ != nullptr;
+        reset();
+        if (hadDevice && isDeviceLoss(e.code())) {
+            InvalidateRect(hwnd, nullptr, FALSE);
+            return;
+        }
+        throw;
     } catch (...) { reset(); throw; }
 }
 }

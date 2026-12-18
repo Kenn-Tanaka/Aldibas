@@ -40,7 +40,7 @@ int wmain() {
         for (UINT fmt : {UINT(CF_DIBV5),UINT(CF_DIB)}) {
             copyImage(owner,io,image,{1,1,4,3});
             if (!OpenClipboard(owner)) return 1;
-            auto clone=OleDuplicateData(GetClipboardData(fmt),fmt,0);
+            auto clone=OleDuplicateData(GetClipboardData(fmt),static_cast<CLIPFORMAT>(fmt),0);
             if (!clone || !EmptyClipboard() || !SetClipboardData(fmt,clone)) return 1;
             CloseClipboard();
             next=pasteImage(owner,io);

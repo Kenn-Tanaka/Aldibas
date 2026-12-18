@@ -103,11 +103,9 @@ Rect readBox(HWND dlg) {
     const int y=number(dlg,Y,-BoxCoordinateLimit,BoxCoordinateLimit);
     return {x,y,x+number(dlg,Width,1,BoxSizeLimit),y+number(dlg,Height,1,BoxSizeLimit)};
 }
-void showError(HWND dlg,const std::exception& error) {
-    const int count=MultiByteToWideChar(CP_UTF8,0,error.what(),-1,nullptr,0);
-    std::wstring text(std::max(1,count),L'\0');
-    if(count>0) MultiByteToWideChar(CP_UTF8,0,error.what(),-1,text.data(),count);
-    SetDlgItemTextW(dlg,Status,dynamic_cast<const std::bad_alloc*>(&error)?L"文字の描画メモリを確保できません。":text.c_str());
+void showError(HWND dlg,const std::exception& error) noexcept {
+    wchar_t buffer[512];
+    SetDlgItemTextW(dlg,Status,formatExceptionText(error,buffer,L"文字の描画メモリを確保できません。"));
 }
 void queue(HWND dlg,State& s) {
     s.job.cancel();
@@ -364,14 +362,14 @@ void initialize(HWND dlg,State& s) {
 
 INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     auto* s=reinterpret_cast<State*>(GetWindowLongPtrW(dlg,DWLP_USER));
-    if(msg==WM_INITDIALOG) {
-        s=reinterpret_cast<State*>(l);
-        SetWindowLongPtrW(dlg,DWLP_USER,l);
-        initialize(dlg,*s);
-        return TRUE;
-    }
-    if(!s || s->updating) return FALSE;
     try {
+        if(msg==WM_INITDIALOG) {
+            s=reinterpret_cast<State*>(l);
+            SetWindowLongPtrW(dlg,DWLP_USER,l);
+            initialize(dlg,*s);
+            return TRUE;
+        }
+        if(!s || s->updating) return FALSE;
         if(msg==WM_DRAWITEM && (w==Color || w==ShadowColor || w==BackgroundColor)) {
             const auto& item=*reinterpret_cast<DRAWITEMSTRUCT*>(l);
             auto area=item.rcItem;
@@ -516,11 +514,13 @@ INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
             }
         }
     } catch(const std::exception& error) {
-        if((msg==WM_TIMER && w==SampleTimer) || (msg==WM_LBUTTONUP && s->sampling!=Sampling::Off)) {
+        if(s) s->updating=false;
+        if(msg==WM_INITDIALOG) { if(s) s->input.close(); EndDialog(dlg,-1); return TRUE; }
+        if(s && ((msg==WM_TIMER && w==SampleTimer) || (msg==WM_LBUTTONUP && s->sampling!=Sampling::Off))) {
             KillTimer(dlg,SampleTimer);
             endSampling(dlg,*s);
         }
-        if(!s->job.busy()) KillTimer(dlg,RenderTimer);
+        if(s && !s->job.busy()) KillTimer(dlg,RenderTimer);
         showError(dlg,error);
     }
     return FALSE;

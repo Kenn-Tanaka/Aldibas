@@ -1,6 +1,8 @@
 #include "UiFont.h"
 #include "ScreenColor.h"
 #include "MainFrame.h"
+#include "core/MemoryAdmission.h"
+#include "io/ProcessMemory.h"
 #include <commctrl.h>
 #include <format>
 #include <stdexcept>
@@ -11,11 +13,6 @@ namespace aldibas {
 namespace {
 bool equal(Rect a,Rect b) { return a.left==b.left && a.top==b.top && a.right==b.right && a.bottom==b.bottom; }
 struct FlagGuard { bool& flag; explicit FlagGuard(bool& v):flag(v){flag=true;} ~FlagGuard(){flag=false;} };
-std::wstring errorText(const std::exception& error) {
-    const int size=MultiByteToWideChar(CP_UTF8,0,error.what(),-1,nullptr,0);
-    if (!size) return L"操作を完了できませんでした。";
-    std::wstring result(size,L'\0'); MultiByteToWideChar(CP_UTF8,0,error.what(),-1,result.data(),size); result.pop_back(); return result;
-}
 }
 
 void MainFrame::showSelectionPanel() {
@@ -154,6 +151,7 @@ void MainFrame::editPolygonVertex(int control) {
 }
 
 INT_PTR CALLBACK MainFrame::selectionPanelProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
+    try {
     if (msg==WM_INITDIALOG) {
         auto self=reinterpret_cast<MainFrame*>(l);
         SetWindowLongPtrW(dlg,DWLP_USER,l); self->selectionPanel_=dlg;
@@ -162,7 +160,7 @@ INT_PTR CALLBACK MainFrame::selectionPanelProc(HWND dlg,UINT msg,WPARAM w,LPARAM
         for (int i=0;i<2;++i) SendDlgItemMessageW(dlg,221+i,UDM_SETBUDDY,reinterpret_cast<WPARAM>(GetDlgItem(dlg,121+i)),0);
         for(int id:{131,132,135,136,137}) {
             SendDlgItemMessageW(dlg,id+100,UDM_SETBUDDY,reinterpret_cast<WPARAM>(GetDlgItem(dlg,id)),0);
-            SendDlgItemMessageW(dlg,id+100,UDM_SETRANGE32,-1000000,1000000);
+            SendDlgItemMessageW(dlg,id+100,UDM_SETRANGE32,static_cast<WPARAM>(-1000000),1000000);
             SendDlgItemMessageW(dlg,id+100,UDM_SETPOS32,0,0);
         }
         CheckDlgButton(dlg,105,self->selectionGeometry_.keepRatio?BST_CHECKED:BST_UNCHECKED);
@@ -175,7 +173,7 @@ INT_PTR CALLBACK MainFrame::selectionPanelProc(HWND dlg,UINT msg,WPARAM w,LPARAM
     auto self=reinterpret_cast<MainFrame*>(GetWindowLongPtrW(dlg,DWLP_USER));
     if (!self) return FALSE;
     screenColorMessage(self->io_,dlg,msg,w);
-    try {
+    {
         if (msg==WM_NCDESTROY) { self->selectionPanel_=nullptr; self->panelObservedRaster_.reset(); self->panelCrop_=false; self->cropPreviewPixels_.clear(); self->cropPreviewGeometry_.reset(); return FALSE; }
         if(msg==WM_DRAWITEM && w==139 && self->panelCrop_) { self->drawRotatedCropPreview(*reinterpret_cast<DRAWITEMSTRUCT*>(l)); return TRUE; }
         if (msg==WM_CLOSE || (msg==WM_COMMAND && (LOWORD(w)==112 || LOWORD(w)==IDCANCEL))) { DestroyWindow(dlg); self->refresh(); return TRUE; }
@@ -248,15 +246,18 @@ INT_PTR CALLBACK MainFrame::selectionPanelProc(HWND dlg,UINT msg,WPARAM w,LPARAM
                 self->command(120);
                 self->refresh();
             } else {
+                InputMemoryScope memory(checkProcessInputMemory);
                 auto mask=self->selectionMask(); mask.region=self->panelRange_;
                 auto image=copySelection(self->document_->image(),self->panelRange_,mask);
                 self->addDocument(ImageDocument(std::move(image),{},size_t(self->historyMiB_)<<20));
             }
             return TRUE;
         }
+    }
     } catch (const std::exception& error) {
-        self->panelEditControl_=0;
-        MessageBoxW(dlg,errorText(error).c_str(),L"Aldibas",MB_ICONERROR);
+        if (auto* self=reinterpret_cast<MainFrame*>(GetWindowLongPtrW(dlg,DWLP_USER))) self->panelEditControl_=0;
+        wchar_t buffer[512];
+        MessageBoxW(dlg,formatExceptionText(error,buffer),L"Aldibas",MB_ICONERROR);
         return TRUE;
     }
     return FALSE;

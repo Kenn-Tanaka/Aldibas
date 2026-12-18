@@ -1,5 +1,7 @@
 #include "MainFrame.h"
 #include "ScreenImage.h"
+#include "core/MemoryAdmission.h"
+#include "io/ProcessMemory.h"
 #include <commctrl.h>
 #include <cmath>
 #include <cwchar>
@@ -121,6 +123,7 @@ void MainFrame::editRotatedCrop(int control) {
 void MainFrame::finishRotatedCrop(bool newImage) {
     if(!document_ || !rotatedCropMode_ || !rotatedCrop_ || cropDragging_ || (selectionPanel_ && !panelValid_)) return;
     if(newImage) {
+        InputMemoryScope memory(checkProcessInputMemory);
         auto image=renderRotatedCrop(document_->image(),*rotatedCrop_);
         addDocument(ImageDocument(std::move(image),{},size_t(historyMiB_)<<20)); return;
     }

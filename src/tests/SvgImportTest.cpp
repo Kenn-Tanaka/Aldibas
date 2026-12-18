@@ -63,7 +63,7 @@ void checkSvg(const std::filesystem::path& path) {
     require(gradient[4*5+2]>gradient[4*5] && gradient[4*50]>gradient[4*50+2] &&
         gradient[4*50+3]==255 && gradient[4*65+3]==0,"SVG gradient or clip was omitted");
     for(const auto sample:{
-#ifndef ALDIBAS_RESVG_TRIAL
+#ifndef ALDIBAS_RESVG
         R"(<svg xmlns="http://www.w3.org/2000/svg"><rect/><text>missing</text></svg>)",
 #else
         R"svg(<svg xmlns="http://www.w3.org/2000/svg"><text onclick="alert(1)">text</text></svg>)svg",
@@ -226,7 +226,7 @@ void checkDialog(const std::filesystem::path& path,DialogAction action,bool exte
         decoded.buffer.pixels==output->buffer.pixels,"imported SVG PNG did not round trip");
 }
 
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
 void checkExtendedComposition(const std::filesystem::path& path) {
     writeSvg(path,R"(<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10" font-family="Meiryo">
         <rect width="10" height="10" fill="#ff0000" opacity="0.5"/>
@@ -353,7 +353,7 @@ void checkVta(int count,wchar_t** paths) {
 #endif
 }
 
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
 int wmain(int argc,wchar_t** argv) {
 #else
 int main() {
@@ -363,7 +363,7 @@ int main() {
     std::filesystem::path path;
     bool owns=false;
     try {
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
         if(const auto worker=runSvgWorker(argc,argv)) {
             CoUninitialize();
             return *worker;
@@ -382,7 +382,7 @@ int main() {
         checkDialog(path/L"input.svg",DialogAction::Commit);
         checkDialog(path/L"input.svg",DialogAction::CancelDrawing);
         checkDialog(path/L"input.svg",DialogAction::CancelBackground);
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
         checkExtendedComposition(path/L"input.svg");
         checkIncompleteSvg(path/L"input.svg");
         checkDiagnosticDialog(path/L"input.svg",true);

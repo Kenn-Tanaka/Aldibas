@@ -1,4 +1,5 @@
 #include "ToneDialog.h"
+#include "UiFont.h"
 #include <windowsx.h>
 #include <commctrl.h>
 #include <algorithm>
@@ -34,22 +35,27 @@ void updateHistogram(HWND dlg, ToneSettings& tone) {
 
 LRESULT CALLBACK histogramProc(HWND hwnd, UINT msg, WPARAM w, LPARAM l, UINT_PTR, DWORD_PTR data) {
     auto& tone = *reinterpret_cast<ToneSettings*>(data);
-    if (msg == WM_MOUSEMOVE) {
-        RECT rect{};
-        GetClientRect(hwnd,&rect);
-        const int width = rect.right-rect.left;
-        if (width > 0) {
-            tone.hovered = std::clamp(int((int64_t(GET_X_LPARAM(l)) * tone.current.size()) / width),
-                                      0, static_cast<int>(tone.current.size())-1);
+    try {
+        if (msg == WM_MOUSEMOVE) {
+            RECT rect{};
+            GetClientRect(hwnd,&rect);
+            const int width = rect.right-rect.left;
+            if (width > 0 && !tone.current.empty()) {
+                tone.hovered = std::clamp(int((int64_t(GET_X_LPARAM(l)) * tone.current.size()) / width),
+                                          0, static_cast<int>(tone.current.size())-1);
+                updateHistogram(GetParent(hwnd),tone);
+            }
+            TRACKMOUSEEVENT tracking{sizeof(tracking),TME_LEAVE,hwnd,0};
+            TrackMouseEvent(&tracking);
+        } else if (msg == WM_MOUSELEAVE) {
+            tone.hovered = -1;
             updateHistogram(GetParent(hwnd),tone);
+        } else if (msg == WM_NCDESTROY) {
+            RemoveWindowSubclass(hwnd,histogramProc,1);
         }
-        TRACKMOUSEEVENT tracking{sizeof(tracking),TME_LEAVE,hwnd,0};
-        TrackMouseEvent(&tracking);
-    } else if (msg == WM_MOUSELEAVE) {
-        tone.hovered = -1;
-        updateHistogram(GetParent(hwnd),tone);
-    } else if (msg == WM_NCDESTROY) {
-        RemoveWindowSubclass(hwnd,histogramProc,1);
+    } catch (const std::exception& error) {
+        wchar_t buffer[512];
+        SetDlgItemTextW(GetParent(hwnd),109,formatExceptionText(error,buffer));
     }
     return DefSubclassProc(hwnd,msg,w,l);
 }
@@ -172,9 +178,9 @@ INT_PTR toneDialogImpl(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
                           b=tone.brightness,c=tone.contrast,g=tone.gamma,h=tone.hue,s=tone.saturation](std::stop_token stop) {
             checkCancellation(stop);
             const auto& source=image.buffer;
-            Histogram result=cached?*cached:Histogram(source,region,mask,stop);
+            Histogram result=cached?*cached:Histogram(image,region,mask,stop);
             auto curve=toneCurve(source.depth,b,c,g);
-            if(h || s) result.updateColor(source,region,curve,h,s,mask,stop);
+            if(h || s) result.updateColor(image,region,curve,h,s,mask,stop);
             else result.update(b,c,g);
             std::optional<PngImage> patch;
             if(changes) patch.emplace(toneTile(image,region,curve,h,s,mask,stop));
@@ -234,7 +240,13 @@ INT_PTR toneDialogImpl(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
         tone.contrast=GetScrollPos(GetDlgItem(dlg,102),SB_CTL);
         tone.gamma=GetScrollPos(GetDlgItem(dlg,111),SB_CTL);
         if(tone.histogramReady) EndDialog(dlg,IDOK);
-        else {SendMessageW(dlg,WM_TIMER,1,0); tone.accepting=true; SetDlgItemTextW(dlg,110,L"適用結果を計算中… キャンセルできます。");}
+        else {
+            SendMessageW(dlg,WM_TIMER,1,0);
+            if(tone.job.busy()) {
+                tone.accepting=true;
+                SetDlgItemTextW(dlg,110,L"適用結果を計算中… キャンセルできます。");
+            }
+        }
         return TRUE;
     }
     if (msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)) {
@@ -247,11 +259,13 @@ INT_PTR toneDialogImpl(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
 }
 INT_PTR CALLBACK toneDialog(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     try {return toneDialogImpl(dlg,msg,w,l);}
-    catch(const std::exception&) {
+    catch(const std::exception& error) {
+        if(msg==WM_INITDIALOG) {EndDialog(dlg,-1); return TRUE;}
         auto* tone=reinterpret_cast<ToneSettings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-        if(tone) {tone->job.cancel(); tone->histogramReady=false;}
+        if(tone) {tone->job.cancel(); tone->histogramReady=false; tone->accepting=false;}
         KillTimer(dlg,1); KillTimer(dlg,2);
-        SetDlgItemTextW(dlg,110,L"ヒストグラムを計算できません。設定を変更するかキャンセルしてください。");
+        wchar_t buffer[512];
+        SetDlgItemTextW(dlg,110,formatExceptionText(error,buffer,L"メモリを確保できません。",L"ヒストグラムを計算できません。設定を変更するかキャンセルしてください。"));
         EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
         return TRUE;
     }

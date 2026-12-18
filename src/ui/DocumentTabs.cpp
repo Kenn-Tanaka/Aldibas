@@ -26,11 +26,20 @@ void shortenTabName(HDC dc, int maxWidth, std::wstring& name, const std::wstring
 
 bool MainFrame::sameSaveTarget(const std::filesystem::path& left,const std::filesystem::path& right) {
     if(left.empty() || right.empty()) return false;
-    const auto a=std::filesystem::absolute(left).lexically_normal().wstring();
-    const auto b=std::filesystem::absolute(right).lexically_normal().wstring();
+    std::error_code ec;
+    const auto absLeft=std::filesystem::absolute(left,ec);
+    if(ec) return false;
+    const auto absRight=std::filesystem::absolute(right,ec);
+    if(ec) return false;
+    const auto a=absLeft.lexically_normal().wstring();
+    const auto b=absRight.lexically_normal().wstring();
     if(CompareStringOrdinal(a.c_str(),-1,b.c_str(),-1,TRUE)==CSTR_EQUAL) return true;
-    if(!std::filesystem::exists(left) || !std::filesystem::exists(right)) return false;
-    return std::filesystem::equivalent(left,right);
+    const bool leftExists=std::filesystem::exists(left,ec);
+    if(ec || !leftExists) return false;
+    const bool rightExists=std::filesystem::exists(right,ec);
+    if(ec || !rightExists) return false;
+    const bool eq=std::filesystem::equivalent(left,right,ec);
+    return !ec && eq;
 }
 std::vector<uint64_t> MainFrame::savingPeers(const std::filesystem::path& path) const {
     std::vector<uint64_t> peers;
@@ -41,6 +50,11 @@ std::vector<uint64_t> MainFrame::savingPeers(const std::filesystem::path& path) 
 void MainFrame::notifySaved(const std::vector<uint64_t>& peers) {
     for(const auto id:peers)if(const auto index=tabStore_.find(id))tabStore_.state(*index).savedElsewhere=true;
     tabStore_.state(tabStore_.activeIndex()).savedElsewhere=false;
+}
+void MainFrame::notifyExternalOutput(const std::filesystem::path& path) {
+    if(path.empty()) return;
+    for(size_t i=0;i<tabStore_.size();++i)
+        if(sameSaveTarget(path,tabDocument(i).path())) tabStore_.state(i).savedElsewhere=true;
 }
 const ImageDocument& MainFrame::tabDocument(size_t index) const {return tabStore_.document(index);}
 std::wstring MainFrame::tabName(size_t index, HDC tabDc, int maxWidth) const {

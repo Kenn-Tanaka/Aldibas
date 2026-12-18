@@ -40,6 +40,7 @@ BOOL testSettingsOutput(int stage,BOOL result){
 struct SettingsWorkflowTestAccess {
     static void seed(MainFrame& frame){
         auto image=ImageDocument::create(9,7,16,true).image();
+        {const std::uint16_t a=65535;std::memcpy(image.buffer.row(0)+6,&a,2);}
         std::ifstream profile(L"C:/Windows/System32/spool/drivers/color/sRGB Color Space Profile.icm",std::ios::binary);
         image.icc.assign(std::istreambuf_iterator<char>(profile),{});
         require(image.icc.size()>128,"ICC fixture");

@@ -24,6 +24,8 @@ int worker(const std::filesystem::path& folder,const std::wstring& prefix,int in
         else if(action==L"clear")history={RecentChangeKind::Configure,{},false,true};
         else if(action==L"disable"){next.recent.limit=0;next.recent.paths.clear();history={RecentChangeKind::Configure,{},true,false};}
         else if(action==L"fonts")next.textFonts=favorites();
+        else if(action==L"fontA")next.textFonts.push_back(L"Meiryo");
+        else if(action==L"fontB")next.textFonts.push_back(L"Yu Gothic UI");
         else if(action!=L"noop")throw std::runtime_error("unknown worker action");
         Handle ready(OpenEventW(EVENT_MODIFY_STATE,FALSE,eventName(prefix,L"ready",index).c_str()));
         Handle go(OpenEventW(SYNCHRONIZE,FALSE,eventName(prefix,L"go",index).c_str()));require(ready.h && go.h,"worker events");SetEvent(ready.h);require(WaitForSingleObject(go.h,10000)==WAIT_OBJECT_0,"worker start timeout");
@@ -63,6 +65,10 @@ int wmain(int argc,wchar_t** argv){
             require(result.save.jpeg.quality==37 && result.textFonts==favorites(),"Unicode font favorites or concurrent scalar update lost");
             auto cleared=result;cleared.textFonts.clear();updateAppSettings(path,result,cleared);
             require(loadAppSettings(path).textFonts.empty() && read(path).starts_with("version=4\n"),"clearing favorites failed");}
+        saveAppSettings(path,initial);
+        {Pair pair(folder,L"fontA",L"fontB");pair.both();auto result=loadAppSettings(path);
+            require(result.textFonts.size()==2 && std::find(result.textFonts.begin(),result.textFonts.end(),L"Meiryo")!=result.textFonts.end() &&
+                std::find(result.textFonts.begin(),result.textFonts.end(),L"Yu Gothic UI")!=result.textFonts.end(),"concurrent font favorites overwritten");}
         saveAppSettings(path,initial);
         {Pair pair(folder,L"clear",L"noop");SetEvent(pair.go0.h);pair.wait(pair.process0);auto cleared=read(path);SetEvent(pair.go1.h);pair.wait(pair.process1);require(loadAppSettings(path).recent.paths.empty()&&read(path)==cleared,"stale no-op resurrected history");}
         saveAppSettings(path,initial);

@@ -16,7 +16,7 @@ install_manifest.txt
 
 # Local distribution packages and archived builds
 /dist/
-/archive/local/
+/archive/
 
 # Visual Studio / MSVC local state and compiled output
 .vs/
@@ -60,6 +60,10 @@ Desktop.ini
 # Keep provenance, scripts, metrics, reports and comparison images tracked.
 /analysis/natural-save/input/
 /analysis/natural-save/output/
+/analysis/dibas_multidocument/disassembly.txt
 
 # Keep src/vendor source archives and licenses tracked: they are build inputs.
+# Upstream resvg archive is stored locally in src/vendor/ for ALDIBAS_RELEASE=ON
+# but ignored by Git because its uncompiled upstream tests/ directory bundles third-party fonts.
+/src/vendor/resvg-0.50.0-offline.tar.xz
 # Do not ignore analysis/ as a whole: it contains verification evidence.

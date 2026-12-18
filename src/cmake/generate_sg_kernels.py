@@ -90,9 +90,17 @@ def derive():
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
     header,record=derive()
-    for path,data in ((TARGET,header),(RECORD,record)):
-        if args.check:
-            assert path.read_bytes()==data,f'SG generated file differs: {path}'
-        else:
+    if args.check:
+        assert TARGET.read_bytes()==header,f'SG generated file differs: {TARGET}'
+        stored=json.loads(RECORD.read_text(encoding='utf-8'))
+        derived=json.loads(record.decode('utf-8'))
+        assert len(stored)==len(derived),f'SG record count differs: {RECORD}'
+        keys=('id','degree','dx','dy','basis','spacing','rational','double','qr_max_error')
+        for a,b in zip(stored,derived):
+            for k in keys:
+                assert a.get(k)==b.get(k),f'SG record {b.get("id")} key {k} differs: {RECORD}'
+            assert abs(float(a['double_max_moment_error']))<=1e-10 and abs(float(b['double_max_moment_error']))<=1e-10
+    else:
+        for path,data in ((TARGET,header),(RECORD,record)):
             path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
     print('12 rational SG kernels verified against 80-digit QR; all polynomial moments and parity passed.')

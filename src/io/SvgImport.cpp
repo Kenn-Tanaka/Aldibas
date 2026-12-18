@@ -11,7 +11,7 @@
 #include <locale>
 #include <sstream>
 #include <string_view>
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
 #include <unordered_map>
 #endif
 #include <xmllite.h>
@@ -116,7 +116,7 @@ private:
     std::string text_;
 };
 
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
 std::wstring_view trim(std::wstring_view value) {
     const auto start=value.find_first_not_of(L" \t\r\n");
     if(start==value.npos) return {};
@@ -183,7 +183,7 @@ void validateSvg(SvgSource& source) {
     bool insideClip=false;
     double viewWidth{},viewHeight{};
     SvgInputReport report;
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
     struct Reference { std::wstring id; std::wstring_view targets; SvgLocation position; };
     std::unordered_map<std::wstring,std::wstring> ids;
     std::vector<Reference> references;
@@ -205,7 +205,7 @@ void validateSvg(SvgSource& source) {
         }
         if(node==XmlNodeType_ProcessingInstruction)
             report.add("SVGの処理命令には対応していません。",svgLocation(*xml.Get()));
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
         if(node==XmlNodeType_Text || node==XmlNodeType_CDATA) {
             UINT textDepth{};
             const wchar_t* value{};
@@ -231,14 +231,14 @@ void validateSvg(SvgSource& source) {
         if(!svgNamespace || (first && element!=L"svg"))
             report.add("SVGに未対応の要素があります。文字はパスへ変換してください。",location);
         if(!first && !listed(L"g defs path rect circle ellipse line polygon polyline linearGradient radialGradient stop clipPath title desc",element)) {
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
             if(listed(L"text tspan marker filter feDropShadow",element)) source.extended=true;
             else
 #endif
             report.add("SVGに未対応の要素があります。文字はパスへ変換してください。",location);
         }
         root=true;
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
         UINT depth{};
         check(xml->GetDepth(&depth),"SVGの要素階層を取得できません。");
         parents.resize(depth);
@@ -257,7 +257,7 @@ void validateSvg(SvgSource& source) {
             xml->GetValue(&value,nullptr);
             if(std::wstring_view(attributeUri)==L"http://www.w3.org/2000/xmlns/") continue;
             const std::wstring_view field(key),contents(value);
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
             if(field==L"id" && !contents.empty() && !ids.try_emplace(std::wstring(contents),element).second)
                 extendedReport.add("SVGに重複したIDがあります。",location,field);
 #endif
@@ -270,7 +270,7 @@ void validateSvg(SvgSource& source) {
                 L"transform gradientUnits gradientTransform spreadMethod offset clipPathUnits clip-path clip-rule "
                 L"fill fill-rule fill-opacity stroke stroke-width stroke-opacity stroke-dasharray stroke-dashoffset "
                 L"stroke-linecap stroke-linejoin stroke-miterlimit color opacity stop-color stop-opacity display visibility overflow",field)) {
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
                 if(listed(L"font-family font-size font-weight text-anchor letter-spacing dy dx marker-end marker-start markerHeight markerWidth markerUnits orient refX refY filter filterUnits stdDeviation flood-color flood-opacity class",field) ||
                     field.starts_with(L"data-") || (field==L"style" && first && supportedRootStyle(contents,source.whiteBackground)))
                     source.extended=true;
@@ -289,7 +289,7 @@ void validateSvg(SvgSource& source) {
                     && contents.find_first_not_of(L"rgba0123456789.,% ()+-") == contents.npos;
                 if((!local && !color) || (local && insideClip))
                     report.add("SVGの外部参照または入れ子の参照には対応していません。",location,field);
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
                 if(local) {
                     references.push_back({std::wstring(id),referenceTargets(field),location});
                     if((field==L"marker-start" || field==L"marker-end") &&
@@ -317,7 +317,7 @@ void validateSvg(SvgSource& source) {
         xml->MoveToElement();
     }
     if(!root) report.add("SVGのルート要素がありません。",{});
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
     if(source.extended) {
         for(const auto& [id,targets,position]:references) {
             const auto found=ids.find(id);
@@ -351,7 +351,7 @@ PngImage renderSvg(const SvgSource& source,int width,int height,std::stop_token 
     if(warnings) warnings->clear();
     if(width<1 || height<1 || width>SvgMaxEdge || height>SvgMaxEdge)
         throw std::invalid_argument("SVGの出力寸法は各辺1～8192 pxです。");
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
     if(source.extended) return renderExtendedSvg(source,width,height,stop,warnings);
 #endif
     checkProcessInputMemory(size_t(width)*height*12);
@@ -368,8 +368,8 @@ PngImage renderSvg(const SvgSource& source,int width,int height,std::stop_token 
     check(device->CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE,&context),"SVG描画を初期化できません。");
     ComPtr<ID2D1DeviceContext5> svgContext;
     check(context.As(&svgContext),"このWindowsではDirect2DのSVG描画を利用できません。");
-    const float logicalWidth=float(source.width>0 && source.width<1e9?source.width:width);
-    const float logicalHeight=float(source.height>0 && source.height<1e9?source.height:height);
+    const float logicalWidth=float(source.width>=1e-3 && source.width<1e9?source.width:width);
+    const float logicalHeight=float(source.height>=1e-3 && source.height<1e9?source.height:height);
     auto stream=svgStream(source);
     ComPtr<ID2D1SvgDocument> document;
     check(svgContext->CreateSvgDocument(stream.Get(),D2D1::SizeF(logicalWidth,logicalHeight),&document),

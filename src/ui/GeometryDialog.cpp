@@ -20,7 +20,6 @@ struct State {
     bool updating{true},closing{};
     BackgroundJob<PngImage> job;std::optional<PngImage> result;
 };
-std::wstring message(const std::exception& e){if(dynamic_cast<const std::bad_alloc*>(&e))return L"変形用のメモリを確保できません。元画像は変更していません。";const int n=MultiByteToWideChar(CP_UTF8,0,e.what(),-1,nullptr,0);if(n<1)return L"変形できません。元画像は変更していません。";std::wstring text(n,L'\0');MultiByteToWideChar(CP_UTF8,0,e.what(),-1,text.data(),n);text.pop_back();return text;}
 double angle(HWND h){wchar_t text[96]{};GetDlgItemTextW(h,101,text,96);wchar_t* end{};auto value=std::wcstod(text,&end);if(end==text||*end||!std::isfinite(value)||value< -360||value>360)throw std::invalid_argument("角度は−360～360度の数値で指定してください。");return value;}
 int dimension(HWND h,int id) {
     wchar_t text[11]{};
@@ -44,7 +43,7 @@ GeometrySize read(HWND h,State& s){
     SetDlgItemTextW(h,111,std::format(L"出力 {} × {} px",size.width,size.height).c_str());
     return size;
 }
-void validate(HWND h,State& s){if(s.updating||s.job.busy()||s.closing)return;try{read(h,s);EnableWindow(GetDlgItem(h,IDOK),TRUE);SetDlgItemTextW(h,110,s.rotation?L"右回りが正の角度です。画像全体を残すように余白を追加します。":L"縦横比は元画像を基準に計算します。");}catch(const std::exception& e){EnableWindow(GetDlgItem(h,IDOK),FALSE);SetDlgItemTextW(h,110,message(e).c_str());SetDlgItemTextW(h,111,L"出力サイズを確認してください。");}}
+void validate(HWND h,State& s){if(s.updating||s.job.busy()||s.closing)return;try{read(h,s);EnableWindow(GetDlgItem(h,IDOK),TRUE);SetDlgItemTextW(h,110,s.rotation?L"右回りが正の角度です。画像全体を残すように余白を追加します。":L"縦横比は元画像を基準に計算します。");}catch(const std::exception& e){EnableWindow(GetDlgItem(h,IDOK),FALSE);wchar_t buffer[512];SetDlgItemTextW(h,110,formatExceptionText(e,buffer,L"変形用のメモリを確保できません。元画像は変更していません。",L"変形できません。元画像は変更していません。"));SetDlgItemTextW(h,111,L"出力サイズを確認してください。");}}
 void cancel(HWND h,State& s){if(s.job.busy()){s.closing=true;s.job.cancel();EnableWindow(GetDlgItem(h,IDCANCEL),FALSE);SetDlgItemTextW(h,110,L"中止しています… 元画像は変更しません。");}else EndDialog(h,IDCANCEL);}
 INT_PTR CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){auto* s=reinterpret_cast<State*>(GetWindowLongPtrW(h,DWLP_USER));
     if(m==WM_INITDIALOG){s=reinterpret_cast<State*>(l);SetWindowLongPtrW(h,DWLP_USER,l);
@@ -77,6 +76,7 @@ INT_PTR CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){auto* s=reinterpret_cast<
                 const auto options=s->options;const bool rotation=s->rotation;
                 controls(h,*s,false);SetDlgItemTextW(h,110,L"変形を計算しています… 中止できます。");
                 s->job.request([&image,options,size,rotation](std::stop_token stop) {
+                    InputMemoryScope memory(checkProcessInputMemory);
                     return rotation?renderRotation(image,options,stop):renderResize(image,size.width,size.height,options.method,stop);
                 });
                 if(!SetTimer(h,1,20,nullptr)){s->job.shutdown();throw std::runtime_error("変形の完了を監視できません。");}return TRUE;
@@ -86,7 +86,7 @@ INT_PTR CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){auto* s=reinterpret_cast<
             }
             validate(h,*s);return TRUE;
         }
-    }catch(const std::exception& e){KillTimer(h,1);s->job.shutdown();s->closing=false;controls(h,*s,true);validate(h,*s);SetDlgItemTextW(h,110,message(e).c_str());}
+    }catch(const std::exception& e){KillTimer(h,1);s->job.shutdown();s->closing=false;controls(h,*s,true);validate(h,*s);wchar_t buffer[512];SetDlgItemTextW(h,110,formatExceptionText(e,buffer,L"変形用のメモリを確保できません。元画像は変更していません。",L"変形できません。元画像は変更していません。"));}
     return FALSE;
 }
 std::optional<PngImage> runGeometry(HWND owner,State& state) {

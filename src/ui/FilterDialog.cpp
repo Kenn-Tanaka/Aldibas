@@ -44,11 +44,9 @@ double number(HWND dlg,int id) {
     return value;
 }
 void put(HWND dlg,int id,double value) {wchar_t text[64]{}; swprintf_s(text,L"%.17g",value); SetDlgItemTextW(dlg,id,text);}
-void status(HWND dlg,const std::exception& ex) {
-    if(dynamic_cast<const std::bad_alloc*>(&ex)) {SetDlgItemTextW(dlg,115,L"プレビュー用のメモリを確保できません。"); return;}
-    const int n=MultiByteToWideChar(CP_UTF8,0,ex.what(),-1,nullptr,0);
-    std::wstring text(size_t(std::max(1,n)),L'\0'); MultiByteToWideChar(CP_UTF8,0,ex.what(),-1,text.data(),int(text.size()));
-    SetDlgItemTextW(dlg,115,text.c_str());
+void status(HWND dlg,const std::exception& ex) noexcept {
+    wchar_t buffer[512];
+    SetDlgItemTextW(dlg,115,formatExceptionText(ex,buffer,L"プレビュー用のメモリを確保できません。"));
 }
 int sizeValue(HWND dlg) {const int index=int(SendDlgItemMessageW(dlg,102,CB_GETCURSEL,0,0)); return index<0?3:3+index*2;}
 void layout(HWND dlg) {
@@ -172,13 +170,15 @@ bool update(HWND dlg,State& s,bool accepting=false) {
         EnableWindow(GetDlgItem(dlg,IDOK),TRUE); return true;
     } catch(const std::exception& ex) {s.updating=false; status(dlg,ex); EnableWindow(GetDlgItem(dlg,IDOK),FALSE); return false;}
 }
-LRESULT CALLBACK editProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR,DWORD_PTR) {
+LRESULT CALLBACK editProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR id,DWORD_PTR) noexcept {
+    if(msg==WM_NCDESTROY) { RemoveWindowSubclass(hwnd,editProc,id); return DefSubclassProc(hwnd,msg,w,l); }
     if(msg==WM_GETDLGCODE && l && reinterpret_cast<MSG*>(l)->message==WM_KEYDOWN && reinterpret_cast<MSG*>(l)->wParam==VK_RETURN) return DLGC_WANTALLKEYS;
     if((msg==WM_KEYDOWN || msg==WM_CHAR) && w==VK_RETURN) return 0;
     return DefSubclassProc(hwnd,msg,w,l);
 }
 INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     auto* state=reinterpret_cast<State*>(GetWindowLongPtrW(dlg,DWLP_USER));
+    try {
     if(msg==WM_INITDIALOG) {
         state=reinterpret_cast<State*>(l); SetWindowLongPtrW(dlg,DWLP_USER,l); auto& s=*state; s.updating=true;
         for(auto name:names) SendDlgItemMessageW(dlg,101,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(name));
@@ -212,7 +212,7 @@ INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     }
     if(!state) return FALSE;
     auto& s=*state;
-    try {
+    {
         if(msg==WM_TIMER && w==2) {
             if(auto result=s.job.poll()) {
                 s.result.emplace(std::move(result->image));
@@ -274,7 +274,12 @@ INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
             }
         }
         if(msg==WM_CLOSE) {EndDialog(dlg,IDCANCEL); return TRUE;}
-    } catch(const std::exception& ex) {s.updating=false; status(dlg,ex); EnableWindow(GetDlgItem(dlg,IDOK),FALSE);}
+    }
+    } catch(const std::exception& ex) {
+        if(state) state->updating=false;
+        if(msg==WM_INITDIALOG) {EndDialog(dlg,-1); return TRUE;}
+        status(dlg,ex); EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
+    }
     return FALSE;
 }
 }

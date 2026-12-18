@@ -108,6 +108,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             command(900); break;
         case 5:
             if(text(histogram,105).find(L"集計中")!=std::wstring::npos) {--step; require(++waits<100,"cooperative histogram did not finish"); break;}
+            waits=0;
             {const unsigned max=depth==8?65535:255;
                 require(text(histogram,105).find(L"標本数: 6000000")!=std::wstring::npos && text(histogram,105).find(std::format(L"平均: {}.000",max))!=std::wstring::npos,"new document native histogram");
                 choose(inspector,0); SendMessageW(canvas,WM_MOUSEMOVE,0,MAKELPARAM(r.right/2,r.bottom/2));
@@ -123,10 +124,14 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             PostMessageW(frame,WM_COMMAND,407,0); break;
         case 8: {
             auto dialog=GetLastActivePopup(frame);
+            if((dialog==frame || dialog==inspector || dialog==histogram) && ++waits<100) {--step; break;}
+            waits=0;
             require(!IsWindowEnabled(histogram) && text(histogram,105)==expectedStats(4),"F3 must inspect original during preview");
             SendMessageW(dialog,WM_COMMAND,IDOK,0); break;
         }
         case 9: {
+            if((!IsWindowEnabled(frame) || text(histogram,105).find(L"集計中")!=std::wstring::npos) && ++waits<100) {--step; break;}
+            waits=0;
             ImageDocument altered(*original,{}); FilterOptions invert; invert.kind=FilterKind::Invert; altered.filter(invert);
             require(text(histogram,105)==expectedStats(4,&altered.image()),"F3 revision invalidation after patch edit");
             move(2,3); require(text(inspector,103)==expectedPixel(2,3,depth,&altered.image()),"F2 edit invalidation");

@@ -1,6 +1,7 @@
 #include "WicImageIO.h"
 #include "ResolutionMetadata.h"
 #include "core/BackgroundJob.h"
+#include <csetjmp>
 #include <cstdio>
 #include <cstring>
 #include <memory>
@@ -41,31 +42,37 @@ std::array<BYTE,3> jpegPixel(const BYTE* pixel,int depth,const JpegOptions& opti
 }
 
 namespace {
+constexpr size_t IccChunkPayload=65533-14;
+
 void validateJpeg(const PngImage& image,const JpegOptions& options) {
     if (options.quality<1 || options.quality>100 || options.sampling<0 || options.sampling>2)
         throw std::invalid_argument("JPEG保存設定が不正です。");
-    constexpr size_t payload=65533-14;
-    size_t chunks=(image.icc.size()+payload-1)/payload;
+    size_t chunks=(image.icc.size()+IccChunkPayload-1)/IccChunkPayload;
     if (chunks>255) throw std::length_error("ICCがJPEGの上限を超えています。");
 }
-void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& options,std::stop_token stop={}){
-    std::unique_ptr<FILE,decltype(&fclose)> file(stream,fclose);
-#ifdef ALDIBAS_BATCH_OUTPUT_TEST
-    testBatchOutput(0,0); // May simulate allocation failure after opening output.
-#endif
-    constexpr size_t payload=65533-14;
-    const size_t chunks=(image.icc.size()+payload-1)/payload;
-    jpeg_compress_struct encoder{};
-    jpeg_error_mgr errors{};
-    encoder.err=jpeg_std_error(&errors);
-    errors.error_exit=[](j_common_ptr info) {
-        char detail[JMSG_LENGTH_MAX]{};
-        info->err->format_message(info,detail);
-        throw std::runtime_error(detail);
+
+#pragma warning(push)
+#pragma warning(disable: 4324 4611)
+struct JpegError {
+    jpeg_error_mgr pub{};
+    std::jmp_buf jump{};
+    char detail[JMSG_LENGTH_MAX]{};
+};
+
+// Pure-POD frame around setjmp/longjmp so libjpeg errors never throw C++ exceptions across extern "C".
+bool compressJpegStream(jpeg_compress_struct& encoder,JpegError& errors,FILE* stream,const PngImage& image,
+                        const JpegOptions& options,const BYTE* exifData,size_t exifSize,
+                        BYTE* markerBuffer,BYTE* rowBuffer,const std::stop_token* stop,bool& cancelled) noexcept {
+    encoder.err=jpeg_std_error(&errors.pub);
+    errors.pub.error_exit=[](j_common_ptr info) {
+        auto* err=reinterpret_cast<JpegError*>(info->err);
+        info->err->format_message(info,err->detail);
+        std::longjmp(err->jump,1);
     };
-    struct Cleanup { jpeg_compress_struct& c; ~Cleanup(){ jpeg_destroy_compress(&c); } } cleanup{encoder};
+    if (setjmp(errors.jump)!=0) return false;
+
     jpeg_create_compress(&encoder);
-    jpeg_stdio_dest(&encoder,file.get());
+    jpeg_stdio_dest(&encoder,stream);
     encoder.image_width=image.buffer.width;
     encoder.image_height=image.buffer.height;
     encoder.input_components=3;
@@ -76,34 +83,58 @@ void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& option
     encoder.comp_info[0].v_samp_factor=options.sampling==2 ? 2 : 1;
     if (options.progressive) jpeg_simple_progression(&encoder);
     jpeg_start_compress(&encoder,TRUE);
-    if (image.resolution) {
-        const auto metadata=resolutionExif(*image.resolution);
-        jpeg_write_marker(&encoder,JPEG_APP0+1,metadata.data(),unsigned(metadata.size()));
-    }
+    if (exifData && exifSize)
+        jpeg_write_marker(&encoder,JPEG_APP0+1,exifData,unsigned(exifSize));
+
+    const size_t chunks=(image.icc.size()+IccChunkPayload-1)/IccChunkPayload;
     for (size_t i=0;i<chunks;++i) {
-        size_t bytes=std::min(payload,image.icc.size()-i*payload);
-        std::vector<BYTE> marker(14+bytes);
-        std::memcpy(marker.data(),"ICC_PROFILE",12);
-        marker[12]=BYTE(i+1); marker[13]=BYTE(chunks);
-        std::memcpy(marker.data()+14,image.icc.data()+i*payload,bytes);
-        jpeg_write_marker(&encoder,JPEG_APP0+2,marker.data(),unsigned(marker.size()));
+        const size_t bytes=std::min(IccChunkPayload,image.icc.size()-i*IccChunkPayload);
+        std::memcpy(markerBuffer,"ICC_PROFILE",12);
+        markerBuffer[12]=BYTE(i+1);
+        markerBuffer[13]=BYTE(chunks);
+        std::memcpy(markerBuffer+14,image.icc.data()+i*IccChunkPayload,bytes);
+        jpeg_write_marker(&encoder,JPEG_APP0+2,markerBuffer,unsigned(14+bytes));
     }
-    std::vector<BYTE> row(size_t(image.buffer.width)*3);
+    const BYTE* base=image.buffer.pixels.data();
+    const size_t stride=image.buffer.stride();
+    const size_t pixelBytes=image.buffer.pixelBytes();
     for (int y=0;y<image.buffer.height;++y) {
-        checkCancellation(stop);
-        auto pixel=image.buffer.row(y);
-        for (int x=0;x<image.buffer.width;++x,pixel+=image.buffer.pixelBytes()) {
-            auto rgb=jpegPixel(pixel,image.buffer.depth,options);
-            std::memcpy(row.data()+size_t(x)*3,rgb.data(),3);
+        if (stop->stop_requested()) { cancelled=true; return false; }
+        const BYTE* pixel=base+size_t(y)*stride;
+        for (int x=0;x<image.buffer.width;++x,pixel+=pixelBytes) {
+            const auto rgb=jpegPixel(pixel,image.buffer.depth,options);
+            std::memcpy(rowBuffer+size_t(x)*3,rgb.data(),3);
         }
-        auto ptr=row.data();
+        JSAMPROW ptr=rowBuffer;
         jpeg_write_scanlines(&encoder,&ptr,1);
 #ifdef ALDIBAS_BATCH_OUTPUT_TEST
         if(y==0&&testBatchOutput(1,0))ERREXIT(&encoder,JERR_FILE_WRITE);
 #endif
     }
-    checkCancellation(stop);
+    if (stop->stop_requested()) { cancelled=true; return false; }
     jpeg_finish_compress(&encoder);
+    return true;
+}
+#pragma warning(pop)
+
+void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& options,std::stop_token stop={}){
+    std::unique_ptr<FILE,decltype(&fclose)> file(stream,fclose);
+#ifdef ALDIBAS_BATCH_OUTPUT_TEST
+    testBatchOutput(0,0); // May simulate allocation failure after opening output.
+#endif
+    const size_t chunks=(image.icc.size()+IccChunkPayload-1)/IccChunkPayload;
+    const auto exif=image.resolution ? resolutionExif(*image.resolution) : std::vector<BYTE>{};
+    std::vector<BYTE> marker(chunks ? 14+std::min(IccChunkPayload,image.icc.size()) : 0);
+    std::vector<BYTE> row(size_t(image.buffer.width)*3);
+    jpeg_compress_struct encoder{};
+    JpegError errors{};
+    struct Cleanup { jpeg_compress_struct& c; ~Cleanup(){ jpeg_destroy_compress(&c); } } cleanup{encoder};
+    bool cancelled{};
+    const bool ok=compressJpegStream(encoder,errors,file.get(),image,options,
+        exif.empty()?nullptr:exif.data(),exif.size(),
+        marker.empty()?nullptr:marker.data(),row.data(),&stop,cancelled);
+    if (cancelled) throw OperationCancelled{};
+    if (!ok) throw std::runtime_error(errors.detail[0] ? errors.detail : "JPEGエンコードに失敗しました。");
     checkCancellation(stop);
     auto flushed=fflush(file.get());
 #ifdef ALDIBAS_BATCH_OUTPUT_TEST
@@ -118,7 +149,7 @@ void encodeJpegFile(FILE* stream,const PngImage& image,const JpegOptions& option
 }
 } // namespace
 void encodeJpeg(const std::filesystem::path& path,const PngImage& image,const JpegOptions& options){
-    validateJpeg(image,options);auto* file=_wfopen(path.c_str(),L"wb");if(!file)throw std::runtime_error("JPEG保存先を開けません。");encodeJpegFile(file,image,options);
+    validateJpeg(image,options);FILE* file{};if(_wfopen_s(&file,path.c_str(),L"wb")!=0||!file)throw std::runtime_error("JPEG保存先を開けません。");encodeJpegFile(file,image,options);
 }
 void encodeJpegHandle(HANDLE output,const PngImage& image,const JpegOptions& options,std::stop_token stop){
     checkCancellation(stop);validateJpeg(image,options);LARGE_INTEGER length{};if(!GetFileSizeEx(output,&length)||length.QuadPart!=0)throw std::invalid_argument("JPEG出力には空の一時ファイルが必要です。");

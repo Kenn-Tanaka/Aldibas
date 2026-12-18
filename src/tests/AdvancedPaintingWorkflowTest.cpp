@@ -112,6 +112,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             CheckDlgButton(dialog,103,BST_UNCHECKED); SetDlgItemInt(dialog,101,10,FALSE); SetDlgItemInt(dialog,102,9,FALSE);
             SendMessageW(dialog,WM_COMMAND,IDOK,0); break;
         case 10:
+            if(dialog!=frame) {--step; break;}
             demand(!enabled(922),"undo pen enabled for dimension-changing history");
             command(116); demand(enabled(922),"undo pen not restored for compatible history"); command(922);
             PostMessageW(frame,WM_COMMAND,138,0); break;

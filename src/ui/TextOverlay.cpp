@@ -179,8 +179,9 @@ std::optional<TextOverlay> renderTextOverlay(const TextOptions& o,const PngImage
     for(const auto padding:{o.paddingLeft,o.paddingTop,o.paddingRight,o.paddingBottom})
         if(padding<MinTextPadding || padding>MaxTextPadding) throw std::invalid_argument("余白が範囲外です。");
     checkCancellation(stop);
-    check(CoInitializeEx(nullptr,COINIT_MULTITHREADED),"文字描画の作業スレッドを初期化できません。");
-    struct Apartment { ~Apartment(){CoUninitialize();} } apartment;
+    const HRESULT comResult=CoInitializeEx(nullptr,COINIT_MULTITHREADED);
+    if(FAILED(comResult) && comResult!=RPC_E_CHANGED_MODE) check(comResult,"文字描画の作業スレッドを初期化できません。");
+    struct Apartment { bool initialized; ~Apartment(){ if(initialized) CoUninitialize(); } } apartment{SUCCEEDED(comResult)};
     ComPtr<IDWriteTextLayout> layout;
     const float scaleX=o.widthPercent/100.f;
     const Rect box{o.x,o.y,o.x+o.width,o.y+o.height};

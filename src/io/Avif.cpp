@@ -1,5 +1,6 @@
 #include "WicImageIO.h"
 #include "ResolutionMetadata.h"
+#include "core/MemoryAdmission.h"
 #include <avif/avif.h>
 #include <algorithm>
 #include <cstring>
@@ -82,6 +83,7 @@ PngImage decodeAvif(const std::filesystem::path& path) {
     avifDecoderSetIO(decoder.get(),new FileIO(path));
     requireAvif(avifDecoderParse(decoder.get()),"AVIFコンテナを読み取れません。",&decoder->diag);
     validate(*decoder->image);
+    checkInputAllocation(size_t(decoder->image->width)*decoder->image->height*(decoder->image->depth==8?6:12));
     requireAvif(avifDecoderNextImage(decoder.get()),"AV1画素を展開できません。",&decoder->diag);
     // The AV1 sequence header may refine container metadata. Check both.
     const auto& source=*decoder->image;validate(source);

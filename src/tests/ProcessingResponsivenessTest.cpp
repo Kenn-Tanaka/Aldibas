@@ -73,8 +73,8 @@ int wmain(int argc,wchar_t** argv) {
         {auto result=filterTile(image,options,region); expected=hash(result.buffer.pixels);}
         const auto syncMs=ms(Clock::now()-before);
         const auto histogramStart=Clock::now();
-        Histogram reference(image.buffer,region); auto curve=toneCurve(depth,0,0,100);
-        reference.updateColor(image.buffer,region,curve,45,25);
+        Histogram reference(image,region); auto curve=toneCurve(depth,0,0,100);
+        reference.updateColor(image,region,curve,45,25);
         const auto histogramMs=ms(Clock::now()-histogramStart);
         const auto syncPeak=peak();
         auto timer=start(); const auto begin=Clock::now();

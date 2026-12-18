@@ -29,17 +29,27 @@ void draw(const DRAWITEMSTRUCT& item,const DisplayCorrection& correction){
     StretchDIBits(item.hDC,item.rcItem.left,item.rcItem.top,item.rcItem.right-item.rcItem.left,item.rcItem.bottom-item.rcItem.top,0,0,16,2,pixels.data(),&info,DIB_RGB_COLORS,SRCCOPY);
 }
 INT_PTR CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){auto* s=reinterpret_cast<State*>(GetWindowLongPtrW(h,DWLP_USER));
-    if(m==WM_INITDIALOG){s=reinterpret_cast<State*>(l);SetWindowLongPtrW(h,DWLP_USER,l);for(int i=0;i<3;++i){SendDlgItemMessageW(h,201+i,TBM_SETRANGE,TRUE,MAKELPARAM(10,400));SendDlgItemMessageW(h,101+i,EM_SETLIMITTEXT,16,0);}fill(h,*s,s->value);return TRUE;}
-    if(!s)return FALSE;
-    if(m==WM_DRAWITEM&&w==110){draw(*reinterpret_cast<DRAWITEMSTRUCT*>(l),s->value);return TRUE;}
-    if(m==WM_HSCROLL){for(int i=0;i<3;++i)if(reinterpret_cast<HWND>(l)==GetDlgItem(h,201+i)){value(h,101+i,int(SendDlgItemMessageW(h,201+i,TBM_GETPOS,0,0)));return TRUE;}}
-    if(m==WM_COMMAND){switch(LOWORD(w)){
-        case IDOK:if(auto v=read(h)){s->value=*v;EndDialog(h,IDOK);}return TRUE;
-        case IDCANCEL:EndDialog(h,IDCANCEL);return TRUE;
-        case 104:fill(h,*s,DisplayCorrection{});return TRUE;
-        default:if(LOWORD(w)==100||HIWORD(w)==EN_CHANGE)update(h,*s);break;
-    }}
-    if(m==WM_CLOSE){EndDialog(h,IDCANCEL);return TRUE;}return FALSE;
+    try {
+        if(m==WM_INITDIALOG){s=reinterpret_cast<State*>(l);SetWindowLongPtrW(h,DWLP_USER,l);for(int i=0;i<3;++i){SendDlgItemMessageW(h,201+i,TBM_SETRANGE,TRUE,MAKELPARAM(10,400));SendDlgItemMessageW(h,101+i,EM_SETLIMITTEXT,16,0);}fill(h,*s,s->value);return TRUE;}
+        if(!s)return FALSE;
+        if(m==WM_DRAWITEM&&w==110){draw(*reinterpret_cast<DRAWITEMSTRUCT*>(l),s->value);return TRUE;}
+        if(m==WM_HSCROLL){for(int i=0;i<3;++i)if(reinterpret_cast<HWND>(l)==GetDlgItem(h,201+i)){value(h,101+i,int(SendDlgItemMessageW(h,201+i,TBM_GETPOS,0,0)));return TRUE;}}
+        if(m==WM_COMMAND){switch(LOWORD(w)){
+            case IDOK:if(auto v=read(h)){s->value=*v;EndDialog(h,IDOK);}return TRUE;
+            case IDCANCEL:EndDialog(h,IDCANCEL);return TRUE;
+            case 104:fill(h,*s,DisplayCorrection{});return TRUE;
+            default:if(LOWORD(w)==100||HIWORD(w)==EN_CHANGE)update(h,*s);break;
+        }}
+        if(m==WM_CLOSE){EndDialog(h,IDCANCEL);return TRUE;}
+    } catch(const std::exception& error) {
+        if(s) s->updating=false;
+        if(m==WM_INITDIALOG){EndDialog(h,-1);return TRUE;}
+        wchar_t buffer[512];
+        EnableWindow(GetDlgItem(h,IDOK),FALSE);
+        SetDlgItemTextW(h,111,formatExceptionText(error,buffer));
+        return TRUE;
+    }
+    return FALSE;
 }
 }
 bool editDisplayCorrection(HWND owner,DisplayCorrection& settings,const std::function<void(const DisplayCorrection&)>& preview){

@@ -20,11 +20,11 @@ private:
 struct SvgSource {
     std::vector<uint8_t> bytes;
     double width{},height{};
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
     bool extended{},whiteBackground{};
 #endif
 };
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
 void validateSvg(SvgSource&);
 PngImage renderExtendedSvg(const SvgSource&,int width,int height,std::stop_token,std::string* warnings);
 std::optional<int> runSvgWorker(int argc,wchar_t** argv) noexcept;

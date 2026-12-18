@@ -101,6 +101,7 @@ private:
     std::vector<uint64_t> savingPeers(const std::filesystem::path& path) const;
     static bool sameSaveTarget(const std::filesystem::path& left,const std::filesystem::path& right);
     void notifySaved(const std::vector<uint64_t>& peers);
+    void notifyExternalOutput(const std::filesystem::path& path);
     DocumentTabStore tabStore_;
     HWND tabsWindow_{},tabClose_{},tabList_{};
     bool tabsVisible_{};

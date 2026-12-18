@@ -18,6 +18,11 @@ PngImage toneTile(const PngImage& image,Rect r,const std::vector<std::uint16_t>&
         std::memcpy(dst,src.row(y)+size_t(r.left)*src.pixelBytes(),result.buffer.stride());
         for(int x=r.left;x<r.right;++x,dst+=src.pixelBytes()) {
             if(!mask.contains(x,y)) continue;
+            if(image.hasAlpha) {
+                std::uint16_t alpha{};
+                std::memcpy(&alpha,dst+3*unit,unit);
+                if(alpha==0) continue;
+            }
             std::uint16_t rgb[3]{};
             for(int c=0;c<3;++c) {std::memcpy(&rgb[c],dst+(2-c)*unit,unit); rgb[c]=curve[rgb[c]];}
             if(hue || saturation) adjustHsl(rgb,src.depth,hue,saturation);
@@ -40,7 +45,7 @@ std::vector<std::uint16_t> toneCurve(int depth, int brightness, int contrast, in
     return curve;
 }
 
-Histogram::Histogram(const ImageBuffer& image, Rect region,const SelectionMask& mask,std::stop_token stop) : depth(image.depth) {
+Histogram::Histogram(const ImageBuffer& image, Rect region,const SelectionMask& mask,std::stop_token stop,bool hasAlpha) : depth(image.depth) {
     checkCancellation(stop);
     if (region.left < 0 || region.top < 0 || region.right > image.width || region.bottom > image.height ||
         region.width() <= 0 || region.height() <= 0)
@@ -54,6 +59,11 @@ Histogram::Histogram(const ImageBuffer& image, Rect region,const SelectionMask& 
         const auto* pixel = image.row(y) + size_t(region.left) * image.pixelBytes();
         for (int x = region.left; x < region.right; ++x, pixel += image.pixelBytes()) {
             if (!mask.contains(x,y)) continue;
+            if (hasAlpha) {
+                std::uint16_t alpha{};
+                std::memcpy(&alpha, pixel + 3 * unit, unit);
+                if (alpha == 0) continue;
+            }
             for (int c = 0; c < 3; ++c) {
                 std::uint16_t sample{};
                 std::memcpy(&sample, pixel + c * unit, unit);
@@ -64,6 +74,9 @@ Histogram::Histogram(const ImageBuffer& image, Rect region,const SelectionMask& 
     update(0, 0);
 }
 
+Histogram::Histogram(const PngImage& image, Rect region, const SelectionMask& mask, std::stop_token stop)
+    : Histogram(image.buffer, region, mask, stop, image.hasAlpha) {}
+
 void Histogram::update(int brightness, int contrast, int gammaPercent) {
     auto curve = toneCurve(depth, brightness, contrast, gammaPercent);
     for (int c = 0; c < 3; ++c) {
@@ -73,7 +86,7 @@ void Histogram::update(int brightness, int contrast, int gammaPercent) {
     }
 }
 
-void Histogram::updateColor(const ImageBuffer& image, Rect region, const std::vector<std::uint16_t>& curve, int hue, int saturation,const SelectionMask& mask,std::stop_token stop) {
+void Histogram::updateColor(const ImageBuffer& image, Rect region, const std::vector<std::uint16_t>& curve, int hue, int saturation,const SelectionMask& mask,std::stop_token stop,bool hasAlpha) {
     for (auto& counts : adjusted) std::fill(counts.begin(), counts.end(), 0);
     const int unit=depth/8;
     for (int y=region.top;y<region.bottom;++y) {
@@ -81,6 +94,11 @@ void Histogram::updateColor(const ImageBuffer& image, Rect region, const std::ve
         auto pixel=image.row(y)+size_t(region.left)*image.pixelBytes();
         for (int x=region.left;x<region.right;++x,pixel+=image.pixelBytes()) {
             if (!mask.contains(x,y)) continue;
+            if (hasAlpha) {
+                std::uint16_t alpha{};
+                std::memcpy(&alpha,pixel+3*unit,unit);
+                if (alpha==0) continue;
+            }
             std::uint16_t rgb[3]{};
             for (int c=0;c<3;++c) {
                 std::memcpy(&rgb[c],pixel+(2-c)*unit,unit);
@@ -90,6 +108,10 @@ void Histogram::updateColor(const ImageBuffer& image, Rect region, const std::ve
             for (int c=0;c<3;++c) ++adjusted[c][rgb[c]];
         }
     }
+}
+
+void Histogram::updateColor(const PngImage& image, Rect region, const std::vector<std::uint16_t>& curve, int hue, int saturation, const SelectionMask& mask, std::stop_token stop) {
+    updateColor(image.buffer, region, curve, hue, saturation, mask, stop, image.hasAlpha);
 }
 
 Counts Histogram::channel(int selection) const {

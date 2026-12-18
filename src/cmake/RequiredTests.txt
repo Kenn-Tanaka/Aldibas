@@ -469,3 +469,10 @@ palette_edit_icc
 palette_transparent_gradient
 palette_icc_transparency
 palette_alpha_diagnosis
+mp4_apng
+svg_import
+text_overlay_workflow_8
+text_overlay_workflow_16
+video_drop
+video_mixed_drop
+video_workflow

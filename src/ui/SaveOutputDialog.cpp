@@ -27,36 +27,43 @@ void updateDescription(HWND dialog, const State& state) {
 }
 
 INT_PTR CALLBACK dialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
-    if (message == WM_INITDIALOG) {
-        auto* state = reinterpret_cast<State*>(lParam);
-        SetWindowLongPtrW(dialog, DWLP_USER, lParam);
-        SetWindowTextW(dialog, state->tiff ? L"TIFF出力設定" : L"PNG出力設定");
-        SetDlgItemTextW(dialog, 103, L"16 bit/チャンネル");
-        CheckRadioButton(dialog, 101, 103, state->initialDepth == 8 ? 101 : 103);
-        updateDescription(dialog, *state);
-        return TRUE;
-    }
-    auto* state = reinterpret_cast<State*>(GetWindowLongPtrW(dialog, DWLP_USER));
-    if (!state) return FALSE;
-    if (message == WM_COMMAND) {
-        const int id = LOWORD(wParam);
-        if (id == 101 || id == 103) {
-            CheckRadioButton(dialog, 101, 103, id);
+    try {
+        if (message == WM_INITDIALOG) {
+            auto* state = reinterpret_cast<State*>(lParam);
+            SetWindowLongPtrW(dialog, DWLP_USER, lParam);
+            SetWindowTextW(dialog, state->tiff ? L"TIFF出力設定" : L"PNG出力設定");
+            SetDlgItemTextW(dialog, 103, L"16 bit/チャンネル");
+            CheckRadioButton(dialog, 101, 103, state->initialDepth == 8 ? 101 : 103);
             updateDescription(dialog, *state);
             return TRUE;
         }
-        if (id == IDOK) {
-            state->selectedDepth = IsDlgButtonChecked(dialog, 101) == BST_CHECKED ? 8 : 16;
-            EndDialog(dialog, IDOK);
-            return TRUE;
+        auto* state = reinterpret_cast<State*>(GetWindowLongPtrW(dialog, DWLP_USER));
+        if (!state) return FALSE;
+        if (message == WM_COMMAND) {
+            const int id = LOWORD(wParam);
+            if (id == 101 || id == 103) {
+                CheckRadioButton(dialog, 101, 103, id);
+                updateDescription(dialog, *state);
+                return TRUE;
+            }
+            if (id == IDOK) {
+                state->selectedDepth = IsDlgButtonChecked(dialog, 101) == BST_CHECKED ? 8 : 16;
+                EndDialog(dialog, IDOK);
+                return TRUE;
+            }
+            if (id == IDCANCEL) {
+                EndDialog(dialog, IDCANCEL);
+                return TRUE;
+            }
         }
-        if (id == IDCANCEL) {
+        if (message == WM_CLOSE) {
             EndDialog(dialog, IDCANCEL);
             return TRUE;
         }
-    }
-    if (message == WM_CLOSE) {
-        EndDialog(dialog, IDCANCEL);
+    } catch (const std::exception& error) {
+        if (message == WM_INITDIALOG) { EndDialog(dialog, -1); return TRUE; }
+        wchar_t buffer[512];
+        SetDlgItemTextW(dialog, 100, formatExceptionText(error, buffer));
         return TRUE;
     }
     return FALSE;

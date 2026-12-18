@@ -18,7 +18,7 @@ void core(const std::filesystem::path& path){
  for(int family=0;family<4;++family)for(int points:{8,16}){
     UiFontSettings chosen{family,points};AppSettings s;s.font=chosen;saveAppSettings(path,s);require(loadAppSettings(path).font==chosen,"font persistence");UiFontScope scope(chosen);
     for(unsigned dpi:{96u,144u,192u}){auto f=createUiFont(dpi);LOGFONTW lf{};GetObjectW(f,sizeof(lf),&lf);DeleteObject(f);require(lf.lfHeight==-MulDiv(points,int(dpi),72),"dpi font height");}
-    for(int id:{210,102,123,127,132,133,185,106,206,207,208,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,234,IDD_USER_HELP}){
+    for(int id:{210,102,123,127,132,133,185,106,206,207,208,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,IDD_USER_HELP,IDD_SVG_IMPORT,IDD_SVG_DIAGNOSTICS}){
         auto h=appCreateDialog(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(id),nullptr,dummy,0);require(h!=nullptr,"resource template creation");auto lf=font(h);require(lf.lfHeight>=-MulDiv(points,int(GetDpiForWindow(h)),72)&&lf.lfHeight<=-MulDiv(8,int(GetDpiForWindow(h)),72),"dialog point size");require(std::wstring(lf.lfFaceName)==uiFontFace(family),"dialog family");DestroyWindow(h);
     }
  }
@@ -52,7 +52,9 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD){EnumThreadWindows(GetCurrent
     require(helpTopic(popup,L"背景を透明にする").find(L"選択範囲を反転")!=std::wstring::npos,"background help missing");
     require(helpTopic(popup,L"透明色付きGIF").find(L"最大255色")!=std::wstring::npos,"GIF transparency help missing");
     require(helpTopic(popup,L"半透明PNG").find(L"Oklab知覚減色")!=std::wstring::npos,"PNG transparency help missing");
-    require(helpTopic(popup,L"動画とアニメーションGIF").find(L"このコマを新しい画像へ")!=std::wstring::npos,"video help missing");
+    require(helpTopic(popup,L"SVGを取り込む").find(L"取り込む")!=std::wstring::npos,"SVG help missing");
+    require(helpTopic(popup,L"文字を入れる").find(L"文字入れ")!=std::wstring::npos,"text help missing");
+    require(helpTopic(popup,L"動画とアニメーションの書き出し").find(L"このコマを新しい画像へ")!=std::wstring::npos,"video help missing");
     SendMessageW(frame,WM_COMMAND,102,0);
     require(!FontTestAccess::document(*app),"help reentry changed document");
     SendMessageW(popup,WM_COMMAND,IDCANCEL,0);

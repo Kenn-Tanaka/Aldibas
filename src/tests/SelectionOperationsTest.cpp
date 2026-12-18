@@ -35,7 +35,7 @@ void exercise(int depth,bool alpha) {
             unsigned distance{};
             const auto a=alpha?sample(image,seed.x,seed.y,3):max,b=alpha?sample(image,x,y,3):max;
             distance=a>b?a-b:b-a;
-            if(a || b) for(int c=0;c<3;++c) {
+            if(a && b) for(int c=0;c<3;++c) {
                 auto p=sample(image,seed.x,seed.y,c),q=sample(image,x,y,c);
                 distance=std::max(distance,p>q?p-q:q-p);
             }
@@ -76,12 +76,13 @@ void exercise(int depth,bool alpha) {
     auto copied=copySelection(image,mask.region,mask);
     ImageDocument edited(image,L"fixture.png");
     demand(edited.adjust(mask.region,20,-10,120,17,23,mask),"masked correction no-op");
-    Histogram preview(image.buffer,mask.region,mask);
-    preview.updateColor(image.buffer,mask.region,toneCurve(depth,20,-10,120),17,23,mask);
-    Histogram actual(edited.image().buffer,mask.region,mask);
+    Histogram preview(image,mask.region,mask);
+    preview.updateColor(image,mask.region,toneCurve(depth,20,-10,120),17,23,mask);
+    Histogram actual(edited.image(),mask.region,mask);
     for(int c=0;c<4;++c) demand(preview.channel(c)==actual.channel(c),"irregular preview/adjustment histogram");
     for(int y=0;y<9;++y) for(int x=0;x<11;++x) for(int c=0;c<4;++c) {
-        if(!mask.contains(x,y) || c==3) demand(sample(edited.image(),x,y,c)==sample(image,x,y,c),"correction changed unselected pixel or alpha");
+        if(!mask.contains(x,y) || c==3 || (alpha && sample(image,x,y,3)==0))
+            demand(sample(edited.image(),x,y,c)==sample(image,x,y,c),"correction changed unselected pixel, alpha, or hidden RGB");
         if(x>=mask.region.left && x<mask.region.right && y>=mask.region.top && y<mask.region.bottom)
             demand(sample(copied,x-mask.region.left,y-mask.region.top,c)==(c==3 && !mask.contains(x,y)?0:sample(image,x,y,c)),"irregular copy coverage");
     }
@@ -103,6 +104,9 @@ void exercise(int depth,bool alpha) {
     pixel(boundary,0,0,{0,0,0,0}); pixel(boundary,1,0,{max,max,max,0}); pixel(boundary,2,0,{0,0,0,max});
     auto transparent=similarColorSelection(boundary,0,0,0,false);
     demand(transparent.contains(1,0) && !transparent.contains(2,0),"transparent hidden RGB / alpha comparison");
+    pixel(boundary,1,0,{max,max,max,threshold}); pixel(boundary,2,0,{0,0,0,threshold+1});
+    auto lowAlpha=similarColorSelection(boundary,0,0,10,false);
+    demand(lowAlpha.contains(1,0) && !lowAlpha.contains(2,0),"transparent seed vs low-alpha hidden RGB independence");
 }
 }
 int main() {

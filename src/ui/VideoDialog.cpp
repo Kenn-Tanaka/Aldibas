@@ -35,6 +35,7 @@ struct State {
     HWND canvas;
     const std::filesystem::path& path;
     const std::function<void(const PngImage*)>& preview;
+    const std::function<void(const std::filesystem::path&)>& exported;
     std::shared_ptr<VideoFrame> visible;
     int64_t length{}, start{}, end{};
     std::mutex mutex;
@@ -42,6 +43,7 @@ struct State {
     Packet pending;
     std::atomic<int> progress{}, total{};
     std::stop_source exportStop;
+    std::filesystem::path lastExportPath;
     std::optional<PngImage> result;
     Work work{Work::Idle};
     BackgroundJob<bool> job;
@@ -170,6 +172,7 @@ void exportAnimation(HWND dlg,State& s) {
     s.progress=0;
     s.total=0;
     s.exportStop=std::stop_source{};
+    s.lastExportPath=path;
     s.work=Work::Export;
     controls(dlg,s);
     SetDlgItemTextW(dlg,Status,L"書き出しています…");
@@ -185,12 +188,17 @@ void exportAnimation(HWND dlg,State& s) {
         return true;
     });
 }
-void showError(HWND dlg,const std::exception& error) {
-    const auto count=MultiByteToWideChar(CP_UTF8,0,error.what(),-1,nullptr,0);
-    std::wstring text(std::max(1,count),L'\0');
-    if(count) MultiByteToWideChar(CP_UTF8,0,error.what(),-1,text.data(),count);
-    SetDlgItemTextW(dlg,Status,text.c_str());
+void showError(HWND dlg,const std::exception& error) noexcept {
+    wchar_t buffer[512];
+    SetDlgItemTextW(dlg,Status,formatExceptionText(error,buffer,L"動画処理用のメモリを確保できません。"));
 }
+LRESULT CALLBACK ignoreEnterProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR id,DWORD_PTR) noexcept {
+    if(msg==WM_NCDESTROY) { RemoveWindowSubclass(hwnd,ignoreEnterProc,id); return DefSubclassProc(hwnd,msg,w,l); }
+    if(msg==WM_GETDLGCODE && l && reinterpret_cast<MSG*>(l)->message==WM_KEYDOWN && reinterpret_cast<MSG*>(l)->wParam==VK_RETURN) return DLGC_WANTALLKEYS;
+    if((msg==WM_KEYDOWN || msg==WM_CHAR) && w==VK_RETURN) return 0;
+    return DefSubclassProc(hwnd,msg,w,l);
+}
+
 INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
     auto* s=reinterpret_cast<State*>(GetWindowLongPtrW(dlg,DWLP_USER));
     if(message==WM_INITDIALOG) {
@@ -209,6 +217,7 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
             SendDlgItemMessageW(dlg,ExportFormat,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(L"アニメーションGIF"));
             SendDlgItemMessageW(dlg,ExportFormat,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(L"アニメーションPNG"));
             SendDlgItemMessageW(dlg,ExportFormat,CB_SETCURSEL,0,0);
+            for(const int id:{Width,Fps,Colors,Dither}) SetWindowSubclass(GetDlgItem(dlg,id),ignoreEnterProc,1,0);
             CheckDlgButton(dlg,Loop,BST_CHECKED);
             if(!SetTimer(dlg,Tick,15,nullptr)) throw std::runtime_error("動画の画面更新を開始できません。");
             readAt(dlg,*s,0);
@@ -225,11 +234,12 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
                 s->visible=std::move(packet.frame);
                 s->preview(&s->visible->image);
                 SetDlgItemTextW(dlg,Clock,std::format(L"{} / {}",timeLabel(s->visible->time),timeLabel(s->length)).c_str());
-                SendDlgItemMessageW(dlg,Position,TBM_SETPOS,TRUE,LPARAM(std::clamp(
-                    double(s->visible->time)/s->length*SliderMax,0.0,double(SliderMax))));
+                const auto sliderPos=s->length>0 ? LPARAM(std::clamp(double(s->visible->time)/double(s->length)*SliderMax,0.0,double(SliderMax))) : 0;
+                SendDlgItemMessageW(dlg,Position,TBM_SETPOS,TRUE,sliderPos);
                 controls(dlg,*s);
             }
             if(completed) {
+                if(s->work==Work::Export && s->exported && !s->lastExportPath.empty()) s->exported(s->lastExportPath);
                 SetDlgItemTextW(dlg,Status,s->work==Work::Export?L"書き出しました。":L"一時停止");
                 s->work=Work::Idle;
                 controls(dlg,*s);
@@ -292,8 +302,9 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
 
 std::filesystem::path chooseVideoFile(HWND owner) { return choose(owner,false); }
 std::optional<PngImage> editVideo(HWND owner,HWND canvas,const std::filesystem::path& path,
-    const std::function<void(const PngImage*)>& preview) {
-    State state{canvas,path,preview};
+    const std::function<void(const PngImage*)>& preview,
+    const std::function<void(const std::filesystem::path&)>& exported) {
+    State state{canvas,path,preview,exported};
     const auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(235),owner,procedure,reinterpret_cast<LPARAM>(&state));
     preview(nullptr);
     state.job.shutdown();

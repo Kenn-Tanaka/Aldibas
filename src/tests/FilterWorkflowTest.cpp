@@ -65,6 +65,7 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             }
             command(905); PostMessageW(frame,WM_COMMAND,411,0); break;
         case 4:
+            if(!dialog || !IsWindowVisible(dialog)) {--step; break;}
             require(dialog && panel && !IsWindowEnabled(panel),"selection panel active during modal filter");
             require(IsWindowVisible(GetDlgItem(dialog,1008)) && !IsWindowVisible(GetDlgItem(dialog,1048)) && GetDlgItemInt(dialog,1008,nullptr,FALSE)==1,"3x3 identity default");
             choose(102,1); require(IsWindowVisible(GetDlgItem(dialog,1032)) && GetDlgItemInt(dialog,1016,nullptr,FALSE)==1,"5x5 grid reset");

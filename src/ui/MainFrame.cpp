@@ -862,6 +862,9 @@ std::filesystem::path MainFrame::chooseFile(bool saving) {
 
 bool MainFrame::save(bool as, bool detailed) {
     if (!document_) return false;
+    const bool previousModal=modalPreviewActive_;
+    modalPreviewActive_=true;
+    struct ModalGuard { bool& flag; bool previous; ~ModalGuard(){ flag=previous; } } modalGuard{modalPreviewActive_,previousModal};
     const auto ext=document_->path().extension().wstring();
     bool currentGif=_wcsicmp(ext.c_str(),L".gif")==0;
     as = as || (_wcsicmp(ext.c_str(),L".png") && _wcsicmp(ext.c_str(),L".bmp") && !isJpegPath(document_->path()) && !isTiffPath(document_->path()) && !isWebPPath(document_->path()) && !currentGif);
@@ -935,8 +938,7 @@ bool MainFrame::save(bool as, bool detailed) {
         static_cast<int>(output.pixels),output.bitsPerChannel,output.channelCount,
         output.maximumPaletteEntries,static_cast<int>(output.alpha),document_->image().buffer.depth);
     auto nextOutputKey=outputKey;
-    auto& tabState=tabStore_.state(tabStore_.activeIndex());
-    if(output.reducesChannelDepth&&tabState.lastSaveOutputKey!=outputKey){
+    if(output.reducesChannelDepth&&tabStore_.state(tabStore_.activeIndex()).lastSaveOutputKey!=outputKey){
         const auto formatName=[&]{switch(output.format){case SaveFormat::Png:return L"PNG";case SaveFormat::Tiff:return L"TIFF";case SaveFormat::Gif:return L"GIF";case SaveFormat::Jpeg:return L"JPEG";case SaveFormat::Bmp:return L"BMP";case SaveFormat::WebP:return L"WebP";default:return L"画像形式";}}();
         const auto representation=output.pixels==SavePixelModel::Indexed
             ?std::format(L"パレット形式（最大{}色）",output.maximumPaletteEntries)
@@ -953,7 +955,7 @@ bool MainFrame::save(bool as, bool detailed) {
         result->output->publish(std::filesystem::absolute(path),FilePublishPolicy::ReplaceExisting);
         document_->jpegOptions=options;
         document_->markSaved(std::move(path));
-        tabState.lastSaveOutputKey.swap(nextOutputKey);
+        tabStore_.state(tabStore_.activeIndex()).lastSaveOutputKey.swap(nextOutputKey);
         notifySaved(peers);
         refresh();
         rememberFile(document_->path());
@@ -962,8 +964,6 @@ bool MainFrame::save(bool as, bool detailed) {
     format=output.format;
     if(format==SaveFormat::WebP){
         WebPSaveProgress progress{document_->image(),path,webp};
-        const bool previous=modalPreviewActive_;modalPreviewActive_=true;
-        struct Guard{bool& value;bool previous;~Guard(){value=previous;}} guard{modalPreviewActive_,previous};
         const auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(231),window_,webpSaveProgress,reinterpret_cast<LPARAM>(&progress));
         if(progress.error)std::rethrow_exception(progress.error);
         if(result==-1)throw std::runtime_error("WebP保存画面を表示できません。");
@@ -976,7 +976,7 @@ bool MainFrame::save(bool as, bool detailed) {
     if (format==SaveFormat::WebP) document_->webpOptions=webp;
     if (format==SaveFormat::Png || gifOutput) document_->indexedOptions=indexed;
     document_->markSaved(std::move(path));
-    tabState.lastSaveOutputKey.swap(nextOutputKey);
+    tabStore_.state(tabStore_.activeIndex()).lastSaveOutputKey.swap(nextOutputKey);
     notifySaved(peers);
     refresh();
     rememberFile(document_->path());
@@ -1052,10 +1052,13 @@ void MainFrame::openVideo(const std::filesystem::path& path) {
             videoPreview_=image;
             canvas_.clearImage();
             InvalidateRect(canvasWindow_,nullptr,FALSE);
-        });
+        },[this](const std::filesystem::path& out) { notifyExternalOutput(out); });
     } catch(...) { restore(); throw; }
     restore();
-    if(result) addDocument(ImageDocument(std::move(*result),{},size_t(historyMiB_)<<20));
+    if(result) {
+        InputMemoryScope memory(checkProcessInputMemory);
+        addDocument(ImageDocument(std::move(*result),{},size_t(historyMiB_)<<20));
+    }
     refresh();
 }
 void MainFrame::addDocument(ImageDocument next,bool inheritSaveSettings) {
@@ -1180,7 +1183,7 @@ void MainFrame::command(int id) {
                 struct FolderGuard{std::filesystem::path p;~FolderGuard(){RemoveDirectoryW(p.c_str());}}guard{folder};
                 auto result=showJpegDialog(owner,image,io_,options,displayCorrection_,folder/L"preview.jpg",true,id);
                 if(!result)return {};return BatchPreviewSummary{result->options,result->bytes};
-            });
+            },[this](const std::filesystem::path& out){ notifyExternalOutput(out); });
         }catch(...){modalPreviewActive_=false;throw;}
         modalPreviewActive_=false;refresh();return;
     }
@@ -1343,7 +1346,10 @@ void MainFrame::command(int id) {
         try {accepted=editFilter(window_,document_->image(),document_->historyLimit(),options,preview);}
         catch(...) {filterPreview_=nullptr; modalPreviewActive_=false; canvas_.invalidateFilterPreview(); InvalidateRect(canvasWindow_,nullptr,FALSE); throw;}
         filterPreview_=nullptr; modalPreviewActive_=false; canvas_.invalidateFilterPreview();
-        if(accepted && document_->commitFilter(options,std::move(accepted->buffer)))canvas_.clearImage();
+        if(accepted && document_->commitFilter(options,std::move(accepted->buffer))) {
+            undoPaintSource_.reset(); if(paintTool_==PaintTool::Restore) paintTool_=PaintTool::None;
+            canvas_.clearImage();
+        }
         refresh();
         return;
     }
@@ -1433,12 +1439,15 @@ void MainFrame::command(int id) {
     if(id==Clear && paintTool_!=PaintTool::None) { paintTool_=PaintTool::None; undoPaintSource_.reset(); refresh(); return; }
     if(id==BrushOptions) {
         BrushOptionsData data{brush_,fillTolerance_};
+        const bool previous=modalPreviewActive_; modalPreviewActive_=true;
+        struct Guard { bool& flag; bool previous; ~Guard(){ flag=previous; } } guard{modalPreviewActive_,previous};
         auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(213),window_,brushDialog,reinterpret_cast<LPARAM>(&data));
         if(result==-1) throw std::runtime_error("描画設定を開けません。");
         if(result==IDOK) { brush_=data.brush; fillTolerance_=data.tolerance; }
         refresh(); return;
     }
     if((id==Pen || id==LinePen || id==Fill || id==Spray || id==UndoPen) && document_) {
+        InputMemoryScope memory(checkProcessInputMemory);
         auto restore=id==UndoPen?document_->captureUndoPaintSource():std::shared_ptr<const UndoPaintSource>{};
         if(id==UndoPen && !restore) { SetWindowTextW(status_,L"アンドゥペンには、現在と同じ寸法・深度の直前編集の履歴が必要です。"); return; }
         noTool_=false;
@@ -1449,6 +1458,8 @@ void MainFrame::command(int id) {
         eyedropper_=false; refresh(); return;
     }
     if(id==PaintColorSettings) {
+        const bool previous=modalPreviewActive_; modalPreviewActive_=true;
+        struct Guard { bool& flag; bool previous; ~Guard(){ flag=previous; } } guard{modalPreviewActive_,previous};
         const std::vector<std::uint8_t> emptyProfile;
         editPaintColors(window_,io_,paintColors_,document_?document_->image().buffer.depth:8,document_?document_->image().icc:emptyProfile,displayCorrection_);
         refresh(); return;
@@ -1478,6 +1489,8 @@ void MainFrame::command(int id) {
     }
     if (id==SimilarSelect && document_) {
         SimilarOptions options{similarTolerance_,similarContiguous_};
+        const bool previous=modalPreviewActive_; modalPreviewActive_=true;
+        struct Guard { bool& flag; bool previous; ~Guard(){ flag=previous; } } guard{modalPreviewActive_,previous};
         auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(211),window_,similarDialog,reinterpret_cast<LPARAM>(&options));
         if(result==-1) throw std::runtime_error("近似色選択の設定を開けません。");
         if(result!=IDOK) return;
@@ -1509,6 +1522,8 @@ void MainFrame::command(int id) {
     }
     if (id==Crop && !polygonDraft_.empty()) { finishPolygon(); return; }
     if (id==HistorySettings) {
+        const bool previous=modalPreviewActive_; modalPreviewActive_=true;
+        struct Guard { bool& flag; bool previous; ~Guard(){ flag=previous; } } guard{modalPreviewActive_,previous};
         auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(185),window_,
                                     historyDialog,reinterpret_cast<LPARAM>(&historyMiB_));
         if (result==-1) throw std::runtime_error("履歴設定画面を開けません。");
@@ -1524,19 +1539,30 @@ void MainFrame::command(int id) {
     }
     if (id == New) {
         NewImageOptions options;
-        auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(102),window_,newImageDialog,reinterpret_cast<LPARAM>(&options));
+        INT_PTR result{};
+        {
+            const bool previous=modalPreviewActive_; modalPreviewActive_=true;
+            struct Guard { bool& flag; bool previous; ~Guard(){ flag=previous; } } guard{modalPreviewActive_,previous};
+            result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(102),window_,newImageDialog,reinterpret_cast<LPARAM>(&options));
+        }
         if (result==-1) throw std::runtime_error("新規画像の設定画面を開けません。");
         if (result==IDOK) {
             InputMemoryScope memory(checkProcessInputMemory);
             addDocument(ImageDocument::create(options.width,options.height,options.depth,options.transparent,size_t(historyMiB_)<<20));
         }
     } else if (id == Open || id == Open16) {
-        auto path = chooseFile(false);
+        std::filesystem::path path;
+        {
+            const bool previous=modalPreviewActive_; modalPreviewActive_=true;
+            struct Guard { bool& flag; bool previous; ~Guard(){ flag=previous; } } guard{modalPreviewActive_,previous};
+            path = chooseFile(false);
+        }
         if (!path.empty()) open(path,id==Open16);
     } else if (id == Paste) {
         try {
+            InputMemoryScope memory(checkProcessInputMemory);
             addDocument(ImageDocument(pasteImage(window_, io_), {}, size_t(historyMiB_) << 20));
-        } catch (const std::exception& ex) { SetWindowTextW(status_, message(ex).c_str()); }
+        } catch (const std::exception& ex) { wchar_t buf[512]; SetWindowTextW(status_, formatExceptionText(ex,buf)); }
     } else if (id == Exit) SendMessageW(window_, WM_CLOSE, 0, 0);
     else if(id==CloseAll) {closeAll();}
     else if (document_) {
@@ -1554,7 +1580,9 @@ void MainFrame::command(int id) {
             if(visible.width()>0&&visible.height()>0){auto image=copySelection(document_->image(),visible);addDocument(ImageDocument(std::move(image),{},size_t(historyMiB_)<<20));}
             break;
         }
-        case ClearHistory:
+        case ClearHistory: {
+            const bool previous=modalPreviewActive_; modalPreviewActive_=true;
+            struct Guard { bool& flag; bool previous; ~Guard(){ flag=previous; } } guard{modalPreviewActive_,previous};
             if ((document_->canUndo() || document_->canRedo()) &&
                 MessageBoxW(window_,L"現在の画像のUndo／Redo履歴を解放します。履歴は復元できません。続けますか？",L"編集履歴を解放",MB_YESNO|MB_DEFBUTTON2|MB_ICONQUESTION)==IDYES) {
                 document_->clearHistory();
@@ -1562,6 +1590,7 @@ void MainFrame::command(int id) {
                 refresh();
             }
             break;
+        }
         case Copy: case CopyAll:
             copyImage(window_, io_, document_->image(), id == Copy ? selection_ : Rect{},id==Copy ? selectionMask() : SelectionMask{});
             break;
@@ -1586,6 +1615,7 @@ void MainFrame::command(int id) {
             filterPreview_=nullptr; canvas_.clearImage();
             InvalidateRect(canvasWindow_,nullptr,FALSE);
             if (result==IDOK && tone.patch && document_->commitAdjustment(r,std::move(tone.patch->buffer))) {
+                undoPaintSource_.reset(); if(paintTool_==PaintTool::Restore) paintTool_=PaintTool::None;
                 canvas_.clearImage();
                 refresh();
             }
@@ -1602,8 +1632,13 @@ void MainFrame::command(int id) {
         }
         case CustomCurve: {
             CurveSettings settings;
-            auto result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(127),window_,curveDialog,
-                                        reinterpret_cast<LPARAM>(&settings));
+            INT_PTR result{};
+            {
+                const bool previous=modalPreviewActive_; modalPreviewActive_=true;
+                struct Guard { bool& flag; bool previous; ~Guard(){ flag=previous; } } guard{modalPreviewActive_,previous};
+                result=appDialogBox(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(127),window_,curveDialog,
+                                    reinterpret_cast<LPARAM>(&settings));
+            }
             customPreview_={};
             previewRegion_={};
             InvalidateRect(canvasWindow_,nullptr,FALSE);
@@ -1615,6 +1650,7 @@ void MainFrame::command(int id) {
             Rect region=selection_;
             if (region.width()<=0 || region.height()<=0) region={0,0,image.width,image.height};
             if (document_->applyCurves(region,{curves[0],curves[1],curves[2]},0,0,selectionMask())) {
+                undoPaintSource_.reset(); if(paintTool_==PaintTool::Restore) paintTool_=PaintTool::None;
                 canvas_.clearImage();
                 refresh();
             }
@@ -1751,11 +1787,14 @@ LRESULT MainFrame::handle(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
         auto nextFont=createUiFont(HIWORD(w));auto oldFont=uiFont_;uiFont_=nextFont;
         for(const auto& a:actions)if(a.button)SendDlgItemMessageW(hwnd,a.id,WM_SETFONT,reinterpret_cast<WPARAM>(uiFont_),TRUE);
         for(auto control:{tabsWindow_,tabClose_,tabList_,status_})SendMessageW(control,WM_SETFONT,reinterpret_cast<WPARAM>(uiFont_),TRUE);if(oldFont)DeleteObject(oldFont);
+        if(auto tips=TabCtrl_GetToolTips(tabsWindow_))SendMessageW(tips,TTM_SETMAXTIPWIDTH,0,scaled(hwnd,600));
         syncTabs();
         auto r = reinterpret_cast<RECT*>(l);
         MONITORINFO monitor{sizeof(monitor)};
         if(fullScreen_ && GetMonitorInfoW(MonitorFromRect(r,MONITOR_DEFAULTTONEAREST),&monitor)) r=&monitor.rcMonitor;
         SetWindowPos(hwnd,nullptr,r->left,r->top,r->right-r->left,r->bottom-r->top,SWP_NOZORDER|SWP_NOACTIVATE);
+        layout();
+        refresh();
         return 0;
     }
     case WM_NOTIFY: {
@@ -1800,7 +1839,7 @@ LRESULT MainFrame::handle(HWND hwnd, UINT m, WPARAM w, LPARAM l) {
         return 0;
     }
     case WM_CLOSE:
-        if(modalPreviewActive_) return 0;
+        if(modalPreviewActive_||!IsWindowEnabled(hwnd)) return 0;
         cancelZoom(); zoomTool_=false;
         cancelCropDrag();
         cancelPaint();

@@ -214,6 +214,11 @@ bool ImageDocument::applyCurves(Rect r, const std::array<std::span<const std::ui
         std::memcpy(dst,original,patch.stride());
         for (int x=0; x<patch.width; ++x, dst+=src.pixelBytes()) {
             if (!mask.contains(x+r.left,y+r.top)) continue;
+            if (image_.hasAlpha) {
+                std::uint16_t alpha{};
+                std::memcpy(&alpha, dst+3*unit, unit);
+                if (alpha==0) continue;
+            }
             std::uint16_t rgb[3]{}, originalRgb[3]{};
             for (int c=0;c<3;++c) {
                 std::memcpy(&originalRgb[c], dst+(2-c)*unit, unit);

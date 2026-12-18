@@ -18,7 +18,7 @@ void catalog(const std::filesystem::path& root){
         {303,L"src/vendor/LIBAVIF-LICENSE.txt"},{304,L"src/vendor/DAV1D-COPYING.txt"},{305,L"src/vendor/DAV1D-X86INC-LICENSE.txt"},
         {315,L"src/vendor/DAV1D-PATENTS.txt"},{306,L"src/vendor/LIBYUV-LICENSE.txt"},{307,L"src/vendor/LIBYUV-PATENTS.txt"},
         {308,L"src/vendor/LIBYUV-AUTHORS.txt"},{316,L"src/vendor/SOURCE-COPYRIGHTS.txt"},
-#ifdef ALDIBAS_RESVG_TRIAL
+#ifdef ALDIBAS_RESVG
         {317,L"src/vendor/RESVG-NOTICES.txt"},{318,L"src/vendor/RUST-STD-NOTICES.txt"},
 #endif
     };

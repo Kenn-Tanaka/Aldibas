@@ -61,12 +61,27 @@ std::filesystem::path appSettingsPath() {
 }
 AppSettings loadAppSettings(const std::filesystem::path& path) {
     AppSettings result;
-    if(!std::filesystem::exists(path))return result;
-    std::ifstream file(path,std::ios::binary|std::ios::ate);
-    if(!file)throw std::runtime_error("設定ファイルを開けません。");
-    auto length=file.tellg();if(length<0 || length>262144)invalid();
-    std::string data(static_cast<size_t>(length),'\0');file.seekg(0);
-    if(!file.read(data.data(),std::streamsize(data.size())))throw std::runtime_error("設定ファイルを読み取れません。");
+    const auto native=nativeFilePath(path);
+    HANDLE handle=INVALID_HANDLE_VALUE;
+    for(int attempt=0;attempt<5;++attempt) {
+        handle=CreateFileW(native.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,
+            nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
+        if(handle!=INVALID_HANDLE_VALUE) break;
+        const auto error=GetLastError();
+        if(error==ERROR_FILE_NOT_FOUND || error==ERROR_PATH_NOT_FOUND) return result;
+        if(error!=ERROR_SHARING_VIOLATION && error!=ERROR_ACCESS_DENIED) break;
+        Sleep(10);
+    }
+    if(handle==INVALID_HANDLE_VALUE) throw std::runtime_error("設定ファイルを開けません。");
+    struct HandleGuard { HANDLE h; ~HandleGuard(){ CloseHandle(h); } } guard{handle};
+    LARGE_INTEGER fileSize{};
+    if(!GetFileSizeEx(handle,&fileSize)) throw std::runtime_error("設定ファイルを読み取れません。");
+    const auto length=fileSize.QuadPart;
+    if(length<0 || length>262144) invalid();
+    std::string data(static_cast<size_t>(length),'\0');
+    DWORD readBytes{};
+    if(length>0 && (!ReadFile(handle,data.data(),static_cast<DWORD>(data.size()),&readBytes,nullptr) || readBytes!=data.size()))
+        throw std::runtime_error("設定ファイルを読み取れません。");
     if(data.starts_with("\xEF\xBB\xBF"))data.erase(0,3);
     std::istringstream input(data);std::map<std::string,std::string> values;
     for(std::string line;std::getline(input,line);) {
@@ -217,7 +232,17 @@ SettingsTransactionResult updateAppSettings(const std::filesystem::path& destina
     fields(merged,[&](const char* name,auto& value,int,int){
         if(changed.contains(name))value=static_cast<std::remove_reference_t<decltype(value)>>(after.at(name));
     });
-    if(fontsChanged) merged.textFonts=desired.textFonts;
+    if(fontsChanged) {
+        std::set<std::wstring> baseSet(baseline.textFonts.begin(),baseline.textFonts.end());
+        std::set<std::wstring> desiredSet(desired.textFonts.begin(),desired.textFonts.end());
+        std::vector<std::wstring> nextFonts;
+        for(const auto& f:merged.textFonts)
+            if(!baseSet.contains(f) || desiredSet.contains(f)) nextFonts.push_back(f);
+        for(const auto& f:desired.textFonts)
+            if(std::find(nextFonts.begin(),nextFonts.end(),f)==nextFonts.end()) nextFonts.push_back(f);
+        if(nextFonts.size()>MaxFavoriteTextFonts) nextFonts.resize(MaxFavoriteTextFonts);
+        merged.textFonts=std::move(nextFonts);
+    }
     if(recent.kind==RecentChangeKind::Remember){
         if(merged.recent.limit)rememberRecentFile(merged.recent,recent.path);
         else if(changed.empty() && !fontsChanged)return {std::move(merged),false};

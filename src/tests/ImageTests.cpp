@@ -49,7 +49,9 @@ void historyTest() {
     try { ImageDocument::create(0,2,8,false); require(false); } catch (const std::invalid_argument&) {}
     try { ImageDocument::create(INT_MAX,2,16,false); require(false); } catch (const std::length_error&) {}
     {
-        ImageDocument doc({ImageBuffer(1,1,8),true,{}},L"limit.png");
+        ImageBuffer one(1,1,8);
+        one.pixels[3]=255;
+        ImageDocument doc({std::move(one),true,{}},L"limit.png");
         Rect pixel{0,0,1,1};
         require(doc.adjust(pixel,10,0));
         auto first=doc.image().buffer.pixels;
@@ -105,6 +107,23 @@ void historyTest() {
                 require(stats.total==uint64_t(region.width())*region.height()*3);
             }
         }
+        // Hidden RGB of alpha == 0 pixels must be preserved by tone/curves and excluded from PngImage Histogram.
+        PngImage hidden{ImageBuffer(2,1,depth),true,{}};
+        const uint16_t maxVal=uint16_t((1u<<depth)-1);
+        const int unit=depth/8;
+        const uint16_t p0[4]{17,91,203,0}, p1[4]{40,80,120,maxVal};
+        for (int c=0;c<4;++c) {
+            std::memcpy(hidden.buffer.row(0)+c*unit,&p0[c],unit);
+            std::memcpy(hidden.buffer.row(0)+hidden.buffer.pixelBytes()+c*unit,&p1[c],unit);
+        }
+        const auto originalHidden=hidden.buffer.pixels;
+        ImageDocument hiddenDoc(hidden,L"hidden.png");
+        require(!hiddenDoc.adjust({0,0,1,1},50,20,120,30,40) && !hiddenDoc.dirty() && !hiddenDoc.canUndo());
+        require(hiddenDoc.image().buffer.pixels==originalHidden);
+        require(statistics(Histogram(hidden,{0,0,2,1}).channel(0)).total==3);
+        require(hiddenDoc.adjust({0,0,2,1},40,-10,110,25,15));
+        require(std::memcmp(hiddenDoc.image().buffer.row(0),originalHidden.data(),4*unit)==0);
+        require(std::memcmp(hiddenDoc.image().buffer.row(0)+4*unit,originalHidden.data()+4*unit,4*unit)!=0);
     }
     {
         Counts counts{1,0,2,1};

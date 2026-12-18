@@ -4,13 +4,22 @@
 #include "MonitorProfile.h"
 #include "MonitorProfileChanges.h"
 #include <map>
+#include <stdexcept>
 #include <stop_token>
+#include <string>
+#include <utility>
 #include <windows.h>
 #include <wincodec.h>
 #include <wrl/client.h>
 
 namespace aldibas {
 using Microsoft::WRL::ComPtr;
+class HResultError : public std::runtime_error {
+    HRESULT hr_;
+public:
+    HResultError(HRESULT hr, std::string message) : std::runtime_error(std::move(message)), hr_(hr) {}
+    HRESULT code() const noexcept { return hr_; }
+};
 void check(HRESULT hr, const char* operation);
 bool isTiffPath(const std::filesystem::path& path);
 bool isJpegPath(const std::filesystem::path& path);

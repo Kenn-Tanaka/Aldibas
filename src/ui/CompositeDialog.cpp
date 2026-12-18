@@ -52,11 +52,9 @@ struct State {
         show(&*prepared,frameOnly,resized);
     }
 };
-std::wstring errorText(const std::exception& ex) {
-    if(dynamic_cast<const std::bad_alloc*>(&ex)) return L"プレビュー用のメモリを確保できません。";
-    const auto n=MultiByteToWideChar(CP_UTF8,0,ex.what(),-1,nullptr,0);
-    std::wstring text(size_t(std::max(1,n)),L'\0');
-    MultiByteToWideChar(CP_UTF8,0,ex.what(),-1,text.data(),int(text.size())); text.pop_back(); return text;
+void setErrorStatus(HWND dlg,const std::exception& ex) noexcept {
+    wchar_t buffer[512];
+    SetDlgItemTextW(dlg,110,formatExceptionText(ex,buffer,L"プレビュー用のメモリを確保できません。"));
 }
 const PngImage& sourceImage(const State& s,int source) {
     return size_t(source)<s.sources.size()?s.sources[source]->image():*s.fileSource;
@@ -128,7 +126,7 @@ bool update(HWND dlg,State& s) {
         SetDlgItemTextW(dlg,110,text.c_str()); EnableWindow(GetDlgItem(dlg,IDOK),TRUE); return true;
     } catch(const std::exception& ex) {
         s.updating=false;
-        SetDlgItemTextW(dlg,110,errorText(ex).c_str()); EnableWindow(GetDlgItem(dlg,IDOK),FALSE); return false;
+        setErrorStatus(dlg,ex); EnableWindow(GetDlgItem(dlg,IDOK),FALSE); return false;
     }
 }
 void queuePreview(HWND dlg,State& s) {
@@ -163,30 +161,36 @@ void beginDrag(HWND dlg,State& s) {
     if(IsDlgButtonChecked(dlg,112)==BST_CHECKED) s.showCurrent(true);
     SetFocus(dlg); SetCapture(dlg);
 }
-LRESULT CALLBACK editProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR,DWORD_PTR) {
+LRESULT CALLBACK editProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR id,DWORD_PTR) noexcept {
+    if(msg==WM_NCDESTROY) { RemoveWindowSubclass(hwnd,editProc,id); return DefSubclassProc(hwnd,msg,w,l); }
     if(msg==WM_GETDLGCODE && l && reinterpret_cast<MSG*>(l)->message==WM_KEYDOWN && reinterpret_cast<MSG*>(l)->wParam==VK_RETURN) return DLGC_WANTALLKEYS;
     if((msg==WM_KEYDOWN || msg==WM_CHAR) && w==VK_RETURN) return 0;
     return DefSubclassProc(hwnd,msg,w,l);
 }
-LRESULT CALLBACK sourceProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR,DWORD_PTR data) {
+LRESULT CALLBACK sourceProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR id,DWORD_PTR data) {
+    if(msg==WM_NCDESTROY) { RemoveWindowSubclass(hwnd,sourceProc,id); return DefSubclassProc(hwnd,msg,w,l); }
     auto dlg=GetParent(hwnd); auto& s=*reinterpret_cast<State*>(data);
-    if((msg==WM_LBUTTONDOWN || msg==WM_LBUTTONDBLCLK) && s.prepared && IsWindowEnabled(GetDlgItem(dlg,IDOK))) {
-        s.dragOffsetX=s.dragOffsetY=0; beginDrag(dlg,s); return 0;
-    }
+    try {
+        if((msg==WM_LBUTTONDOWN || msg==WM_LBUTTONDBLCLK) && s.prepared && IsWindowEnabled(GetDlgItem(dlg,IDOK))) {
+            s.dragOffsetX=s.dragOffsetY=0; beginDrag(dlg,s); return 0;
+        }
+    } catch(const std::exception& ex) { setErrorStatus(dlg,ex); }
     return DefSubclassProc(hwnd,msg,w,l);
 }
 LRESULT CALLBACK canvasProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR,DWORD_PTR data) {
     auto& s=*reinterpret_cast<State*>(data);
-    if((msg==WM_LBUTTONDOWN || msg==WM_LBUTTONDBLCLK) && s.prepared && !s.dragging && IsWindowEnabled(GetDlgItem(s.dialog,IDOK))) {
-        POINT p{GET_X_LPARAM(l),GET_Y_LPARAM(l)};
-        const int x=int(std::lround((p.x-s.view.x)/s.view.scale));
-        const int y=int(std::lround((p.y-s.view.y)/s.view.scale));
-        if(x>=s.options.x && y>=s.options.y &&
-           x<int64_t(s.options.x)+s.size.width && y<int64_t(s.options.y)+s.size.height) {
-            s.dragOffsetX=x-s.options.x; s.dragOffsetY=y-s.options.y;
-            beginDrag(s.dialog,s); return 0;
+    try {
+        if((msg==WM_LBUTTONDOWN || msg==WM_LBUTTONDBLCLK) && s.prepared && !s.dragging && IsWindowEnabled(GetDlgItem(s.dialog,IDOK))) {
+            POINT p{GET_X_LPARAM(l),GET_Y_LPARAM(l)};
+            const int x=int(std::lround((p.x-s.view.x)/s.view.scale));
+            const int y=int(std::lround((p.y-s.view.y)/s.view.scale));
+            if(x>=s.options.x && y>=s.options.y &&
+               x<int64_t(s.options.x)+s.size.width && y<int64_t(s.options.y)+s.size.height) {
+                s.dragOffsetX=x-s.options.x; s.dragOffsetY=y-s.options.y;
+                beginDrag(s.dialog,s); return 0;
+            }
         }
-    }
+    } catch(const std::exception& ex) { setErrorStatus(s.dialog,ex); }
     return DefSubclassProc(hwnd,msg,w,l);
 }
 struct InputPause {
@@ -228,6 +232,7 @@ void cancelComposite(HWND dlg,State& s) {
 }
 INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     auto* state=reinterpret_cast<State*>(GetWindowLongPtrW(dlg,DWLP_USER));
+    try {
     if(msg==WM_INITDIALOG) {
         state=reinterpret_cast<State*>(l); SetWindowLongPtrW(dlg,DWLP_USER,l); auto& s=*state; s.dialog=dlg;
         s.updating=true;
@@ -264,7 +269,7 @@ INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     if(!state) return FALSE;
     auto& s=*state;
     screenColorMessage(s.io,dlg,msg,w);
-    try {
+    {
         if(msg==WM_DRAWITEM && w==106) {
             auto& item=*reinterpret_cast<DRAWITEMSTRUCT*>(l);
             FillRect(item.hDC,&item.rcItem,GetSysColorBrush(COLOR_WINDOW));
@@ -323,7 +328,7 @@ INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
             if(id==111) {
                 std::vector<wchar_t> path(32768);
                 OPENFILENAMEW ofn{}; ofn.lStructSize=sizeof(ofn); ofn.hwndOwner=dlg;
-                ofn.lpstrFilter=L"画像\0*.png;*.jpg;*.jpeg;*.bmp;*.tif;*.tiff;*.gif;*.webp;*.avif;*.heic;*.heif\0すべてのファイル\0*.*\0";
+                ofn.lpstrFilter=L"画像\0*.png;*.jpg;*.jpeg;*.bmp;*.tif;*.tiff;*.gif;*.webp;*.avif\0すべてのファイル\0*.*\0";
                 ofn.lpstrFile=path.data(); ofn.nMaxFile=DWORD(path.size()); ofn.Flags=OFN_EXPLORER|OFN_NOCHANGEDIR|OFN_FILEMUSTEXIST|OFN_PATHMUSTEXIST;
                 bool selected;
                 DWORD commonError;
@@ -366,14 +371,17 @@ INT_PTR CALLBACK dialogProc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
         }
         if(msg==WM_CLOSE) { if(!IsWindowEnabled(dlg)) return TRUE; s.dragging=false; if(GetCapture()==dlg) ReleaseCapture(); cancelComposite(dlg,s); return TRUE; }
         if(msg==WM_DESTROY) { KillTimer(dlg,2); s.input.close(); }
+    }
     } catch(const std::exception& ex) {
-        if((msg==WM_TIMER && w==ResizeTimer) || (msg==WM_COMMAND && LOWORD(w)==IDOK)) {
+        if(state) state->updating=false;
+        if(msg==WM_INITDIALOG) { if(state) state->input.close(); EndDialog(dlg,-1); return TRUE; }
+        if(state && ((msg==WM_TIMER && w==ResizeTimer) || (msg==WM_COMMAND && LOWORD(w)==IDOK))) {
             KillTimer(dlg,ResizeTimer);
             resizeControls(dlg,true);
-            if(s.options.mask.active() || s.options.mask.raster) EnableWindow(GetDlgItem(dlg,107),FALSE);
-            update(dlg,s);
+            if(state->options.mask.active() || state->options.mask.raster) EnableWindow(GetDlgItem(dlg,107),FALSE);
+            try { update(dlg,*state); } catch(...) {}
         } else EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
-        SetDlgItemTextW(dlg,110,errorText(ex).c_str());
+        setErrorStatus(dlg,ex);
     }
     return FALSE;
 }

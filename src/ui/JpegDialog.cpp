@@ -19,15 +19,9 @@ JpegDialogState::~JpegDialogState() {
     if(job.valid())job.wait();
 }
 namespace {
-std::wstring message(const std::exception& ex) {
-    if (dynamic_cast<const std::bad_alloc*>(&ex)) return L"画像を処理するメモリを確保できません。";
-    const char* s = ex.what();
-    const int size = MultiByteToWideChar(CP_UTF8, 0, s, -1, nullptr, 0);
-    if (!size) return L"操作を完了できませんでした。";
-    std::wstring result(size, L'\0');
-    MultiByteToWideChar(CP_UTF8, 0, s, -1, result.data(), size);
-    result.pop_back();
-    return result;
+void setJpegError(HWND dlg,const std::exception& ex) noexcept {
+    wchar_t buffer[512];
+    SetDlgItemTextW(dlg,107,formatExceptionText(ex,buffer,L"画像を処理するメモリを確保できません。"));
 }
 
 void requestJpegPreview(HWND dlg,JpegDialogState& state) {
@@ -57,6 +51,7 @@ LRESULT CALLBACK jpegPreviewProc(HWND hwnd,UINT msg,WPARAM w,LPARAM l,UINT_PTR,D
 } // namespace
 
 INT_PTR CALLBACK jpegDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
+    try {
     if (msg==WM_INITDIALOG) {
         SetWindowLongPtrW(dlg,DWLP_USER,l);
         auto& state=*reinterpret_cast<JpegDialogState*>(l);
@@ -129,7 +124,7 @@ INT_PTR CALLBACK jpegDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
                 });
             }
         } catch (const std::exception& ex) {
-            SetDlgItemTextW(dlg,107,message(ex).c_str());
+            setJpegError(dlg,ex);
             EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
         }
         return TRUE;
@@ -150,7 +145,7 @@ INT_PTR CALLBACK jpegDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
                 dy=std::clamp(dy+int(state->pan.y),std::min(0,height-dh),std::max(0,height-dh));
             }
             drawScreenImage(state->io,image,item.hwndItem,item.hDC,{dx,dy,dx+dw,dy+dh},item.rcItem,state->correction);
-        } catch (const std::exception& ex) { SetDlgItemTextW(dlg,107,message(ex).c_str()); }
+        } catch (const std::exception& ex) { setJpegError(dlg,ex); }
         return TRUE;
     }
     if (msg==WM_HSCROLL && reinterpret_cast<HWND>(l)==GetDlgItem(dlg,106)) {
@@ -212,6 +207,12 @@ INT_PTR CALLBACK jpegDialog(HWND dlg, UINT msg, WPARAM w, LPARAM l) {
         state->options.progressive=IsDlgButtonChecked(dlg,103)==BST_CHECKED;
         SetScrollPos(GetDlgItem(dlg,106),SB_CTL,int(quality),TRUE);
         requestJpegPreview(dlg,*state);
+        return TRUE;
+    }
+    } catch (const std::exception& ex) {
+        if (msg==WM_INITDIALOG) { EndDialog(dlg,-1); return TRUE; }
+        setJpegError(dlg,ex);
+        EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
         return TRUE;
     }
     return FALSE;

@@ -164,6 +164,7 @@ LRESULT CALLBACK MainFrame::histogramGraphProc(HWND hwnd,UINT msg,WPARAM w,LPARA
         }
         TRACKMOUSEEVENT track{sizeof(track),TME_LEAVE,hwnd,0}; TrackMouseEvent(&track);
     } else if(msg==WM_MOUSELEAVE) {self.histogramHovered_=-1; self.histogramHover();}
+    else if(msg==WM_NCDESTROY) {RemoveWindowSubclass(hwnd,histogramGraphProc,1);}
     } catch(const std::exception& error) {showError(self.imageHistogramPanel_,106,error);}
     return DefSubclassProc(hwnd,msg,w,l);
 }

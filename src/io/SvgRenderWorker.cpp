@@ -14,7 +14,8 @@ namespace aldibas {
 namespace {
 constexpr std::wstring_view WorkerArgument=L"--aldibas-svg-worker";
 constexpr size_t WorkerMemoryLimit=size_t{768}*1024*1024;
-enum WorkerResult { Rendered=0, WorkerFailed=1, IncompleteInput=3, IncompleteRender=4 };
+constexpr ULONGLONG WorkerTimeoutMs=120000;
+enum WorkerResult { Rendered=0, WorkerFailed=1, IncompleteInput=103, IncompleteRender=104 };
 struct Transfer {
     uint32_t length{},width{},height{},complete{},diagnosticLength{},parseCode{};
     char diagnostics[32*1024]{};
@@ -121,11 +122,17 @@ DWORD runProcess(HANDLE mapping,size_t size,std::stop_token stop) {
         nullptr,nullptr,&startup.StartupInfo,&process))
         throw std::runtime_error("SVG描画プロセスを起動できません。");
     const Handle child{process.hProcess},thread{process.hThread};
+    const auto started=GetTickCount64();
     for(;;) {
         if(stop.stop_requested()) {
             if(TerminateJobObject(job.value,ERROR_CANCELLED))
                 WaitForSingleObject(child.value,250);
             throw OperationCancelled{};
+        }
+        if(GetTickCount64()-started>=WorkerTimeoutMs) {
+            if(TerminateJobObject(job.value,WAIT_TIMEOUT))
+                WaitForSingleObject(child.value,250);
+            throw std::runtime_error("SVGの描画が制限時間を超えました。寸法を小さくして再試行してください。");
         }
         const auto wait=WaitForSingleObject(child.value,25);
         if(wait==WAIT_OBJECT_0) break;

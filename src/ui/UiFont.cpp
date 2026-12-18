@@ -4,6 +4,20 @@
 #include <cstring>
 #include <stdexcept>
 namespace aldibas {
+const wchar_t* formatExceptionText(const std::exception& error,wchar_t (&buffer)[512],
+    const wchar_t* badAllocText,const wchar_t* fallbackText) noexcept {
+    if(dynamic_cast<const std::bad_alloc*>(&error)) return badAllocText;
+    buffer[0]=L'\0';
+    const char* text=error.what();
+    if(!text || !text[0]) return fallbackText;
+    const int n=MultiByteToWideChar(CP_UTF8,0,text,-1,buffer,512);
+    if(n>0) return buffer;
+    if(GetLastError()==ERROR_INSUFFICIENT_BUFFER) {
+        buffer[511]=L'\0';
+        if(buffer[0]) return buffer;
+    }
+    return fallbackText;
+}
 namespace { thread_local UiFontSettings active; }
 const wchar_t* uiFontFace(int family) {
     static const wchar_t* faces[]={L"Yu Gothic UI",L"Meiryo",L"MS Gothic",L"Segoe UI"};
@@ -48,12 +62,21 @@ struct State {UiFontSettings settings;HFONT sample{};~State(){if(sample)DeleteOb
 bool read(HWND h,UiFontSettings& value){BOOL ok{};value.family=int(SendDlgItemMessageW(h,100,CB_GETCURSEL,0,0));value.points=int(GetDlgItemInt(h,101,&ok,FALSE));return ok&&value.family>=0&&value.family<=3&&value.points>=8&&value.points<=16;}
 void preview(HWND h,State& s){UiFontSettings value;if(!read(h,value)){EnableWindow(GetDlgItem(h,IDOK),FALSE);return;}EnableWindow(GetDlgItem(h,IDOK),TRUE);UiFontScope scope(value);HFONT next=createUiFont(GetDpiForWindow(h));SendDlgItemMessageW(h,110,WM_SETFONT,reinterpret_cast<WPARAM>(next),TRUE);if(s.sample)DeleteObject(s.sample);s.sample=next;}
 INT_PTR CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){auto* s=reinterpret_cast<State*>(GetWindowLongPtrW(h,DWLP_USER));
-    if(m==WM_INITDIALOG){s=reinterpret_cast<State*>(l);SetWindowLongPtrW(h,DWLP_USER,l);for(int i=0;i<4;++i)SendDlgItemMessageW(h,100,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(uiFontFace(i)));SendDlgItemMessageW(h,100,CB_SETCURSEL,s->settings.family,0);SetDlgItemInt(h,101,s->settings.points,FALSE);preview(h,*s);return TRUE;}
-    if(!s)return FALSE;
-    if(m==WM_COMMAND){if(LOWORD(w)==IDOK){if(read(h,s->settings))EndDialog(h,IDOK);return TRUE;}if(LOWORD(w)==IDCANCEL){EndDialog(h,IDCANCEL);return TRUE;}
-        if(LOWORD(w)==104){SendDlgItemMessageW(h,100,CB_SETCURSEL,0,0);SetDlgItemInt(h,101,9,FALSE);preview(h,*s);return TRUE;}
-        if(HIWORD(w)==EN_CHANGE||HIWORD(w)==CBN_SELCHANGE){preview(h,*s);return TRUE;}}
-    if(m==WM_CLOSE){EndDialog(h,IDCANCEL);return TRUE;}return FALSE;
+    try {
+        if(m==WM_INITDIALOG){s=reinterpret_cast<State*>(l);SetWindowLongPtrW(h,DWLP_USER,l);for(int i=0;i<4;++i)SendDlgItemMessageW(h,100,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(uiFontFace(i)));SendDlgItemMessageW(h,100,CB_SETCURSEL,s->settings.family,0);SetDlgItemInt(h,101,s->settings.points,FALSE);preview(h,*s);return TRUE;}
+        if(!s)return FALSE;
+        if(m==WM_COMMAND){if(LOWORD(w)==IDOK){if(read(h,s->settings))EndDialog(h,IDOK);return TRUE;}if(LOWORD(w)==IDCANCEL){EndDialog(h,IDCANCEL);return TRUE;}
+            if(LOWORD(w)==104){SendDlgItemMessageW(h,100,CB_SETCURSEL,0,0);SetDlgItemInt(h,101,9,FALSE);preview(h,*s);return TRUE;}
+            if(HIWORD(w)==EN_CHANGE||HIWORD(w)==CBN_SELCHANGE){preview(h,*s);return TRUE;}}
+        if(m==WM_CLOSE){EndDialog(h,IDCANCEL);return TRUE;}
+    } catch(const std::exception& error) {
+        if(m==WM_INITDIALOG) { EndDialog(h,-1); return TRUE; }
+        wchar_t buffer[512];
+        EnableWindow(GetDlgItem(h,IDOK),FALSE);
+        MessageBoxW(h,formatExceptionText(error,buffer),L"フォント設定",MB_OK|MB_ICONERROR);
+        return TRUE;
+    }
+    return FALSE;
 }
 }
 void placeImageDialog(HWND dlg,HWND canvas) {

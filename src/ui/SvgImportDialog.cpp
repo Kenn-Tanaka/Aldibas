@@ -66,6 +66,10 @@ LRESULT CALLBACK previewProcedure(HWND hwnd,UINT message,WPARAM w,LPARAM l,UINT_
         EndPaint(hwnd,&paint);
         return 0;
     }
+    if(message==WM_NCDESTROY) {
+        RemoveWindowSubclass(hwnd,previewProcedure,1);
+        return DefSubclassProc(hwnd,message,w,l);
+    }
     if(message==WM_LBUTTONDOWN) {
         SendMessageW(GetParent(hwnd),WM_APP+4,w,l);
         return 0;
@@ -73,7 +77,11 @@ LRESULT CALLBACK previewProcedure(HWND hwnd,UINT message,WPARAM w,LPARAM l,UINT_
     return DefSubclassProc(hwnd,message,w,l);
 }
 
-LRESULT CALLBACK progressProcedure(HWND hwnd,UINT message,WPARAM w,LPARAM l,UINT_PTR,DWORD_PTR animate) {
+LRESULT CALLBACK progressProcedure(HWND hwnd,UINT message,WPARAM w,LPARAM l,UINT_PTR id,DWORD_PTR animate) noexcept {
+    if(message==WM_NCDESTROY) {
+        RemoveWindowSubclass(hwnd,progressProcedure,id);
+        return DefSubclassProc(hwnd,message,w,l);
+    }
     if(message!=WM_PAINT) return DefSubclassProc(hwnd,message,w,l);
     PAINTSTRUCT paint{};
     const auto dc=BeginPaint(hwnd,&paint);
@@ -218,6 +226,9 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
             CheckDlgButton(dlg,LockRatio,hasRatio?BST_CHECKED:BST_UNCHECKED);
             SetDlgItemInt(dlg,Tolerance,0,FALSE);
             EnableWindow(GetDlgItem(dlg,Tolerance),FALSE);
+#ifndef ALDIBAS_RESVG
+            ShowWindow(GetDlgItem(dlg,Diagnostics),SW_HIDE);
+#endif
             BOOL animate=TRUE;
             SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION,0,&animate,0);
             if(!SetWindowSubclass(GetDlgItem(dlg,Preview),previewProcedure,1,reinterpret_cast<DWORD_PTR>(state)) ||
@@ -325,16 +336,22 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT message,WPARAM w,LPARAM l) {
             return TRUE;
         }
     } catch(const SvgDiagnosticError& error) {
+        state->updating=false;
         updateProgress(dlg,*state);
         EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
-        setDiagnostics(dlg,*state,std::string(error.what())+
-            "\n\nresvg の警告・エラー\n原文に対象の要素や位置が含まれる場合に表示します。\n\n"+
-            (error.details().empty()?"追加の詳細はありません。":error.details()));
+        try {
+            setDiagnostics(dlg,*state,std::string(error.what())+
+                "\n\nresvg の警告・エラー\n原文に対象の要素や位置が含まれる場合に表示します。\n\n"+
+                (error.details().empty()?"追加の詳細はありません。":error.details()));
+        } catch(...) {}
         SetDlgItemTextW(dlg,Status,L"SVGを取り込めません。「検査結果…」で確認できます。");
     } catch(const std::exception& error) {
+        state->updating=false;
+        if(message==WM_INITDIALOG) { EndDialog(dlg,-1); return TRUE; }
         updateProgress(dlg,*state);
         EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
-        SetDlgItemTextW(dlg,Status,wideText(error.what()).c_str());
+        wchar_t buffer[512];
+        SetDlgItemTextW(dlg,Status,formatExceptionText(error,buffer,L"SVGの描画メモリを確保できません。"));
     }
     return FALSE;
 }

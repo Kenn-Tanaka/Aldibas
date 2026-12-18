@@ -67,13 +67,13 @@ void processing(int depth) {
     prepared.commitAdjustment(region,std::move(patch.buffer));
     require(prepared.image().buffer.pixels==reference.image().buffer.pixels,"worker tone differs from established adjustment");
     require(prepared.undo() && prepared.image().buffer.pixels==original && prepared.redo(),"prepared tone history");
-    Histogram baseline(image.buffer,region,mask); baseline.updateColor(image.buffer,region,curve,45,25,mask);
+    Histogram baseline(image,region,mask); baseline.updateColor(image,region,curve,45,25,mask);
     BackgroundJob<Histogram> job;
-    job.request([&](std::stop_token stop) {Histogram h(image.buffer,region,mask,stop); h.updateColor(image.buffer,region,curve,45,25,mask,stop); return h;});
+    job.request([&](std::stop_token stop) {Histogram h(image,region,mask,stop); h.updateColor(image,region,curve,45,25,mask,stop); return h;});
     require(finish(job).adjusted==baseline.adjusted,"worker histogram differs");
     std::stop_source stop; stop.request_stop();
     bool stopped=false;
-    try {Histogram h(image.buffer,region,mask,stop.get_token());} catch(const OperationCancelled&) {stopped=true;}
+    try {Histogram h(image,region,mask,stop.get_token());} catch(const OperationCancelled&) {stopped=true;}
     require(stopped,"histogram cancellation ignored");
     prepared.setHistoryLimit(1);
     const auto saved=prepared.image().buffer.pixels;

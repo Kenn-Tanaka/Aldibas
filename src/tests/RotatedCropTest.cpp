@@ -73,7 +73,7 @@ void exercise(int depth,bool alpha) {
     io.encodePng(stream.Get(),doc.image()); check(stream->Seek({},STREAM_SEEK_SET,nullptr),"PNG rewind"); auto loaded=io.decode(stream.Get());
     demand(loaded.buffer.pixels==full.buffer.pixels && loaded.icc==image.icc && loaded.hasAlpha==alpha && loaded.buffer.depth==depth,"rotated PNG/ICC roundtrip");
     ImageDocument limited(image,L"source.png",size_t(image.buffer.pixelBytes())*4);
-    demand(limited.adjust({0,0,1,1},10,0) && limited.undo() && limited.canRedo(),"failure fixture Redo");
+    demand(limited.adjust({1,0,2,1},10,0) && limited.undo() && limited.canRedo(),"failure fixture Redo");
     try { limited.rotatedCrop(*angled); demand(false,"crop ignored history budget"); } catch(const std::length_error&) {}
     demand(limited.image().buffer.pixels==original && limited.canRedo() && !limited.canUndo(),"failed crop lost original/history");
     ImageDocument noOp(image,L"source.png",1);

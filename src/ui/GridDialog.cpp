@@ -38,18 +38,18 @@ void update(HWND dlg,State& s) {
 }
 INT_PTR CALLBACK proc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
     auto* s=reinterpret_cast<State*>(GetWindowLongPtrW(dlg,DWLP_USER));
-    if(msg==WM_INITDIALOG) {
-        s=reinterpret_cast<State*>(l); SetWindowLongPtrW(dlg,DWLP_USER,l); s->updating=true;
-        CheckDlgButton(dlg,101,s->draft.enabled?BST_CHECKED:BST_UNCHECKED);
-        SetDlgItemInt(dlg,102,s->draft.spacingX,FALSE); SetDlgItemInt(dlg,103,s->draft.spacingY,FALSE);
-        SetDlgItemInt(dlg,104,s->draft.opacity,FALSE);
-        for(int c=0;c<3;++c) SetDlgItemInt(dlg,105+c,s->draft.color[c],FALSE);
-        for(int id:{102,103,104,105,106,107}) SendDlgItemMessageW(dlg,id,EM_SETLIMITTEXT,10,0);
-        SendDlgItemMessageW(dlg,204,TBM_SETRANGE,TRUE,MAKELPARAM(0,100));
-        s->updating=false; update(dlg,*s); return TRUE;
-    }
-    if(!s) return FALSE;
     try {
+        if(msg==WM_INITDIALOG) {
+            s=reinterpret_cast<State*>(l); SetWindowLongPtrW(dlg,DWLP_USER,l); s->updating=true;
+            CheckDlgButton(dlg,101,s->draft.enabled?BST_CHECKED:BST_UNCHECKED);
+            SetDlgItemInt(dlg,102,s->draft.spacingX,FALSE); SetDlgItemInt(dlg,103,s->draft.spacingY,FALSE);
+            SetDlgItemInt(dlg,104,s->draft.opacity,FALSE);
+            for(int c=0;c<3;++c) SetDlgItemInt(dlg,105+c,s->draft.color[c],FALSE);
+            for(int id:{102,103,104,105,106,107}) SendDlgItemMessageW(dlg,id,EM_SETLIMITTEXT,10,0);
+            SendDlgItemMessageW(dlg,204,TBM_SETRANGE,TRUE,MAKELPARAM(0,100));
+            s->updating=false; update(dlg,*s); return TRUE;
+        }
+        if(!s) return FALSE;
         if(msg==WM_DRAWITEM && w==109) {
             auto& item=*reinterpret_cast<DRAWITEMSTRUCT*>(l); const auto& c=s->draft.color;
             const auto brush=CreateSolidBrush(RGB(c[0],c[1],c[2]));
@@ -77,7 +77,12 @@ INT_PTR CALLBACK proc(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
             if(id==101 || (id>=102 && id<=107 && HIWORD(w)==EN_CHANGE)) {update(dlg,*s); return TRUE;}
         }
         if(msg==WM_CLOSE) {EndDialog(dlg,IDCANCEL); return TRUE;}
-    } catch(...) {SetDlgItemTextW(dlg,110,L"グリッドを更新できません。設定を変更するかキャンセルしてください。"); EnableWindow(GetDlgItem(dlg,IDOK),FALSE);}
+    } catch(...) {
+        if(s) s->updating=false;
+        if(msg==WM_INITDIALOG) {EndDialog(dlg,-1); return TRUE;}
+        SetDlgItemTextW(dlg,110,L"グリッドを更新できません。設定を変更するかキャンセルしてください。");
+        EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
+    }
     return FALSE;
 }
 }

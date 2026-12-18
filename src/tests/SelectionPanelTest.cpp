@@ -6,7 +6,7 @@
 #include <stdexcept>
 
 namespace {
-int step{},depth{};
+int step{},depth{},waits{};
 bool success{};
 BYTE originalKeys[256]{};
 void demand(bool value,const char* text) { if (!value) throw std::runtime_error(text); }
@@ -155,13 +155,18 @@ void CALLBACK drive(HWND,UINT,UINT_PTR timer,DWORD) {
             SendMessageW(frame,WM_COMMAND,116,0); dims(9,9); fields(0,0,9,9); clean();
             PostMessageW(frame,WM_COMMAND,132,0); break;
         case 7: {
-            auto dlg=GetLastActivePopup(frame); demand(dlg!=frame && dlg!=panel,"resize dialog");
+            auto dlg=GetLastActivePopup(frame);
+            if ((dlg==frame || dlg==panel) && ++waits<50) { --step; return; }
+            waits=0;
+            demand(dlg!=frame && dlg!=panel,"resize dialog");
             demand(!IsWindowEnabled(panel),"panel remained active during modal editing");
             SendMessageW(GetDlgItem(dlg,103),BM_CLICK,0,0);
             SetDlgItemInt(dlg,101,5,FALSE); SetDlgItemInt(dlg,102,7,FALSE);
             SendMessageW(dlg,WM_COMMAND,IDOK,0); break;
         }
         case 8:
+            if (!IsWindowEnabled(frame) && ++waits<50) { --step; return; }
+            waits=0;
             dims(5,7); fields(0,0,5,7);
             SendMessageW(frame,WM_COMMAND,116,0); dims(9,9); fields(0,0,9,9); clean();
             SetDlgItemInt(panel,103,4,FALSE); SetDlgItemInt(panel,104,4,FALSE);

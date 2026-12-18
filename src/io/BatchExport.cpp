@@ -12,9 +12,28 @@ namespace aldibas {
 int testBatchOutput(int stage,int result);
 #endif
 namespace {
+bool isReservedDosStem(std::wstring_view filename){
+    auto base=std::wstring(filename.substr(0,filename.find(L'.')));
+    while(!base.empty()&&(base.back()==L' '||base.back()==L'.'))base.pop_back();
+    for(auto& c:base)if(c>=L'a'&&c<=L'z')c-=L'a'-L'A';
+    return base==L"CON"||base==L"PRN"||base==L"AUX"||base==L"NUL"||base==L"CONIN$"||base==L"CONOUT$"||
+        (base.size()==4&&(base.starts_with(L"COM")||base.starts_with(L"LPT"))&&std::wstring_view(L"123456789¹²³").find(base[3])!=std::wstring_view::npos);
+}
 std::filesystem::path normalized(const std::filesystem::path& p){
     if(p.empty()||p.native().find(L'\0')!=std::wstring::npos)throw std::invalid_argument("書き出し先のパスが不正です。");
-    return std::filesystem::weakly_canonical(std::filesystem::absolute(p));
+    const auto abs=std::filesystem::absolute(p).lexically_normal();
+    const auto filename=abs.filename().wstring();
+    if(!filename.empty()&&(isReservedDosStem(filename)||filename.find_first_of(L"<>:\"|?*")!=std::wstring::npos)){
+        const auto parent=abs.parent_path();
+        if(!parent.empty()&&parent!=abs)return (normalized(parent)/abs.filename()).lexically_normal();
+        return abs;
+    }
+    std::error_code ec;
+    auto canonical=std::filesystem::weakly_canonical(abs,ec);
+    if(!ec)return canonical;
+    const auto parent=abs.parent_path();
+    if(!parent.empty()&&parent!=abs)return (normalized(parent)/abs.filename()).lexically_normal();
+    return abs;
 }
 struct Less {bool operator()(const std::wstring& a,const std::wstring& b)const{return CompareStringOrdinal(a.c_str(),int(a.size()),b.c_str(),int(b.size()),TRUE)==CSTR_LESS_THAN;}};
 bool same(const std::filesystem::path& a,const std::filesystem::path& b){Less less;return !less(a.native(),b.native())&&!less(b.native(),a.native());}
@@ -30,9 +49,7 @@ std::wstring stem(const BatchExportSource& source){
     if(name.size()>120){name.resize(120);if(name.back()>=0xd800&&name.back()<=0xdbff)name.pop_back();}
     while(!name.empty()&&(name.back()==L'.'||name.back()==L' '))name.pop_back();
     if(name.empty()||name==L"."||name==L"..")name=std::format(L"画像-{}",source.id);
-    auto base=name.substr(0,name.find(L'.'));for(auto& c:base)if(c>=L'a'&&c<=L'z')c-=L'a'-L'A';
-    if(base==L"CON"||base==L"PRN"||base==L"AUX"||base==L"NUL"||base==L"CONIN$"||base==L"CONOUT$"||
-       (base.size()==4&&(base.starts_with(L"COM")||base.starts_with(L"LPT"))&&std::wstring_view(L"123456789¹²³").find(base[3])!=std::wstring_view::npos))name=L"_"+name;
+    if(isReservedDosStem(name))name=L"_"+name;
     return name;
 }
 }

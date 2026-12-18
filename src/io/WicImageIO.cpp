@@ -15,7 +15,7 @@
 
 namespace aldibas {
 void check(HRESULT hr, const char* operation) {
-    if (FAILED(hr)) throw std::runtime_error(std::format("{} (0x{:08X})", operation, static_cast<unsigned>(hr)));
+    if (FAILED(hr)) throw HResultError(hr, std::format("{} (0x{:08X})", operation, static_cast<unsigned>(hr)));
 }
 
 IWICImagingFactory* WicImageIO::factory() {

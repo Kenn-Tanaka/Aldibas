@@ -84,19 +84,19 @@ void pick(HWND dlg,Settings& settings,bool foreground) {
     write(dlg,settings);
 }
 INT_PTR CALLBACK procedure(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
-    if(msg==WM_INITDIALOG) {
-        auto& settings=*reinterpret_cast<Settings*>(l);
-        SetWindowLongPtrW(dlg,DWLP_USER,l);
-        for(int i=0;i<6;++i) {
-            SendDlgItemMessageW(dlg,201+i,UDM_SETBUDDY,reinterpret_cast<WPARAM>(GetDlgItem(dlg,101+i)),0);
-            SendDlgItemMessageW(dlg,201+i,UDM_SETRANGE32,0,settings.depth==16?65535:255);
-        }
-        write(dlg,settings); return TRUE;
-    }
-    auto* settings=reinterpret_cast<Settings*>(GetWindowLongPtrW(dlg,DWLP_USER));
-    if(!settings) return FALSE;
-    screenColorMessage(settings->io,dlg,msg,w);
     try {
+        if(msg==WM_INITDIALOG) {
+            auto& settings=*reinterpret_cast<Settings*>(l);
+            SetWindowLongPtrW(dlg,DWLP_USER,l);
+            for(int i=0;i<6;++i) {
+                SendDlgItemMessageW(dlg,201+i,UDM_SETBUDDY,reinterpret_cast<WPARAM>(GetDlgItem(dlg,101+i)),0);
+                SendDlgItemMessageW(dlg,201+i,UDM_SETRANGE32,0,settings.depth==16?65535:255);
+            }
+            write(dlg,settings); return TRUE;
+        }
+        auto* settings=reinterpret_cast<Settings*>(GetWindowLongPtrW(dlg,DWLP_USER));
+        if(!settings) return FALSE;
+        screenColorMessage(settings->io,dlg,msg,w);
         if(msg==WM_DRAWITEM && (w==107 || w==108)) { draw(*reinterpret_cast<DRAWITEMSTRUCT*>(l),*settings); return TRUE; }
         if(!IsWindowEnabled(dlg)) return FALSE;
         if(msg==WM_CLOSE || (msg==WM_COMMAND && LOWORD(w)==IDCANCEL)) { EndDialog(dlg,IDCANCEL); return TRUE; }
@@ -110,7 +110,11 @@ INT_PTR CALLBACK procedure(HWND dlg,UINT msg,WPARAM w,LPARAM l) {
         }
         if(id==IDOK) { if(read(dlg,*settings)) EndDialog(dlg,IDOK); return TRUE; }
     } catch(const std::exception&) {
-        settings->valid=false; EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
+        if(auto* settings=reinterpret_cast<Settings*>(GetWindowLongPtrW(dlg,DWLP_USER))) {
+            settings->updating=false; settings->valid=false;
+        }
+        if(msg==WM_INITDIALOG) { EndDialog(dlg,-1); return TRUE; }
+        EnableWindow(GetDlgItem(dlg,IDOK),FALSE);
         SetDlgItemTextW(dlg,109,L"色の設定を完了できません。入力を確認してください。");
         return TRUE;
     }
